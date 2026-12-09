@@ -1,0 +1,248 @@
+[
+ {
+  "id": "CO-05-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CO-05",
+  "level": 0,
+  "minutes": 8,
+  "theme": "18 電子則で数える／フェロセンなど",
+  "unit": "18 電子則で数える",
+  "topic": "フェロセンなど",
+  "statement": {
+   "tex": "中性配位子法では，金属の族番号の電子に，配位子の供与電子（CO 2，$\\eta^5$-$\\mathrm{C_5H_5}$ 5，$\\eta^6$-$\\mathrm{C_6H_6}$ 6）を足して価電子数を数える．\n\\begin{enumerate}\n\\item フェロセン $\\mathrm{Fe(\\eta^5\\text{-}C_5H_5)_2}$ の価電子数を答えよ．\n\\item ジベンゼンクロム $\\mathrm{Cr(\\eta^6\\text{-}C_6H_6)_2}$ の価電子数を答えよ．\n\\item $\\mathrm{Fe(CO)_5}$ の価電子数を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $18$ \\quad (2) $18$ \\quad (3) $18$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) Fe（8族）8＋5×2＝$\\boldsymbol{18}$．\n\n(2) Cr（6族）6＋6×2＝$\\boldsymbol{18}$．\n\n(3) 8＋2×5＝$\\boldsymbol{18}$．\n\nいずれも 18 電子で安定に単離できる．フェロセンは 1951 年に偶然発見され，「サンドイッチ構造」が有機金属化学を大きく発展させた．"
+   }
+  ],
+  "idea": {
+   "tex": "価電子数＝金属の族番号＋配位子の供与電子．18 で安定．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 18\n(2) 18\n(3) 18"
+  },
+  "methods": [],
+  "tags": [
+   "18電子則",
+   "フェロセン",
+   "有機金属化合物"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CO-05-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CO-05",
+  "level": 1,
+  "minutes": 12,
+  "theme": "酸化的付加／バスカ錯体",
+  "unit": "酸化的付加",
+  "topic": "バスカ錯体",
+  "statement": {
+   "tex": "バスカ錯体 $\\mathrm{IrCl(CO)(PPh_3)_2}$（平面四角形）に $\\mathrm{H_2}$ が酸化的付加すると，$\\mathrm{IrH_2Cl(CO)(PPh_3)_2}$（八面体）になる．イオン法で数える（$\\mathrm{H^-}$，$\\mathrm{Cl^-}$ は2電子供与，CO・$\\mathrm{PPh_3}$ も2電子供与）．\n\\begin{enumerate}\n\\item 反応前と反応後の Ir の酸化数を順に答えよ．\n\\item 反応前と反応後の価電子数を順に答えよ．\n\\item 反応前と反応後の配位数を順に答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(1,3)$ \\quad (2) $(16,18)$ \\quad (3) $(4,6)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{Cl^-}$ のみの電荷で $+1$，付加後は $\\mathrm{H^-}$ 2個が加わって $+3$：$\\boldsymbol{(1,3)}$．\n\n(2) $\\mathrm{Ir^+}$ は $d^8$：$8+2\\times4=16$．付加後 $\\mathrm{Ir^{3+}}$ は $d^6$：$6+2\\times6=18$．$\\boldsymbol{(16,18)}$．\n\n(3) $\\boldsymbol{(4,6)}$．\n\n酸化的付加は酸化数・価電子数・配位数をそれぞれ 2 ずつ増やす．16 電子の $d^8$ 平面四角形錯体はこの反応を起こしやすく，触媒サイクルの入口になる．逆の過程が還元的脱離である．"
+   }
+  ],
+  "idea": {
+   "tex": "酸化的付加：酸化数 +2，配位数 +2，価電子数 +2．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (1, 3)\n(2) (16, 18)\n(3) (4, 6)"
+  },
+  "methods": [],
+  "tags": [
+   "酸化的付加",
+   "バスカ錯体",
+   "触媒",
+   "有機金属"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CO-05-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CO-05",
+  "level": 2,
+  "minutes": 15,
+  "theme": "ウィルキンソン触媒の水素化サイクル",
+  "topic": "ウィルキンソン触媒の水素化サイクル",
+  "statement": {
+   "tex": "ウィルキンソン触媒 $\\mathrm{RhCl(PPh_3)_3}$ によるアルケンの水素化は，(i) $\\mathrm{PPh_3}$ の解離，(ii) $\\mathrm{H_2}$ の酸化的付加，(iii) アルケンの配位，(iv) 挿入（アルキル・ヒドリド錯体の生成），(v) 還元的脱離 の順に進むとする．イオン法で数える．\n\\begin{enumerate}\n\\item はじめの $\\mathrm{RhCl(PPh_3)_3}$ の価電子数を答えよ．\n\\item (i) の後の価電子数を答えよ．\n\\item (ii) の後の Rh の酸化数を答えよ．\n\\item (v) で生じるものを答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $16$ \\quad (2) $14$ \\quad (3) $3$ \\quad (4) アルカン"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{Rh^+}$（$d^8$）$8+2\\times4=\\boldsymbol{16}$．\n\n(2) $\\mathrm{PPh_3}$ が1つ外れて $\\boldsymbol{14}$．空いた配位座が基質の結合に使われる．\n\n(3) $\\mathrm{H_2}$ の酸化的付加で $\\boldsymbol{+3}$（16 電子）．\n\n(4) アルキル基とヒドリドが還元的脱離して\\textbf{アルカン}が生じ，Rh(I) に戻る．立体的にこみ合った $\\mathrm{PPh_3}$ が解離しやすいことが活性の鍵で，配位子の大きさ（コーン角）と電子供与性を調整して触媒を設計する．"
+   }
+  ],
+  "idea": {
+   "tex": "触媒サイクルは「空き座の生成→酸化的付加→挿入→還元的脱離」の組み合わせとして読む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 16\n(2) 14\n(3) 3\n(4) 記述：アルカン"
+  },
+  "methods": [],
+  "tags": [
+   "ウィルキンソン触媒",
+   "水素化",
+   "触媒サイクル",
+   "有機金属"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CO-05-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CO-05",
+  "level": 3,
+  "minutes": 15,
+  "theme": "π逆供与と CO の伸縮振動",
+  "topic": "π逆供与と CO の伸縮振動",
+  "statement": {
+   "tex": "遊離の CO の伸縮振動は $2143\\,\\mathrm{cm^{-1}}$ である．等電子の六カルボニル錯体の $\\nu(\\mathrm{CO})$ は $[\\mathrm{V(CO)_6}]^-$ $1858$，$\\mathrm{Cr(CO)_6}$ $2000$，$[\\mathrm{Mn(CO)_6}]^+$ $2090\\,\\mathrm{cm^{-1}}$ である．\n\\begin{enumerate}\n\\item $\\mathrm{Cr(CO)_6}$ の C–O の力の定数は遊離の CO の何倍か（換算質量は同じとする）．有効数字3桁で求めよ．\n\\item 3つの錯体で $\\nu(\\mathrm{CO})$ がこの順に高くなる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.871$ \\quad (2) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $k\\propto\\nu^2$ なので $(2000/2143)^2=\\boldsymbol{0.871}$ 倍．\n\n(2) 金属の d 電子が CO の空の $\\pi^*$ 軌道に流れ込む（π逆供与）と，C–O の結合次数が下がり $\\nu$ が下がる．負電荷をもつ $[\\mathrm{V(CO)_6}]^-$ は d 軌道のエネルギーが高く逆供与が最も強い．正電荷の $[\\mathrm{Mn(CO)_6}]^+$ では逆供与が弱く，遊離の CO に近い．$\\nu(\\mathrm{CO})$ は金属の電子密度を測る「センサー」として，配位子の電子供与性の比較（トールマンの電子パラメーター）に使われる．"
+   }
+  ],
+  "idea": {
+   "tex": "π逆供与が強いほど CO の結合が弱まり，伸縮振動数が下がる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈0.871\n(2) 記述：金属の電子密度が高いほど π* への逆供与が強く C–O の結合次数が下がる（陰イオン＞中性＞陽イオン）"
+  },
+  "methods": [],
+  "tags": [
+   "π逆供与",
+   "金属カルボニル",
+   "赤外分光",
+   "力の定数"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CO-05-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CO-05",
+  "level": 4,
+  "minutes": 22,
+  "theme": "触媒の回転数と β 水素脱離",
+  "topic": "触媒の回転数と β 水素脱離",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 基質 $1.00\\,\\mathrm{mol}$ に触媒を $0.010\\,\\mathrm{mol\\,\\%}$ 加え，2 時間で 95 % が反応した．触媒回転数（TON）を求めよ．\n\\item 平均の触媒回転頻度（TOF）を $\\mathrm{s^{-1}}$ 単位で有効数字3桁で求めよ．\n\\item 金属アルキル錯体の β 水素脱離が起こるための条件を2つ挙げよ．\n\\item β 水素脱離を防いで安定なアルキル錯体を得るための配位子の工夫を1つ述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $9500$ \\quad (2) $1.32\\,\\mathrm{s^{-1}}$ \\quad (3)(4) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 触媒 $1.0\\times10^{-4}\\,\\mathrm{mol}$ が基質 $0.95\\,\\mathrm{mol}$ を変換したので $\\mathrm{TON}=\\boldsymbol{9500}$．\n\n(2) $9500/7200\\,\\mathrm s=\\boldsymbol{1.32\\,\\mathrm{s^{-1}}}$（$4750\\,\\mathrm{h^{-1}}$）．\n\n(3) ① 金属に空いた配位座（β 位の H が入る場所）があること．② M–C–C–H がほぼ同一平面（シン共平面）にとれること．加えて金属が 18 電子未満であることが必要．\n\n(4) β 位に H のないアルキル（メチル，ネオペンチル $\\mathrm{CH_2CMe_3}$，ベンジル，トリメチルシリルメチルなど）を使う．あるいは配位座をすべて埋めた 18 電子錯体にする，メタラサイクルで共平面をとれなくする．β 水素脱離はオレフィン重合の連鎖移動や Heck 反応の生成物放出の段階として重要である．"
+   }
+  ],
+  "idea": {
+   "tex": "TON は触媒1分子あたりの回転数，TOF は単位時間あたり．β 水素脱離には空き座と共平面が必要．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) TON：9500\n(2) TOF [s^-1]：≈1.32\n(3) 記述：空いた配位座がある（18 電子未満）こと，M–C–C–H がシン共平面にとれること\n(4) 記述：β 位に H のないアルキル（ネオペンチル・ベンジル・メチルなど）を使う，または配位座を埋める"
+  },
+  "methods": [],
+  "tags": [
+   "触媒回転数",
+   "β水素脱離",
+   "有機金属",
+   "触媒"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

@@ -1,0 +1,244 @@
+[
+ {
+  "id": "OR-08-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-08",
+  "level": 0,
+  "minutes": 8,
+  "theme": "ディールス＝アルダー反応の電子の数",
+  "topic": "ディールス＝アルダー反応の電子の数",
+  "statement": {
+   "tex": "ディールス＝アルダー反応は，ジエンと求ジエン体から6員環ができる環化付加である．\n\\begin{enumerate}\n\\item 反応に関わる π 電子の数を答えよ．\n\\item 新しくできる σ 結合の数を答えよ．\n\\item 1,3-ブタジエンとエテンから生じる化合物の分子式を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $6$ \\quad (2) $2$ \\quad (3) $\\mathrm{C_6H_{10}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ジエンの4個と求ジエン体の2個で $\\boldsymbol6$．\n\n(2) π 結合3つが，新しい σ 結合 $\\boldsymbol2$ つと新しい π 結合1つに変わる．\n\n(3) シクロヘキセン $\\boldsymbol{\\mathrm{C_6H_{10}}}$．\n\n結合の組み換えが1段階で（中間体なしに）同時に起こる反応をペリ環状反応という．大学では分子軌道の対称性（ウッドワード＝ホフマン則）で，起こる・起こらないを予言する．"
+   }
+  ],
+  "idea": {
+   "tex": "ディールス＝アルダーは 4π＋2π の6電子の協奏的な反応．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 6\n(2) 2\n(3) 記述：C6H10"
+  },
+  "methods": [],
+  "tags": [
+   "ディールス＝アルダー反応",
+   "環化付加",
+   "ペリ環状反応"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-08-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-08",
+  "level": 1,
+  "minutes": 12,
+  "theme": "シグマトロピー転位の分類",
+  "topic": "シグマトロピー転位の分類",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item クライゼン転位（アリルビニルエーテル → γ,δ-不飽和カルボニル）は $[i,j]$ シグマトロピー転位のどれか．$i$ と $j$ を順に答えよ．\n\\item その遷移状態に関わる電子の数を答えよ．\n\\item 1,3-ペンタジエンの末端での [1,5]-水素移動は，熱的に許容か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(3,3)$ \\quad (2) $6$ \\quad (3) 許容"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 切れる σ 結合の両端から数えて，新しい σ 結合が3番目と3番目の原子の間にできる：$\\boldsymbol{[3,3]}$．\n\n(2) σ 結合 1 本（2 電子）と π 結合 2 本（4 電子）で $\\boldsymbol6$．芳香族的な6員環の遷移状態（いす形）を通る．\n\n(3) 6電子の [1,5] 移動は，水素が同じ面のまま移る（スプラ型）ことができ，熱的に\\textbf{許容}．[1,3] や [1,7] のスプラ型は熱的に禁制（[1,7] はアンタラ型で許容）．"
+   }
+  ],
+  "idea": {
+   "tex": "$4n+2$ 電子のスプラ型の過程は熱的に許容．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (3, 3)\n(2) 6\n(3) 記述：許容"
+  },
+  "methods": [],
+  "tags": [
+   "シグマトロピー転位",
+   "クライゼン転位",
+   "ウッドワード＝ホフマン則"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-08-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-08",
+  "level": 2,
+  "minutes": 12,
+  "theme": "環化付加の熱・光の選択則",
+  "topic": "環化付加の熱・光の選択則",
+  "statement": {
+   "tex": "スプラ–スプラ型の環化付加は，関わる電子の数が $4n+2$ なら熱的に許容，$4n$ なら光化学的に許容である．\n\\begin{enumerate}\n\\item [2+2] 環化付加（2つのエテンからシクロブタン）は熱と光のどちらで許容か．\n\\item [4+2] 環化付加は熱と光のどちらで許容か．\n\\item 次の4つのうち熱的に許容なものの数を答えよ：[2+2]，[4+2]，[4+4]，[6+4]．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 光 \\quad (2) 熱 \\quad (3) $2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 4 電子（$4n$）なので\\textbf{光}．熱的には HOMO と LUMO の位相が片方の端で合わない．\n\n(2) 6 電子なので\\textbf{熱}．\n\n(3) 電子数は 4，6，8，10．$4n+2$ は 6 と 10 の $\\boldsymbol2$ つ．[6+4] はトロポンとシクロペンタジエンの反応などで実際に起こる．"
+   }
+  ],
+  "idea": {
+   "tex": "電子数が $4n+2$ か $4n$ か，熱か光かの組み合わせで許容・禁制が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：光\n(2) 記述：熱\n(3) 2"
+  },
+  "methods": [],
+  "tags": [
+   "ウッドワード＝ホフマン則",
+   "環化付加",
+   "光化学"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-08-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-08",
+  "level": 3,
+  "minutes": 15,
+  "theme": "ピナコール転位とバイヤー＝ビリガー酸化",
+  "topic": "ピナコール転位とバイヤー＝ビリガー酸化",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item バイヤー＝ビリガー酸化でシクロヘキサノンから生じるラクトンの環の員数を答えよ．\n\\item 1-フェニル-1-プロパノン（$\\mathrm{PhCOCH_2CH_3}$）のバイヤー＝ビリガー酸化で，酸素が挿入されるのは C=O とどちらの基の間か．\n\\item ピナコール（2,3-ジメチル-2,3-ブタンジオール）を酸で処理したときの生成物の名称を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $7$ \\quad (2) フェニル基 \\quad (3) ピナコロン"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 環に O が1つ入って $\\boldsymbol7$ 員環（ε-カプロラクトン，ナイロン 6 の原料）．\n\n(2) 移動しやすさ（第三級アルキル＞シクロヘキシル≈第二級≈フェニル＞第一級＞メチル）に従い，\\textbf{フェニル基}が O へ移る．生成物はプロピオン酸フェニル．移動する基は正電荷を帯びる遷移状態を安定化できる方が有利で，立体は保持される．\n\n(3) 一方の OH がプロトン化されて抜け，第三級カチオンができ，隣のメチル基が移動してオキソカルベニウムイオンになる．生成物は 3,3-ジメチル-2-ブタノン（\\textbf{ピナコロン}）．"
+   }
+  ],
+  "idea": {
+   "tex": "1,2-転位では，正電荷を安定化できる基が優先して移動する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 7\n(2) 記述：フェニル基\n(3) 記述：ピナコロン（3,3-ジメチル-2-ブタノン）"
+  },
+  "methods": [],
+  "tags": [
+   "バイヤー＝ビリガー酸化",
+   "ピナコール転位",
+   "転位反応",
+   "移動しやすさ"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-08-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-08",
+  "level": 4,
+  "minutes": 22,
+  "theme": "コープ転位のいす形遷移状態と立体特異性",
+  "topic": "コープ転位のいす形遷移状態と立体特異性",
+  "statement": {
+   "tex": "3,4-ジメチル-1,5-ヘキサジエンを加熱するとコープ転位で 2,6-オクタジエンが生じる．遷移状態はいす形で，2つのメチル基はできるだけエクアトリアル的な位置をとる．\n\\begin{enumerate}\n\\item メソ体の 3,4-ジメチル-1,5-ヘキサジエンから主に生じる 2,6-オクタジエンの二重結合の立体（E/Z の組）を答えよ．\n\\item ラセミ体（$3R,4R$ と $3S,4S$）から主に生じるものを答えよ．\n\\item 遷移状態が舟形でなくいす形である根拠となる実験事実を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) メソ体では，いす形の遷移状態で一方のメチル基がエクアトリアル，他方がアキシアルにならざるをえない．生成物は \\textbf{(E,Z)}-2,6-オクタジエン（99.7 %）．\n\n(2) ラセミ体では両方のメチル基をエクアトリアルにでき，\\textbf{(E,E)} 体が主（約 90 %，両方アキシアルの配座から少量の (Z,Z) 体）．\n\n(3) ドーリングとロスの実験で，メソ体から (E,Z) 体がほぼ選択的に得られたこと．舟形の遷移状態ならメソ体から (E,E) か (Z,Z) が生じるはずである．シクロヘキサンの配座解析がそのまま遷移状態に使え，ペリ環状反応の立体特異性を予測できる．"
+   }
+  ],
+  "idea": {
+   "tex": "協奏的な [3,3] 転位の遷移状態はいす形で，置換基の配置が生成物の二重結合の立体を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：(E,Z)-2,6-オクタジエン\n(2) 記述：(E,E)-2,6-オクタジエン（主）\n(3) 記述：メソ体から (E,Z) 体が選択的に得られた（舟形なら (E,E)/(Z,Z) になる）"
+  },
+  "methods": [],
+  "tags": [
+   "コープ転位",
+   "いす形遷移状態",
+   "立体特異性",
+   "シグマトロピー転位"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

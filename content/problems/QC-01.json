@@ -1,0 +1,251 @@
+[
+ {
+  "id": "QC-01-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QC-01",
+  "level": 0,
+  "minutes": 10,
+  "theme": "箱の中の粒子／エネルギー準位と吸収波長",
+  "unit": "箱の中の粒子",
+  "topic": "エネルギー準位と吸収波長",
+  "statement": {
+   "tex": "長さ $L$ の1次元の箱に閉じ込められた質量 $m$ の粒子のエネルギーは $E_n=\\dfrac{n^2h^2}{8mL^2}$（$n=1,2,3,\\dots$）である．\n\\begin{enumerate}\n\\item $n=1$ から $n=2$ への遷移に必要なエネルギー $\\Delta E$ を $h,m,L$ で表せ．\n\\item 電子（$m=9.109\\times10^{-31}\\,\\mathrm{kg}$）を $L=1.00\\,\\mathrm{nm}$ の箱に入れたとき，この遷移に対応する光の波長（nm）を有効数字3桁で求めよ．$h=6.626\\times10^{-34}\\,\\mathrm{J\\,s}$，$c=2.998\\times10^8\\,\\mathrm{m/s}$ とする．\n\\item 箱の長さを2倍にすると，(2) の波長は何倍になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{3h^2}{8mL^2}$ \\quad (2) $1.10\\times10^3\\,\\mathrm{nm}$ \\quad (3) $4$ 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Delta E=E_2-E_1=(4-1)\\dfrac{h^2}{8mL^2}=\\boldsymbol{\\dfrac{3h^2}{8mL^2}}$．\n\n(2) $\\Delta E=\\dfrac{3\\times(6.626\\times10^{-34})^2}{8\\times9.109\\times10^{-31}\\times(1.00\\times10^{-9})^2}=1.81\\times10^{-19}\\,\\mathrm J$．$\\lambda=\\dfrac{hc}{\\Delta E}=\\boldsymbol{1.10\\times10^3\\,\\mathrm{nm}}$（赤外）．\n\n(3) $\\Delta E\\propto1/L^2$ なので波長は $L^2$ に比例し $\\boldsymbol4$ 倍．共役が長い色素ほど長波長の光を吸収する（色がつく）理由を，このモデルでおおまかに説明できる．"
+   }
+  ],
+  "idea": {
+   "tex": "閉じ込めが強い（$L$ が小さい）ほど準位の間隔が広がる．間隔は $1/(mL^2)$ に比例する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ΔE：3h^2/(8m L^2)\n(2) λ [nm]：≈1099\n(3) 4"
+  },
+  "methods": [],
+  "tags": [
+   "箱の中の粒子",
+   "エネルギー準位",
+   "吸収スペクトル"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QC-01-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QC-01",
+  "level": 1,
+  "minutes": 12,
+  "theme": "自由電子モデル／ヘキサトリエンの吸収",
+  "unit": "自由電子モデル",
+  "topic": "ヘキサトリエンの吸収",
+  "statement": {
+   "tex": "ヘキサトリエンの $\\pi$ 電子6個を，長さ $L=0.867\\,\\mathrm{nm}$ の1次元の箱の中の自由電子とみなす（各準位に2個ずつ入る）．$E_n=\\dfrac{n^2h^2}{8m_eL^2}$，$h=6.626\\times10^{-34}\\,\\mathrm{J\\,s}$，$m_e=9.109\\times10^{-31}\\,\\mathrm{kg}$，$c=2.998\\times10^8\\,\\mathrm{m/s}$．\n\\begin{enumerate}\n\\item HOMO と LUMO の量子数 $n$ を順に答えよ．\n\\item HOMO→LUMO 遷移の吸収波長 $\\lambda=\\dfrac{8m_ecL^2}{7h}$ となることを確かめ，値（nm）を有効数字3桁で求めよ．\n\\item $\\pi$ 電子 $N$ 個（$N$ は偶数）の直鎖ポリエンで，$L$ が $N$ に比例するとき，$\\lambda$ は $N$ が大きいとき $N$ の何乗に比例するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(3, 4)$ \\quad (2) $354\\,\\mathrm{nm}$ \\quad (3) $1$ 乗"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 6個の電子が $n=1,2,3$ に入るので HOMO は $n=3$，LUMO は $n=4$：$\\boldsymbol{(3,4)}$．\n\n(2) $\\Delta E=(16-9)\\dfrac{h^2}{8m_eL^2}$ より $\\lambda=\\dfrac{hc}{\\Delta E}=\\dfrac{8m_ecL^2}{7h}=\\boldsymbol{354\\,\\mathrm{nm}}$（実測 258 nm．結合交替を無視したため長めに出る）．\n\n(3) HOMO は $n=N/2$，$\\Delta E\\propto\\dfrac{N+1}{L^2}$．$L\\propto N$ なら $\\lambda\\propto\\dfrac{N^2}{N+1}\\approx N$：$\\boldsymbol1$ 乗．実際のポリエンは結合交替のため $\\lambda$ が頭打ちになる（パイエルス不安定性）．"
+   }
+  ],
+  "idea": {
+   "tex": "電子を下から詰めて HOMO・LUMO を決める．準位間隔は $(2n+1)$ に比例して広がるが，$1/L^2$ で縮む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (3, 4)\n(2) λ [nm]：≈354\n(3) 1"
+  },
+  "methods": [],
+  "tags": [
+   "自由電子モデル",
+   "箱の中の粒子",
+   "共役ポリエン",
+   "HOMO-LUMO"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QC-01-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QC-01",
+  "level": 2,
+  "minutes": 15,
+  "theme": "調和振動子／HCl の振動と零点エネルギー",
+  "unit": "調和振動子",
+  "topic": "HCl の振動と零点エネルギー",
+  "statement": {
+   "tex": "$\\mathrm{H^{35}Cl}$ の結合を力の定数 $k=516\\,\\mathrm{N/m}$ の調和振動子とみなす．換算質量は $\\mu=1.627\\times10^{-27}\\,\\mathrm{kg}$，$\\hbar=1.0546\\times10^{-34}\\,\\mathrm{J\\,s}$，$c=2.998\\times10^{10}\\,\\mathrm{cm/s}$，$N_A=6.022\\times10^{23}\\,\\mathrm{mol^{-1}}$ とする．\n\\begin{enumerate}\n\\item 角振動数 $\\omega=\\sqrt{k/\\mu}$ から，振動の波数 $\\tilde\\nu=\\omega/2\\pi c$（$\\mathrm{cm^{-1}}$）を有効数字3桁で求めよ．\n\\item 零点エネルギー $\\frac12\\hbar\\omega$ を kJ/mol で有効数字3桁で求めよ．\n\\item 基底状態の古典的な折り返し点までの振幅 $x_0=\\sqrt{\\hbar/(\\mu\\omega)}$（pm）を有効数字2桁で求めよ．結合長 127 pm と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.99\\times10^3\\,\\mathrm{cm^{-1}}$ \\quad (2) $17.9\\,\\mathrm{kJ/mol}$ \\quad (3) $11\\,\\mathrm{pm}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\omega=\\sqrt{516/1.627\\times10^{-27}}=5.63\\times10^{14}\\,\\mathrm{s^{-1}}$，$\\tilde\\nu=\\boldsymbol{2.99\\times10^3\\,\\mathrm{cm^{-1}}}$（実測 2886 $\\mathrm{cm^{-1}}$）．\n\n(2) $\\frac12\\hbar\\omega=2.97\\times10^{-20}\\,\\mathrm J$，$\\times N_A=\\boldsymbol{17.9\\,\\mathrm{kJ/mol}}$．室温の $RT\\approx2.5\\,\\mathrm{kJ/mol}$ よりずっと大きく，室温の分子はほとんど $v=0$ にある．\n\n(3) $\\frac12kx_0^2=\\frac12\\hbar\\omega$ より $x_0=\\sqrt{\\hbar/\\mu\\omega}=\\boldsymbol{11\\,\\mathrm{pm}}$．結合長の 1 割弱の「ゆらぎ」が零点振動として常にある．同位体置換（D）で $\\mu$ が変わると零点エネルギーが変わり，速度論的同位体効果が生じる．"
+   }
+  ],
+  "idea": {
+   "tex": "振動数は $\\sqrt{k/\\mu}$．零点エネルギーは量子力学的な閉じ込めの帰結で，同位体効果の起源．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 波数 [cm^-1]：≈2990\n(2) E [kJ/mol]：≈17.9\n(3) x_0 [pm]：≈10.7 (5%)"
+  },
+  "methods": [],
+  "tags": [
+   "調和振動子",
+   "零点エネルギー",
+   "振動スペクトル",
+   "換算質量"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QC-01-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QC-01",
+  "level": 3,
+  "minutes": 20,
+  "theme": "不確定性関係／ガウス波束と箱の基底状態",
+  "unit": "不確定性関係",
+  "topic": "ガウス波束と箱の基底状態",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 波動関数 $\\psi(x)\\propto\\exp\\left(-\\dfrac{x^2}{4\\sigma^2}\\right)$ について，$\\Delta x=\\sigma$ である．運動量のゆらぎ $\\Delta p=\\sqrt{\\langle p^2\\rangle}$（$\\hat p=-i\\hbar\\,d/dx$）を $\\hbar,\\sigma$ で表せ．\n\\item 長さ $L$ の箱の基底状態 $\\psi=\\sqrt{2/L}\\sin(\\pi x/L)$ では $\\Delta x=L\\sqrt{\\dfrac{1}{12}-\\dfrac{1}{2\\pi^2}}$ である．$\\Delta p$ を $\\hbar,L$ で表せ．\n\\item (2) の積 $\\Delta x\\Delta p$ は $\\hbar$ の何倍か．数値を有効数字3桁で答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{\\hbar}{2\\sigma}$ \\quad (2) $\\dfrac{\\pi\\hbar}{L}$ \\quad (3) $0.568$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\psi'=-\\dfrac{x}{2\\sigma^2}\\psi$，$\\psi''=\\left(\\dfrac{x^2}{4\\sigma^4}-\\dfrac{1}{2\\sigma^2}\\right)\\psi$．$\\langle p^2\\rangle=-\\hbar^2\\langle\\psi''/\\psi\\rangle=\\hbar^2\\left(\\dfrac{1}{2\\sigma^2}-\\dfrac{\\sigma^2}{4\\sigma^4}\\right)=\\dfrac{\\hbar^2}{4\\sigma^2}$．$\\boldsymbol{\\Delta p=\\hbar/2\\sigma}$（$\\langle p\\rangle=0$）．積は $\\hbar/2$ で，ガウス型は不確定性の下限を与える．\n\n(2) $\\langle p^2\\rangle=2mE_1=\\dfrac{\\pi^2\\hbar^2}{L^2}$ より $\\boldsymbol{\\Delta p=\\pi\\hbar/L}$．\n\n(3) $\\Delta x\\Delta p=\\pi\\hbar\\sqrt{\\frac{1}{12}-\\frac{1}{2\\pi^2}}=\\hbar\\sqrt{\\frac{\\pi^2}{12}-\\frac12}=\\boldsymbol{0.568}\\,\\hbar>\\hbar/2$．閉じ込めのエネルギー $E\\sim(\\Delta p)^2/2m\\sim\\hbar^2/(m\\Delta x^2)$ が，零点エネルギーや原子の大きさの見積もりに使える．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\langle p^2\\rangle$ は2階微分か，運動エネルギー $\\langle p^2\\rangle/2m$ から求める．ガウス型だけが等号 $\\Delta x\\Delta p=\\hbar/2$ を満たす．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) Δp：hbar/(2σ)\n(2) Δp：pi hbar/L\n(3) ≈0.568"
+  },
+  "methods": [],
+  "tags": [
+   "不確定性関係",
+   "波束",
+   "箱の中の粒子",
+   "期待値"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QC-01-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QC-01",
+  "level": 4,
+  "minutes": 25,
+  "theme": "環の上の粒子／ベンゼンの自由電子環モデル",
+  "unit": "環の上の粒子",
+  "topic": "ベンゼンの自由電子環モデル",
+  "statement": {
+   "tex": "半径 $R$ の円周上を動く質量 $m_e$ の電子の波動関数は $\\psi_m=\\dfrac{1}{\\sqrt{2\\pi}}e^{im\\phi}$（$m=0,\\pm1,\\pm2,\\dots$），エネルギーは $E_m=\\dfrac{m^2\\hbar^2}{2m_eR^2}$ である．ベンゼンの $\\pi$ 電子6個をこの環に入れる．\n\\begin{enumerate}\n\\item $\\psi_m$ が $\\phi\\to\\phi+2\\pi$ で一価であることから $m$ が整数になることを説明し，$m\\neq0$ の準位の縮重度を答えよ．\n\\item 基底状態で電子が占める最も高い準位の $|m|$ を答えよ．\n\\item HOMO→LUMO 遷移のエネルギーを $\\hbar,m_e,R$ で表せ．\n\\item $R=0.139\\,\\mathrm{nm}$ のとき吸収波長（nm）を有効数字3桁で求めよ（$\\hbar=1.0546\\times10^{-34}$，$m_e=9.109\\times10^{-31}$，$h=6.626\\times10^{-34}$，$c=2.998\\times10^8$，SI 単位）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 縮重度 $2$ \\quad (2) $1$ \\quad (3) $\\dfrac{3\\hbar^2}{2m_eR^2}$ \\quad (4) $210\\,\\mathrm{nm}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $e^{im(\\phi+2\\pi)}=e^{im\\phi}$ には $e^{2\\pi im}=1$，すなわち $m$ が整数であることが必要．$E_m$ は $m^2$ だけで決まるので $\\pm m$ の \\textbf{2重縮重}（右回り・左回り）．\n\n(2) $m=0$ に2個，$m=\\pm1$ に4個で6個．最高は $\\boldsymbol{|m|=1}$．閉殻（$4n+2$ 個）になるのがヒュッケル則の自由電子版である．\n\n(3) $E_2-E_1=(4-1)\\dfrac{\\hbar^2}{2m_eR^2}=\\boldsymbol{\\dfrac{3\\hbar^2}{2m_eR^2}}$．\n\n(4) $\\Delta E=\\dfrac{3\\times(1.0546\\times10^{-34})^2}{2\\times9.109\\times10^{-31}\\times(1.39\\times10^{-10})^2}=9.48\\times10^{-19}\\,\\mathrm J$，$\\lambda=hc/\\Delta E=\\boldsymbol{210\\,\\mathrm{nm}}$（ベンゼンの強い吸収帯 約 $204\\,\\mathrm{nm}$ に近い）．$\\Delta m=\\pm1$ の遷移は環の面内に偏った光で許容になる．"
+   }
+  ],
+  "idea": {
+   "tex": "周期境界条件が量子化をもたらし，$\\pm m$ の縮重が「$4n+2$ で閉殻」という芳香族性の条件になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 縮重度：2\n(2) |m|：1\n(3) ΔE：3hbar^2/(2m_e R^2)\n(4) λ [nm]：≈210"
+  },
+  "methods": [],
+  "tags": [
+   "環の上の粒子",
+   "芳香族性",
+   "縮重",
+   "自由電子モデル"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

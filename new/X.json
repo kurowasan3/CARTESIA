@@ -1,0 +1,72 @@
+[
+ {
+  "tid": "X01-1",
+  "subject": "融合",
+  "field": "分野横断",
+  "level": 0,
+  "theme": "光合成のエネルギー効率",
+  "minutes": 10,
+  "q": "光合成でグルコース1分子（燃焼の $\\Delta G=2870\\,\\mathrm{kJ/mol}$）をつくるのに，波長 $680\\,\\mathrm{nm}$ の光子が 48 個必要であるとする．$h=6.626\\times10^{-34}\\,\\mathrm{J\\,s}$，$c=2.998\\times10^8\\,\\mathrm{m/s}$，$N_A=6.022\\times10^{23}$．\n\\begin{enumerate}\n\\item 680 nm の光子 1 mol のエネルギー（kJ）を有効数字3桁で求めよ．\n\\item グルコース 1 mol をつくるのに使う光のエネルギーに対する効率（％）を有効数字2桁で求めよ．\n\\end{enumerate}",
+  "answer": "(1) $176\\,\\mathrm{kJ}$ \\quad (2) $34\\,\\%$",
+  "solution": "(1) $\\dfrac{hc}{\\lambda}N_A=\\boldsymbol{176\\,\\mathrm{kJ}}$．\n\n(2) $\\dfrac{2870}{48\\times176}=\\boldsymbol{34\\,\\%}$．\n\n光化学（光子のエネルギー）と熱力学（ギブズエネルギー）と生化学（化学量論）を結びつけると，生命のエネルギー変換の効率が数字で見えてくる．実際の植物は，吸収できない光や光の飽和のため，太陽光全体に対して 1〜2 % 程度の効率である．",
+  "idea": "光子のエネルギーと反応のギブズエネルギーを同じ単位（kJ/mol）にそろえて比べる．",
+  "tags": "光合成,光子のエネルギー,エネルギー効率",
+  "input": "(1) E [kJ]：≈176\n(2) [%]：≈34"
+ },
+ {
+  "tid": "X01-2",
+  "subject": "融合",
+  "field": "分野横断",
+  "level": 1,
+  "theme": "水素エネルギーの比較",
+  "minutes": 12,
+  "q": "$\\mathrm{H_2}$ の燃焼エンタルピー（生成物は液体の水）は $-285.8\\,\\mathrm{kJ/mol}$，モル質量は $2.016\\,\\mathrm{g/mol}$ である．ガソリンの燃焼熱は約 $46\\,\\mathrm{MJ/kg}$ である．\n\\begin{enumerate}\n\\item $\\mathrm{H_2}$ の質量あたりの燃焼熱（MJ/kg）を有効数字3桁で求めよ．\n\\item $\\mathrm{H_2}$ を $25\\,^\\circ\\mathrm C$，700 bar に圧縮しても密度は約 $40\\,\\mathrm{kg/m^3}$ である．体積あたりの燃焼熱（MJ/L）を有効数字2桁で求めよ．ガソリン（約 34 MJ/L）と比べよ．\n\\end{enumerate}",
+  "answer": "(1) $142\\,\\mathrm{MJ/kg}$ \\quad (2) $5.7\\,\\mathrm{MJ/L}$",
+  "solution": "(1) $285.8/2.016=\\boldsymbol{142\\,\\mathrm{MJ/kg}}$：ガソリンの約 3 倍．\n\n(2) $142\\times0.040=\\boldsymbol{5.7\\,\\mathrm{MJ/L}}$：ガソリンの約 6 分の 1．水素は質量では優れるが体積では劣り，貯蔵（高圧・液化・水素吸蔵合金・アンモニアなどの化学的な担体）が実用の大きな課題になる．熱力学・気体の性質・材料化学がつながる問題である．",
+  "idea": "エネルギー密度は質量あたりと体積あたりで評価が逆転しうる．",
+  "tags": "水素エネルギー,燃焼エンタルピー,エネルギー密度",
+  "input": "(1) [MJ/kg]：≈142\n(2) [MJ/L]：≈5.7 (3%)"
+ },
+ {
+  "tid": "X01-3",
+  "subject": "融合",
+  "field": "分野横断",
+  "level": 2,
+  "theme": "水のイオン積を熱力学から求める",
+  "minutes": 15,
+  "q": "$\\mathrm{H_2O(l)}\\rightleftharpoons\\mathrm H^+(\\mathrm{aq})+\\mathrm{OH^-}(\\mathrm{aq})$ の $298\\,\\mathrm K$ での $\\Delta G^\\circ=+79.9\\,\\mathrm{kJ/mol}$，$\\Delta H^\\circ=+55.8\\,\\mathrm{kJ/mol}$ である．$R=8.314$．\n\\begin{enumerate}\n\\item $K_w$ を有効数字2桁で求めよ．\n\\item $310\\,\\mathrm K$（体温）での $K_w$ を，ファントホッフの式で有効数字2桁で求めよ．\n\\item 体温での中性の水の pH を有効数字3桁で求めよ．\n\\end{enumerate}",
+  "answer": "(1) $9.9\\times10^{-15}$ \\quad (2) $2.4\\times10^{-14}$ \\quad (3) $6.81$",
+  "solution": "(1) $K_w=e^{-79900/(8.314\\times298)}=\\boldsymbol{9.9\\times10^{-15}}$（表の値 $1.0\\times10^{-14}$）．\n\n(2) $\\ln\\dfrac{K_2}{K_1}=\\dfrac{55800}{8.314}\\left(\\dfrac{1}{298}-\\dfrac{1}{310}\\right)=0.872$，$K_2=9.9\\times10^{-15}\\times2.39=\\boldsymbol{2.4\\times10^{-14}}$．\n\n(3) $-\\log_{10}\\sqrt{2.36\\times10^{-14}}=\\boldsymbol{6.81}$．中性は pH 7 ではなく「$[\\mathrm H^+]=[\\mathrm{OH^-}]$」で，温度によって変わる．",
+  "idea": "平衡定数は $\\Delta G^\\circ$ から，その温度変化は $\\Delta H^\\circ$ から．中性の pH は温度で変わる．",
+  "tags": "水のイオン積,ファントホッフの式,中性,pH",
+  "input": "(1) K_w：≈9.9e-15 (3%)\n(2) K_w：≈2.36e-14 (5%)\n(3) pH：≈6.81 (0.5%)"
+ },
+ {
+  "tid": "X01-4",
+  "subject": "融合",
+  "field": "分野横断",
+  "level": 3,
+  "theme": "リチウムイオン電池の理論容量とエネルギー密度",
+  "minutes": 18,
+  "q": "正極材料 $\\mathrm{LiCoO_2}$（$97.87\\,\\mathrm{g/mol}$）は，充電で Li が抜けて $\\mathrm{Li_{1-x}CoO_2}$ になる．$F=96485\\,\\mathrm{C/mol}$，$1\\,\\mathrm{mAh}=3.6\\,\\mathrm C$．\n\\begin{enumerate}\n\\item Li がすべて抜ける（$x=1$）としたときの理論容量（mAh/g）を有効数字3桁で求めよ．\n\\item 構造が安定な範囲（$x=0.5$）だけ使うときの容量を有効数字3桁で求めよ．\n\\item 平均電圧 $3.7\\,\\mathrm V$ で (2) の容量を使うときの，正極材料の質量あたりのエネルギー（Wh/kg）を有効数字3桁で求めよ．\n\\item $x$ を 0.5 より大きくすると何が問題になるか述べよ．\n\\end{enumerate}",
+  "answer": "(1) $274\\,\\mathrm{mAh/g}$ \\quad (2) $137\\,\\mathrm{mAh/g}$ \\quad (3) $507\\,\\mathrm{Wh/kg}$ \\quad (4) 解説参照",
+  "solution": "(1) $\\dfrac{96485}{3.6\\times97.87}=\\boldsymbol{274\\,\\mathrm{mAh/g}}$．\n\n(2) $\\boldsymbol{137\\,\\mathrm{mAh/g}}$（実用の値に近い）．\n\n(3) $137\\times3.7=\\boldsymbol{507\\,\\mathrm{Wh/kg}}$．負極・電解液・容器を含む電池全体ではその半分以下になる．\n\n(4) Li を抜きすぎると，層状構造が相転移やずれを起こして元に戻らなくなり，Co の溶出や酸素の放出（熱暴走の原因）が起こる．電気化学（ファラデーの法則・電位），固体化学（結晶構造の安定性），錯体化学（$\\mathrm{Co^{3+}/Co^{4+}}$ の d 電子）が組み合わさった問題である．",
+  "idea": "理論容量はファラデーの法則で決まり，実際に使える範囲は結晶構造の安定性で決まる．",
+  "tags": "リチウムイオン電池,理論容量,ファラデーの法則,固体化学",
+  "input": "(1) [mAh/g]：≈274\n(2) [mAh/g]：≈137\n(3) [Wh/kg]：≈507\n(4) 記述：層状構造が不可逆に変化し，Co の溶出や酸素の放出（熱暴走）が起こる"
+ },
+ {
+  "tid": "X01-5",
+  "subject": "融合",
+  "field": "分野横断",
+  "level": 4,
+  "theme": "オゾン層の紫外線吸収",
+  "minutes": 22,
+  "q": "大気中のオゾンの全量は 300 DU（ドブソン単位：STP で厚さ 0.3 cm の層に相当）である．STP の気体の数密度は $2.687\\times10^{19}\\,\\mathrm{cm^{-3}}$ である．オゾンの吸収断面積は 254 nm で $1.1\\times10^{-17}\\,\\mathrm{cm^2}$，300 nm で $3.4\\times10^{-19}\\,\\mathrm{cm^2}$ とする．\n\\begin{enumerate}\n\\item 鉛直方向のオゾンの柱密度（$\\mathrm{cm^{-2}}$）を有効数字3桁で求めよ．\n\\item 254 nm の光の光学的厚さ $\\tau=\\sigma N$ を有効数字3桁で求めよ．\n\\item 300 nm の光が真上から地表に届く割合 $e^{-\\tau}$ を有効数字2桁で求めよ．\n\\item オゾンが成層圏で生成・分解されるチャップマン機構の要点と，フロンがオゾンを減らす触媒サイクルを述べよ．\n\\end{enumerate}",
+  "answer": "(1) $8.06\\times10^{18}\\,\\mathrm{cm^{-2}}$ \\quad (2) $88.7$ \\quad (3) $0.065$ \\quad (4) 解説参照",
+  "solution": "(1) $0.3\\times2.687\\times10^{19}=\\boldsymbol{8.06\\times10^{18}\\,\\mathrm{cm^{-2}}}$．\n\n(2) $1.1\\times10^{-17}\\times8.06\\times10^{18}=\\boldsymbol{88.7}$：$e^{-88.7}$ で完全に遮られる．\n\n(3) $\\tau=2.74$，$e^{-2.74}=\\boldsymbol{0.065}$．吸収断面積が波長で急に変わるので，地表に届く UV-B（280〜315 nm）の量はオゾン量にとても敏感である．\n\n(4) チャップマン機構：$\\mathrm{O_2}+h\\nu(<242\\,\\mathrm{nm})\\to2\\mathrm O$，$\\mathrm O+\\mathrm{O_2}+\\mathrm M\\to\\mathrm{O_3}+\\mathrm M$，$\\mathrm{O_3}+h\\nu\\to\\mathrm{O_2}+\\mathrm O$，$\\mathrm O+\\mathrm{O_3}\\to2\\mathrm{O_2}$．フロンから光分解で生じた Cl が $\\mathrm{Cl}+\\mathrm{O_3}\\to\\mathrm{ClO}+\\mathrm{O_2}$，$\\mathrm{ClO}+\\mathrm O\\to\\mathrm{Cl}+\\mathrm{O_2}$ の連鎖で，1 個の Cl が数万個の $\\mathrm{O_3}$ を壊す．分光学（ランベルト＝ベール），光化学，反応速度論（連鎖反応・触媒）がつながる．",
+  "idea": "柱密度×吸収断面積＝光学的厚さ．断面積の波長依存が，どの紫外線が地表に届くかを決める．",
+  "tags": "オゾン層,ランベルト＝ベールの法則,吸収断面積,連鎖反応",
+  "input": "(1) N [cm^-2]：≈8.06e18\n(2) τ：≈88.7\n(3) ≈0.065 (5%)\n(4) 記述：O2 の光分解で O ができ O3 を生成・分解するチャップマン機構．Cl + O3 → ClO + O2，ClO + O → Cl + O2 の連鎖で Cl が触媒的に O3 を壊す"
+ }
+]

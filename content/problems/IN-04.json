@@ -1,0 +1,249 @@
+[
+ {
+  "id": "IN-04-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-04",
+  "level": 0,
+  "minutes": 8,
+  "theme": "オキソ酸の強さ／ポーリングの規則",
+  "unit": "オキソ酸の強さ",
+  "topic": "ポーリングの規則",
+  "statement": {
+   "tex": "オキソ酸 $\\mathrm{O}_p\\mathrm{E(OH)}_q$ の第1段の $\\mathrm pK_a$ はおよそ $8-5p$（$p$ は OH でない O の数）である（ポーリングの第1規則）．\n\\begin{enumerate}\n\\item $\\mathrm{HClO_4}$ の $p$ と，見積もった $\\mathrm pK_a$ を順に答えよ．\n\\item $\\mathrm{H_2SO_4}$ の見積もった $\\mathrm pK_a$ を答えよ．\n\\item $\\mathrm{HOCl}$ の見積もった $\\mathrm pK_a$ を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3,\\ -7$ \\quad (2) $-2$ \\quad (3) $8$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{O_3Cl(OH)}$ で $p=\\boldsymbol3$，$\\mathrm pK_a\\approx\\boldsymbol{-7}$．\n\n(2) $\\mathrm{O_2S(OH)_2}$ で $p=2$，$\\boldsymbol{-2}$．\n\n(3) $p=0$ で $\\boldsymbol8$（実測 7.5）．\n\nOH でない O が多いほど，O–H の電子が引かれ，生じた陰イオンの負電荷も多くの O に分散して安定になるので，強い酸になる．"
+   }
+  ],
+  "idea": {
+   "tex": "オキソ酸の強さは中心原子の種類よりも「OH でない O の数」でほぼ決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 3 ; -7\n(2) -2\n(3) 8"
+  },
+  "methods": [],
+  "tags": [
+   "オキソ酸",
+   "ポーリングの規則",
+   "酸の強さ"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-04-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-04",
+  "level": 1,
+  "minutes": 10,
+  "theme": "ポーリングの第2規則と亜リン酸",
+  "topic": "ポーリングの第2規則と亜リン酸",
+  "statement": {
+   "tex": "多価のオキソ酸の逐次の $\\mathrm pK_a$ は約 5 ずつ大きくなる（ポーリングの第2規則）．第1段は $8-5p$ とする．\n\\begin{enumerate}\n\\item $\\mathrm{H_3PO_4}$（$\\mathrm{OP(OH)_3}$）の3つの $\\mathrm pK_a$ の見積もりを順に答えよ．\n\\item 亜リン酸 $\\mathrm{H_3PO_3}$ は P に H が1つ直接結合した $\\mathrm{HPO(OH)_2}$ である．何価の酸か．\n\\item 亜リン酸の第1段の $\\mathrm pK_a$ の見積もりを答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(3,8,13)$ \\quad (2) 2価 \\quad (3) $3$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=1$ で第1段 3，以下 $\\boldsymbol{(3,8,13)}$（実測 2.1，7.2，12.4）．\n\n(2) P–H の H は O–H と違って解離しないので \\textbf{2価}．\n\n(3) OH でない O が 1 つで $p=1$，$\\boldsymbol3$（実測 1.3）．分子式だけでなく構造を見ないと酸の価数を誤る例である．次亜リン酸 $\\mathrm{H_2PO(OH)}$ は1価．"
+   }
+  ],
+  "idea": {
+   "tex": "解離するのは O–H の H だけ．構造から $p$ と価数を数える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (3, 8, 13)\n(2) 2\n(3) 3"
+  },
+  "methods": [],
+  "tags": [
+   "オキソ酸",
+   "ポーリングの規則",
+   "亜リン酸",
+   "酸の価数"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-04-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-04",
+  "level": 2,
+  "minutes": 15,
+  "theme": "フロスト図／マンガンの酸化状態の安定性",
+  "unit": "フロスト図",
+  "topic": "マンガンの酸化状態の安定性",
+  "statement": {
+   "tex": "酸性溶液での標準電極電位は $\\mathrm{Mn^{2+}/Mn}$ $-1.18$，$\\mathrm{MnO_2/Mn^{2+}}$ $+1.23$，$\\mathrm{MnO_4^-/MnO_2}$ $+1.70\\,\\mathrm V$ である．フロスト図は酸化数 $N$ の化学種の $NE^\\circ$（元素の単体から測った値，V）を $N$ に対してプロットしたものである．\n\\begin{enumerate}\n\\item $\\mathrm{Mn^{2+}}$（$N=2$）の $NE^\\circ$ を求めよ．\n\\item $\\mathrm{MnO_2}$（$N=4$）の $NE^\\circ$ を求めよ．\n\\item $\\mathrm{MnO_4^-}$（$N=7$）の $NE^\\circ$ を求めよ．\n\\item 酸性で最も熱力学的に安定なのはどれか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-2.36$ \\quad (2) $0.10$ \\quad (3) $5.20$ \\quad (4) $\\mathrm{Mn^{2+}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $2\\times(-1.18)=\\boldsymbol{-2.36}$．\n\n(2) $-2.36+2\\times1.23=\\boldsymbol{0.10}$．\n\n(3) $0.10+3\\times1.70=\\boldsymbol{5.20}$．\n\n(4) $NE^\\circ$ は $-\\Delta G^\\circ/F$ に比例するので，最も低い点の \\textbf{$\\mathrm{Mn^{2+}}$} が最も安定．$\\mathrm{MnO_4^-}$ は非常に高い位置にあり強い酸化剤である．2点を結んだ線より上にある化学種は不均化しやすく，下にある化学種は均化で生じやすい．"
+   }
+  ],
+  "idea": {
+   "tex": "フロスト図の高さはギブズエネルギー．最も低い点が安定，線より上は不均化．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) -2.36\n(2) 0.10\n(3) 5.20\n(4) 記述：Mn2+"
+  },
+  "methods": [],
+  "tags": [
+   "フロスト図",
+   "酸化数",
+   "標準電極電位",
+   "マンガン"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-04-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-04",
+  "level": 3,
+  "minutes": 18,
+  "theme": "エリンガム図／炭素による酸化鉄の還元",
+  "unit": "エリンガム図",
+  "topic": "炭素による酸化鉄の還元",
+  "statement": {
+   "tex": "酸素 1 mol あたりの酸化物生成の標準ギブズエネルギーを $\\Delta G^\\circ=\\Delta H^\\circ-T\\Delta S^\\circ$ とする．$2\\mathrm C+\\mathrm{O_2}\\to2\\mathrm{CO}$：$\\Delta H^\\circ=-221\\,\\mathrm{kJ}$，$\\Delta S^\\circ=+179\\,\\mathrm{J/K}$．$2\\mathrm{Fe}+\\mathrm{O_2}\\to2\\mathrm{FeO}$：$\\Delta H^\\circ=-544\\,\\mathrm{kJ}$，$\\Delta S^\\circ=-140\\,\\mathrm{J/K}$（温度によらないとする）．\n\\begin{enumerate}\n\\item 2本の直線が交わる温度（K）を有効数字3桁で求めよ．\n\\item $\\mathrm{FeO}+\\mathrm C\\to\\mathrm{Fe}+\\mathrm{CO}$ が自発的になるのは，(1) より高温か低温か．\n\\item CO の線だけが右下がり（$\\Delta S^\\circ>0$）になる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.01\\times10^3\\,\\mathrm{K}$ \\quad (2) 高温 \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $-221-0.179T=-544+0.140T$ より $T=\\dfrac{323}{0.319}=\\boldsymbol{1.01\\times10^3\\,\\mathrm K}$．\n\n(2) $\\mathrm{FeO}+\\mathrm C\\to\\mathrm{Fe}+\\mathrm{CO}$ の $\\Delta G^\\circ$ は2本の線の差の半分で，CO の線が下に来る\\textbf{高温}で負になる．\n\n(3) 気体 $\\mathrm{O_2}$ 1 mol から気体 CO が 2 mol できて気体の物質量が増えるので $\\Delta S^\\circ>0$．ふつうの金属の酸化物生成は気体を消費するので右上がり．そのため十分な高温では炭素がほとんどの金属酸化物を還元できる（溶鉱炉・冶金）．"
+   }
+  ],
+  "idea": {
+   "tex": "エリンガム図で下にある線の元素が，上にある酸化物を還元できる．傾きは $-\\Delta S^\\circ$．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) T [K]：≈1012\n(2) 記述：高温\n(3) 記述：気体の O2 1 mol から CO 2 mol ができ気体の物質量が増えるため ΔS > 0"
+  },
+  "methods": [],
+  "tags": [
+   "エリンガム図",
+   "冶金",
+   "ギブズエネルギー",
+   "還元"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-04-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-04",
+  "level": 4,
+  "minutes": 22,
+  "theme": "ボルン＝ハーバーサイクルで MgCl が存在しない理由",
+  "topic": "ボルン＝ハーバーサイクルで MgCl が存在しない理由",
+  "statement": {
+   "tex": "次の値（kJ/mol）を用いる：Mg の昇華 $148$，第1イオン化エネルギー $738$，第2イオン化エネルギー $1451$，$\\mathrm{Cl_2}$ の結合エンタルピー $242$，Cl の電子親和力 $349$（電子を得るとき $-349$），格子エンタルピーは仮想的な MgCl が $753$，$\\mathrm{MgCl_2}$ が $2526$．\n\\begin{enumerate}\n\\item MgCl(s) の生成エンタルピーを求めよ．\n\\item $\\mathrm{MgCl_2(s)}$ の生成エンタルピーを求めよ．\n\\item $2\\mathrm{MgCl}\\to\\mathrm{Mg}+\\mathrm{MgCl_2}$ の反応エンタルピーを求めよ．\n\\item MgCl が安定化合物として得られない理由を，第2イオン化エネルギーと格子エンタルピーの大小関係で説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-95\\,\\mathrm{kJ/mol}$ \\quad (2) $-645\\,\\mathrm{kJ/mol}$ \\quad (3) $-455\\,\\mathrm{kJ/mol}$ \\quad (4) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $148+738+121-349-753=\\boldsymbol{-95\\,\\mathrm{kJ/mol}}$．MgCl だけを見れば生成は発熱的．\n\n(2) $148+738+1451+242-2\\times349-2526=\\boldsymbol{-645\\,\\mathrm{kJ/mol}}$．\n\n(3) $-645-2(-95)=\\boldsymbol{-455\\,\\mathrm{kJ/mol}}$：MgCl は大きく発熱して不均化する．\n\n(4) $\\mathrm{Mg^{2+}}$ をつくるのに第2イオン化エネルギー（1451）の余分な投資が要るが，2価の陽イオンは格子エンタルピーを 753 から 2526 へと約 1770 も増やし，投資を十分回収する．第3イオン化エネルギー（7733，内殻）はどんな格子エンタルピーでも回収できないので $\\mathrm{MgCl_3}$ もない．酸化数の選択は，このようなエネルギーの収支で決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "ある組成が存在するかは，その生成エンタルピーでなく，不均化などの他の組成との比較で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ΔH [kJ/mol]：-95\n(2) ΔH [kJ/mol]：-645\n(3) ΔH [kJ/mol]：-455\n(4) 記述：第2イオン化エネルギーの投資を2価陽イオンの大きな格子エンタルピーの増加が上回るため，不均化して MgCl2 になる"
+  },
+  "methods": [],
+  "tags": [
+   "ボルン＝ハーバーサイクル",
+   "格子エンタルピー",
+   "酸化数",
+   "不均化"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

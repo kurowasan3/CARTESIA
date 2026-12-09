@@ -1,0 +1,248 @@
+[
+ {
+  "id": "GC-02-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GC-02",
+  "level": 0,
+  "minutes": 8,
+  "theme": "理想気体と分圧／水素と酸素の混合気体",
+  "unit": "理想気体と分圧",
+  "topic": "水素と酸素の混合気体",
+  "statement": {
+   "tex": "$10.0\\,\\mathrm L$ の容器に $\\mathrm{H_2}$ $2.00\\,\\mathrm g$ と $\\mathrm{O_2}$ $8.00\\,\\mathrm g$ を入れ，$300\\,\\mathrm K$ に保った．モル質量は $\\mathrm{H_2}$ $2.016$，$\\mathrm{O_2}$ $32.00\\,\\mathrm{g/mol}$，気体定数は $R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$ とし，理想気体とみなす．\n\\begin{enumerate}\n\\item 全圧（kPa）を有効数字3桁で求めよ．\n\\item $\\mathrm{O_2}$ のモル分率を有効数字3桁で求めよ．\n\\item $\\mathrm{O_2}$ の分圧（kPa）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $310\\,\\mathrm{kPa}$ \\quad (2) $0.201$ \\quad (3) $62.4\\,\\mathrm{kPa}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$n(\\mathrm{H_2})=0.992\\,\\mathrm{mol}$，$n(\\mathrm{O_2})=0.250\\,\\mathrm{mol}$，合計 $1.242\\,\\mathrm{mol}$．\n\n(1) $p=\\dfrac{nRT}{V}=\\dfrac{1.242\\times8.314\\times300}{1.00\\times10^{-2}}\\,\\mathrm{Pa}=\\boldsymbol{310\\,\\mathrm{kPa}}$．\n\n(2) $0.250/1.242=\\boldsymbol{0.201}$．\n\n(3) ドルトンの分圧の法則より $p_{\\mathrm{O_2}}=x_{\\mathrm{O_2}}p=\\boldsymbol{62.4\\,\\mathrm{kPa}}$．\n\n体積の単位は $\\mathrm{m^3}$ にそろえる（$10.0\\,\\mathrm L=1.00\\times10^{-2}\\,\\mathrm{m^3}$）．"
+   }
+  ],
+  "idea": {
+   "tex": "理想気体では，成分ごとに $p_iV=n_iRT$ が成り立ち，分圧はモル分率に比例する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) p [kPa]：≈310\n(2) x：≈0.201\n(3) p_O2 [kPa]：≈62.4 (3%)"
+  },
+  "methods": [],
+  "tags": [
+   "理想気体",
+   "分圧",
+   "モル分率"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GC-02-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GC-02",
+  "level": 1,
+  "minutes": 12,
+  "theme": "ファンデルワールス式／高圧の二酸化炭素",
+  "unit": "ファンデルワールス式",
+  "topic": "高圧の二酸化炭素",
+  "statement": {
+   "tex": "$\\mathrm{CO_2}$ $1.00\\,\\mathrm{mol}$ を $0.500\\,\\mathrm L$ の容器に入れ $300\\,\\mathrm K$ に保つ．ファンデルワールス定数は $a=0.364\\,\\mathrm{Pa\\,m^6\\,mol^{-2}}$，$b=4.27\\times10^{-5}\\,\\mathrm{m^3\\,mol^{-1}}$，$R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$ とする．\n\\begin{enumerate}\n\\item 理想気体とみなしたときの圧力（MPa）を有効数字3桁で求めよ．\n\\item ファンデルワールス式 $p=\\dfrac{nRT}{V-nb}-\\dfrac{an^2}{V^2}$ による圧力（MPa）を有効数字3桁で求めよ．\n\\item 圧縮因子 $Z=\\dfrac{pV}{nRT}$ を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4.99\\,\\mathrm{MPa}$ \\quad (2) $4.00\\,\\mathrm{MPa}$ \\quad (3) $0.80$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=\\dfrac{8.314\\times300}{5.00\\times10^{-4}}=4.99\\times10^6\\,\\mathrm{Pa}=\\boldsymbol{4.99\\,\\mathrm{MPa}}$．\n\n(2) 第1項 $\\dfrac{2494.2}{5.00\\times10^{-4}-4.27\\times10^{-5}}=5.454\\times10^6$，第2項 $\\dfrac{0.364}{(5.00\\times10^{-4})^2}=1.456\\times10^6$．差は $\\boldsymbol{4.00\\,\\mathrm{MPa}}$．\n\n(3) $Z=4.00/4.99=\\boldsymbol{0.80}$．排除体積（$b$）は圧力を上げ，分子間引力（$a$）は下げる．この条件では引力の効果が勝ち $Z<1$ になる．"
+   }
+  ],
+  "idea": {
+   "tex": "$b$ は体積を，$a$ は圧力を補正する．どちらが勝つかで $Z>1$ か $Z<1$ かが決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) p [MPa]：≈4.99\n(2) p [MPa]：≈4.00\n(3) Z：≈0.80 (3%)"
+  },
+  "methods": [],
+  "tags": [
+   "ファンデルワールス式",
+   "実在気体",
+   "圧縮因子"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GC-02-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GC-02",
+  "level": 2,
+  "minutes": 15,
+  "theme": "臨界定数と対応状態／ファンデルワールス気体",
+  "unit": "臨界定数と対応状態",
+  "topic": "ファンデルワールス気体",
+  "statement": {
+   "tex": "ファンデルワールス式 $p=\\dfrac{RT}{V_m-b}-\\dfrac{a}{V_m^2}$ の臨界点では $\\left(\\dfrac{\\partial p}{\\partial V_m}\\right)_T=0$，$\\left(\\dfrac{\\partial^2 p}{\\partial V_m^2}\\right)_T=0$ が成り立つ．\n\\begin{enumerate}\n\\item 臨界モル体積 $V_c$ を $a,b$ で表せ．\n\\item 臨界温度 $T_c$ を $a,b,R$ で表せ．\n\\item 臨界圧力 $p_c$ を $a,b$ で表せ．\n\\item 臨界圧縮因子 $Z_c=\\dfrac{p_cV_c}{RT_c}$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3b$ \\quad (2) $\\dfrac{8a}{27Rb}$ \\quad (3) $\\dfrac{a}{27b^2}$ \\quad (4) $\\dfrac38$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "2つの条件は $\\dfrac{RT}{(V-b)^2}=\\dfrac{2a}{V^3}$，$\\dfrac{RT}{(V-b)^3}=\\dfrac{3a}{V^4}$．\n\n(1) 辺々割ると $V-b=\\dfrac{2V}{3}$，$\\boldsymbol{V_c=3b}$．\n\n(2) 第1式に代入して $RT_c=\\dfrac{2a(2b)^2}{27b^3}=\\dfrac{8a}{27b}$，$\\boldsymbol{T_c=\\dfrac{8a}{27Rb}}$．\n\n(3) $p_c=\\dfrac{RT_c}{2b}-\\dfrac{a}{9b^2}=\\dfrac{4a}{27b^2}-\\dfrac{3a}{27b^2}=\\boldsymbol{\\dfrac{a}{27b^2}}$．\n\n(4) $Z_c=\\dfrac{(a/27b^2)(3b)}{8a/27b}=\\boldsymbol{\\dfrac38}=0.375$．実在気体は $0.23$〜$0.31$ 程度で，ファンデルワールス式は定性的なモデルにとどまる．換算変数 $p/p_c,\\ V/V_c,\\ T/T_c$ で書くと $a,b$ が消える（対応状態の原理）．"
+   }
+  ],
+  "idea": {
+   "tex": "臨界点は等温線の変曲点で傾きも0．2つの条件の比をとると $T$ が消えて $V_c$ が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) V_c：3b\n(2) T_c：8a/(27R b)\n(3) p_c：a/(27b^2)\n(4) Z_c：3/8"
+  },
+  "methods": [],
+  "tags": [
+   "臨界点",
+   "ファンデルワールス式",
+   "対応状態の原理"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GC-02-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GC-02",
+  "level": 3,
+  "minutes": 18,
+  "theme": "ビリアル展開とボイル温度",
+  "topic": "ビリアル展開とボイル温度",
+  "statement": {
+   "tex": "ファンデルワールス気体の圧縮因子 $Z=\\dfrac{pV_m}{RT}$ を $1/V_m$ のべきに展開した $Z=1+\\dfrac{B(T)}{V_m}+\\cdots$ を考える．\n\\begin{enumerate}\n\\item 第2ビリアル係数 $B(T)$ を $a,b,R,T$ で表せ．\n\\item $B(T)=0$ となるボイル温度 $T_B$ を $a,b,R$ で表せ．\n\\item $\\mathrm{CO_2}$（$a=0.364\\,\\mathrm{Pa\\,m^6\\,mol^{-2}}$，$b=4.27\\times10^{-5}\\,\\mathrm{m^3\\,mol^{-1}}$，$R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$）の $T_B$（K）を有効数字3桁で求めよ．\n\\item $T_B/T_c$ を求めよ（$T_c=\\dfrac{8a}{27Rb}$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $b-\\dfrac{a}{RT}$ \\quad (2) $\\dfrac{a}{Rb}$ \\quad (3) $1.03\\times10^3\\,\\mathrm{K}$ \\quad (4) $\\dfrac{27}{8}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $Z=\\dfrac{V_m}{V_m-b}-\\dfrac{a}{RTV_m}=1+\\dfrac{b}{V_m}+\\dfrac{b^2}{V_m^2}+\\cdots-\\dfrac{a}{RTV_m}$ より $\\boldsymbol{B=b-\\dfrac{a}{RT}}$．\n\n(2) $\\boldsymbol{T_B=\\dfrac{a}{Rb}}$．この温度では低圧で気体がほぼ理想気体のようにふるまう．\n\n(3) $T_B=\\dfrac{0.364}{8.314\\times4.27\\times10^{-5}}=\\boldsymbol{1.03\\times10^3\\,\\mathrm K}$（実測は約 $700\\,\\mathrm K$）．\n\n(4) $\\dfrac{a/Rb}{8a/27Rb}=\\boldsymbol{\\dfrac{27}{8}}\\approx3.4$．$T<T_B$ では引力が勝って $B<0$，$T>T_B$ では排除体積が勝って $B>0$ となる．"
+   }
+  ],
+  "idea": {
+   "tex": "$1/(V_m-b)$ を等比級数で展開すれば，$1/V_m$ の係数に引力と斥力の競合がそのまま現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) B：b-a/(R T)\n(2) T_B：a/(R b)\n(3) T_B [K]：≈1025\n(4) 27/8"
+  },
+  "methods": [],
+  "tags": [
+   "ビリアル展開",
+   "ボイル温度",
+   "ファンデルワールス式",
+   "実在気体"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GC-02-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GC-02",
+  "level": 4,
+  "minutes": 20,
+  "theme": "気体分子運動論／平均自由行程と衝突頻度",
+  "unit": "気体分子運動論",
+  "topic": "平均自由行程と衝突頻度",
+  "statement": {
+   "tex": "$298\\,\\mathrm K$，$1.00\\times10^5\\,\\mathrm{Pa}$ の $\\mathrm{N_2}$（モル質量 $28.0\\,\\mathrm{g/mol}$，衝突断面積 $\\sigma=0.430\\,\\mathrm{nm^2}$）について考える．$k_B=1.381\\times10^{-23}\\,\\mathrm{J/K}$，$R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$ とする．相対速度の平均は $\\sqrt2\\langle v\\rangle$ である．\n\\begin{enumerate}\n\\item 平均の速さ $\\langle v\\rangle=\\sqrt{\\dfrac{8RT}{\\pi M}}$（m/s）を有効数字3桁で求めよ．\n\\item 1分子の衝突頻度 $z=\\sqrt2\\,\\sigma\\langle v\\rangle\\dfrac{p}{k_BT}$（$\\mathrm{s^{-1}}$）を有効数字2桁で求めよ．\n\\item 平均自由行程 $\\lambda=\\langle v\\rangle/z$（nm）を有効数字2桁で求めよ．\n\\item 単位体積あたりの全衝突回数 $Z_{AA}=\\dfrac12z\\dfrac{p}{k_BT}$（$\\mathrm{m^{-3}s^{-1}}$）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $475\\,\\mathrm{m/s}$ \\quad (2) $7.0\\times10^9\\,\\mathrm{s^{-1}}$ \\quad (3) $68\\,\\mathrm{nm}$ \\quad (4) $8.5\\times10^{34}\\,\\mathrm{m^{-3}s^{-1}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\langle v\\rangle=\\sqrt{\\dfrac{8\\times8.314\\times298}{\\pi\\times0.0280}}=\\boldsymbol{475\\,\\mathrm{m/s}}$．\n\n(2) 数密度 $N/V=p/k_BT=2.43\\times10^{25}\\,\\mathrm{m^{-3}}$．$z=\\sqrt2\\times4.30\\times10^{-19}\\times475\\times2.43\\times10^{25}=\\boldsymbol{7.0\\times10^9\\,\\mathrm{s^{-1}}}$．\n\n(3) $\\lambda=\\dfrac{k_BT}{\\sqrt2\\sigma p}=\\boldsymbol{68\\,\\mathrm{nm}}$（分子間距離 約 $3.5\\,\\mathrm{nm}$ の約 20 倍，分子の直径の約 200 倍）．\n\n(4) 同じ衝突を2回数えないよう $\\frac12$ を付けて $Z_{AA}=\\frac12\\times7.0\\times10^9\\times2.43\\times10^{25}=\\boldsymbol{8.5\\times10^{34}\\,\\mathrm{m^{-3}s^{-1}}}$．\n\n衝突理論ではこれに $e^{-E_a/RT}$ と立体因子を掛けて反応速度を見積もる．実際の反応速度はこれよりはるかに小さく，ほとんどの衝突が反応につながらないことがわかる．"
+   }
+  ],
+  "idea": {
+   "tex": "衝突頻度は「断面積×相対速度×数密度」．平均自由行程は圧力に反比例し温度に比例する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ⟨v⟩ [m/s]：≈475\n(2) z [s^-1]：≈7.0e9 (4%)\n(3) λ [nm]：≈68 (4%)\n(4) Z [m^-3 s^-1]：≈8.5e34 (5%)"
+  },
+  "methods": [],
+  "tags": [
+   "気体分子運動論",
+   "平均自由行程",
+   "衝突頻度",
+   "衝突理論"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

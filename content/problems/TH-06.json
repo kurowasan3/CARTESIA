@@ -1,0 +1,250 @@
+[
+ {
+  "id": "TH-06-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-06",
+  "level": 0,
+  "minutes": 8,
+  "theme": "平衡定数と平衡組成／ヨウ化水素の生成",
+  "unit": "平衡定数と平衡組成",
+  "topic": "ヨウ化水素の生成",
+  "statement": {
+   "tex": "$\\mathrm{H_2}+\\mathrm{I_2}\\rightleftharpoons2\\mathrm{HI}$ の平衡定数は，ある温度で $K=\\dfrac{[\\mathrm{HI}]^2}{[\\mathrm{H_2}][\\mathrm{I_2}]}=49$ である．$1.00\\,\\mathrm L$ の容器に $\\mathrm{H_2}$ と $\\mathrm{I_2}$ を $1.00\\,\\mathrm{mol}$ ずつ入れ，この温度に保った．\n\\begin{enumerate}\n\\item 反応した $\\mathrm{H_2}$ の物質量を $x$ として平衡の式を立て，$x$ を求めよ．\n\\item 平衡での HI の物質量を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x=\\dfrac79$ \\quad (2) $\\dfrac{14}{9}\\,\\mathrm{mol}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 平衡で $\\mathrm{H_2}$，$\\mathrm{I_2}$ は $1-x$，HI は $2x$．$\\dfrac{(2x)^2}{(1-x)^2}=49$ の両辺の平方根をとると $\\dfrac{2x}{1-x}=7$，$\\boldsymbol{x=\\dfrac79}\\approx0.778\\,\\mathrm{mol}$．\n\n(2) $2x=\\boldsymbol{\\dfrac{14}{9}\\,\\mathrm{mol}}\\approx1.56\\,\\mathrm{mol}$．\n\n大学では $K$ を標準ギブズエネルギー $\\Delta G^\\circ=-RT\\ln K$ と結びつけ，温度による変化（ファントホッフの式）を学ぶ．"
+   }
+  ],
+  "idea": {
+   "tex": "「反応した量」を1つの文字で置き，平衡の物質量を表にして平衡定数の式に入れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) x：7/9\n(2) HI [mol]：14/9"
+  },
+  "methods": [],
+  "tags": [
+   "平衡定数",
+   "平衡組成",
+   "化学平衡"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TH-06-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-06",
+  "level": 1,
+  "minutes": 12,
+  "theme": "標準反応ギブズエネルギーと平衡定数／四酸化二窒素の解離",
+  "unit": "標準反応ギブズエネルギーと平衡定数",
+  "topic": "四酸化二窒素の解離",
+  "statement": {
+   "tex": "$\\mathrm{N_2O_4(g)}\\rightleftharpoons2\\mathrm{NO_2(g)}$ の $298\\,\\mathrm K$ での $\\Delta_rG^\\circ=4.73\\,\\mathrm{kJ/mol}$，$R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$，標準圧力 $p^\\circ=1\\,\\mathrm{bar}$ とする．\n\\begin{enumerate}\n\\item 圧平衡定数 $K=\\dfrac{(p_{\\mathrm{NO_2}}/p^\\circ)^2}{p_{\\mathrm{N_2O_4}}/p^\\circ}$ を有効数字3桁で求めよ．\n\\item 全圧 $1\\,\\mathrm{bar}$ での解離度 $\\alpha$ を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.148$ \\quad (2) $0.189$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $K=\\exp\\left(-\\dfrac{\\Delta_rG^\\circ}{RT}\\right)=\\exp\\left(-\\dfrac{4730}{8.314\\times298}\\right)=e^{-1.909}=\\boldsymbol{0.148}$．\n\n(2) $\\mathrm{N_2O_4}$ $1\\,\\mathrm{mol}$ のうち $\\alpha$ が解離すると，全体は $1+\\alpha$．分圧は $\\dfrac{1-\\alpha}{1+\\alpha}p$，$\\dfrac{2\\alpha}{1+\\alpha}p$ なので $K=\\dfrac{4\\alpha^2}{1-\\alpha^2}\\dfrac{p}{p^\\circ}$．$p=1\\,\\mathrm{bar}$ で $\\alpha^2=\\dfrac{K}{4+K}$，$\\boldsymbol{\\alpha=0.189}$．\n\n$\\Delta_rG^\\circ>0$ でも反応はまったく進まないわけではない．$\\Delta_rG^\\circ$ は「すべてが標準状態のときの」差で，混合のエントロピーのため平衡はいつも途中にある．"
+   }
+  ],
+  "idea": {
+   "tex": "$K=e^{-\\Delta G^\\circ/RT}$．気体の解離平衡は全圧で表すと解離度の式になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) K：≈0.148\n(2) α：≈0.189"
+  },
+  "methods": [],
+  "tags": [
+   "平衡定数",
+   "標準ギブズエネルギー",
+   "解離度"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TH-06-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-06",
+  "level": 2,
+  "minutes": 12,
+  "theme": "ファントホッフの式／平衡定数の温度変化",
+  "unit": "ファントホッフの式",
+  "topic": "平衡定数の温度変化",
+  "statement": {
+   "tex": "$\\mathrm{N_2O_4}\\rightleftharpoons2\\mathrm{NO_2}$ の $298\\,\\mathrm K$ での平衡定数は $K=0.148$，標準反応エンタルピーは $\\Delta_rH^\\circ=57.2\\,\\mathrm{kJ/mol}$（温度によらない）である．$R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$．\n\\begin{enumerate}\n\\item $350\\,\\mathrm K$ の平衡定数を有効数字3桁で求めよ．\n\\item $K=1$ となる温度（K）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4.58$ \\quad (2) $320\\,\\mathrm{K}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\ln\\dfrac{K_2}{K_1}=-\\dfrac{\\Delta_rH^\\circ}{R}\\left(\\dfrac{1}{T_2}-\\dfrac{1}{T_1}\\right)=\\dfrac{57200}{8.314}\\times4.985\\times10^{-4}=3.430$．$K_2=0.148\\times30.9=\\boldsymbol{4.58}$．\n\n(2) $\\ln\\dfrac{1}{0.148}=1.909=\\dfrac{57200}{8.314}\\left(\\dfrac{1}{298}-\\dfrac1T\\right)$ より $\\dfrac1T=3.356\\times10^{-3}-2.775\\times10^{-4}$，$\\boldsymbol{T=320\\,\\mathrm K}$．\n\n吸熱反応は高温ほど $K$ が大きい（ル・シャトリエの原理の定量化）．$K=1$ の温度は $\\Delta_rG^\\circ=0$，すなわち $T=\\Delta_rH^\\circ/\\Delta_rS^\\circ$ である．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\ln K$ は $1/T$ に対して傾き $-\\Delta_rH^\\circ/R$ の直線．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) K：≈4.58\n(2) T [K]：≈320 (0.5%)"
+  },
+  "methods": [],
+  "tags": [
+   "ファントホッフの式",
+   "平衡定数",
+   "温度依存性",
+   "ル・シャトリエの原理"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TH-06-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-06",
+  "level": 3,
+  "minutes": 18,
+  "theme": "圧力と不活性気体の効果／解離平衡",
+  "unit": "圧力と不活性気体の効果",
+  "topic": "解離平衡",
+  "statement": {
+   "tex": "理想気体の反応 $\\mathrm A\\rightleftharpoons2\\mathrm B$ の圧平衡定数を $K$（標準圧力 1 bar で無次元化），全圧を $p$（bar）とする．はじめ A だけ $1\\,\\mathrm{mol}$ あった．\n\\begin{enumerate}\n\\item 解離度 $\\alpha$ を $K,p$ で表せ．\n\\item $K=0.148$，$p=0.10\\,\\mathrm{bar}$ のときの $\\alpha$ を有効数字3桁で求めよ．\n\\item 全圧 $p$ を一定に保ったまま不活性気体を $n$ mol 加えると，$K=\\dfrac{4\\alpha^2p}{(1-\\alpha)(1+\\alpha+n)}$ となる．$n\\to\\infty$ で $\\alpha$ はいくらに近づくか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sqrt{\\dfrac{K}{K+4p}}$ \\quad (2) $0.520$ \\quad (3) $1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $K=\\dfrac{4\\alpha^2p}{1-\\alpha^2}$ を解いて $\\boldsymbol{\\alpha=\\sqrt{\\dfrac{K}{K+4p}}}$．\n\n(2) $\\sqrt{0.148/0.548}=\\boldsymbol{0.520}$．減圧で解離が進む（分子数の増える向き）．\n\n(3) $n$ を大きくすると右辺の分母が大きくなるので，$K$ を保つには $\\alpha\\to\\boldsymbol1$．全圧一定で不活性気体を加えると A と B の分圧が下がり，減圧と同じ効果になる．一方，体積一定で加えた場合は分圧が変わらないので平衡は移動しない．"
+   }
+  ],
+  "idea": {
+   "tex": "平衡の移動は「分圧」で考える．不活性気体の効果は全圧一定か体積一定かで違う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) α：sqrt(K/(K+4p))\n(2) α：≈0.520\n(3) 1"
+  },
+  "methods": [],
+  "tags": [
+   "化学平衡",
+   "ル・シャトリエの原理",
+   "解離度",
+   "分圧"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TH-06-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-06",
+  "level": 4,
+  "minutes": 25,
+  "theme": "反応進行度に対するギブズエネルギー／混合項が平衡を途中に止める",
+  "unit": "反応進行度に対するギブズエネルギー",
+  "topic": "混合項が平衡を途中に止める",
+  "statement": {
+   "tex": "理想気体の異性化 $\\mathrm A\\rightleftharpoons\\mathrm B$（全圧 $p^\\circ$ 一定，平衡定数 $K$）で，はじめ A が $1\\,\\mathrm{mol}$ ある．反応進行度 $\\xi$（$0\\le\\xi\\le1$）での系のギブズエネルギーは\n\\[G(\\xi)=(1-\\xi)\\mu_A^\\circ+\\xi\\mu_B^\\circ+RT\\left[(1-\\xi)\\ln(1-\\xi)+\\xi\\ln\\xi\\right],\\qquad \\mu_B^\\circ-\\mu_A^\\circ=-RT\\ln K\\]\nである．\n\\begin{enumerate}\n\\item $\\dfrac{dG}{d\\xi}$ を $R,T,K,\\xi$ で表せ．\n\\item 平衡の進行度 $\\xi_{\\mathrm{eq}}$ を $K$ で表せ．\n\\item $G(\\xi_{\\mathrm{eq}})-G(0)$ を $R,T,K$ で表せ．\n\\item $K=3$，$T=298\\,\\mathrm K$ のとき (3) の値（J）を有効数字3桁で求めよ（$R=8.314$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $RT\\ln\\dfrac{\\xi}{K(1-\\xi)}$ \\quad (2) $\\dfrac{K}{1+K}$ \\quad (3) $-RT\\ln(1+K)$ \\quad (4) $-3.43\\times10^3\\,\\mathrm{J}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{dG}{d\\xi}=\\mu_B^\\circ-\\mu_A^\\circ+RT\\ln\\dfrac{\\xi}{1-\\xi}=\\boldsymbol{RT\\ln\\dfrac{\\xi}{K(1-\\xi)}}$．これが反応ギブズエネルギー $\\Delta_rG$ である．\n\n(2) $\\dfrac{dG}{d\\xi}=0$ より $\\boldsymbol{\\xi_{\\mathrm{eq}}=\\dfrac{K}{1+K}}$．$\\xi\\to0,1$ で $dG/d\\xi\\to\\mp\\infty$ なので，$K$ がどんなに大きくても平衡は端に届かない．\n\n(3) $G(0)=\\mu_A^\\circ$．$\\xi_{\\mathrm{eq}}$ を代入して整理すると $G(\\xi_{\\mathrm{eq}})-\\mu_A^\\circ=-\\xi RT\\ln K+RT[(1-\\xi)\\ln(1-\\xi)+\\xi\\ln\\xi]=RT\\ln(1-\\xi_{\\mathrm{eq}})=\\boldsymbol{-RT\\ln(1+K)}$．\n\n(4) $-8.314\\times298\\ln4=\\boldsymbol{-3.43\\times10^3\\,\\mathrm J}$．純粋な B（$\\xi=1$）の $-RT\\ln3=-2.72\\,\\mathrm{kJ}$ より低く，混合のエントロピーで平衡の方が安定であることが数で確かめられる．"
+   }
+  ],
+  "idea": {
+   "tex": "$G(\\xi)$ の傾きが反応ギブズエネルギー．混合項の対数発散のため，平衡は必ず内部にある．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) R T ln(ξ/(K(1-ξ)))\n(2) ξ：K/(1+K)\n(3) -R T ln(1+K)\n(4) ΔG [J]：≈-3435"
+  },
+  "methods": [],
+  "tags": [
+   "反応進行度",
+   "ギブズエネルギー",
+   "化学平衡",
+   "混合エントロピー"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

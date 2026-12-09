@@ -1,0 +1,244 @@
+[
+ {
+  "id": "BC-01-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 0,
+  "minutes": 8,
+  "theme": "ペプチドと核酸の基本",
+  "topic": "ペプチドと核酸の基本",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 5つのアミノ酸からなるペンタペプチドのペプチド結合の数を答えよ．\n\\item 20種類のアミノ酸からつくれるトリペプチド（配列を区別）の種類の数を答えよ．\n\\item 2本鎖 DNA でアデニン（A）が塩基の 30 % を占めるとき，グアニン（G）の割合（％）を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4$ \\quad (2) $8000$ \\quad (3) $20\\,\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $5-1=\\boldsymbol4$．\n\n(2) $20^3=\\boldsymbol{8000}$．100 残基のタンパク質なら $20^{100}$ 通りで，配列の多様性は天文学的．\n\n(3) A＝T＝30 %，残り 40 % を G＝C が等分して $\\boldsymbol{20\\,\\%}$（シャルガフの規則）．"
+   }
+  ],
+  "idea": {
+   "tex": "DNA の2本鎖では A=T，G=C．ペプチド結合は残基数より1少ない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 4\n(2) 8000\n(3) G [%]：20"
+  },
+  "methods": [],
+  "tags": [
+   "ペプチド結合",
+   "DNA",
+   "シャルガフの規則"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-01-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 1,
+  "minutes": 12,
+  "theme": "アミノ酸の等電点",
+  "topic": "アミノ酸の等電点",
+  "statement": {
+   "tex": "等電点 pI は，分子全体の電荷が 0 になる pH で，0 の電荷をもつ化学種をはさむ2つの $\\mathrm pK_a$ の平均で求まる．\n\\begin{enumerate}\n\\item グリシン（$\\mathrm pK_a$ 2.34，9.60）の pI を求めよ．\n\\item リシン（$\\mathrm pK_a$ 2.18，8.95，10.53）の pI を求めよ．\n\\item アスパラギン酸（$\\mathrm pK_a$ 1.88，3.65，9.60）の pI を求めよ（有効数字3桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $5.97$ \\quad (2) $9.74$ \\quad (3) $2.77$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 双性イオン（$+$1 と $-$1）の両側の $\\mathrm pK_a$：$(2.34+9.60)/2=\\boldsymbol{5.97}$．\n\n(2) リシンは塩基性の側鎖をもつ．全体が 0 になるのは2つのアミノ基の一方が中性になったとき：$(8.95+10.53)/2=\\boldsymbol{9.74}$．\n\n(3) 酸性の側鎖をもつ．$(1.88+3.65)/2=\\boldsymbol{2.77}$．\n\n電気泳動（等電点電気泳動）は pI の違いでタンパク質を分離する．"
+   }
+  ],
+  "idea": {
+   "tex": "電荷 0 の化学種ができる2つの解離段階の $\\mathrm pK_a$ の平均が pI．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) pI：5.97\n(2) pI：9.74\n(3) pI：≈2.77"
+  },
+  "methods": [],
+  "tags": [
+   "等電点",
+   "アミノ酸",
+   "pKa"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-01-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "α ヘリックス・β シート・DNA 二重らせんの寸法",
+  "topic": "α ヘリックス・β シート・DNA 二重らせんの寸法",
+  "statement": {
+   "tex": "α ヘリックスは1残基あたり $0.15\\,\\mathrm{nm}$ 上昇し，1回転 3.6 残基である．β ストランドは1残基あたり $0.33\\,\\mathrm{nm}$ である．B 型 DNA は1塩基対あたり $0.34\\,\\mathrm{nm}$，1回転 10.5 塩基対である．\n\\begin{enumerate}\n\\item 36 残基の α ヘリックスの長さ（nm）と回転数を順に答えよ．\n\\item 同じ 36 残基が β ストランドなら長さ（nm）はいくらか．\n\\item 1000 塩基対の B 型 DNA の長さ（nm）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $5.4\\,\\mathrm{nm}$，$10$ \\quad (2) $11.9\\,\\mathrm{nm}$ \\quad (3) $340\\,\\mathrm{nm}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $36\\times0.15=\\boldsymbol{5.4\\,\\mathrm{nm}}$，$36/3.6=\\boldsymbol{10}$ 回転．ヘリックスは i 番目の C=O と i+4 番目の N–H の水素結合で安定化される．\n\n(2) $36\\times0.33=\\boldsymbol{11.9\\,\\mathrm{nm}}$：ほぼ伸びきった形．\n\n(3) $1000\\times0.34=\\boldsymbol{340\\,\\mathrm{nm}}$．ヒトのゲノム（約 $3\\times10^9$ 塩基対）は 1 m にもなり，ヒストンに巻かれて直径数 μm の核に収まる．"
+   }
+  ],
+  "idea": {
+   "tex": "らせん構造の長さは1単位あたりの上昇×単位数．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 長さ [nm]：5.4 ; 回転数：10\n(2) 長さ [nm]：≈11.9\n(3) 長さ [nm]：340"
+  },
+  "methods": [],
+  "tags": [
+   "αヘリックス",
+   "βシート",
+   "DNA二重らせん",
+   "タンパク質構造"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-01-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 3,
+  "minutes": 18,
+  "theme": "タンパク質の2状態変性の熱力学",
+  "topic": "タンパク質の2状態変性の熱力学",
+  "statement": {
+   "tex": "あるタンパク質の変性（N ⇌ U）は2状態で，変性温度は $T_m=330\\,\\mathrm K$，変性エンタルピーは $\\Delta H=300\\,\\mathrm{kJ/mol}$（$\\Delta C_p$ は無視）である．$\\Delta G_{\\mathrm{安定}}=G_U-G_N=\\Delta H\\left(1-\\dfrac{T}{T_m}\\right)$，$R=8.314$．\n\\begin{enumerate}\n\\item $310\\,\\mathrm K$ での $\\Delta G_{\\mathrm{安定}}$（kJ/mol）を有効数字3桁で求めよ．\n\\item そのときの変性状態の割合を有効数字2桁で求めよ．\n\\item 変性曲線が鋭い（$T_m$ の前後の狭い温度で起こる）理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $18.2\\,\\mathrm{kJ/mol}$ \\quad (2) $8.6\\times10^{-4}$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $300\\times\\dfrac{20}{330}=\\boldsymbol{18.2\\,\\mathrm{kJ/mol}}$．\n\n(2) $K=e^{-18200/(8.314\\times310)}=8.6\\times10^{-4}$，割合 $K/(1+K)=\\boldsymbol{8.6\\times10^{-4}}$．\n\n(3) 変性は多数の弱い相互作用（水素結合・疎水性相互作用）が協同的に一度に壊れる過程で，$\\Delta H$ が非常に大きい．ファントホッフの式 $d\\ln K/dT=\\Delta H/RT^2$ により，$K$ がわずかな温度変化で何桁も変わるため．タンパク質の安定性は大きな $\\Delta H$ と $T\\Delta S$ の差として 20〜60 kJ/mol 程度しかない（周辺的な安定性）．"
+   }
+  ],
+  "idea": {
+   "tex": "大きなエンタルピーと大きなエントロピーの小さな差が安定性．協同性が転移を鋭くする．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ΔG [kJ/mol]：≈18.2\n(2) ≈8.6e-4 (5%)\n(3) 記述：多数の相互作用が協同的に壊れ ΔH が大きいので，K が温度で急に変わるため"
+  },
+  "methods": [],
+  "tags": [
+   "タンパク質の変性",
+   "2状態モデル",
+   "ファントホッフの式",
+   "協同性"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-01-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 4,
+  "minutes": 22,
+  "theme": "レヴィンタールのパラドックスとフォールディング",
+  "topic": "レヴィンタールのパラドックスとフォールディング",
+  "statement": {
+   "tex": "100 残基のタンパク質で，各残基の主鎖が 3 通りの配座をとるとする．\n\\begin{enumerate}\n\\item 全体の配座の数を有効数字2桁で求めよ．\n\\item 1 秒に $10^{13}$ 個の配座を試すとき，すべてを試すのにかかる時間（年，$1\\,\\text{年}=3.16\\times10^7\\,\\mathrm s$）を有効数字2桁で求めよ．\n\\item 実際のタンパク質は ms〜s で折りたたまれる．この矛盾（レヴィンタールのパラドックス）を「エネルギー地形」の考え方で説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $5.2\\times10^{47}$ \\quad (2) $1.6\\times10^{27}$ 年 \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $3^{100}=\\boldsymbol{5.2\\times10^{47}}$．\n\n(2) $5.2\\times10^{47}/10^{13}/3.16\\times10^7=\\boldsymbol{1.6\\times10^{27}}$ 年（宇宙の年齢の $10^{17}$ 倍）．\n\n(3) 折りたたみはランダムな探索ではない．エネルギー地形は天然構造に向かって全体として傾いた漏斗の形をしており，局所的に正しい構造（2次構造・疎水性コアの形成）ができるたびに自由エネルギーが下がって配座の探索範囲が狭まる．こうして多数の経路が並行して天然構造に収束する．漏斗の表面の凸凹（局所的な極小）がミスフォールディングや凝集の原因になる．"
+   }
+  ],
+  "idea": {
+   "tex": "配座の数は指数関数的に多いが，地形の傾きが探索を導くので速く折りたたまれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈5.2e47 (3%)\n(2) 年：≈1.6e27 (5%)\n(3) 記述：エネルギー地形が天然構造へ傾いた漏斗で，局所構造の形成ごとに探索範囲が狭まるため"
+  },
+  "methods": [],
+  "tags": [
+   "タンパク質のフォールディング",
+   "レヴィンタールのパラドックス",
+   "エネルギー地形"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

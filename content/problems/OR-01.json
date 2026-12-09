@@ -1,0 +1,248 @@
+[
+ {
+  "id": "OR-01-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-01",
+  "level": 0,
+  "minutes": 8,
+  "theme": "不飽和度",
+  "topic": "不飽和度",
+  "statement": {
+   "tex": "分子式 $\\mathrm{C}_c\\mathrm{H}_h\\mathrm{N}_n\\mathrm{X}_x$（X はハロゲン，O は数えない）の不飽和度（環と π 結合の数の和）は $\\dfrac{2c+2+n-h-x}{2}$ である．\n\\begin{enumerate}\n\\item ベンゼン $\\mathrm{C_6H_6}$ の不飽和度を求めよ．\n\\item $\\mathrm{C_4H_8O}$ の不飽和度を求めよ．\n\\item ピリジン $\\mathrm{C_5H_5N}$ の不飽和度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4$ \\quad (2) $1$ \\quad (3) $4$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(12+2-6)/2=\\boldsymbol4$（環1つ＋二重結合3つ）．\n\n(2) $(8+2-8)/2=\\boldsymbol1$：C=O（ブタナールやブタノン）か環（テトラヒドロフラン）のどちらか1つ．\n\n(3) $(10+2+1-5)/2=\\boldsymbol4$．\n\n分子式がわかったら最初に不飽和度を計算すると，構造の候補が大きく絞れる．大学ではこれを NMR・IR と組み合わせて構造を決める．"
+   }
+  ],
+  "idea": {
+   "tex": "飽和の鎖状アルカン $\\mathrm C_c\\mathrm H_{2c+2}$ から H が2個減るごとに不飽和度が1増える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 4\n(2) 1\n(3) 4"
+  },
+  "methods": [],
+  "tags": [
+   "不飽和度",
+   "分子式",
+   "構造決定"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-01-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "混成とσ・π結合の数／アクリロニトリル",
+  "unit": "混成とσ・π結合の数",
+  "topic": "アクリロニトリル",
+  "statement": {
+   "tex": "アクリロニトリル $\\mathrm{CH_2{=}CH{-}C{\\equiv}N}$ について答えよ．\n\\begin{enumerate}\n\\item $sp^2$ 混成の炭素の数と $sp$ 混成の炭素の数を，この順に答えよ．\n\\item σ 結合の数と π 結合の数を，この順に答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2,\\ 1$ \\quad (2) $6,\\ 3$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 二重結合の2つの C が $sp^2$，三重結合の C が $sp$：$\\boldsymbol{2,\\ 1}$．N も $sp$．\n\n(2) σ：C–H 3，C=C 1，C–C 1，C≡N 1 で $\\boldsymbol6$．π：C=C 1，C≡N 2 で $\\boldsymbol3$．\n\n二重結合の π と三重結合の π は共役している．C≡N の強い電子求引で C=C の β 炭素が求電子的になり，マイケル付加を受ける．"
+   }
+  ],
+  "idea": {
+   "tex": "単結合は σ のみ，二重結合は σ＋π，三重結合は σ＋π 2つ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2 ; 1\n(2) 6 ; 3"
+  },
+  "methods": [],
+  "tags": [
+   "混成軌道",
+   "σ結合",
+   "π結合",
+   "共役"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-01-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "共鳴と電荷の非局在化",
+  "topic": "共鳴と電荷の非局在化",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item ギ酸イオン $\\mathrm{HCOO^-}$ の C–O の結合次数を求めよ．\n\\item フェノキシドイオンで，負電荷を環の炭素上に置いた共鳴構造はいくつあるか．\n\\item アミドの C–N 結合が回転しにくい理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac32$ \\quad (2) $3$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 2つの等価な共鳴構造で二重結合が半分ずつ：$\\boldsymbol{\\dfrac32}$．2本の C–O は等しい長さ（127 pm）．\n\n(2) O の非共有電子対が環に流れ込み，負電荷がオルト（2箇所）とパラ（1箇所）に来る：$\\boldsymbol3$．フェノールがアルコールより $10^6$ 倍ほど強い酸であるのはこのため．\n\n(3) N の非共有電子対が C=O に流れ込む共鳴構造 $\\mathrm{O^-{-}C{=}N^+}$ の寄与で，C–N が部分的な二重結合になる．回転障壁は約 70 kJ/mol（動的 NMR で測れる）で，ペプチド結合が平面になる理由である．"
+   }
+  ],
+  "idea": {
+   "tex": "共鳴構造は電子の非局在化を表す．寄与の大きい構造の結合の性質が実際の分子に現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 3/2\n(2) 3\n(3) 記述：N の非共有電子対が C=O と共役し C–N が部分的二重結合になるため"
+  },
+  "methods": [],
+  "tags": [
+   "共鳴",
+   "非局在化",
+   "アミド",
+   "フェノキシド"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-01-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-01",
+  "level": 3,
+  "minutes": 15,
+  "theme": "超共役と安定性／カルボカチオンとアルケン",
+  "unit": "超共役と安定性",
+  "topic": "カルボカチオンとアルケン",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item カルボカチオンの空の p 軌道と超共役できる C–H 結合の数を，$\\mathrm{(CH_3)_3C^+}$，$\\mathrm{(CH_3)_2CH^+}$，$\\mathrm{CH_3CH_2^+}$ の順に答えよ．\n\\item 水素化エンタルピー（kJ/mol）は 1-ブテン $-126.8$，cis-2-ブテン $-119.7$，trans-2-ブテン $-115.5$ である．trans-2-ブテンは 1-ブテンより何 kJ/mol 安定か．\n\\item cis と trans の差の原因を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(9,6,3)$ \\quad (2) $11.3\\,\\mathrm{kJ/mol}$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 正電荷の炭素に隣接する C 上の C–H の数：$\\boldsymbol{(9,6,3)}$．超共役が多いほど正電荷が分散して安定（第三級＞第二級＞第一級）．\n\n(2) 同じ生成物（ブタン）になるので，発熱の差がそのまま安定性の差：$126.8-115.5=\\boldsymbol{11.3\\,\\mathrm{kJ/mol}}$．置換基の多い内部アルケンが安定（ザイツェフ則の根拠）．\n\n(3) cis 体では2つのメチル基が同じ側にあって立体反発する（約 4 kJ/mol）．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ生成物を与える反応の発熱の差で，異性体の安定性が比べられる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (9, 6, 3)\n(2) ΔH [kJ/mol]：11.3\n(3) 記述：cis 体は2つのメチル基の立体反発があるため"
+  },
+  "methods": [],
+  "tags": [
+   "超共役",
+   "カルボカチオン",
+   "水素化熱",
+   "アルケンの安定性"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-01-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-01",
+  "level": 4,
+  "minutes": 22,
+  "theme": "アヌレンの芳香族性と環電流",
+  "topic": "アヌレンの芳香族性と環電流",
+  "statement": {
+   "tex": "[18]アヌレン $\\mathrm{C_{18}H_{18}}$ は平面の大環状共役ポリエンで，18 個の H のうち 6 個が環の内側，12 個が外側を向く．\n\\begin{enumerate}\n\\item ヒュッケル則 $4n+2$ の $n$ を答えよ．\n\\item $^1$H NMR で環の内側の H と外側の H は，それぞれ高磁場側（小さい $\\delta$）と低磁場側のどちらに現れるか．内側の H の数とあわせて説明せよ．\n\\item [16]アヌレン（$4n$ 系）では内側と外側の H のシフトがどうなると予想されるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4$ \\quad (2)(3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $4n+2=18$ より $\\boldsymbol{n=4}$．\n\n(2) 外部磁場で芳香環に反磁性の環電流が流れ，環の内側では外部磁場を打ち消す（遮蔽），外側では強める（反遮蔽）向きの磁場ができる．外側の 12 個の H は $\\delta\\approx9.3$（低磁場），内側の 6 個の H は $\\delta\\approx-3$（TMS より高磁場）に現れる．この大きな差が「芳香族性の実験的な証拠」になる．\n\n(3) 反芳香族の $4n$ 系では常磁性の環電流が流れ，逆に内側の H が低磁場（$\\delta\\approx10$），外側が高磁場（$\\delta\\approx5$）にずれる．低温で配座の交換を止めると観測できる．"
+   }
+  ],
+  "idea": {
+   "tex": "芳香族性は環電流として NMR に現れ，内側と外側で化学シフトが逆向きにずれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) n：4\n(2) 記述：内側（6 H）は遮蔽されて高磁場（δ ≈ −3），外側は反遮蔽されて低磁場（δ ≈ 9）\n(3) 記述：常磁性環電流で逆になり，内側が低磁場・外側が高磁場にずれる"
+  },
+  "methods": [],
+  "tags": [
+   "アヌレン",
+   "芳香族性",
+   "環電流",
+   "NMR"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

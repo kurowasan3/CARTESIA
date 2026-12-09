@@ -1,0 +1,245 @@
+[
+ {
+  "id": "PO-02-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PO-02",
+  "level": 0,
+  "minutes": 10,
+  "theme": "数平均分子量と重量平均分子量",
+  "topic": "数平均分子量と重量平均分子量",
+  "statement": {
+   "tex": "モル質量 $1.0\\times10^4$ と $1.0\\times10^5\\,\\mathrm{g/mol}$ の高分子を同じ質量（各 1.0 g）ずつ混ぜた．\n\\begin{enumerate}\n\\item 数平均モル質量 $M_n=\\dfrac{\\text{全質量}}{\\text{全物質量}}$ を有効数字3桁で求めよ．\n\\item 重量平均モル質量 $M_w=\\dfrac{\\sum w_iM_i}{\\sum w_i}$ を有効数字3桁で求めよ．\n\\item 分散度 $M_w/M_n$ を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.82\\times10^4$ \\quad (2) $5.50\\times10^4$ \\quad (3) $3.03$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 物質量は $1.0\\times10^{-4}+1.0\\times10^{-5}=1.1\\times10^{-4}\\,\\mathrm{mol}$，$M_n=2.0/1.1\\times10^{-4}=\\boldsymbol{1.82\\times10^4}$．数の多い短い鎖に引っぱられる．\n\n(2) $\\dfrac{1.0\\times10^4+1.0\\times10^5}{2}=\\boldsymbol{5.50\\times10^4}$．質量の多い長い鎖の寄与が大きい．\n\n(3) $\\boldsymbol{3.03}$．分散度は分布の広がりの目安で，1 なら単分散．$M_n$ は浸透圧など束一的性質で，$M_w$ は光散乱で測られる．"
+   }
+  ],
+  "idea": {
+   "tex": "$M_n$ は数で，$M_w$ は質量で重みをつけた平均．$M_w\\ge M_n$．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) M_n：≈1.82e4\n(2) M_w：5.50e4\n(3) ≈3.03 (1%)"
+  },
+  "methods": [],
+  "tags": [
+   "数平均分子量",
+   "重量平均分子量",
+   "分散度"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PO-02-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PO-02",
+  "level": 1,
+  "minutes": 12,
+  "theme": "逐次重合の最確分布",
+  "topic": "逐次重合の最確分布",
+  "statement": {
+   "tex": "逐次重合の分子量分布はフローリーの最確分布で，$M_n=\\dfrac{M_0}{1-p}$，$M_w=M_0\\dfrac{1+p}{1-p}$（$M_0$ は繰り返し単位のモル質量，$p$ は反応率）となる．ナイロン 6 の $M_0=113.16\\,\\mathrm{g/mol}$，$p=0.99$ とする．\n\\begin{enumerate}\n\\item $M_n$ を有効数字3桁で求めよ．\n\\item $M_w$ を有効数字3桁で求めよ．\n\\item $p\\to1$ での分散度の極限を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.13\\times10^4$ \\quad (2) $2.25\\times10^4$ \\quad (3) $2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $113.16/0.01=\\boldsymbol{1.13\\times10^4}$．\n\n(2) $113.16\\times1.99/0.01=\\boldsymbol{2.25\\times10^4}$．\n\n(3) $M_w/M_n=1+p\\to\\boldsymbol2$．どの官能基も同じ確率で反応するという仮定から，鎖長は指数分布（幾何分布）になる．"
+   }
+  ],
+  "idea": {
+   "tex": "逐次重合の分布は幾何分布で，分散度は $1+p\\to2$．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) M_n：≈1.13e4\n(2) M_w：≈2.25e4\n(3) 2"
+  },
+  "methods": [],
+  "tags": [
+   "最確分布",
+   "逐次重合",
+   "分子量分布"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PO-02-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PO-02",
+  "level": 2,
+  "minutes": 15,
+  "theme": "マーク＝ホウィンクの式と固有粘度",
+  "topic": "マーク＝ホウィンクの式と固有粘度",
+  "statement": {
+   "tex": "ポリスチレンのトルエン溶液の固有粘度は，マーク＝ホウィンクの式 $[\\eta]=KM^a$（$K=1.1\\times10^{-2}\\,\\mathrm{mL/g}$，$a=0.73$）に従う．\n\\begin{enumerate}\n\\item $[\\eta]=45.0\\,\\mathrm{mL/g}$ の試料の粘度平均モル質量を有効数字2桁で求めよ．\n\\item 分子量が 10 倍になると $[\\eta]$ は何倍になるか．有効数字2桁で求めよ．\n\\item $a$ の値（剛直な棒 約 1.8，良溶媒中の糸まり 0.7〜0.8，シータ溶媒 0.5，球 0）から何がわかるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $8.9\\times10^4$ \\quad (2) $5.4$ 倍 \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $M=(45.0/0.011)^{1/0.73}=\\boldsymbol{8.9\\times10^4}$．\n\n(2) $10^{0.73}=\\boldsymbol{5.4}$ 倍．\n\n(3) $[\\eta]$ は分子1個が溶液中で占める体積を質量で割った量（$\\propto R^3/M$）．$a$ は分子の広がりが分子量とともにどう増えるかを表し，形と溶媒の質の指標になる．$a=0.73$ はトルエンが良溶媒で，鎖が排除体積で膨らんだ糸まりであることを示す．"
+   }
+  ],
+  "idea": {
+   "tex": "固有粘度は分子の広がりの指標．指数 $a$ から形と溶媒の質がわかる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) M：≈8.9e4 (4%)\n(2) ≈5.4 (3%)\n(3) 記述：a は広がりの分子量依存で，0.73 は良溶媒中で膨らんだ糸まりを示す"
+  },
+  "methods": [],
+  "tags": [
+   "固有粘度",
+   "マーク＝ホウィンクの式",
+   "高分子溶液"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PO-02-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PO-02",
+  "level": 3,
+  "minutes": 18,
+  "theme": "光散乱によるモル質量と回転半径",
+  "topic": "光散乱によるモル質量と回転半径",
+  "statement": {
+   "tex": "希薄高分子溶液の静的光散乱では，濃度 0 に外挿した値が $\\dfrac{Kc}{R(\\theta)}=\\dfrac{1}{M_w}\\left(1+\\dfrac{q^2R_g^2}{3}\\right)$ に従う（$q$ は散乱ベクトル）．測定から $q\\to0$ の値が $5.0\\times10^{-6}\\,\\mathrm{mol/g}$，$q^2=1.0\\times10^{-4}\\,\\mathrm{nm^{-2}}$ での値が $5.5\\times10^{-6}\\,\\mathrm{mol/g}$ であった．\n\\begin{enumerate}\n\\item $M_w$（g/mol）を求めよ．\n\\item 回転半径 $R_g$（nm）を有効数字3桁で求めよ．\n\\item 散乱強度が角度に依存し始める条件を，$R_g$ と光の波長の関係で述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.0\\times10^5$ \\quad (2) $54.8\\,\\mathrm{nm}$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $1/5.0\\times10^{-6}=\\boldsymbol{2.0\\times10^5}$．\n\n(2) $\\dfrac{q^2R_g^2}{3}=0.10$ より $R_g^2=3000\\,\\mathrm{nm^2}$，$\\boldsymbol{R_g=54.8\\,\\mathrm{nm}}$．\n\n(3) 分子の中の異なる場所から散乱した光の位相差が無視できなくなる，つまり $R_g$ が波長（溶液中で数百 nm）の 1/20 程度以上になると，角度とともに散乱が弱まる．濃度と角度の両方を 0 に外挿するのがジム・プロットである．"
+   }
+  ],
+  "idea": {
+   "tex": "低角の散乱強度は分子量，角度依存性は分子の大きさを与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) M_w：2.0e5\n(2) R_g [nm]：≈54.8\n(3) 記述：R_g が波長の 1/20 程度以上になると分子内の干渉で角度依存が出る"
+  },
+  "methods": [],
+  "tags": [
+   "光散乱",
+   "ジム・プロット",
+   "回転半径",
+   "重量平均分子量"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PO-02-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PO-02",
+  "level": 4,
+  "minutes": 22,
+  "theme": "高分子鎖の広がり／自由回転鎖と特性比",
+  "unit": "高分子鎖の広がり",
+  "topic": "自由回転鎖と特性比",
+  "statement": {
+   "tex": "ポリエチレンの主鎖を，結合長 $l=0.154\\,\\mathrm{nm}$，結合数 $N=1000$ の鎖として考える．自由回転鎖（結合角は四面体角，回転は自由）の末端間距離は $\\langle R^2\\rangle=C_\\infty Nl^2$，$C_\\infty=\\dfrac{1+\\cos\\theta'}{1-\\cos\\theta'}$（$\\theta'=180^\\circ-109.5^\\circ$）である．\n\\begin{enumerate}\n\\item 自由回転鎖の $C_\\infty$ を有効数字3桁で求めよ．\n\\item その $\\sqrt{\\langle R^2\\rangle}$（nm）を有効数字3桁で求めよ．\n\\item 実測の $C_\\infty=6.7$ を用いた $\\sqrt{\\langle R^2\\rangle}$（nm）を有効数字3桁で求めよ．\n\\item 実測の $C_\\infty$ が自由回転鎖より大きい理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.00$ \\quad (2) $6.89\\,\\mathrm{nm}$ \\quad (3) $12.6\\,\\mathrm{nm}$ \\quad (4) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\cos70.5^\\circ=0.334$，$C_\\infty=\\boldsymbol{2.00}$．\n\n(2) $\\sqrt{2.00\\times1000\\times0.154^2}=\\boldsymbol{6.89\\,\\mathrm{nm}}$．伸びきった長さ（約 125 nm）よりはるかに小さい．\n\n(3) $\\sqrt{6.7\\times1000\\times0.0237}=\\boldsymbol{12.6\\,\\mathrm{nm}}$．\n\n(4) 結合の回転は自由ではなく，トランス配座がゴーシュより安定（統計熱力学の配座平衡）なので鎖が伸びがちになる．さらに隣り合う回転の相関（ゴーシュの連続の禁止：ペンタン効果）が加わる．回転異性状態モデルでこれを取り入れると実測値が説明できる．いずれの場合も $\\langle R^2\\rangle\\propto N$ で，ガウス鎖として扱える．"
+   }
+  ],
+  "idea": {
+   "tex": "局所的な制約は $C_\\infty$ に押し込められ，大きなスケールではどの鎖も $\\langle R^2\\rangle\\propto N$ のガウス鎖になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) C_∞：≈2.00\n(2) R [nm]：≈6.89\n(3) R [nm]：≈12.6\n(4) 記述：トランスがゴーシュより安定で回転が偏り，隣接回転の相関もあるため鎖が伸びる"
+  },
+  "methods": [],
+  "tags": [
+   "高分子鎖",
+   "特性比",
+   "末端間距離",
+   "配座"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

@@ -1,0 +1,249 @@
+[
+ {
+  "id": "OR-04-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-04",
+  "level": 0,
+  "minutes": 8,
+  "theme": "SN1 と SN2 の速度式",
+  "topic": "SN1 と SN2 の速度式",
+  "statement": {
+   "tex": "ハロゲン化アルキル RX と求核剤 $\\mathrm{Nu^-}$ の置換反応について答えよ．\n\\begin{enumerate}\n\\item SN2 反応（$v=k[\\mathrm{RX}][\\mathrm{Nu^-}]$）で $[\\mathrm{Nu^-}]$ を2倍にすると，速度は何倍になるか．\n\\item SN1 反応（$v=k[\\mathrm{RX}]$）で $[\\mathrm{Nu^-}]$ を2倍にすると，速度は何倍になるか．\n\\item SN1 反応が起こりやすいのは第一級と第三級のどちらのハロゲン化アルキルか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2$ \\quad (2) $1$ \\quad (3) 第三級"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol2$ 倍．求核剤が律速段階で炭素を背面から攻撃する．\n\n(2) $\\boldsymbol1$ 倍（変わらない）．律速段階は RX の解離によるカルボカチオンの生成で，求核剤は関与しない．\n\n(3) \\textbf{第三級}：安定なカルボカチオンを生じ，背面の攻撃は立体的に妨げられる．第一級は SN2 が速い．\n\n大学では，速度式・立体化学（反転かラセミ化か）・溶媒効果から反応機構を決める．"
+   }
+  ],
+  "idea": {
+   "tex": "律速段階に含まれる分子が速度式に現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2\n(2) 1\n(3) 記述：第三級"
+  },
+  "methods": [],
+  "tags": [
+   "SN1",
+   "SN2",
+   "速度式",
+   "反応機構"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-04-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-04",
+  "level": 1,
+  "minutes": 10,
+  "theme": "SN2 の立体化学／ワルデン反転",
+  "unit": "SN2 の立体化学",
+  "topic": "ワルデン反転",
+  "statement": {
+   "tex": "(R)-2-ブロモブタンを NaOH 水溶液と SN2 で反応させる．\n\\begin{enumerate}\n\\item 生成する 2-ブタノールの立体配置（R か S か）を答えよ．\n\\item 同じ基質の SN1 反応（例えば加溶媒分解）で得られる 2-ブタノールの立体化学について述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) S \\quad (2) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 背面攻撃で立体配置が反転する（ワルデン反転）．Br と OH は CIP 順位がどちらも最高なので，反転で R→\\textbf{S} になる．\n\n(2) 平面のカルボカチオンを経るので両面から攻撃され，ほぼラセミ体になる．実際には脱離した $\\mathrm{Br^-}$ がまだ近くにいる（イオン対）間に反対側から攻撃されやすく，反転体がやや多い．"
+   }
+  ],
+  "idea": {
+   "tex": "SN2 は反転，SN1 はラセミ化（イオン対のため反転がやや多い）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：S\n(2) 記述：平面のカルボカチオンを経てほぼラセミ化（イオン対のため反転体がやや多い）"
+  },
+  "methods": [],
+  "tags": [
+   "SN2",
+   "ワルデン反転",
+   "立体化学",
+   "SN1"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-04-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "置換と脱離の競合",
+  "topic": "置換と脱離の競合",
+  "statement": {
+   "tex": "2-ブロモプロパンとナトリウムエトキシドのエタノール溶液の反応で，置換（SN2）と脱離（E2）が競合する．それぞれの2次の速度定数を $k_S=3.0\\times10^{-3}$，$k_E=1.0\\times10^{-3}\\,\\mathrm{L\\,mol^{-1}s^{-1}}$ とする．\n\\begin{enumerate}\n\\item 生成物のうち置換生成物の割合を求めよ．\n\\item 塩基を tert-ブトキシドに変えると脱離の割合はどうなるか．理由とともに述べよ．\n\\item 温度を上げると脱離の割合はどうなるか．理由とともに述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.75$ \\quad (2)(3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 同じ速度式の並発反応なので $k_S/(k_S+k_E)=\\boldsymbol{0.75}$．\n\n(2) 増える．かさ高い塩基は炭素を背面から攻撃しにくいが，外側の H を引き抜くのは容易．さらにホフマン則で置換の少ないアルケンが増える．\n\n(3) 増える．脱離は1分子から3分子（アルケン＋HBr 相当＋…）に粒子数が増えエントロピーで有利（$\\Delta S^\\ddagger$ も大きい）ため，温度が高いほど $-T\\Delta S$ の寄与が効く．"
+   }
+  ],
+  "idea": {
+   "tex": "並発反応の生成比は速度定数の比．かさ高い塩基と高温は脱離を有利にする．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 0.75\n(2) 記述：増える（かさ高い塩基は C への攻撃が妨げられ H を引き抜きやすい）\n(3) 記述：増える（脱離はエントロピー的に有利で高温ほど効く）"
+  },
+  "methods": [],
+  "tags": [
+   "置換と脱離",
+   "E2",
+   "SN2",
+   "並発反応"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-04-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-04",
+  "level": 3,
+  "minutes": 15,
+  "theme": "加溶媒分解とグルンワルド＝ウィンスタイン式",
+  "topic": "加溶媒分解とグルンワルド＝ウィンスタイン式",
+  "statement": {
+   "tex": "tert-ブチルクロリドの加溶媒分解の速度はグルンワルド＝ウィンスタイン式 $\\log_{10}\\dfrac{k}{k_0}=mY$ に従い，$m=1.00$ である．基準溶媒（80 % エタノール）の $Y=0$，水の $Y=3.49$ である．\n\\begin{enumerate}\n\\item 水中の速度は 80 % エタノール中の何倍か．有効数字2桁で求めよ．\n\\item $m$ が 1 に近い値であることは何を意味するか．\n\\item SN2 的な基質（第一級）では $m$ はどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3.1\\times10^3$ 倍 \\quad (2)(3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $10^{3.49}=\\boldsymbol{3.1\\times10^3}$ 倍．\n\n(2) $Y$ は tert-ブチルクロリドで定義された「イオン化力」の尺度で，$m=1$ は遷移状態でほぼ完全に電荷が分離している（SN1，カルボカチオン的）ことを意味する．極性の溶媒が遷移状態の分極した電荷を溶媒和で安定化する．\n\n(3) 遷移状態での電荷分離が小さいので $m$ は小さく（0.3 程度），代わりに溶媒の求核性の項（$lN$）が大きく効く．"
+   }
+  ],
+  "idea": {
+   "tex": "溶媒効果の大きさ（$m$）は遷移状態でどれだけ電荷が生じるかを反映する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈3.09e3 (3%)\n(2) 記述：遷移状態でほぼ完全に電荷が分離している（SN1 的）こと\n(3) 記述：小さくなり（0.3 程度），溶媒の求核性が効く"
+  },
+  "methods": [],
+  "tags": [
+   "加溶媒分解",
+   "溶媒効果",
+   "グルンワルド＝ウィンスタイン式",
+   "SN1"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-04-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-04",
+  "level": 4,
+  "minutes": 22,
+  "theme": "E2 のアンチペリプラナー要請／メンチルとネオメンチル",
+  "unit": "E2 のアンチペリプラナー要請",
+  "topic": "メンチルとネオメンチル",
+  "statement": {
+   "tex": "塩化メンチル（Cl と隣の2つの C 上の置換基がすべてエクアトリアル）と塩化ネオメンチル（Cl がアキシアル）を，ナトリウムエトキシドで E2 脱離させる．メンタンの C3 に Cl があり，隣の C2 は H を2つ（片方はアキシアル），C4 はイソプロピル基のついた CH である．\n\\begin{enumerate}\n\\item E2 で脱離する H と Cl の立体的な関係の条件を答えよ．\n\\item 塩化メンチルの反応が遅く，2-メンテン（C2=C3）だけを与える理由を述べよ．\n\\item 塩化ネオメンチルが速く反応し，3-メンテン（C3=C4，ザイツェフ生成物）を主に与える理由を述べよ．\n\\item E2 で C–H を C–D に置き換えると $k_{\\mathrm H}/k_{\\mathrm D}\\approx6.7$ であった．何がわかるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) H–C–C–Cl が同一平面上で反対向き（アンチペリプラナー），いす形では両方がアキシアル（トランス・ジアキシアル）．\n\n(2) 安定な配座では Cl がエクアトリアルで反応できない．環反転して Cl をアキシアルにすると3つの置換基すべてがアキシアルになる不安定な配座（わずかしかない）から反応するので遅い．そのとき C4 の H はエクアトリアルで脱離できず，C2 のアキシアル H だけが脱離に使えるので 2-メンテンのみ．\n\n(3) 安定な配座で Cl がすでにアキシアルなので速い．C2 と C4 の両方にアキシアル H があり，置換の多い 3-メンテンが主に生じる．\n\n(4) C–H 結合の切断が律速段階で起こっている（一次の同位体効果）．E1 ではカルボカチオン生成が律速なので大きな同位体効果は出ない．"
+   }
+  ],
+  "idea": {
+   "tex": "E2 はトランス・ジアキシアルの H と脱離基を要求する．配座の占有率が反応速度と位置選択性を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：H と Cl がアンチペリプラナー（いす形ではトランス・ジアキシアル）\n(2) 記述：Cl がアキシアルの配座が不安定でわずかしかなく，アキシアル H は C2 側だけだから\n(3) 記述：安定配座で Cl がアキシアルで，C2・C4 の両方にアキシアル H があり置換の多い方が主\n(4) 記述：C–H の切断が律速段階で起こる（E2）"
+  },
+  "methods": [],
+  "tags": [
+   "E2",
+   "アンチペリプラナー",
+   "配座解析",
+   "同位体効果"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

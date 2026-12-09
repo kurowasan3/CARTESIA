@@ -1,0 +1,245 @@
+[
+ {
+  "id": "EC-02-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-02",
+  "level": 0,
+  "minutes": 8,
+  "theme": "ダニエル電池の起電力とギブズエネルギー",
+  "topic": "ダニエル電池の起電力とギブズエネルギー",
+  "statement": {
+   "tex": "標準電極電位は $\\mathrm{Cu^{2+}/Cu}$ $+0.34\\,\\mathrm V$，$\\mathrm{Zn^{2+}/Zn}$ $-0.76\\,\\mathrm V$，ファラデー定数は $F=96485\\,\\mathrm{C/mol}$ である．\n\\begin{enumerate}\n\\item ダニエル電池 $\\mathrm{Zn|Zn^{2+}||Cu^{2+}|Cu}$ の標準起電力（V）を求めよ．\n\\item 電池反応 $\\mathrm{Zn}+\\mathrm{Cu^{2+}}\\to\\mathrm{Zn^{2+}}+\\mathrm{Cu}$ の $\\Delta G^\\circ=-nFE^\\circ$（kJ/mol）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.10\\,\\mathrm{V}$ \\quad (2) $-212\\,\\mathrm{kJ/mol}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E^\\circ=E^\\circ_{\\text{右（正極）}}-E^\\circ_{\\text{左（負極）}}=0.34-(-0.76)=\\boldsymbol{1.10\\,\\mathrm V}$．\n\n(2) $n=2$．$\\Delta G^\\circ=-2\\times96485\\times1.10=\\boldsymbol{-212\\,\\mathrm{kJ/mol}}$．\n\n起電力は反応のギブズエネルギーを電気の言葉で表したもので，$\\Delta G<0$（自発的）なら $E>0$．大学では濃度による変化（ネルンストの式）や平衡定数との関係を扱う．"
+   }
+  ],
+  "idea": {
+   "tex": "起電力は正極と負極の電位の差．$\\Delta G=-nFE$ で熱力学と結びつく．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) E [V]：1.10\n(2) ΔG [kJ/mol]：≈-212"
+  },
+  "methods": [],
+  "tags": [
+   "標準電極電位",
+   "起電力",
+   "ダニエル電池",
+   "ギブズエネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-02-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-02",
+  "level": 1,
+  "minutes": 10,
+  "theme": "ネルンストの式／濃度の違うダニエル電池",
+  "unit": "ネルンストの式",
+  "topic": "濃度の違うダニエル電池",
+  "statement": {
+   "tex": "$25\\,^\\circ\\mathrm C$ で $E=E^\\circ-\\dfrac{0.0592}{n}\\log_{10}Q$ が成り立つ．ダニエル電池の標準起電力は $1.10\\,\\mathrm V$ である．\n\\begin{enumerate}\n\\item $[\\mathrm{Zn^{2+}}]=1.0$，$[\\mathrm{Cu^{2+}}]=0.010\\,\\mathrm{mol/L}$ のときの起電力（V）を有効数字3桁で求めよ．\n\\item 起電力が 0 になるのは $[\\mathrm{Zn^{2+}}]/[\\mathrm{Cu^{2+}}]$ がいくらのときか．有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.04\\,\\mathrm{V}$ \\quad (2) $1.5\\times10^{37}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $Q=\\dfrac{[\\mathrm{Zn^{2+}}]}{[\\mathrm{Cu^{2+}}]}=100$．$E=1.10-\\dfrac{0.0592}{2}\\times2=\\boldsymbol{1.04\\,\\mathrm V}$．濃度が 100 倍違っても起電力は 5 % しか変わらない．\n\n(2) $\\log Q=\\dfrac{2\\times1.10}{0.0592}=37.2$，$Q=\\boldsymbol{1.5\\times10^{37}}$．これが平衡定数で，反応は事実上完全に進む．"
+   }
+  ],
+  "idea": {
+   "tex": "起電力は濃度の対数でしか変わらない．起電力が0になる商が平衡定数．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) E [V]：≈1.04\n(2) ≈1.5e37 (10%)"
+  },
+  "methods": [],
+  "tags": [
+   "ネルンストの式",
+   "起電力",
+   "平衡定数"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-02-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "標準電極電位から平衡定数",
+  "topic": "標準電極電位から平衡定数",
+  "statement": {
+   "tex": "$\\mathrm{Fe^{3+}/Fe^{2+}}$ の $E^\\circ=0.771\\,\\mathrm V$，$\\mathrm{Sn^{4+}/Sn^{2+}}$ の $E^\\circ=0.151\\,\\mathrm V$ である．$25\\,^\\circ\\mathrm C$ で $\\dfrac{RT\\ln10}{F}=0.05916\\,\\mathrm V$．\n\\begin{enumerate}\n\\item $2\\mathrm{Fe^{3+}}+\\mathrm{Sn^{2+}}\\to2\\mathrm{Fe^{2+}}+\\mathrm{Sn^{4+}}$ の標準起電力（V）を求めよ．\n\\item この反応の平衡定数を有効数字2桁で求めよ．\n\\item 半反応の式を2倍しても $E^\\circ$ が変わらない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.620\\,\\mathrm{V}$ \\quad (2) $9.1\\times10^{20}$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0.771-0.151=\\boldsymbol{0.620\\,\\mathrm V}$．\n\n(2) $\\log K=\\dfrac{nE^\\circ}{0.05916}=\\dfrac{2\\times0.620}{0.05916}=20.96$，$\\boldsymbol{K=9.1\\times10^{20}}$．\n\n(3) $E^\\circ$ は $\\Delta G^\\circ/(-nF)$ で，電子1 mol あたりのギブズエネルギー（示強性の量）である．式を2倍すると $\\Delta G^\\circ$ も $n$ も2倍になるので比は変わらない．一方，平衡定数は2乗になる．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\log K=nE^\\circ/0.0592$．電位は示強性なので係数をかけても変わらない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) E [V]：0.620\n(2) K：≈9.1e20 (5%)\n(3) 記述：E° は電子1 mol あたりの量（示強性）で，ΔG° と n が同じ倍率で変わるから"
+  },
+  "methods": [],
+  "tags": [
+   "標準電極電位",
+   "平衡定数",
+   "酸化還元反応"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-02-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-02",
+  "level": 3,
+  "minutes": 18,
+  "theme": "ラティマー図と不均化",
+  "topic": "ラティマー図と不均化",
+  "statement": {
+   "tex": "$E^\\circ$ は $\\mathrm{Fe^{3+}/Fe^{2+}}$ $0.771$，$\\mathrm{Fe^{2+}/Fe}$ $-0.447$，$\\mathrm{Cu^{2+}/Cu^+}$ $0.153$，$\\mathrm{Cu^+/Cu}$ $0.521\\,\\mathrm V$ である．\n\\begin{enumerate}\n\\item $\\mathrm{Fe^{3+}/Fe}$ の $E^\\circ$（V）を求めよ．\n\\item $2\\mathrm{Cu^+}\\to\\mathrm{Cu}+\\mathrm{Cu^{2+}}$ の標準起電力（V）を求めよ．\n\\item その平衡定数を有効数字2桁で求めよ（$0.05916\\,\\mathrm V$ を使う）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-0.041\\,\\mathrm{V}$ \\quad (2) $0.368\\,\\mathrm{V}$ \\quad (3) $1.7\\times10^6$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 電位は足せないが，$\\Delta G^\\circ=-nFE^\\circ$ は足せる．$3E^\\circ=1\\times0.771+2\\times(-0.447)$，$\\boldsymbol{E^\\circ=-0.041\\,\\mathrm V}$．\n\n(2) 還元側 $\\mathrm{Cu^+\\to Cu}$（0.521）から酸化側 $\\mathrm{Cu^+\\to Cu^{2+}}$（0.153）を引いて $\\boldsymbol{0.368\\,\\mathrm V}$．\n\n(3) $\\log K=0.368/0.05916=6.22$，$\\boldsymbol{K=1.7\\times10^6}$．ラティマー図で右側の電位が左側より大きい化学種は不安定で不均化する．水中で $\\mathrm{Cu^+}$ がほとんど存在しない（錯体や沈殿で安定化しないかぎり）理由である．"
+   }
+  ],
+  "idea": {
+   "tex": "電位の合成はギブズエネルギー（$nE$）で行う．右の電位＞左の電位なら不均化．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) E [V]：≈-0.041 (3%)\n(2) E [V]：0.368\n(3) K：≈1.66e6 (5%)"
+  },
+  "methods": [],
+  "tags": [
+   "ラティマー図",
+   "不均化",
+   "標準電極電位"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-02-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-02",
+  "level": 4,
+  "minutes": 22,
+  "theme": "プールベ図と水の安定領域",
+  "topic": "プールベ図と水の安定領域",
+  "statement": {
+   "tex": "$25\\,^\\circ\\mathrm C$，気体は 1 bar とする．$\\mathrm{O_2}+4\\mathrm H^++4e^-\\to2\\mathrm{H_2O}$（$E^\\circ=1.229\\,\\mathrm V$），$2\\mathrm H^++2e^-\\to\\mathrm{H_2}$（$E^\\circ=0$）．$0.05916\\,\\mathrm V$ を用いる．\n\\begin{enumerate}\n\\item pH 7 での $\\mathrm{O_2/H_2O}$ の電位（V）を有効数字3桁で求めよ．\n\\item pH 7 での $\\mathrm{H^+/H_2}$ の電位（V）を有効数字3桁で求めよ．\n\\item $\\mathrm{Fe(OH)_3}+3\\mathrm H^++e^-\\to\\mathrm{Fe^{2+}}+3\\mathrm{H_2O}$ の境界線の pH に対する傾き（V/pH）を有効数字3桁で求めよ．\n\\item 水の電気分解の理論電圧が pH によらない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.815\\,\\mathrm{V}$ \\quad (2) $-0.414\\,\\mathrm{V}$ \\quad (3) $-0.177\\,\\mathrm{V/pH}$ \\quad (4) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E=1.229-0.05916\\,\\mathrm{pH}=\\boldsymbol{0.815\\,\\mathrm V}$．\n\n(2) $E=-0.05916\\,\\mathrm{pH}=\\boldsymbol{-0.414\\,\\mathrm V}$．\n\n(3) $\\mathrm H^+$ が $m$ 個，電子が $n$ 個の半反応の傾きは $-0.05916\\,m/n$．$m=3,n=1$ で $\\boldsymbol{-0.177\\,\\mathrm{V/pH}}$．プールベ図ではこうした直線が化学種の安定領域の境界になる．\n\n(4) 両方の電位が同じ傾き $-0.0592\\,\\mathrm{V/pH}$ で動き，差はいつも $1.229\\,\\mathrm V$ だから．この2本の線の間が水が安定な領域で，それより高い電位では水が酸化され，低い電位では還元される．生体内（pH 7）の酸化還元電位の範囲（約 $-0.4$〜$+0.8\\,\\mathrm V$）はこの窓に対応する．"
+   }
+  ],
+  "idea": {
+   "tex": "プロトンが関わる半反応の電位は pH に比例して動き，傾きは $-0.0592\\,m/n$．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) E [V]：≈0.815\n(2) E [V]：≈-0.414\n(3) 傾き [V/pH]：≈-0.1775\n(4) 記述：O2/H2O と H+/H2 の電位がどちらも −0.0592 V/pH で動き差が一定だから"
+  },
+  "methods": [],
+  "tags": [
+   "プールベ図",
+   "ネルンストの式",
+   "水の電気分解",
+   "pH"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

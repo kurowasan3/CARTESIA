@@ -1,0 +1,250 @@
+[
+ {
+  "id": "TH-04-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-04",
+  "level": 0,
+  "minutes": 10,
+  "theme": "クラウジウス＝クラペイロンの式／水の蒸気圧",
+  "unit": "クラウジウス＝クラペイロンの式",
+  "topic": "水の蒸気圧",
+  "statement": {
+   "tex": "水の沸点 $373.15\\,\\mathrm K$ での蒸気圧は $101.3\\,\\mathrm{kPa}$，蒸発エンタルピーは $40.7\\,\\mathrm{kJ/mol}$（温度によらないとする），$R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$ である．蒸気圧は $\\ln\\dfrac{p_2}{p_1}=-\\dfrac{\\Delta H}{R}\\left(\\dfrac{1}{T_2}-\\dfrac{1}{T_1}\\right)$ に従う．\n\\begin{enumerate}\n\\item $353.15\\,\\mathrm K$（$80\\,^\\circ\\mathrm C$）での水の蒸気圧（kPa）を有効数字3桁で求めよ．\n\\item 気圧が $70.0\\,\\mathrm{kPa}$ の高山での水の沸点（K）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $48.2\\,\\mathrm{kPa}$ \\quad (2) $363\\,\\mathrm{K}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\ln\\dfrac{p_2}{101.3}=-\\dfrac{40700}{8.314}\\left(\\dfrac{1}{353.15}-\\dfrac{1}{373.15}\\right)=-0.743$．$p_2=\\boldsymbol{48.2\\,\\mathrm{kPa}}$（実測 47.4 kPa）．\n\n(2) $\\dfrac1T=\\dfrac{1}{373.15}-\\dfrac{8.314}{40700}\\ln\\dfrac{70.0}{101.3}=2.6799\\times10^{-3}+7.55\\times10^{-5}$，$T=\\boldsymbol{363\\,\\mathrm K}$（約 $90\\,^\\circ\\mathrm C$）．\n\n沸点は「蒸気圧＝外圧」となる温度である．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\ln p$ は $1/T$ に対して直線で，傾きが $-\\Delta_{\\mathrm{vap}}H/R$．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) p [kPa]：≈48.2\n(2) T [K]：≈363 (0.5%)"
+  },
+  "methods": [],
+  "tags": [
+   "クラウジウス＝クラペイロンの式",
+   "蒸気圧",
+   "沸点"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TH-04-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-04",
+  "level": 1,
+  "minutes": 12,
+  "theme": "クラペイロンの式／氷の融点の圧力変化",
+  "unit": "クラペイロンの式",
+  "topic": "氷の融点の圧力変化",
+  "statement": {
+   "tex": "$0\\,^\\circ\\mathrm C$（$273.15\\,\\mathrm K$）での氷の融解エンタルピーは $6.01\\,\\mathrm{kJ/mol}$，密度は氷 $0.917$，水 $1.000\\,\\mathrm{g/cm^3}$，水のモル質量 $18.02\\,\\mathrm{g/mol}$ とする．\n\\begin{enumerate}\n\\item 融解のモル体積変化 $\\Delta V$（$\\mathrm{cm^3/mol}$）を有効数字3桁で求めよ．\n\\item クラペイロンの式 $\\dfrac{dp}{dT}=\\dfrac{\\Delta H}{T\\Delta V}$ より $dp/dT$（bar/K）を有効数字3桁で求めよ．\n\\item 1成分系で固相・液相・気相が共存する点の自由度 $F=C-P+2$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-1.63\\,\\mathrm{cm^3/mol}$ \\quad (2) $-135\\,\\mathrm{bar/K}$ \\quad (3) $0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Delta V=18.02\\left(\\dfrac{1}{1.000}-\\dfrac{1}{0.917}\\right)=\\boldsymbol{-1.63\\,\\mathrm{cm^3/mol}}$．\n\n(2) $\\dfrac{dp}{dT}=\\dfrac{6010}{273.15\\times(-1.63\\times10^{-6})}=-1.35\\times10^7\\,\\mathrm{Pa/K}=\\boldsymbol{-135\\,\\mathrm{bar/K}}$．水の固液共存線は負に傾く（加圧すると融点が下がる）．1 K 下げるのに 135 bar が要る．\n\n(3) $F=1-3+2=\\boldsymbol0$．三重点は温度も圧力も決まった1点である．"
+   }
+  ],
+  "idea": {
+   "tex": "共存線の傾きは $\\Delta S/\\Delta V$．水は融解で体積が減る珍しい物質なので傾きが負．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ΔV [cm^3/mol]：≈-1.63\n(2) dp/dT [bar/K]：≈-135\n(3) F：0"
+  },
+  "methods": [],
+  "tags": [
+   "クラペイロンの式",
+   "相図",
+   "相律",
+   "氷"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TH-04-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-04",
+  "level": 2,
+  "minutes": 15,
+  "theme": "固液平衡と理想溶解度／てこの規則",
+  "unit": "固液平衡と理想溶解度",
+  "topic": "てこの規則",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item ナフタレン（融点 $353.4\\,\\mathrm K$，融解エンタルピー $19.0\\,\\mathrm{kJ/mol}$）のベンゼンへの $298.15\\,\\mathrm K$ での理想溶解度（モル分率）を，$\\ln x=-\\dfrac{\\Delta_{\\mathrm{fus}}H}{R}\\left(\\dfrac1T-\\dfrac1{T_m}\\right)$ を用いて有効数字2桁で求めよ（$R=8.314$）．\n\\item ある2成分系が気液2相に分かれ，全体の組成が $z=0.50$，液相の組成が $x=0.30$，気相の組成が $y=0.60$ であった．気相にある物質量の割合をてこの規則で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.30$ \\quad (2) $\\dfrac23$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\ln x=-\\dfrac{19000}{8.314}\\left(\\dfrac{1}{298.15}-\\dfrac{1}{353.4}\\right)=-1.198$，$\\boldsymbol{x=0.30}$（実測 0.296）．理想溶解度は溶媒の種類によらず，融点が高く融解エンタルピーが大きい固体ほど溶けにくい．\n\n(2) 物質量の収支 $z=(1-f)x+fy$ より $f=\\dfrac{z-x}{y-x}=\\dfrac{0.20}{0.30}=\\boldsymbol{\\dfrac23}$．相図上で，全体の組成の点から各相の点までの距離の逆比が量の比になる．"
+   }
+  ],
+  "idea": {
+   "tex": "理想溶解度は凝固点降下の式を逆に読んだもの．2相の量の比は相図の上の線分の比（てこの規則）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) x：≈0.30 (3%)\n(2) 2/3"
+  },
+  "methods": [],
+  "tags": [
+   "理想溶解度",
+   "固液平衡",
+   "てこの規則",
+   "相図"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TH-04-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-04",
+  "level": 3,
+  "minutes": 18,
+  "theme": "昇華曲線と蒸発曲線から三重点",
+  "topic": "昇華曲線と蒸発曲線から三重点",
+  "statement": {
+   "tex": "アンモニアの固体と液体の蒸気圧（Torr）が $T$（K）の関数として\n\\[\\ln p_{\\mathrm s}=23.03-\\frac{3754}{T},\\qquad \\ln p_{\\mathrm l}=19.49-\\frac{3063}{T}\\]\nで表される．$R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$ とする．\n\\begin{enumerate}\n\\item 三重点の温度（K）を有効数字3桁で求めよ．\n\\item 昇華エンタルピー（kJ/mol）を有効数字3桁で求めよ．\n\\item 融解エンタルピー（kJ/mol）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $195\\,\\mathrm{K}$ \\quad (2) $31.2\\,\\mathrm{kJ/mol}$ \\quad (3) $5.74\\,\\mathrm{kJ/mol}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 三重点では $p_{\\mathrm s}=p_{\\mathrm l}$：$23.03-\\dfrac{3754}{T}=19.49-\\dfrac{3063}{T}$ より $T=\\dfrac{691}{3.54}=\\boldsymbol{195\\,\\mathrm K}$．\n\n(2) クラウジウス＝クラペイロンの式より傾き $=\\Delta_{\\mathrm{sub}}H/R$．$3754\\times8.314=\\boldsymbol{31.2\\,\\mathrm{kJ/mol}}$．\n\n(3) 同様に $\\Delta_{\\mathrm{vap}}H=25.5\\,\\mathrm{kJ/mol}$．三重点では $\\Delta_{\\mathrm{sub}}H=\\Delta_{\\mathrm{fus}}H+\\Delta_{\\mathrm{vap}}H$ なので $\\boldsymbol{\\Delta_{\\mathrm{fus}}H=5.74\\,\\mathrm{kJ/mol}}$．固体の蒸気圧曲線の方が急なのはこのため．"
+   }
+  ],
+  "idea": {
+   "tex": "2本の共存線の交点が三重点．エンタルピーは傾きから，昇華＝融解＋蒸発．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) T [K]：≈195\n(2) ΔH [kJ/mol]：≈31.2\n(3) ΔH [kJ/mol]：≈5.74"
+  },
+  "methods": [],
+  "tags": [
+   "三重点",
+   "蒸気圧",
+   "クラウジウス＝クラペイロンの式",
+   "昇華"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TH-04-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-04",
+  "level": 4,
+  "minutes": 25,
+  "theme": "ケルビンの式と核生成／ナノ液滴の蒸気圧と臨界核",
+  "unit": "ケルビンの式と核生成",
+  "topic": "ナノ液滴の蒸気圧と臨界核",
+  "statement": {
+   "tex": "半径 $r$ の液滴の蒸気圧 $p$ は，平らな液面の蒸気圧 $p^*$ に対し $\\ln\\dfrac{p}{p^*}=\\dfrac{2\\gamma V_m}{rRT}$（ケルビンの式）で与えられる．水について $\\gamma=0.0720\\,\\mathrm{N/m}$，$V_m=18.0\\times10^{-6}\\,\\mathrm{m^3/mol}$，$T=298\\,\\mathrm K$，$R=8.314$，$N_A=6.022\\times10^{23}\\,\\mathrm{mol^{-1}}$ とする．\n\\begin{enumerate}\n\\item ケルビンの式を，液滴に $dn$ だけ分子を移したときの表面エネルギーの増加 $\\gamma\\,dA$ と化学ポテンシャルの差の釣り合いから導け．\n\\item $r=1.0\\,\\mathrm{nm}$ の液滴の $p/p^*$ を有効数字2桁で求めよ．\n\\item 過飽和度 $S=p/p^*=4$ の水蒸気中で，成長と蒸発がつりあう臨界半径 $r^*$（nm）を有効数字2桁で求めよ．\n\\item その臨界核に含まれる水分子の数を有効数字1桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 略（解説参照） \\quad (2) $2.8$ \\quad (3) $0.75\\,\\mathrm{nm}$ \\quad (4) $60$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dn\\,\\mathrm{mol}$ が加わると体積は $V_mdn=4\\pi r^2dr$，表面積は $dA=8\\pi r\\,dr=\\dfrac{2V_m}{r}dn$ 増える．液滴内の化学ポテンシャルは $\\mu=\\mu^*+\\gamma\\dfrac{dA}{dn}=\\mu^*+\\dfrac{2\\gamma V_m}{r}$．これと平衡な蒸気では $RT\\ln\\dfrac{p}{p^*}=\\dfrac{2\\gamma V_m}{r}$．\n\n(2) $\\dfrac{2\\times0.0720\\times18.0\\times10^{-6}}{1.0\\times10^{-9}\\times2478}=1.05$，$p/p^*=\\boldsymbol{2.8}$．\n\n(3) $r^*=\\dfrac{2\\gamma V_m}{RT\\ln S}=\\dfrac{2.59\\times10^{-6}}{2478\\times1.386}=\\boldsymbol{0.75\\,\\mathrm{nm}}$．\n\n(4) $\\dfrac{\\frac43\\pi r^{*3}}{V_m/N_A}=\\dfrac{1.80\\times10^{-27}}{2.99\\times10^{-29}}\\approx\\boldsymbol{60}$ 個．\n\n小さい液滴ほど蒸発しやすいので，ちりやイオンのない空気では大きな過飽和がないと雲ができない（均一核生成の障壁）．同じ考え方でオストワルド熟成（小さな結晶が溶け大きな結晶が育つ）も説明できる．"
+   }
+  ],
+  "idea": {
+   "tex": "曲面の表面張力は液滴内の化学ポテンシャルを $2\\gamma V_m/r$ だけ上げる．臨界核はこれが過飽和と釣り合う大きさ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：μ = μ* + 2γV_m/r と蒸気の μ を等しくおく\n(2) p/p*：≈2.85 (5%)\n(3) r* [nm]：≈0.755 (5%)\n(4) N：≈60 (15%)"
+  },
+  "methods": [],
+  "tags": [
+   "ケルビンの式",
+   "表面張力",
+   "核生成",
+   "化学ポテンシャル"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

@@ -1,0 +1,247 @@
+[
+ {
+  "id": "IN-05-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-05",
+  "level": 0,
+  "minutes": 8,
+  "theme": "窒素の酸化数",
+  "topic": "窒素の酸化数",
+  "statement": {
+   "tex": "次の化合物の N の酸化数を，この順に答えよ：$\\mathrm{NH_3}$，$\\mathrm{N_2H_4}$，$\\mathrm{NH_2OH}$，$\\mathrm{N_2O}$，$\\mathrm{NO_2}$，$\\mathrm{HNO_3}$．"
+  },
+  "answer": {
+   "tex": "$(-3,-2,-1,1,4,5)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "H を $+1$，O を $-2$ とし，化合物全体で 0 になるように決める．$\\mathrm{NH_3}$：$-3$，$\\mathrm{N_2H_4}$：$-2$，$\\mathrm{NH_2OH}$：$-1$，$\\mathrm{N_2O}$：$+1$，$\\mathrm{NO_2}$：$+4$，$\\mathrm{HNO_3}$：$+5$．$\\boldsymbol{(-3,-2,-1,1,4,5)}$．\n\n窒素は $-3$ から $+5$ までのすべての酸化数をとる．生体での窒素循環（窒素固定・硝化・脱窒）はこの酸化数の間を移り変わる過程で，大学ではフロスト図でまとめて理解する．"
+   }
+  ],
+  "idea": {
+   "tex": "酸化数は H $+1$，O $-2$ を基準に，全体の電荷に合わせて決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(-3, -2, -1, 1, 4, 5)"
+  },
+  "methods": [],
+  "tags": [
+   "酸化数",
+   "窒素",
+   "窒素循環"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-05-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-05",
+  "level": 1,
+  "minutes": 12,
+  "theme": "ウェイドの規則／ボランの骨格電子対",
+  "unit": "ウェイドの規則",
+  "topic": "ボランの骨格電子対",
+  "statement": {
+   "tex": "ボラン・カルボランのかご状構造は，骨格電子対の数で決まる（ウェイドの規則）．BH 単位は骨格に2電子，余分な H は1電子，全体の負電荷は1つにつき1電子を出す．$n$ 個のホウ素で骨格電子対が $n+1$ なら closo，$n+2$ なら nido，$n+3$ なら arachno である．\n\\begin{enumerate}\n\\item $\\mathrm{B_6H_6^{2-}}$ の骨格電子対の数を答えよ．\n\\item $\\mathrm{B_5H_9}$ の骨格電子対の数を答えよ．\n\\item $\\mathrm{B_4H_{10}}$ の骨格電子対の数を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $7$ \\quad (2) $7$ \\quad (3) $7$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $6\\times2+2=14$ 電子で $\\boldsymbol7$ 対 $=n+1$：closo（正八面体）．\n\n(2) BH が5つで10，余分な H 4 個で4，計14電子で $\\boldsymbol7$ 対 $=n+2$：nido（八面体の頂点を1つ欠いた四角錐）．\n\n(3) $8+6=14$ 電子で $\\boldsymbol7$ 対 $=n+3$：arachno（頂点を2つ欠いた蝶形）．\n\n3つとも骨格電子対が 7 で，「7 頂点の数え方で八面体の骨組みから何頂点を除いたか」が違うだけ．電子不足な化合物を多中心結合で統一的に理解できる．"
+   }
+  ],
+  "idea": {
+   "tex": "骨格電子対の数で親の多面体が決まり，ホウ素の数との差で欠ける頂点の数が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 7\n(2) 7\n(3) 7"
+  },
+  "methods": [],
+  "tags": [
+   "ウェイドの規則",
+   "ボラン",
+   "多中心結合",
+   "クラスター"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-05-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-05",
+  "level": 2,
+  "minutes": 12,
+  "theme": "ケイ酸塩の構造と組成",
+  "topic": "ケイ酸塩の構造と組成",
+  "statement": {
+   "tex": "ケイ酸塩は $\\mathrm{SiO_4}$ 四面体が頂点の O を共有してつながる．共有された O は2つの Si で半分ずつ数える．\n\\begin{enumerate}\n\\item 孤立した四面体 $\\mathrm{SiO_4^{4-}}$ の Si 1 個あたりの電荷を答えよ．\n\\item 単鎖（各四面体が2つの頂点を共有，輝石）の組成 $\\mathrm{SiO_x}^{y-}$ の $x$ と，Si 1 個あたりの電荷を順に答えよ．\n\\item 層状（各四面体が3つの頂点を共有，雲母など）の Si 1 個あたりの O の数と電荷を順に答えよ．\n\\item 3次元網目（4頂点すべて共有，石英）の組成を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-4$ \\quad (2) $3,\\ -2$ \\quad (3) $\\dfrac52,\\ -1$ \\quad (4) $\\mathrm{SiO_2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol{-4}$．\n\n(2) 共有の O 2個は $\\frac12$ ずつで，$2+2\\times\\frac12=3$．$\\mathrm{SiO_3^{2-}}$：$\\boldsymbol{x=3}$，電荷 $\\boldsymbol{-2}$．\n\n(3) $1+3\\times\\frac12=\\boldsymbol{\\frac52}$，$\\mathrm{Si_2O_5^{2-}}$ で Si あたり $\\boldsymbol{-1}$．\n\n(4) $4\\times\\frac12=2$ で $\\boldsymbol{\\mathrm{SiO_2}}$（中性）．\n\n共有する頂点が増えるほど Si あたりの負電荷が減り，構造は鎖→層→網目と次元が上がる．この骨組みが鉱物の性質（雲母がはがれる，石英がかたい）を決める．"
+   }
+  ],
+  "idea": {
+   "tex": "共有された O を半分ずつ数えれば組成と電荷が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) -4\n(2) 3 ; -2\n(3) 5/2 ; -1\n(4) 記述：SiO2"
+  },
+  "methods": [],
+  "tags": [
+   "ケイ酸塩",
+   "鉱物",
+   "結晶構造"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-05-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-05",
+  "level": 3,
+  "minutes": 15,
+  "theme": "貴ガス化合物／XeF₂ の結合エネルギー",
+  "unit": "貴ガス化合物",
+  "topic": "XeF₂ の結合エネルギー",
+  "statement": {
+   "tex": "$\\mathrm{Xe(g)}+\\mathrm{F_2(g)}\\to\\mathrm{XeF_2(g)}$ の $\\Delta H^\\circ=-108\\,\\mathrm{kJ/mol}$，F–F の結合エンタルピーは $158\\,\\mathrm{kJ/mol}$ である．\n\\begin{enumerate}\n\\item Xe–F の平均結合エンタルピー（kJ/mol）を求めよ．\n\\item $\\mathrm{XeF_4}$ の中心の Xe の非共有電子対の数と分子の形を答えよ．非共有電子対の数を数で答えよ．\n\\item Xe はフッ素とは化合物をつくるが，ヘリウム・ネオンは安定な化合物をつくらない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $133\\,\\mathrm{kJ/mol}$ \\quad (2) $2$（平面四角形） \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $2D(\\mathrm{Xe{-}F})=158+108=266$ より $\\boldsymbol{133\\,\\mathrm{kJ/mol}}$．F–F より強い結合ができるので発熱．\n\n(2) $\\boldsymbol2$ 対，平面四角形．\n\n(3) Xe はイオン化エネルギー（12.1 eV）が $\\mathrm{O_2}$（12.1 eV）と同程度に小さく，電子を電気陰性度の大きな F や O に引き渡して 3中心4電子結合をつくれる．He（24.6 eV）・Ne（21.6 eV）はイオン化エネルギーが大きすぎる．バートレットが $\\mathrm{O_2^+[PtF_6]^-}$ からの類推で 1962 年に初めて Xe の化合物を合成した．"
+   }
+  ],
+  "idea": {
+   "tex": "貴ガスの反応性はイオン化エネルギーで決まり，相手は電気陰性度の大きい F・O に限られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) D [kJ/mol]：133\n(2) 2\n(3) 記述：Xe はイオン化エネルギーが小さく F に電子を渡して結合できるが，He・Ne は大きすぎる"
+  },
+  "methods": [],
+  "tags": [
+   "貴ガス化合物",
+   "結合エンタルピー",
+   "イオン化エネルギー",
+   "キセノン"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-05-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-05",
+  "level": 4,
+  "minutes": 25,
+  "theme": "ハーバー＝ボッシュ法の平衡組成",
+  "topic": "ハーバー＝ボッシュ法の平衡組成",
+  "statement": {
+   "tex": "$\\mathrm{N_2}+3\\mathrm{H_2}\\rightleftharpoons2\\mathrm{NH_3}$ の $723\\,\\mathrm K$ での平衡定数（標準圧力 1 bar）は $K=1.45\\times10^{-5}$ である．$\\mathrm{N_2}:\\mathrm{H_2}=1:3$ の原料を全圧 $p$ で平衡にし，$\\mathrm{NH_3}$ のモル分率を $x$ とする．気体は理想気体とする．\n\\begin{enumerate}\n\\item $K$ を $x$ と $p$（bar）で表したとき，$K=\\dfrac{x^2}{\\frac{1-x}{4}\\left(\\frac{3(1-x)}{4}\\right)^3p^2}$ となることを示せ．\n\\item $p=200\\,\\mathrm{bar}$ での $x$ を有効数字2桁で求めよ（数値的に解いてよい）．\n\\item $p=1\\,\\mathrm{bar}$ での $x$ を有効数字2桁で求めよ．\n\\item 反応は発熱なのに，工業的に 700 K 以上の高温で行う理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 略（解説参照） \\quad (2) $0.17$ \\quad (3) $1.2\\times10^{-3}$ \\quad (4) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{N_2}$ と $\\mathrm{H_2}$ は $1:3$ のまま減るので，残りのモル分率 $1-x$ を $\\frac14,\\frac34$ に分ける．分圧を $K=\\dfrac{p_{\\mathrm{NH_3}}^2}{p_{\\mathrm{N_2}}p_{\\mathrm{H_2}}^3}$ に入れると与式になる．\n\n(2) $f(x)=\\dfrac{x^2}{(1-x)^4}\\cdot\\dfrac{256}{27p^2}=K$ を解くと $\\boldsymbol{x\\approx0.17}$．\n\n(3) $x\\approx\\boldsymbol{1.2\\times10^{-3}}$．物質量の減る反応なので，高圧が平衡を大きく有利にする．\n\n(4) 低温ほど平衡は有利だが，$\\mathrm{N\\equiv N}$ の切断の活性化エネルギーが大きく，鉄触媒でも低温では反応が遅すぎる．平衡と速度の妥協として 700〜800 K，150〜300 bar で運転し，生成した $\\mathrm{NH_3}$ を冷却で取り除いて未反応の原料を循環させる．"
+   }
+  ],
+  "idea": {
+   "tex": "平衡（熱力学）と速度（速度論）は別．圧力で平衡を，温度と触媒で速度を稼ぐ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：N2 と H2 は 1:3 のまま減るので残りのモル分率を 1/4・3/4 に分けて分圧を代入する\n(2) x：≈0.17 (5%)\n(3) x：≈1.23e-3 (5%)\n(4) 記述：低温では N≡N 切断が遅すぎるので，平衡と速度の妥協として高温・高圧で行い NH3 を除いて循環させる"
+  },
+  "methods": [],
+  "tags": [
+   "ハーバー＝ボッシュ法",
+   "化学平衡",
+   "ル・シャトリエの原理",
+   "工業化学"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

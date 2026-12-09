@@ -1,0 +1,247 @@
+[
+ {
+  "id": "KI-02-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-02",
+  "level": 0,
+  "minutes": 8,
+  "theme": "並発反応の生成比",
+  "topic": "並発反応の生成比",
+  "statement": {
+   "tex": "A が2つの1次反応 $\\mathrm A\\to\\mathrm B$（$k_1=3.0\\times10^{-3}\\,\\mathrm{s^{-1}}$），$\\mathrm A\\to\\mathrm C$（$k_2=1.0\\times10^{-3}\\,\\mathrm{s^{-1}}$）で同時に減る．\n\\begin{enumerate}\n\\item A の半減期（s）を有効数字3桁で求めよ．\n\\item 反応が終わったとき，生成物のうち B の割合を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $173\\,\\mathrm{s}$ \\quad (2) $0.75$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) A の減り方は $-\\dfrac{d[\\mathrm A]}{dt}=(k_1+k_2)[\\mathrm A]$．$t_{1/2}=\\dfrac{\\ln2}{4.0\\times10^{-3}}=\\boldsymbol{173\\,\\mathrm s}$．\n\n(2) どの時刻でも $\\dfrac{d[\\mathrm B]}{d[\\mathrm C]}=\\dfrac{k_1}{k_2}$ なので，$\\dfrac{k_1}{k_1+k_2}=\\boldsymbol{0.75}$．\n\n並発反応の生成比は速度定数の比で決まり（速度支配），平衡定数とは関係しない．大学では温度による選択性の変化（活性化エネルギーの差）を学ぶ．"
+   }
+  ],
+  "idea": {
+   "tex": "並発反応では消費速度は速度定数の和，生成比は比．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) t [s]：≈173\n(2) 0.75"
+  },
+  "methods": [],
+  "tags": [
+   "並発反応",
+   "速度支配",
+   "半減期"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "KI-02-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-02",
+  "level": 1,
+  "minutes": 12,
+  "theme": "逐次反応の中間体の最大濃度",
+  "topic": "逐次反応の中間体の最大濃度",
+  "statement": {
+   "tex": "逐次反応 $\\mathrm A\\xrightarrow{k_1}\\mathrm B\\xrightarrow{k_2}\\mathrm C$ で，はじめ A だけが $[\\mathrm A]_0$ ある．中間体の濃度は\n\\[[\\mathrm B]=\\frac{k_1[\\mathrm A]_0}{k_2-k_1}\\left(e^{-k_1t}-e^{-k_2t}\\right)\\]\nである．$k_1=0.10\\,\\mathrm{s^{-1}}$，$k_2=0.050\\,\\mathrm{s^{-1}}$ とする．\n\\begin{enumerate}\n\\item $[\\mathrm B]$ が最大になる時刻を $k_1,k_2$ で表せ．\n\\item その時刻（s）を有効数字3桁で求めよ．\n\\item $[\\mathrm B]_{\\max}/[\\mathrm A]_0$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{\\ln(k_1/k_2)}{k_1-k_2}$ \\quad (2) $13.9\\,\\mathrm{s}$ \\quad (3) $\\dfrac12$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{d[\\mathrm B]}{dt}=0$ より $k_1e^{-k_1t}=k_2e^{-k_2t}$，$\\boldsymbol{t_{\\max}=\\dfrac{\\ln(k_1/k_2)}{k_1-k_2}}$．\n\n(2) $\\ln2/0.050=\\boldsymbol{13.9\\,\\mathrm s}$．\n\n(3) $t_{\\max}$ で $e^{-k_1t}=\\frac14$，$e^{-k_2t}=\\frac12$．$\\dfrac{0.10}{-0.050}\\left(\\frac14-\\frac12\\right)=\\boldsymbol{\\dfrac12}$．一般に $[\\mathrm B]_{\\max}/[\\mathrm A]_0=(k_1/k_2)^{k_2/(k_2-k_1)}$．目的の中間体を最大限得るには，この時刻で反応を止める．"
+   }
+  ],
+  "idea": {
+   "tex": "中間体が最大になるのは生成と消費の速さが等しい瞬間．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ln(k_1/k_2)/(k_1-k_2)\n(2) t [s]：≈13.9\n(3) 1/2"
+  },
+  "methods": [],
+  "tags": [
+   "逐次反応",
+   "中間体",
+   "速度式"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "KI-02-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-02",
+  "level": 2,
+  "minutes": 15,
+  "theme": "リンデマン機構と単分子反応の圧力依存",
+  "topic": "リンデマン機構と単分子反応の圧力依存",
+  "statement": {
+   "tex": "気相の単分子反応を次の機構で考える（$k_2$ は逆向きの失活の速度定数）．\n\\[\\mathrm A+\\mathrm M\\underset{k_2}{\\overset{k_1}{\\rightleftharpoons}}\\mathrm A^*+\\mathrm M,\\qquad \\mathrm A^*\\xrightarrow{k_3}\\mathrm P\\]\n\\begin{enumerate}\n\\item $\\mathrm A^*$ に定常状態近似を用い，$v=k_{\\mathrm{uni}}[\\mathrm A]$ の $k_{\\mathrm{uni}}$ を $k_1,k_2,k_3$ と $[\\mathrm M]$ で表せ（$[\\mathrm M]$ は文字 $m$ とせよ）．\n\\item 高圧極限の $k_\\infty$ を求めよ．\n\\item $k_{\\mathrm{uni}}=k_\\infty/2$ となる $[\\mathrm M]$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{k_1k_3m}{k_2m+k_3}$ \\quad (2) $\\dfrac{k_1k_3}{k_2}$ \\quad (3) $\\dfrac{k_3}{k_2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{d[\\mathrm A^*]}{dt}=k_1[\\mathrm A]m-k_2[\\mathrm A^*]m-k_3[\\mathrm A^*]=0$ より $[\\mathrm A^*]=\\dfrac{k_1m[\\mathrm A]}{k_2m+k_3}$．$v=k_3[\\mathrm A^*]$ なので $\\boldsymbol{k_{\\mathrm{uni}}=\\dfrac{k_1k_3m}{k_2m+k_3}}$．\n\n(2) $m\\to\\infty$ で $\\boldsymbol{k_\\infty=\\dfrac{k_1k_3}{k_2}}$（1次）．低圧では $k_{\\mathrm{uni}}\\to k_1m$ で，衝突による活性化が律速の2次反応になる．\n\n(3) $k_2m=k_3$，$\\boldsymbol{m_{1/2}=k_3/k_2}$．実測の $m_{1/2}$ は単純なリンデマン機構の予想より小さく，分子内の多くの振動にエネルギーが分配されること（RRK・RRKM 理論）が必要になる．"
+   }
+  ],
+  "idea": {
+   "tex": "活性化と反応の競合で，圧力によって1次と2次の間を移り変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) k_1 k_3 m/(k_2 m+k_3)\n(2) k_1 k_3/k_2\n(3) m：k_3/k_2"
+  },
+  "methods": [],
+  "tags": [
+   "リンデマン機構",
+   "定常状態近似",
+   "単分子反応",
+   "圧力依存"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "KI-02-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-02",
+  "level": 3,
+  "minutes": 18,
+  "theme": "前駆平衡と負の見かけの活性化エネルギー／NO の酸化",
+  "unit": "前駆平衡と負の見かけの活性化エネルギー",
+  "topic": "NO の酸化",
+  "statement": {
+   "tex": "$2\\mathrm{NO}+\\mathrm{O_2}\\to2\\mathrm{NO_2}$ は次の機構で進むと考えられる．\n\\[2\\mathrm{NO}\\rightleftharpoons\\mathrm{N_2O_2}\\ (\\text{速い平衡，平衡定数 }K),\\qquad \\mathrm{N_2O_2}+\\mathrm{O_2}\\xrightarrow{k_2}2\\mathrm{NO_2}\\ (\\text{遅い})\\]\n\\begin{enumerate}\n\\item $v=\\dfrac12\\dfrac{d[\\mathrm{NO_2}]}{dt}$ を $k_2,K,[\\mathrm{NO}],[\\mathrm{O_2}]$ で表したときの全次数を答えよ．\n\\item 見かけの速度定数 $k_{\\mathrm{app}}=k_2K$ の見かけの活性化エネルギーは $E_{\\mathrm{app}}=E_2+\\Delta H^\\circ$ である．$E_2=10\\,\\mathrm{kJ/mol}$，2量化の $\\Delta H^\\circ=-30\\,\\mathrm{kJ/mol}$ のとき $E_{\\mathrm{app}}$ を求めよ．\n\\item この反応の速度は温度を上げるとどうなるか．理由とともに述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3$ \\quad (2) $-20\\,\\mathrm{kJ/mol}$ \\quad (3) 遅くなる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[\\mathrm{N_2O_2}]=K[\\mathrm{NO}]^2$，$v=k_2K[\\mathrm{NO}]^2[\\mathrm{O_2}]$：全次数 $\\boldsymbol3$（実測と一致）．\n\n(2) $\\ln k_{\\mathrm{app}}=\\ln k_2+\\ln K$ を $1/T$ で微分すると $E_{\\mathrm{app}}=E_2+\\Delta H^\\circ=\\boldsymbol{-20\\,\\mathrm{kJ/mol}}$．\n\n(3) $E_{\\mathrm{app}}<0$ なので\\textbf{遅くなる}．高温では発熱的な2量化の平衡が左に寄り，中間体 $\\mathrm{N_2O_2}$ が減る効果が，第2段階の加速を上回る．「温度を上げると遅くなる」反応は，前駆平衡か障壁のない反応経路の手がかりになる．"
+   }
+  ],
+  "idea": {
+   "tex": "前駆平衡では見かけの活性化エネルギーに平衡の $\\Delta H^\\circ$ が加わり，負にもなりうる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 3\n(2) E [kJ/mol]：-20\n(3) 記述：遅くなる（発熱的な前駆平衡が高温で左に寄るため）"
+  },
+  "methods": [],
+  "tags": [
+   "前駆平衡",
+   "見かけの活性化エネルギー",
+   "反応機構",
+   "一酸化窒素"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "KI-02-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-02",
+  "level": 4,
+  "minutes": 25,
+  "theme": "連鎖反応の速度式／H₂ と Br₂",
+  "unit": "連鎖反応の速度式",
+  "topic": "H₂ と Br₂",
+  "statement": {
+   "tex": "$\\mathrm{H_2}+\\mathrm{Br_2}\\to2\\mathrm{HBr}$ の機構は次のとおりである．\n\\[\\begin{array}{ll}\n\\mathrm{Br_2}\\to2\\mathrm{Br} & (k_1)\\\\\n\\mathrm{Br}+\\mathrm{H_2}\\to\\mathrm{HBr}+\\mathrm H & (k_2)\\\\\n\\mathrm H+\\mathrm{Br_2}\\to\\mathrm{HBr}+\\mathrm{Br} & (k_3)\\\\\n\\mathrm H+\\mathrm{HBr}\\to\\mathrm{H_2}+\\mathrm{Br} & (k_4)\\\\\n2\\mathrm{Br}\\to\\mathrm{Br_2} & (k_5)\n\\end{array}\\]\n（開始反応の速度は $k_1[\\mathrm{Br_2}]$，停止反応の速度は $k_5[\\mathrm{Br}]^2$ とし，それぞれで生じる・消える Br は2個とする．）$x=[\\mathrm{H_2}]$，$y=[\\mathrm{Br_2}]$，$z=[\\mathrm{HBr}]$ とおく．\n\\begin{enumerate}\n\\item H と Br に定常状態近似を用い，$[\\mathrm{Br}]$ を $k_1,k_5,y$ で表せ．\n\\item $\\dfrac{dz}{dt}$ を $k_1,\\dots,k_5,x,y,z$ で表せ．\n\\item 反応初期（$z\\approx0$）の全次数を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sqrt{\\dfrac{k_1y}{k_5}}$ \\quad (2) $\\dfrac{2k_2\\sqrt{k_1/k_5}\\,x\\sqrt y}{1+\\frac{k_4z}{k_3y}}$ \\quad (3) $\\dfrac32$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) H と Br の定常状態の式を足すと，連鎖の伝搬の項（$k_2,k_3,k_4$）は打ち消し合い，$2k_1y=2k_5[\\mathrm{Br}]^2$ が残る．$\\boldsymbol{[\\mathrm{Br}]=\\sqrt{k_1y/k_5}}$．\n\n(2) H の定常状態：$k_2[\\mathrm{Br}]x=(k_3y+k_4z)[\\mathrm H]$．$\\dfrac{dz}{dt}=k_2[\\mathrm{Br}]x+k_3[\\mathrm H]y-k_4[\\mathrm H]z$ に代入すると\n\\[\\frac{dz}{dt}=2k_3[\\mathrm H]y=\\boldsymbol{\\frac{2k_2\\sqrt{k_1/k_5}\\,x\\sqrt y}{1+\\frac{k_4z}{k_3y}}}.\\]\n\n(3) $z\\approx0$ で $v\\propto xy^{1/2}$：全次数 $\\boldsymbol{3/2}$．分母の項は生成物 HBr による阻害で，ボーデンシュタインが実験から得た式と完全に一致する．分数の次数は連鎖反応の目印である．"
+   }
+  ],
+  "idea": {
+   "tex": "連鎖担体の定常状態の和をとると伝搬の項が消え，開始と停止の釣り合いだけが残る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [Br]：sqrt(k_1 y/k_5)\n(2) 2k_2 sqrt(k_1/k_5) x sqrt(y)/(1+k_4 z/(k_3 y))\n(3) 3/2"
+  },
+  "methods": [],
+  "tags": [
+   "連鎖反応",
+   "定常状態近似",
+   "反応機構",
+   "分数次数"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

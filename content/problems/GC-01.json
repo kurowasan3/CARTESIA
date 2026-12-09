@@ -1,0 +1,251 @@
+[
+ {
+  "id": "GC-01-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GC-01",
+  "level": 0,
+  "minutes": 10,
+  "theme": "元素分析／燃焼生成物から組成式と分子式",
+  "unit": "元素分析",
+  "topic": "燃焼生成物から組成式と分子式",
+  "statement": {
+   "tex": "C，H，O だけからなる化合物 $3.00\\,\\mathrm g$ を完全燃焼させると，$\\mathrm{CO_2}$ が $4.40\\,\\mathrm g$，$\\mathrm{H_2O}$ が $1.80\\,\\mathrm g$ 生じた．原子量は H $=1.008$，C $=12.01$，O $=16.00$ とする．\n\\begin{enumerate}\n\\item 試料中の炭素の質量（g）を有効数字3桁で求めよ．\n\\item 物質量の比 C : H : O を最も簡単な整数比で答えよ．\n\\item 分子量が $180$ であるとき，分子式 $(\\mathrm{CH_2O})_n$ の $n$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.20\\,\\mathrm{g}$ \\quad (2) $1:2:1$ \\quad (3) $n=6$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{CO_2}$ 1 mol に C は 1 mol．$4.40\\times\\dfrac{12.01}{44.01}=\\boldsymbol{1.20\\,\\mathrm g}$．\n\n(2) H は $1.80\\times\\dfrac{2.016}{18.02}=0.201\\,\\mathrm g$，O は $3.00-1.20-0.20=1.60\\,\\mathrm g$．物質量は C $0.100$，H $0.200$，O $0.100\\,\\mathrm{mol}$ なので $\\boldsymbol{1:2:1}$（組成式 $\\mathrm{CH_2O}$，式量 30）．\n\n(3) $30n=180$ より $\\boldsymbol{n=6}$（$\\mathrm{C_6H_{12}O_6}$）．\n\nO は直接測らず「全体から C と H を引く」．大学では元素分析の値の許容誤差（±0.3 % 程度）から組成式を絞り込む．"
+   }
+  ],
+  "idea": {
+   "tex": "生成物の C・H を元の化合物に戻し，O は差し引きで求める．物質量比が組成式．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) C [g]：≈1.20\n(2) 1:2:1\n(3) n：6"
+  },
+  "methods": [],
+  "tags": [
+   "元素分析",
+   "組成式",
+   "分子式",
+   "物質量"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GC-01-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GC-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "限定試薬と収率／テルミット反応",
+  "unit": "限定試薬と収率",
+  "topic": "テルミット反応",
+  "statement": {
+   "tex": "テルミット反応 $2\\mathrm{Al}+\\mathrm{Fe_2O_3}\\longrightarrow\\mathrm{Al_2O_3}+2\\mathrm{Fe}$ で，$\\mathrm{Al}$ $5.40\\,\\mathrm g$ と $\\mathrm{Fe_2O_3}$ $20.0\\,\\mathrm g$ を反応させた．モル質量は Al $26.98$，Fe $55.85$，$\\mathrm{Fe_2O_3}$ $159.69\\,\\mathrm{g/mol}$ とする．\n\\begin{enumerate}\n\\item 理論上得られる Fe の質量（g）を有効数字3桁で求めよ．\n\\item 反応せずに残る試薬の質量（g）を有効数字3桁で求めよ．\n\\item 実際に得られた Fe が $9.50\\,\\mathrm g$ のとき，収率（％）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $11.2\\,\\mathrm{g}$ \\quad (2) $4.02\\,\\mathrm{g}$ \\quad (3) $85.0\\,\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$n(\\mathrm{Al})=5.40/26.98=0.2001\\,\\mathrm{mol}$，$n(\\mathrm{Fe_2O_3})=20.0/159.69=0.1252\\,\\mathrm{mol}$．Al をすべて使うのに要る $\\mathrm{Fe_2O_3}$ は $0.1001\\,\\mathrm{mol}$ なので，Al が限定試薬．\n\n(1) Fe は Al と同じ物質量 $0.2001\\,\\mathrm{mol}$ 生じ，$0.2001\\times55.85=\\boldsymbol{11.2\\,\\mathrm g}$．\n\n(2) $\\mathrm{Fe_2O_3}$ が $0.1252-0.1001=0.0252\\,\\mathrm{mol}$ 残る．$0.0252\\times159.69=\\boldsymbol{4.02\\,\\mathrm g}$．\n\n(3) $9.50/11.18\\times100=\\boldsymbol{85.0\\,\\%}$．\n\n限定試薬は「質量の小さい方」ではなく「係数で割った物質量の小さい方」である．"
+   }
+  ],
+  "idea": {
+   "tex": "物質量を係数で割って比べ，小さい方が限定試薬．理論収量は限定試薬から計算する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) Fe [g]：≈11.2\n(2) 残り [g]：≈4.02\n(3) 収率 [%]：≈85.0"
+  },
+  "methods": [],
+  "tags": [
+   "限定試薬",
+   "収率",
+   "化学量論"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GC-01-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GC-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "加熱減量と混合物の組成／炭酸水素ナトリウムと炭酸ナトリウム",
+  "unit": "加熱減量と混合物の組成",
+  "topic": "炭酸水素ナトリウムと炭酸ナトリウム",
+  "statement": {
+   "tex": "$\\mathrm{NaHCO_3}$ と $\\mathrm{Na_2CO_3}$ の混合物 $2.00\\,\\mathrm g$ を十分に加熱すると，$2\\mathrm{NaHCO_3}\\longrightarrow\\mathrm{Na_2CO_3}+\\mathrm{H_2O}+\\mathrm{CO_2}$ が完全に進み，質量が $0.310\\,\\mathrm g$ 減った．モル質量は $\\mathrm{NaHCO_3}$ $84.01$，$\\mathrm{Na_2CO_3}$ $105.99$，$\\mathrm{H_2O}$ $18.02$，$\\mathrm{CO_2}$ $44.01\\,\\mathrm{g/mol}$ とする．\n\\begin{enumerate}\n\\item 混合物中の $\\mathrm{NaHCO_3}$ の質量パーセントを有効数字3桁で求めよ．\n\\item 加熱後の残留物をすべて塩酸と反応させたとき，発生する $\\mathrm{CO_2}$ の物質量（mol）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $42.0\\,\\%$ \\quad (2) $0.0160\\,\\mathrm{mol}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{NaHCO_3}$ 2 mol あたり $\\mathrm{H_2O}+\\mathrm{CO_2}=62.03\\,\\mathrm g$ が抜ける．$n(\\mathrm{NaHCO_3})=2\\times0.310/62.03=9.995\\times10^{-3}\\,\\mathrm{mol}$，質量 $0.8397\\,\\mathrm g$．よって $\\boldsymbol{42.0\\,\\%}$．\n\n(2) 元の $\\mathrm{Na_2CO_3}$ は $(2.00-0.840)/105.99=1.095\\times10^{-2}\\,\\mathrm{mol}$，加熱で生じた分は $4.998\\times10^{-3}\\,\\mathrm{mol}$．合計 $1.594\\times10^{-2}\\,\\mathrm{mol}$ の $\\mathrm{Na_2CO_3}$ から同じ物質量の $\\mathrm{CO_2}$ が出るので $\\boldsymbol{0.0160\\,\\mathrm{mol}}$（残留物の質量 $1.690\\,\\mathrm g$ から直接求めてもよい）．"
+   }
+  ],
+  "idea": {
+   "tex": "質量の減少は「何が抜けたか」を化学反応式で特定すれば物質量に変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) NaHCO3 [%]：≈42.0\n(2) CO2 [mol]：≈0.0160"
+  },
+  "methods": [],
+  "tags": [
+   "熱重量",
+   "混合物",
+   "化学量論",
+   "炭酸塩"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GC-01-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GC-01",
+  "level": 3,
+  "minutes": 15,
+  "theme": "気体の燃焼と体積変化／炭化水素混合物の分析",
+  "unit": "気体の燃焼と体積変化",
+  "topic": "炭化水素混合物の分析",
+  "statement": {
+   "tex": "$\\mathrm{CH_4}$ と $\\mathrm{C_2H_6}$ の混合気体 $20.0\\,\\mathrm{mL}$ に $\\mathrm{O_2}$ $100.0\\,\\mathrm{mL}$ を加えて完全燃焼させ，もとの温度・圧力に戻して水を液体として除くと，体積が $45.0\\,\\mathrm{mL}$ 減少した．体積はすべて同温同圧で測ったものとし，気体は理想気体とする．\n\\begin{enumerate}\n\\item もとの混合気体中の $\\mathrm{CH_4}$ の体積（mL）を求めよ．\n\\item 燃焼で生じた $\\mathrm{CO_2}$ の体積（mL）を求めよ．\n\\item 燃焼後に残った $\\mathrm{O_2}$ の体積（mL）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $10.0\\,\\mathrm{mL}$ \\quad (2) $30.0\\,\\mathrm{mL}$ \\quad (3) $45.0\\,\\mathrm{mL}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\mathrm{CH_4}$ を $x$，$\\mathrm{C_2H_6}$ を $y\\,\\mathrm{mL}$ とする．\n\n$\\mathrm{CH_4}+2\\mathrm{O_2}\\to\\mathrm{CO_2}+2\\mathrm{H_2O(l)}$：気体は $3\\to1$ で $2x$ 減る．\n$\\mathrm{C_2H_6}+\\frac72\\mathrm{O_2}\\to2\\mathrm{CO_2}+3\\mathrm{H_2O(l)}$：$\\frac92\\to2$ で $\\frac52y$ 減る．\n\n(1) $x+y=20$，$2x+\\frac52y=45$ より $y=10$，$\\boldsymbol{x=10.0\\,\\mathrm{mL}}$．\n\n(2) $x+2y=\\boldsymbol{30.0\\,\\mathrm{mL}}$．\n\n(3) 消費した $\\mathrm{O_2}$ は $2x+\\frac72y=55\\,\\mathrm{mL}$．残りは $\\boldsymbol{45.0\\,\\mathrm{mL}}$．このあと KOH 水溶液に通すと $\\mathrm{CO_2}$ の 30 mL が吸収され，(2) を実験で確かめられる．"
+   }
+  ],
+  "idea": {
+   "tex": "同温同圧では体積比＝物質量比．反応式ごとに「気体の体積の減り方」を数えて連立する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) CH4 [mL]：10\n(2) CO2 [mL]：30\n(3) O2 [mL]：45"
+  },
+  "methods": [],
+  "tags": [
+   "アボガドロの法則",
+   "燃焼",
+   "化学量論",
+   "混合気体"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GC-01-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GC-01",
+  "level": 4,
+  "minutes": 25,
+  "theme": "不定比化合物の組成／銅酸化物超伝導体の酸素量と銅の平均酸化数",
+  "unit": "不定比化合物の組成",
+  "topic": "銅酸化物超伝導体の酸素量と銅の平均酸化数",
+  "statement": {
+   "tex": "高温超伝導体 $\\mathrm{YBa_2Cu_3O}_y$ の酸素量 $y$ は合成条件で変わる．試料を水素気流中で加熱すると\n\\[\\mathrm{YBa_2Cu_3O}_y+(y-3.5)\\mathrm{H_2}\\longrightarrow\\tfrac12\\mathrm{Y_2O_3}+2\\mathrm{BaO}+3\\mathrm{Cu}+(y-3.5)\\mathrm{H_2O}\\]\nが完全に進み，質量が $8.25\\,\\%$ 減少した．原子量は Y $88.91$，Ba $137.33$，Cu $63.55$，O $16.00$ とする．\n\\begin{enumerate}\n\\item $y$ を小数第2位まで求めよ．\n\\item Y を $+3$，Ba を $+2$，O を $-2$ として，Cu の平均酸化数 $v$ を $y$ の式で表せ．\n\\item (1) の試料で，Cu のうち $\\mathrm{Cu^{3+}}$（残りは $\\mathrm{Cu^{2+}}$ とみなす）の割合を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $y=6.93$ \\quad (2) $v=\\dfrac{2y-7}{3}$ \\quad (3) $0.29$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 式量は $M(y)=554.22+16.00y$．抜けるのは酸素 $(y-3.5)$ 個分なので\n\\[\\frac{16.00(y-3.5)}{554.22+16.00y}=0.0825\\]\nより $16.00y-56.00=45.72+1.320y$，$\\boldsymbol{y=6.93}$．\n\n(2) 電荷の釣り合い $3+2\\times2+3v=2y$ より $\\boldsymbol{v=\\dfrac{2y-7}{3}}$．\n\n(3) $v=(13.86-7)/3=2.29$．$\\mathrm{Cu^{3+}}$ の割合を $f$ とすると $2(1-f)+3f=v$，$f=v-2=\\boldsymbol{0.29}$．\n\n実際には「$\\mathrm{Cu^{3+}}$」は $\\mathrm{CuO_2}$ 面に入ったホール（O 2p 性が強い）で，1 式量あたりのホール数 $2y-13\\approx0.86$ が超伝導の有無を決める．$y\\approx6.4$ 以下では絶縁体になる．"
+   }
+  ],
+  "idea": {
+   "tex": "熱重量の減少を酸素の物質量に戻せば不定比の組成が決まり，電荷の釣り合いから平均酸化数が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) y：≈6.93 (0.5%)\n(2) v：(2y-7)/3\n(3) 割合：≈0.29 (5%)"
+  },
+  "methods": [],
+  "tags": [
+   "不定比化合物",
+   "熱重量分析",
+   "酸化数",
+   "超伝導体"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

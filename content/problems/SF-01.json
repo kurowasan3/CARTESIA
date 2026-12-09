@@ -1,0 +1,247 @@
+[
+ {
+  "id": "SF-01-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SF-01",
+  "level": 0,
+  "minutes": 8,
+  "theme": "ブラッグの式",
+  "topic": "ブラッグの式",
+  "statement": {
+   "tex": "X 線の回折はブラッグの式 $2d\\sin\\theta=n\\lambda$ に従う．Cu K$\\alpha$ 線（$\\lambda=0.154\\,\\mathrm{nm}$）を使う．\n\\begin{enumerate}\n\\item 面間隔 $d=0.200\\,\\mathrm{nm}$ の1次の回折（$n=1$）の $\\theta$（度）を有効数字3桁で求めよ．\n\\item そのときの回折角 $2\\theta$（度）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $22.6^\\circ$ \\quad (2) $45.3^\\circ$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sin\\theta=\\dfrac{0.154}{2\\times0.200}=0.385$，$\\theta=\\boldsymbol{22.6^\\circ}$．\n\n(2) $\\boldsymbol{45.3^\\circ}$．粉末 X 線回折では，横軸を $2\\theta$ にしたパターンを測り，ピークの位置から面間隔，さらに結晶構造を決める．"
+   }
+  ],
+  "idea": {
+   "tex": "回折は平行な原子面からの反射の干渉で，面間隔と角度と波長がブラッグの式で結ばれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) θ [°]：≈22.6\n(2) 2θ [°]：≈45.3"
+  },
+  "methods": [],
+  "tags": [
+   "ブラッグの式",
+   "X線回折",
+   "面間隔"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SF-01-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SF-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "立方晶の面間隔とミラー指数",
+  "topic": "立方晶の面間隔とミラー指数",
+  "statement": {
+   "tex": "立方晶の $(hkl)$ 面の間隔は $d=\\dfrac{a}{\\sqrt{h^2+k^2+l^2}}$ である．NaCl の格子定数は $a=0.564\\,\\mathrm{nm}$，X 線の波長は $0.154\\,\\mathrm{nm}$ とする．\n\\begin{enumerate}\n\\item $d_{200}$（nm）を求めよ．\n\\item $d_{111}$（nm）を有効数字3桁で求めよ．\n\\item 200 反射の $2\\theta$（度）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.282\\,\\mathrm{nm}$ \\quad (2) $0.326\\,\\mathrm{nm}$ \\quad (3) $31.7^\\circ$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0.564/2=\\boldsymbol{0.282\\,\\mathrm{nm}}$．\n\n(2) $0.564/\\sqrt3=\\boldsymbol{0.326\\,\\mathrm{nm}}$．\n\n(3) $\\sin\\theta=0.154/(2\\times0.282)=0.273$，$\\theta=15.85^\\circ$，$2\\theta=\\boldsymbol{31.7^\\circ}$．NaCl の粉末パターンで最も強いピークである．"
+   }
+  ],
+  "idea": {
+   "tex": "ミラー指数が大きい面ほど間隔が狭く，高角に回折する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) d [nm]：0.282\n(2) d [nm]：≈0.326\n(3) 2θ [°]：≈31.7"
+  },
+  "methods": [],
+  "tags": [
+   "ミラー指数",
+   "面間隔",
+   "X線回折",
+   "立方晶"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SF-01-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SF-01",
+  "level": 2,
+  "minutes": 15,
+  "theme": "消滅則と格子の判定",
+  "topic": "消滅則と格子の判定",
+  "statement": {
+   "tex": "立方晶で，面心立方格子（fcc）では $h,k,l$ がすべて偶数かすべて奇数の反射だけが，体心立方格子（bcc）では $h+k+l$ が偶数の反射だけが現れる．\n\\begin{enumerate}\n\\item fcc の低角から3つの反射の $h^2+k^2+l^2$ を順に答えよ．\n\\item bcc の低角から3つの反射の $h^2+k^2+l^2$ を順に答えよ．\n\\item ある金属の粉末パターンで，低角から3つのピークの $\\sin^2\\theta$ の比が $2:4:6$ であった．格子の型を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(3,4,8)$ \\quad (2) $(2,4,6)$ \\quad (3) 体心立方"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 111，200，220 で $\\boldsymbol{(3,4,8)}$．\n\n(2) 110，200，211 で $\\boldsymbol{(2,4,6)}$．\n\n(3) $\\sin^2\\theta\\propto h^2+k^2+l^2$ なので，比が $2:4:6$ なら\\textbf{体心立方}（単純立方なら $1:2:3$，ただし 7 が欠ける）．格子中の原子どうしの散乱が打ち消し合う反射が「消滅」し，その規則から格子の型（さらに空間群）がわかる．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\sin^2\\theta$ の比が $h^2+k^2+l^2$ の比．現れる反射の規則で格子の型を判定する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (3, 4, 8)\n(2) (2, 4, 6)\n(3) 記述：体心立方"
+  },
+  "methods": [],
+  "tags": [
+   "消滅則",
+   "面心立方",
+   "体心立方",
+   "粉末X線回折"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SF-01-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SF-01",
+  "level": 3,
+  "minutes": 15,
+  "theme": "シェラーの式による結晶子サイズ",
+  "topic": "シェラーの式による結晶子サイズ",
+  "statement": {
+   "tex": "ナノ粒子の粉末 X 線回折で，$2\\theta=38^\\circ$ のピークの半値幅（装置による広がりを除いた値）が $0.50^\\circ$ であった．シェラーの式 $\\tau=\\dfrac{K\\lambda}{\\beta\\cos\\theta}$（$K=0.9$，$\\lambda=0.154\\,\\mathrm{nm}$，$\\beta$ はラジアン）を用いる．\n\\begin{enumerate}\n\\item $\\beta$（rad）を有効数字3桁で求めよ．\n\\item 結晶子サイズ $\\tau$（nm）を有効数字3桁で求めよ．\n\\item 結晶子サイズが2倍になると，ピーク幅は何倍になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $8.73\\times10^{-3}$ \\quad (2) $16.8\\,\\mathrm{nm}$ \\quad (3) $\\dfrac12$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0.50\\times\\pi/180=\\boldsymbol{8.73\\times10^{-3}\\,\\mathrm{rad}}$．\n\n(2) $\\theta=19^\\circ$，$\\tau=\\dfrac{0.9\\times0.154}{8.73\\times10^{-3}\\times\\cos19^\\circ}=\\boldsymbol{16.8\\,\\mathrm{nm}}$．\n\n(3) $\\boldsymbol{\\frac12}$ 倍．結晶が小さいと回折に寄与する面の数が少なく，ブラッグ条件から少しずれても干渉が打ち消し合わないので，ピークが広がる．格子のひずみも幅を広げるので，両者は角度依存の違いで分ける（ウィリアムソン＝ホール法）．"
+   }
+  ],
+  "idea": {
+   "tex": "ピーク幅は結晶子の大きさに反比例する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) β [rad]：≈8.73e-3\n(2) τ [nm]：≈16.8\n(3) 1/2"
+  },
+  "methods": [],
+  "tags": [
+   "シェラーの式",
+   "結晶子サイズ",
+   "ナノ粒子",
+   "X線回折"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SF-01-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SF-01",
+  "level": 4,
+  "minutes": 22,
+  "theme": "構造因子／NaCl と KCl の回折強度",
+  "unit": "構造因子",
+  "topic": "NaCl と KCl の回折強度",
+  "statement": {
+   "tex": "岩塩型構造の構造因子は，$h,k,l$ がすべて偶数のとき $F=4(f_++f_-)$，すべて奇数のとき $F=4(f_+-f_-)$ である（$f$ は原子散乱因子）．\n\\begin{enumerate}\n\\item NaCl で，ある角度の $f_{\\mathrm{Na^+}}=8$，$f_{\\mathrm{Cl^-}}=14$ とする．$|F_{111}|^2/|F_{200}|^2$ を有効数字3桁で求めよ（2つの反射で $f$ は同じとみなす）．\n\\item KCl では $\\mathrm{K^+}$ と $\\mathrm{Cl^-}$ が同じ電子数（18）なので $f_+\\approx f_-$ である．111 反射はどうなるか．\n\\item そのとき KCl の粉末パターンは，どのような格子のように見えるか．格子定数との関係とともに答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.0744$ \\quad (2) ほぼ消える \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\left(\\dfrac{4(14-8)}{4(14+8)}\\right)^2=\\left(\\dfrac{6}{22}\\right)^2=\\boldsymbol{0.0744}$．奇数の反射は弱い．\n\n(2) $F_{111}=4(f_+-f_-)\\approx0$ で，\\textbf{ほぼ消える}．\n\n(3) 奇数の反射がすべて消え，偶数の反射だけが残るので，格子定数が $a/2$ の\\textbf{単純立方格子}のように見える（陽イオンと陰イオンを X 線で区別できない）．X 線は電子で散乱されるため，等電子のイオンの区別には中性子回折などが必要になる．"
+   }
+  ],
+  "idea": {
+   "tex": "構造因子は単位格子内の原子からの散乱の位相を足したもの．散乱能が等しいと反射が消える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈0.0744\n(2) 記述：ほぼ消える\n(3) 記述：格子定数 a/2 の単純立方格子のように見える"
+  },
+  "methods": [],
+  "tags": [
+   "構造因子",
+   "X線回折",
+   "岩塩型構造",
+   "原子散乱因子"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

@@ -1,0 +1,245 @@
+[
+ {
+  "id": "AN-03-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-03",
+  "level": 0,
+  "minutes": 10,
+  "theme": "過マンガン酸カリウムの標定",
+  "topic": "過マンガン酸カリウムの標定",
+  "statement": {
+   "tex": "シュウ酸ナトリウム $\\mathrm{Na_2C_2O_4}$（$134.0\\,\\mathrm{g/mol}$）$0.134\\,\\mathrm g$ を硫酸酸性で溶かし，$\\mathrm{KMnO_4}$ 水溶液で滴定すると $20.0\\,\\mathrm{mL}$ で終点になった．反応は $2\\mathrm{MnO_4^-}+5\\mathrm{C_2O_4^{2-}}+16\\mathrm H^+\\to2\\mathrm{Mn^{2+}}+10\\mathrm{CO_2}+8\\mathrm{H_2O}$ である．\n\\begin{enumerate}\n\\item 使ったシュウ酸イオンの物質量（mol）を求めよ．\n\\item $\\mathrm{KMnO_4}$ 水溶液のモル濃度（mol/L）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.00\\times10^{-3}\\,\\mathrm{mol}$ \\quad (2) $0.0200\\,\\mathrm{mol/L}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0.134/134.0=\\boldsymbol{1.00\\times10^{-3}\\,\\mathrm{mol}}$．\n\n(2) $\\mathrm{MnO_4^-}$ は $\\frac25\\times1.00\\times10^{-3}=4.00\\times10^{-4}\\,\\mathrm{mol}$．$\\dfrac{4.00\\times10^{-4}}{0.0200\\,\\mathrm L}=\\boldsymbol{0.0200\\,\\mathrm{mol/L}}$．\n\n$\\mathrm{MnO_4^-}$ は自身の赤紫色が指示薬の役をする．$\\mathrm{KMnO_4}$ は光や有機物で分解するので，使う前に一次標準物質（シュウ酸ナトリウム）で濃度を決め直す（標定）．"
+   }
+  ],
+  "idea": {
+   "tex": "酸化還元滴定も物質量の比は反応式の係数（＝電子のやりとり）で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [mol]：1.00e-3\n(2) c [mol/L]：≈0.0200"
+  },
+  "methods": [],
+  "tags": [
+   "酸化還元滴定",
+   "過マンガン酸カリウム",
+   "標定"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-03-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-03",
+  "level": 1,
+  "minutes": 12,
+  "theme": "ヨウ素滴定による銅の定量",
+  "topic": "ヨウ素滴定による銅の定量",
+  "statement": {
+   "tex": "銅を含む試料 $0.500\\,\\mathrm g$ を溶かし，過剰の KI を加えると $2\\mathrm{Cu^{2+}}+4\\mathrm I^-\\to2\\mathrm{CuI}+\\mathrm I_2$ が起こった．生じた $\\mathrm I_2$ を $0.100\\,\\mathrm{mol/L}$ チオ硫酸ナトリウムで滴定すると $25.0\\,\\mathrm{mL}$ を要した（$\\mathrm I_2+2\\mathrm{S_2O_3^{2-}}\\to2\\mathrm I^-+\\mathrm{S_4O_6^{2-}}$）．Cu のモル質量は $63.55\\,\\mathrm{g/mol}$．\n\\begin{enumerate}\n\\item Cu の物質量とチオ硫酸イオンの物質量の比を答えよ．\n\\item 試料中の Cu の質量パーセントを有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1:1$ \\quad (2) $31.8\\,\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $2\\mathrm{Cu}\\to\\mathrm I_2\\to2\\mathrm{S_2O_3^{2-}}$ なので $\\boldsymbol{1:1}$．\n\n(2) $2.50\\times10^{-3}\\,\\mathrm{mol}\\times63.55=0.159\\,\\mathrm g$，$\\boldsymbol{31.8\\,\\%}$．\n\n$\\mathrm{I_2}$ を経由して間接的に滴定するのがヨウ素滴定（ヨードメトリー）の特徴で，デンプンを指示薬に使う．CuI が沈殿するので $\\mathrm{Cu^{2+}/Cu^+}$ の電位が上がり，$\\mathrm I^-$ を酸化できるようになる．"
+   }
+  ],
+  "idea": {
+   "tex": "中間の物質（$\\mathrm I_2$）を介した物質量の比を順にたどる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1:1\n(2) Cu [%]：≈31.8"
+  },
+  "methods": [],
+  "tags": [
+   "ヨウ素滴定",
+   "酸化還元滴定",
+   "チオ硫酸ナトリウム"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-03-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-03",
+  "level": 2,
+  "minutes": 15,
+  "theme": "酸化還元滴定曲線の電位",
+  "topic": "酸化還元滴定曲線の電位",
+  "statement": {
+   "tex": "$\\mathrm{Fe^{2+}}$ を $\\mathrm{Ce^{4+}}$ で滴定する（$\\mathrm{Ce^{4+}}+\\mathrm{Fe^{2+}}\\to\\mathrm{Ce^{3+}}+\\mathrm{Fe^{3+}}$）．この条件での式量電位は $\\mathrm{Fe^{3+}/Fe^{2+}}$ $0.68\\,\\mathrm V$，$\\mathrm{Ce^{4+}/Ce^{3+}}$ $1.44\\,\\mathrm V$ である．\n\\begin{enumerate}\n\\item 50 % 滴定したときの電位（V）を答えよ．\n\\item 当量点の電位（V）を答えよ．\n\\item 200 % 滴定したときの電位（V）を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.68\\,\\mathrm{V}$ \\quad (2) $1.06\\,\\mathrm{V}$ \\quad (3) $1.44\\,\\mathrm{V}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[\\mathrm{Fe^{3+}}]=[\\mathrm{Fe^{2+}}]$ なので $E=E^{\\circ\\prime}_{\\mathrm{Fe}}=\\boldsymbol{0.68\\,\\mathrm V}$．\n\n(2) 当量点では $[\\mathrm{Fe^{3+}}]=[\\mathrm{Ce^{3+}}]$，$[\\mathrm{Fe^{2+}}]=[\\mathrm{Ce^{4+}}]$．2つのネルンストの式を足すと対数項が消え $2E=0.68+1.44$，$\\boldsymbol{E=1.06\\,\\mathrm V}$．\n\n(3) $[\\mathrm{Ce^{4+}}]=[\\mathrm{Ce^{3+}}]$ で $\\boldsymbol{1.44\\,\\mathrm V}$．当量点の前後で電位が 0.7 V 以上跳ぶので，酸化還元指示薬（フェロインなど，変色電位約 1.1 V）で終点がわかる．"
+   }
+  ],
+  "idea": {
+   "tex": "当量点の前は滴定される側，後は滴定剤側の電位．当量点は両者の（電子数で重みをつけた）平均．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) E [V]：0.68\n(2) E [V]：1.06\n(3) E [V]：1.44"
+  },
+  "methods": [],
+  "tags": [
+   "酸化還元滴定",
+   "滴定曲線",
+   "ネルンストの式",
+   "当量点"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-03-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-03",
+  "level": 3,
+  "minutes": 18,
+  "theme": "化学的酸素要求量（COD）の逆滴定",
+  "topic": "化学的酸素要求量（COD）の逆滴定",
+  "statement": {
+   "tex": "試料水 $20.0\\,\\mathrm{mL}$ に $0.00417\\,\\mathrm{mol/L}$ $\\mathrm{K_2Cr_2O_7}$ を $10.0\\,\\mathrm{mL}$ 加えて加熱し，有機物を酸化した．残った二クロム酸を $0.0250\\,\\mathrm{mol/L}$ $\\mathrm{Fe^{2+}}$ で滴定すると $6.30\\,\\mathrm{mL}$ を要した．試料の代わりに純水を使った空試験では $9.80\\,\\mathrm{mL}$ であった．$\\mathrm{Fe^{2+}}\\to\\mathrm{Fe^{3+}}$ は1電子，$\\mathrm{O_2}+4\\mathrm H^++4e^-\\to2\\mathrm{H_2O}$ である．\n\\begin{enumerate}\n\\item 有機物の酸化に使われた電子の物質量（mol）を有効数字3桁で求めよ．\n\\item それを $\\mathrm{O_2}$ に換算した COD（mg/L）を有効数字3桁で求めよ（$\\mathrm{O_2}=32.0$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $8.75\\times10^{-5}\\,\\mathrm{mol}$ \\quad (2) $35.0\\,\\mathrm{mg/L}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 空試験との差 $3.50\\,\\mathrm{mL}$ の $\\mathrm{Fe^{2+}}$ に相当する酸化剤が有機物に使われた．$3.50\\times10^{-3}\\times0.0250=\\boldsymbol{8.75\\times10^{-5}\\,\\mathrm{mol}}$（電子）．\n\n(2) $\\mathrm{O_2}$ に換算して $8.75\\times10^{-5}/4=2.19\\times10^{-5}\\,\\mathrm{mol}=0.700\\,\\mathrm{mg}$．$20.0\\,\\mathrm{mL}$ 中なので $\\boldsymbol{35.0\\,\\mathrm{mg/L}}$．\n\n二クロム酸の濃度を正確に知らなくても，空試験との差だけで結果が出る（逆滴定と空試験の利点）．"
+   }
+  ],
+  "idea": {
+   "tex": "逆滴定では，空試験との差が試料で使われた量．電子の物質量にそろえて換算する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [mol]：≈8.75e-5\n(2) COD [mg/L]：≈35.0"
+  },
+  "methods": [],
+  "tags": [
+   "逆滴定",
+   "COD",
+   "二クロム酸",
+   "空試験"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-03-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-03",
+  "level": 4,
+  "minutes": 22,
+  "theme": "電子数の違う反応と pH を含む当量点電位",
+  "topic": "電子数の違う反応と pH を含む当量点電位",
+  "statement": {
+   "tex": "$\\mathrm{Fe^{2+}}$ を $\\mathrm{MnO_4^-}$ で滴定する（$\\mathrm{MnO_4^-}+5\\mathrm{Fe^{2+}}+8\\mathrm H^+\\to\\mathrm{Mn^{2+}}+5\\mathrm{Fe^{3+}}+4\\mathrm{H_2O}$）．$E^\\circ$ は $\\mathrm{Fe^{3+}/Fe^{2+}}$ $0.68$（式量電位），$\\mathrm{MnO_4^-/Mn^{2+}}$ $1.51\\,\\mathrm V$，$0.0592\\,\\mathrm V$ を用いる．\n\\begin{enumerate}\n\\item 当量点の電位を，$[\\mathrm H^+]=1\\,\\mathrm{mol/L}$ として有効数字3桁で求めよ．\n\\item $[\\mathrm H^+]$ を含めた当量点の電位は $E_{\\mathrm{eq}}=\\dfrac{E_1+5E_2}{6}-\\dfrac{8}{6}\\times0.0592\\,\\mathrm{pH}$ となる．pH 1 のときの値を有効数字3桁で求めよ．\n\\item 当量点の電位を導け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.37\\,\\mathrm{V}$ \\quad (2) $1.29\\,\\mathrm{V}$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(3) Fe：$E=E_1-0.0592\\log\\dfrac{[\\mathrm{Fe^{2+}}]}{[\\mathrm{Fe^{3+}}]}$．Mn：$5E=5E_2-0.0592\\log\\dfrac{[\\mathrm{Mn^{2+}}]}{[\\mathrm{MnO_4^-}][\\mathrm H^+]^8}$．当量点では $[\\mathrm{Fe^{3+}}]=5[\\mathrm{Mn^{2+}}]$，$[\\mathrm{Fe^{2+}}]=5[\\mathrm{MnO_4^-}]$ なので，2式を足すと濃度の比の対数が消え，$6E=E_1+5E_2+8\\times0.0592\\log[\\mathrm H^+]$ が残る．\n\n(1) $\\dfrac{0.68+5\\times1.51}{6}=\\boldsymbol{1.37\\,\\mathrm V}$．\n\n(2) $1.372-0.079=\\boldsymbol{1.29\\,\\mathrm V}$．\n\n電子数の違う反応では当量点が電子数で重みづけた平均になり，強酸性ほど高い．滴定曲線は当量点に対して非対称になる．"
+   }
+  ],
+  "idea": {
+   "tex": "2つのネルンストの式を電子数をそろえて足すと，当量点の条件で濃度比が消える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) E [V]：≈1.37\n(2) E [V]：≈1.29\n(3) 記述：2つのネルンストの式を電子数で重みづけて足すと当量点では濃度比の対数が消える"
+  },
+  "methods": [],
+  "tags": [
+   "酸化還元滴定",
+   "当量点",
+   "ネルンストの式",
+   "過マンガン酸"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

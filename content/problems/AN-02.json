@@ -1,0 +1,248 @@
+[
+ {
+  "id": "AN-02-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-02",
+  "level": 0,
+  "minutes": 8,
+  "theme": "溶解度積と共通イオン効果",
+  "topic": "溶解度積と共通イオン効果",
+  "statement": {
+   "tex": "AgCl の溶解度積は $K_{sp}=[\\mathrm{Ag^+}][\\mathrm{Cl^-}]=1.8\\times10^{-10}$ である．\n\\begin{enumerate}\n\\item 純水への AgCl の溶解度（mol/L）を有効数字3桁で求めよ．\n\\item $0.010\\,\\mathrm{mol/L}$ NaCl 水溶液への溶解度（mol/L）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.34\\times10^{-5}\\,\\mathrm{mol/L}$ \\quad (2) $1.8\\times10^{-8}\\,\\mathrm{mol/L}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $s^2=1.8\\times10^{-10}$，$s=\\boldsymbol{1.34\\times10^{-5}\\,\\mathrm{mol/L}}$．\n\n(2) $[\\mathrm{Cl^-}]\\approx0.010$ なので $s=[\\mathrm{Ag^+}]=\\dfrac{1.8\\times10^{-10}}{0.010}=\\boldsymbol{1.8\\times10^{-8}\\,\\mathrm{mol/L}}$．共通イオンにより約 1/700 に減る（共通イオン効果）．沈殿で定量するときに，沈殿剤を少し過剰に加える理由である．"
+   }
+  ],
+  "idea": {
+   "tex": "溶解度積は積が一定．共通イオンが多いと相手のイオンは減る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) s [mol/L]：≈1.34e-5\n(2) s [mol/L]：≈1.8e-8"
+  },
+  "methods": [],
+  "tags": [
+   "溶解度積",
+   "共通イオン効果",
+   "沈殿"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-02-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-02",
+  "level": 1,
+  "minutes": 12,
+  "theme": "モール法の原理／クロム酸銀と塩化銀",
+  "unit": "モール法の原理",
+  "topic": "クロム酸銀と塩化銀",
+  "statement": {
+   "tex": "$K_{sp}$ は AgCl が $1.8\\times10^{-10}$，$\\mathrm{Ag_2CrO_4}$ が $1.1\\times10^{-12}$ である．\n\\begin{enumerate}\n\\item $\\mathrm{Ag_2CrO_4}$ の純水への溶解度（mol/L）を有効数字3桁で求めよ．\n\\item AgCl と $\\mathrm{Ag_2CrO_4}$ ではどちらがモル濃度で多く溶けるか．\n\\item $\\mathrm{Cl^-}$ を $\\mathrm{Ag^+}$ で滴定するとき，当量点（$[\\mathrm{Ag^+}]=\\sqrt{K_{sp}(\\mathrm{AgCl})}$）でちょうど赤色の $\\mathrm{Ag_2CrO_4}$ が沈殿し始めるための $[\\mathrm{CrO_4^{2-}}]$（mol/L）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $6.50\\times10^{-5}\\,\\mathrm{mol/L}$ \\quad (2) $\\mathrm{Ag_2CrO_4}$ \\quad (3) $6.1\\times10^{-3}\\,\\mathrm{mol/L}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[\\mathrm{Ag^+}]=2s$，$[\\mathrm{CrO_4^{2-}}]=s$ で $4s^3=1.1\\times10^{-12}$，$s=\\boldsymbol{6.50\\times10^{-5}\\,\\mathrm{mol/L}}$．\n\n(2) $K_{sp}$ は小さいのに，溶解度は \\textbf{$\\mathrm{Ag_2CrO_4}$} の方が大きい．組成の違う塩の $K_{sp}$ を直接比べてはいけない．\n\n(3) $[\\mathrm{Ag^+}]=1.34\\times10^{-5}$，$[\\mathrm{CrO_4^{2-}}]=\\dfrac{1.1\\times10^{-12}}{(1.34\\times10^{-5})^2}=\\boldsymbol{6.1\\times10^{-3}\\,\\mathrm{mol/L}}$．実際には黄色が濃すぎて色が見にくいので，これより少なめに加え，わずかな過剰滴下を補正する．"
+   }
+  ],
+  "idea": {
+   "tex": "溶解度は $K_{sp}$ と組成から計算して比べる．沈殿の順序を利用するのが沈殿滴定の指示薬．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) s [mol/L]：≈6.50e-5\n(2) 記述：Ag2CrO4\n(3) [mol/L]：≈6.1e-3"
+  },
+  "methods": [],
+  "tags": [
+   "溶解度積",
+   "沈殿滴定",
+   "モール法",
+   "クロム酸銀"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-02-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-02",
+  "level": 2,
+  "minutes": 15,
+  "theme": "EDTA の条件生成定数とキレート滴定",
+  "topic": "EDTA の条件生成定数とキレート滴定",
+  "statement": {
+   "tex": "$\\mathrm{Ca^{2+}}$ と EDTA（$\\mathrm{Y^{4-}}$）の生成定数は $K_f=10^{10.65}$ である．pH 10 では EDTA の全濃度のうち $\\mathrm{Y^{4-}}$ の割合は $\\alpha_{\\mathrm{Y^{4-}}}=0.36$ である．\n\\begin{enumerate}\n\\item pH 10 での条件生成定数 $K_f'=\\alpha_{\\mathrm{Y^{4-}}}K_f$ を有効数字2桁で求めよ．\n\\item $\\mathrm{Ca^{2+}}$ を EDTA で滴定し，当量点で $[\\mathrm{CaY^{2-}}]=0.0050\\,\\mathrm{mol/L}$ になった．当量点の $\\mathrm{pCa}=-\\log[\\mathrm{Ca^{2+}}]$ を有効数字3桁で求めよ．\n\\item pH を低くすると滴定が不鮮明になる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.6\\times10^{10}$ \\quad (2) $6.25$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0.36\\times4.47\\times10^{10}=\\boldsymbol{1.6\\times10^{10}}$．\n\n(2) 当量点では $[\\mathrm{Ca^{2+}}]=[\\mathrm Y']=x$ で $\\dfrac{0.0050}{x^2}=K_f'$，$x=5.6\\times10^{-7}$，$\\mathrm{pCa}=\\boldsymbol{6.25}$．\n\n(3) 低い pH では EDTA がプロトン化して $\\alpha_{\\mathrm{Y^{4-}}}$ が急に小さくなり，$K_f'$ が下がる．当量点付近の $\\mathrm{pCa}$ の跳びが小さくなり終点が見えにくい．Ca の滴定を pH 10 のアンモニア緩衝液で行うのはこのためで，逆に pH を選べば金属を選択的に滴定できる．"
+   }
+  ],
+  "idea": {
+   "tex": "副反応（プロトン化など）を割合 $\\alpha$ でまとめて，その条件で有効な平衡定数を使う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) K'：≈1.6e10 (3%)\n(2) pCa：≈6.25\n(3) 記述：EDTA がプロトン化して α(Y4−) が小さくなり K' が下がるため"
+  },
+  "methods": [],
+  "tags": [
+   "キレート滴定",
+   "EDTA",
+   "条件生成定数",
+   "錯形成"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-02-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-02",
+  "level": 3,
+  "minutes": 18,
+  "theme": "錯形成による溶解度の増加／アンモニア水への塩化銀",
+  "unit": "錯形成による溶解度の増加",
+  "topic": "アンモニア水への塩化銀",
+  "statement": {
+   "tex": "AgCl の $K_{sp}=1.8\\times10^{-10}$，$\\mathrm{Ag^+}+2\\mathrm{NH_3}\\rightleftharpoons\\mathrm{Ag(NH_3)_2^+}$ の全生成定数は $\\beta_2=1.6\\times10^7$ である．\n\\begin{enumerate}\n\\item $\\mathrm{AgCl(s)}+2\\mathrm{NH_3}\\rightleftharpoons\\mathrm{Ag(NH_3)_2^+}+\\mathrm{Cl^-}$ の平衡定数を有効数字2桁で求めよ．\n\\item $1.0\\,\\mathrm{mol/L}$ のアンモニア水への AgCl の溶解度（mol/L）を有効数字2桁で求めよ（アンモニアの消費を考慮する）．\n\\item 純水中の溶解度の何倍か．有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.9\\times10^{-3}$ \\quad (2) $0.048\\,\\mathrm{mol/L}$ \\quad (3) $3.6\\times10^3$ 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $K=K_{sp}\\beta_2=\\boldsymbol{2.9\\times10^{-3}}$．\n\n(2) 溶解度を $s$ とすると $[\\mathrm{Ag(NH_3)_2^+}]=[\\mathrm{Cl^-}]=s$，$[\\mathrm{NH_3}]=1.0-2s$．$\\dfrac{s}{1.0-2s}=\\sqrt{2.88\\times10^{-3}}=0.0537$，$s=\\boldsymbol{0.048\\,\\mathrm{mol/L}}$．\n\n(3) $0.048/1.34\\times10^{-5}=\\boldsymbol{3.6\\times10^3}$ 倍．AgBr・AgI は $K_{sp}$ が小さいので同じアンモニア水にはほとんど溶けず，ハロゲン化物イオンの分離と確認に使える．"
+   }
+  ],
+  "idea": {
+   "tex": "溶解と錯形成を足し合わせた反応の平衡定数は積．錯形成で遊離の金属イオンが減ると，さらに溶ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) K：≈2.9e-3 (3%)\n(2) s [mol/L]：≈0.048 (3%)\n(3) ≈3.6e3 (4%)"
+  },
+  "methods": [],
+  "tags": [
+   "錯形成",
+   "溶解度",
+   "溶解度積",
+   "全生成定数"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-02-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-02",
+  "level": 4,
+  "minutes": 22,
+  "theme": "硫化物の分別沈殿と pH",
+  "topic": "硫化物の分別沈殿と pH",
+  "statement": {
+   "tex": "$\\mathrm{H_2S}$ で飽和した水溶液（$[\\mathrm{H_2S}]=0.10\\,\\mathrm{mol/L}$）では $[\\mathrm{S^{2-}}]=\\dfrac{K_{a1}K_{a2}[\\mathrm{H_2S}]}{[\\mathrm H^+]^2}=\\dfrac{1.0\\times10^{-22}}{[\\mathrm H^+]^2}$ とする．$K_{sp}$ は CuS $6.0\\times10^{-37}$，FeS $6.0\\times10^{-18}$ である．$\\mathrm{Fe^{2+}}$ と $\\mathrm{Cu^{2+}}$ をそれぞれ $0.010\\,\\mathrm{mol/L}$ 含む溶液を考える．\n\\begin{enumerate}\n\\item FeS を沈殿させないための最大の pH を有効数字3桁で求めよ．\n\\item その pH で溶液に残る $[\\mathrm{Cu^{2+}}]$（mol/L）を有効数字2桁で求めよ．\n\\item 定性分析で「酸性で $\\mathrm{H_2S}$ を通じる」操作の意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3.39$ \\quad (2) $1.0\\times10^{-21}\\,\\mathrm{mol/L}$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) FeS が沈殿しない条件 $[\\mathrm{S^{2-}}]<\\dfrac{6.0\\times10^{-18}}{0.010}=6.0\\times10^{-16}$．$[\\mathrm H^+]^2>\\dfrac{1.0\\times10^{-22}}{6.0\\times10^{-16}}$，$[\\mathrm H^+]>4.08\\times10^{-4}$，$\\mathrm{pH}<\\boldsymbol{3.39}$．\n\n(2) $[\\mathrm{Cu^{2+}}]=\\dfrac{6.0\\times10^{-37}}{6.0\\times10^{-16}}=\\boldsymbol{1.0\\times10^{-21}\\,\\mathrm{mol/L}}$：事実上すべて沈殿．\n\n(3) 弱酸 $\\mathrm{H_2S}$ の $[\\mathrm{S^{2-}}]$ は $[\\mathrm H^+]^2$ に反比例するので，pH で $\\mathrm{S^{2-}}$ の濃度を何けたも調節できる．酸性では $K_{sp}$ の非常に小さい硫化物（Cu，Pb，Cd など）だけが沈殿し，FeS・ZnS などは中性〜塩基性で沈殿する．これにより金属イオンを族に分けられる．"
+   }
+  ],
+  "idea": {
+   "tex": "弱酸の陰イオン濃度は pH で調節できる．$K_{sp}$ の大きな差を pH の窓として使う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) pH：≈3.39\n(2) [Cu2+] [mol/L]：≈1.0e-21\n(3) 記述：S2− 濃度が [H+]^2 に反比例するので，酸性では K_sp の小さい硫化物だけを沈殿させ分離できる"
+  },
+  "methods": [],
+  "tags": [
+   "分別沈殿",
+   "溶解度積",
+   "硫化物",
+   "定性分析"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

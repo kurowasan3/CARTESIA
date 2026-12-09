@@ -1,0 +1,245 @@
+[
+ {
+  "id": "CO-04-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CO-04",
+  "level": 0,
+  "minutes": 8,
+  "theme": "逐次生成定数と全生成定数",
+  "topic": "逐次生成定数と全生成定数",
+  "statement": {
+   "tex": "$\\mathrm{M}+\\mathrm L\\rightleftharpoons\\mathrm{ML}$（$K_1=1.0\\times10^4$），$\\mathrm{ML}+\\mathrm L\\rightleftharpoons\\mathrm{ML_2}$（$K_2=1.0\\times10^3$）とする．\n\\begin{enumerate}\n\\item 全生成定数 $\\beta_2=\\dfrac{[\\mathrm{ML_2}]}{[\\mathrm M][\\mathrm L]^2}$ を求めよ．\n\\item $[\\mathrm L]=1.0\\times10^{-3}\\,\\mathrm{mol/L}$ のとき $[\\mathrm{ML_2}]/[\\mathrm{ML}]$ を求めよ．\n\\item ふつう $K_1>K_2$ となる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.0\\times10^7$ \\quad (2) $1.0$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\beta_2=K_1K_2=\\boldsymbol{1.0\\times10^7}$．\n\n(2) $K_2[\\mathrm L]=\\boldsymbol{1.0}$．$[\\mathrm L]=1/K_2$ で ML と $\\mathrm{ML_2}$ が等量になる．\n\n(3) 配位子が増えるほど，空いている配位座が減り（統計的な因子），すでに配位した配位子との立体反発や電荷の効果も加わるため．大学では，この統計的な比を超える大きな差から構造の変化（スピン状態の変化など）を読み取る．"
+   }
+  ],
+  "idea": {
+   "tex": "全生成定数は逐次生成定数の積．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) β_2：1.0e7\n(2) 1.0\n(3) 記述：空いた配位座が減る統計的効果と，配位子間の反発のため"
+  },
+  "methods": [],
+  "tags": [
+   "生成定数",
+   "錯形成"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CO-04-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CO-04",
+  "level": 1,
+  "minutes": 12,
+  "theme": "トランス効果とシスプラチンの合成",
+  "topic": "トランス効果とシスプラチンの合成",
+  "statement": {
+   "tex": "平面四角形の白金(II) 錯体の置換では，トランス効果の大きい配位子の向かいの配位子が置換されやすい（$\\mathrm{Cl^-}>\\mathrm{NH_3}$）．\n\\begin{enumerate}\n\\item $[\\mathrm{PtCl_2(NH_3)_2}]$ の幾何異性体の数を答えよ．\n\\item $[\\mathrm{PtCl_4}]^{2-}$ に $\\mathrm{NH_3}$ を2段階で作用させると cis と trans のどちらができるか．\n\\item $[\\mathrm{Pt(NH_3)_4}]^{2+}$ に $\\mathrm{Cl^-}$ を2段階で作用させるとどちらができるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2$ \\quad (2) cis \\quad (3) trans"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) cis と trans の $\\boldsymbol2$．\n\n(2) 1段目で $[\\mathrm{PtCl_3(NH_3)}]^-$．2段目では，残る Cl のうち向かいに Cl がある2つ（$\\mathrm{NH_3}$ の隣）が置換されやすい．$\\mathrm{NH_3}$ どうしが隣り合う \\textbf{cis} 体（抗がん剤シスプラチン）．\n\n(3) 1段目で $[\\mathrm{PtCl(NH_3)_3}]^+$．2段目は Cl の向かいの $\\mathrm{NH_3}$ が置換されるので \\textbf{trans} 体．トランス効果を使うと異性体を作り分けられる．"
+   }
+  ],
+  "idea": {
+   "tex": "次に置換される位置は，トランス効果の大きい配位子の向かい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2\n(2) 記述：cis\n(3) 記述：trans"
+  },
+  "methods": [],
+  "tags": [
+   "トランス効果",
+   "シスプラチン",
+   "置換反応",
+   "平面四角形錯体"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CO-04-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CO-04",
+  "level": 2,
+  "minutes": 15,
+  "theme": "解離機構の速度式と飽和",
+  "topic": "解離機構の速度式と飽和",
+  "statement": {
+   "tex": "八面体錯体の配位子置換 $\\mathrm{ML_5X}+\\mathrm Y\\to\\mathrm{ML_5Y}+\\mathrm X$ が解離（D）機構で進むとする．\n\\[\\mathrm{ML_5X}\\underset{k_2}{\\overset{k_1}{\\rightleftharpoons}}\\mathrm{ML_5}+\\mathrm X,\\qquad \\mathrm{ML_5}+\\mathrm Y\\xrightarrow{k_3}\\mathrm{ML_5Y}\\]\n\\begin{enumerate}\n\\item $\\mathrm{ML_5}$ に定常状態近似を用い，$v=k_{\\mathrm{obs}}[\\mathrm{ML_5X}]$ の $k_{\\mathrm{obs}}$ を $k_1,k_2,k_3,[\\mathrm X],[\\mathrm Y]$ で表せ（$[\\mathrm X]=x$，$[\\mathrm Y]=y$）．\n\\item $y$ が大きい極限の $k_{\\mathrm{obs}}$ を答えよ．\n\\item 会合（A）機構なら，$k_{\\mathrm{obs}}$ は $y$ に対してどう変化するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{k_1k_3y}{k_2x+k_3y}$ \\quad (2) $k_1$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $k_1[\\mathrm{ML_5X}]=(k_2x+k_3y)[\\mathrm{ML_5}]$ より $\\boldsymbol{k_{\\mathrm{obs}}=\\dfrac{k_1k_3y}{k_2x+k_3y}}$．\n\n(2) $\\boldsymbol{k_1}$：入ってくる配位子の種類や濃度によらない一定値に飽和する．解離が律速になるため．\n\n(3) 会合機構では $\\mathrm{ML_5XY}$ の生成が律速で $k_{\\mathrm{obs}}\\propto y$（飽和しない），入る配位子の種類に強く依存する．実際には中間的な交替（I）機構が多く，入る配位子への依存の強さで $I_d$ と $I_a$ を区別する．"
+   }
+  ],
+  "idea": {
+   "tex": "解離機構では入る配位子の濃度を上げると速度が飽和する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) k_1 k_3 y/(k_2 x+k_3 y)\n(2) k_1\n(3) 記述：会合機構では k_obs は y に比例して増え飽和しない"
+  },
+  "methods": [],
+  "tags": [
+   "配位子置換",
+   "解離機構",
+   "定常状態近似",
+   "反応機構"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CO-04-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CO-04",
+  "level": 3,
+  "minutes": 18,
+  "theme": "活性化体積と置換反応の機構",
+  "topic": "活性化体積と置換反応の機構",
+  "statement": {
+   "tex": "ある錯体の置換反応の速度定数は $298\\,\\mathrm K$ で，1 bar で $1.0\\times10^{-3}\\,\\mathrm{s^{-1}}$，1000 bar で $1.5\\times10^{-3}\\,\\mathrm{s^{-1}}$ であった．活性化体積は $\\Delta V^\\ddagger=-RT\\left(\\dfrac{\\partial\\ln k}{\\partial p}\\right)_T$ で定義される．$R=8.314$．\n\\begin{enumerate}\n\\item $\\Delta V^\\ddagger$（$\\mathrm{cm^3/mol}$）を有効数字2桁で求めよ（圧力の差を $999\\times10^5\\,\\mathrm{Pa}$ とする）．\n\\item この符号から，反応は会合的か解離的か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-10\\,\\mathrm{cm^3/mol}$ \\quad (2) 会合的"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Delta V^\\ddagger=-\\dfrac{8.314\\times298\\ln1.5}{9.99\\times10^7}=-1.0\\times10^{-5}\\,\\mathrm{m^3/mol}=\\boldsymbol{-10\\,\\mathrm{cm^3/mol}}$．\n\n(2) 遷移状態の体積が反応物より小さいので，入る配位子と結合をつくりながら進む\\textbf{会合的}な機構（$I_a$ または A）．正の $\\Delta V^\\ddagger$ は結合が伸びて切れる解離的な機構を示す．活性化エントロピーより溶媒和の影響を受けにくく，機構の判定に有用である．"
+   }
+  ],
+  "idea": {
+   "tex": "加圧で速くなる反応は遷移状態が小さい＝会合的．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ΔV [cm^3/mol]：≈-10 (3%)\n(2) 記述：会合的"
+  },
+  "methods": [],
+  "tags": [
+   "活性化体積",
+   "反応機構",
+   "置換反応",
+   "圧力効果"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CO-04-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CO-04",
+  "level": 4,
+  "minutes": 22,
+  "theme": "マーカスの交差関係",
+  "topic": "マーカスの交差関係",
+  "statement": {
+   "tex": "外圏型電子移動の交差反応の速度定数は，自己交換反応の速度定数 $k_{11},k_{22}$ と平衡定数 $K_{12}$ から，$k_{12}=\\sqrt{k_{11}k_{22}K_{12}f}$（$f\\approx1$）で見積もれる．$k_{11}=1.0\\times10^3$，$k_{22}=4.0\\times10^5\\,\\mathrm{L\\,mol^{-1}s^{-1}}$，交差反応の $E^\\circ=0.30\\,\\mathrm V$（1電子），$0.05916\\,\\mathrm V$ を用いる．\n\\begin{enumerate}\n\\item $K_{12}$ を有効数字2桁で求めよ．\n\\item $k_{12}$ を有効数字2桁で求めよ．\n\\item 自己交換速度が錯体によって何桁も違う理由を，再配列エネルギーの観点から述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.2\\times10^5$ \\quad (2) $6.9\\times10^6\\,\\mathrm{L\\,mol^{-1}s^{-1}}$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\log K_{12}=0.30/0.05916=5.07$，$\\boldsymbol{K_{12}=1.2\\times10^5}$．\n\n(2) $\\sqrt{1.0\\times10^3\\times4.0\\times10^5\\times1.18\\times10^5}=\\boldsymbol{6.9\\times10^6}$．自己交換の幾何平均に駆動力の平方根を掛けた形で，マーカス理論の $\\Delta G^\\ddagger$ の式から導かれる．\n\n(3) 電子移動の前後で金属–配位子の結合長が大きく変わる錯体（例：$\\mathrm{Co^{2+}/Co^{3+}}$ のアンミン錯体，高スピン↔低スピンで $e_g$ の電子数が変わる）は，内圏の再配列エネルギー $\\lambda$ が大きく，自己交換が非常に遅い（$10^{-6}$ 程度）．$t_{2g}$ の電子だけが変わる組（$[\\mathrm{Ru(bpy)_3}]^{2+/3+}$ など）は構造変化が小さく，$10^8$ を超える速さになる．"
+   }
+  ],
+  "idea": {
+   "tex": "交差反応の速さは自己交換の幾何平均と駆動力で決まる（マーカスの交差関係）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) K：≈1.18e5 (5%)\n(2) k [L/(mol s)]：≈6.86e6 (5%)\n(3) 記述：電子移動で結合長が大きく変わる組（e_g 電子数が変わる）は再配列エネルギーが大きく遅い"
+  },
+  "methods": [],
+  "tags": [
+   "マーカス理論",
+   "交差関係",
+   "電子移動",
+   "再配列エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

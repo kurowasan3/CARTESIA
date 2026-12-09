@@ -1,0 +1,252 @@
+[
+ {
+  "id": "QC-04-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QC-04",
+  "level": 0,
+  "minutes": 8,
+  "theme": "等核2原子分子の結合次数／酸素とその陽イオン・陰イオン",
+  "unit": "等核2原子分子の結合次数",
+  "topic": "酸素とその陽イオン・陰イオン",
+  "statement": {
+   "tex": "$\\mathrm{O_2}$ の価電子の分子軌道は，エネルギーの低い順に $\\sigma_{2s}^2\\sigma_{2s}^{*2}\\sigma_{2p}^2\\pi_{2p}^4\\pi_{2p}^{*2}$ である．結合次数は $\\dfrac12$（結合性軌道の電子数 − 反結合性軌道の電子数）である．\n\\begin{enumerate}\n\\item $\\mathrm{O_2}$ の結合次数を求めよ．\n\\item $\\mathrm{O_2^+}$ と $\\mathrm{O_2^-}$ の結合次数を順に答えよ．\n\\item $\\mathrm{O_2}$ の不対電子の数を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2$ \\quad (2) $\\dfrac52,\\ \\dfrac32$ \\quad (3) $2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 結合性 8 個（$\\sigma_{2s}^2\\sigma_{2p}^2\\pi^4$），反結合性 4 個（$\\sigma_{2s}^{*2}\\pi^{*2}$）で $\\frac12(8-4)=\\boldsymbol2$．\n\n(2) $\\mathrm{O_2^+}$ は $\\pi^*$ から1個抜けて $\\boldsymbol{5/2}$（結合が強く短い），$\\mathrm{O_2^-}$（超酸化物イオン）は1個増えて $\\boldsymbol{3/2}$．\n\n(3) 2つの縮重した $\\pi^*$ 軌道に1個ずつ平行に入るので $\\boldsymbol2$．液体酸素が磁石に引きつけられる（常磁性）ことは，ルイス構造では説明できない分子軌道法の成功例である．"
+   }
+  ],
+  "idea": {
+   "tex": "反結合性軌道に電子を足すと結合が弱まり，取ると強まる．縮重軌道にはフントの規則で入れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2\n(2) 5/2 ; 3/2\n(3) 2"
+  },
+  "methods": [],
+  "tags": [
+   "分子軌道",
+   "結合次数",
+   "常磁性",
+   "酸素"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QC-04-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QC-04",
+  "level": 1,
+  "minutes": 12,
+  "theme": "s-p 混合と第2周期の2原子分子",
+  "topic": "s-p 混合と第2周期の2原子分子",
+  "statement": {
+   "tex": "$\\mathrm{B_2}$〜$\\mathrm{N_2}$ では s と p の混合により，価電子の分子軌道の順が $\\sigma_{2s}<\\sigma_{2s}^*<\\pi_{2p}<\\sigma_{2p}<\\pi_{2p}^*<\\sigma_{2p}^*$ となる．\n\\begin{enumerate}\n\\item $\\mathrm{B_2}$ の結合次数と不対電子の数を順に答えよ．\n\\item $\\mathrm{C_2}$ の結合次数と不対電子の数を順に答えよ．\n\\item NO（価電子 11 個，順序は $\\mathrm{O_2}$ 型としてよい）の結合次数を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1,\\ 2$ \\quad (2) $2,\\ 0$ \\quad (3) $\\dfrac52$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{B_2}$ の価電子6個：$\\sigma_{2s}^2\\sigma_{2s}^{*2}\\pi^2$．$\\pi$ の2つの軌道に1個ずつ平行に入るので，結合次数 $\\boldsymbol1$，不対電子 $\\boldsymbol2$（常磁性．s-p 混合がなければ $\\sigma_{2p}^2$ で反磁性になるはずで，実験は混合を支持する）．\n\n(2) $\\mathrm{C_2}$ の8個：$\\sigma_{2s}^2\\sigma_{2s}^{*2}\\pi^4$．結合次数 $\\boldsymbol2$，不対電子 $\\boldsymbol0$．\n\n(3) 価電子11個で反結合性 $\\pi^*$ に1個．$\\frac12(8-3)=\\boldsymbol{\\dfrac52}$．NO は不対電子をもつラジカルで，生体内のシグナル分子として働く．"
+   }
+  ],
+  "idea": {
+   "tex": "s-p 混合で $\\sigma_{2p}$ が持ち上がり，B$_2$・C$_2$ の磁性が変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1 ; 2\n(2) 2 ; 0\n(3) 5/2"
+  },
+  "methods": [],
+  "tags": [
+   "分子軌道",
+   "s-p混合",
+   "結合次数",
+   "磁性"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QC-04-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QC-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "異核2原子分子の極性／HF のイオン性",
+  "unit": "異核2原子分子の極性",
+  "topic": "HF のイオン性",
+  "statement": {
+   "tex": "HF の双極子モーメントは $1.83\\,\\mathrm D$（$1\\,\\mathrm D=3.336\\times10^{-30}\\,\\mathrm{C\\,m}$），結合長は $91.7\\,\\mathrm{pm}$，電気素量は $1.602\\times10^{-19}\\,\\mathrm C$ である．\n\\begin{enumerate}\n\\item 完全なイオン結合 $\\mathrm{H^+F^-}$ だと仮定したときの双極子モーメントに対する実測値の比（イオン性の割合）を有効数字3桁で求めよ．\n\\item ポーリングの電気陰性度の差 $\\Delta\\chi=1.78$ から，経験式 $1-\\exp\\left(-\\dfrac{\\Delta\\chi^2}{4}\\right)$ によるイオン性の割合を有効数字3桁で求めよ．\n\\item HF の結合性分子軌道は H 1s と F 2p のどちらの性格が強いか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.415$ \\quad (2) $0.547$ \\quad (3) F 2p"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{1.83\\times3.336\\times10^{-30}}{1.602\\times10^{-19}\\times9.17\\times10^{-11}}=\\boldsymbol{0.415}$．\n\n(2) $1-e^{-0.792}=\\boldsymbol{0.547}$．目安の式なので (1) と一致はしない．\n\n(3) 結合性軌道はエネルギーの低い原子軌道（F 2p，約 $-18.6\\,\\mathrm{eV}$；H 1s は $-13.6\\,\\mathrm{eV}$）の性格が強い（\\textbf{F 2p}）．そのため電子密度が F 側に偏る．反結合性軌道は逆に H 1s 性が強い．"
+   }
+  ],
+  "idea": {
+   "tex": "異核の結合では，結合性軌道は電気陰性な原子側に，反結合性軌道は電気陽性な原子側に偏る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 割合：≈0.415\n(2) 割合：≈0.547\n(3) 記述：F 2p（エネルギーの低い軌道の性格が強い）"
+  },
+  "methods": [],
+  "tags": [
+   "双極子モーメント",
+   "電気陰性度",
+   "イオン性",
+   "異核2原子分子"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QC-04-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QC-04",
+  "level": 3,
+  "minutes": 18,
+  "theme": "混成軌道と結合角／水分子の s 性",
+  "unit": "混成軌道と結合角",
+  "topic": "水分子の s 性",
+  "statement": {
+   "tex": "等価な2つの $sp^n$ 混成軌道 $h=\\dfrac{1}{\\sqrt{1+n}}(s+\\sqrt n\\,p)$ の間の角 $\\theta$ は，直交条件から $\\cos\\theta=-\\dfrac1n$ を満たす．\n\\begin{enumerate}\n\\item $sp^3$ 混成の結合角（度）を小数第1位まで求めよ．\n\\item 水の H–O–H 角 $104.5^\\circ$ から，O–H 結合をつくる混成軌道の $n$ を有効数字2桁で求めよ．\n\\item その結合性混成軌道の s 性（$\\frac{1}{1+n}$）を有効数字2桁で求めよ．\n\\item O の 2s 軌道は全部で 1 つ分なので，2つの非共有電子対の軌道は合わせて残りの s 性をもつ．非共有電子対の軌道1つあたりの s 性を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $109.5^\\circ$ \\quad (2) $4.0$ \\quad (3) $0.20$ \\quad (4) $0.30$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\cos\\theta=-\\frac13$ より $\\theta=\\boldsymbol{109.5^\\circ}$．\n\n(2) $n=-1/\\cos104.5^\\circ=\\boldsymbol{4.0}$（$sp^4$ に近い）．\n\n(3) $1/(1+4.0)=\\boldsymbol{0.20}$．\n\n(4) $(1-2\\times0.20)/2=\\boldsymbol{0.30}$．非共有電子対はエネルギーの低い s 性を多く取り込み，結合は p 性が増えるので角が小さくなる（ベントの規則）．NH$_3$（$107^\\circ$）でも同じ傾向が見られる．"
+   }
+  ],
+  "idea": {
+   "tex": "混成の割合は結合角から決まる．s 性は「電子対どうしで分け合う」量で，合計は 1．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) θ [°]：≈109.5 (0.5%)\n(2) n：≈4.0 (3%)\n(3) s性：≈0.20 (3%)\n(4) s性：≈0.30 (3%)"
+  },
+  "methods": [],
+  "tags": [
+   "混成軌道",
+   "結合角",
+   "ベントの規則",
+   "水"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QC-04-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QC-04",
+  "level": 4,
+  "minutes": 25,
+  "theme": "水素分子の分子軌道法と原子価結合法／配置間相互作用",
+  "unit": "水素分子の分子軌道法と原子価結合法",
+  "topic": "配置間相互作用",
+  "statement": {
+   "tex": "$\\mathrm{H_2}$ の原子軌道を $a,b$（核 A,B の 1s）とし，規格化と重なりは無視して $\\sigma_g=a+b$，$\\sigma_u=a-b$ と書く．電子1,2 の空間部分を考える．\n\\begin{enumerate}\n\\item 分子軌道法の基底配置 $\\sigma_g(1)\\sigma_g(2)$ を展開すると，共有結合項 $a(1)b(2)+b(1)a(2)$ とイオン項 $a(1)a(2)+b(1)b(2)$ の係数の比（イオン項 : 共有結合項）はいくらか．\n\\item 配置間相互作用の波動関数 $\\Psi=\\sigma_g(1)\\sigma_g(2)-\\lambda\\,\\sigma_u(1)\\sigma_u(2)$ で，イオン項の係数を共有結合項の係数で割った値を $\\lambda$ で表せ．\n\\item 核間距離が無限大で $\\Psi$ が正しく 2 つの中性 H 原子になる $\\lambda$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1:1$ \\quad (2) $\\dfrac{1-\\lambda}{1+\\lambda}$ \\quad (3) $1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(a_1+b_1)(a_2+b_2)=(a_1a_2+b_1b_2)+(a_1b_2+b_1a_2)$ なので $\\boldsymbol{1:1}$．核間距離にかかわらずイオン項が半分を占め，解離極限で「$\\mathrm{H^+}+\\mathrm{H^-}$ が半分」という誤った状態になる．\n\n(2) $\\sigma_u\\sigma_u=(a_1a_2+b_1b_2)-(a_1b_2+b_1a_2)$．$\\Psi=(1-\\lambda)(\\text{イオン})+(1+\\lambda)(\\text{共有})$ より $\\boldsymbol{\\dfrac{1-\\lambda}{1+\\lambda}}$．\n\n(3) イオン項が消えるのは $\\boldsymbol{\\lambda=1}$（ハイトラー＝ロンドンの原子価結合法の波動関数）．平衡核間距離では $\\lambda\\approx0.1$ 程度で，イオン項も少し入る方がエネルギーが低い．制限ハートリー＝フォック法が結合の解離を記述できない原因（静的相関）と，多配置の方法（CASSCF など）が必要な理由がここにある．"
+   }
+  ],
+  "idea": {
+   "tex": "MO 法はイオン項を入れすぎ，VB 法は入れなさすぎる．2配置の CI はその中間を変分で選ぶ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1:1\n(2) (1-λ)/(1+λ)\n(3) λ：1"
+  },
+  "methods": [],
+  "tags": [
+   "分子軌道法",
+   "原子価結合法",
+   "配置間相互作用",
+   "電子相関",
+   "水素分子"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

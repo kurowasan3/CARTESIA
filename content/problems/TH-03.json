@@ -1,0 +1,248 @@
+[
+ {
+  "id": "TH-03-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-03",
+  "level": 0,
+  "minutes": 8,
+  "theme": "ΔG=ΔH−TΔS と自発性の温度／石灰石の熱分解",
+  "unit": "ΔG=ΔH−TΔS と自発性の温度",
+  "topic": "石灰石の熱分解",
+  "statement": {
+   "tex": "$\\mathrm{CaCO_3(s)}\\longrightarrow\\mathrm{CaO(s)}+\\mathrm{CO_2(g)}$ の標準反応エンタルピーは $\\Delta H^\\circ=178.3\\,\\mathrm{kJ/mol}$，標準反応エントロピーは $\\Delta S^\\circ=160.6\\,\\mathrm{J\\,K^{-1}mol^{-1}}$ である（温度によらないとする）．\n\\begin{enumerate}\n\\item $298\\,\\mathrm K$ の $\\Delta G^\\circ=\\Delta H^\\circ-T\\Delta S^\\circ$（kJ/mol）を有効数字4桁で求めよ．\n\\item $\\Delta G^\\circ=0$ となる温度（K）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $130.4\\,\\mathrm{kJ/mol}$ \\quad (2) $1.11\\times10^3\\,\\mathrm{K}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $178.3-298\\times0.1606=\\boldsymbol{130.4\\,\\mathrm{kJ/mol}}$．室温では標準状態で進まない．\n\n(2) $T=\\Delta H^\\circ/\\Delta S^\\circ=178.3\\times10^3/160.6=\\boldsymbol{1.11\\times10^3\\,\\mathrm K}$（約 $840\\,^\\circ\\mathrm C$）．これより高温では $\\mathrm{CO_2}$ の分圧が 1 bar を超えて分解が進む．\n\n吸熱でもエントロピーが増える反応（気体が生じる反応など）は，高温で自発的になる．単位を kJ と J でそろえること．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\Delta H>0,\\ \\Delta S>0$ の反応は $T>\\Delta H/\\Delta S$ で自発的．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ΔG [kJ/mol]：≈130.4 (0.5%)\n(2) T [K]：≈1110"
+  },
+  "methods": [],
+  "tags": [
+   "ギブズエネルギー",
+   "自発性",
+   "エンタルピー",
+   "エントロピー"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TH-03-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-03",
+  "level": 1,
+  "minutes": 12,
+  "theme": "マクスウェルの関係式と内圧",
+  "topic": "マクスウェルの関係式と内圧",
+  "statement": {
+   "tex": "熱力学の基本式 $dA=-S\\,dT-p\\,dV$（$A$ はヘルムホルツエネルギー）から，マクスウェルの関係式 $\\left(\\dfrac{\\partial S}{\\partial V}\\right)_T=\\left(\\dfrac{\\partial p}{\\partial T}\\right)_V$ が成り立つ．\n\\begin{enumerate}\n\\item $dU=T\\,dS-p\\,dV$ を使って，内圧 $\\pi_T=\\left(\\dfrac{\\partial U}{\\partial V}\\right)_T$ を $T,p,\\left(\\dfrac{\\partial p}{\\partial T}\\right)_V$ で表せ．\n\\item 理想気体の $\\pi_T$ を求めよ．\n\\item 1 mol のファンデルワールス気体 $p=\\dfrac{RT}{V-b}-\\dfrac{a}{V^2}$ の $\\pi_T$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $T\\left(\\dfrac{\\partial p}{\\partial T}\\right)_V-p$ \\quad (2) $0$ \\quad (3) $\\dfrac{a}{V^2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\left(\\dfrac{\\partial U}{\\partial V}\\right)_T=T\\left(\\dfrac{\\partial S}{\\partial V}\\right)_T-p=\\boldsymbol{T\\left(\\dfrac{\\partial p}{\\partial T}\\right)_V-p}$（熱力学的状態方程式）．\n\n(2) $p=RT/V$ では $T(\\partial p/\\partial T)_V=p$ なので $\\boldsymbol{\\pi_T=0}$．理想気体の内部エネルギーは体積によらない．\n\n(3) $T\\cdot\\dfrac{R}{V-b}-p=\\boldsymbol{\\dfrac{a}{V^2}}$．分子間引力の分だけ，膨張させると内部エネルギーが増える．これは測定できる $p,V,T$ の関係だけからエネルギーの情報を得る例である．"
+   }
+  ],
+  "idea": {
+   "tex": "測りにくい量（$S$・$U$ の体積依存）をマクスウェルの関係式で測れる量（$p,V,T$）に置き換える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：π_T = T(∂p/∂T)_V − p\n(2) 0\n(3) π_T：a/V^2"
+  },
+  "methods": [],
+  "tags": [
+   "マクスウェルの関係式",
+   "内圧",
+   "熱力学的状態方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TH-03-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-03",
+  "level": 2,
+  "minutes": 15,
+  "theme": "ギブズエネルギーの圧力依存／黒鉛からダイヤモンド",
+  "unit": "ギブズエネルギーの圧力依存",
+  "topic": "黒鉛からダイヤモンド",
+  "statement": {
+   "tex": "$298\\,\\mathrm K$，$1\\,\\mathrm{bar}$ で $\\mathrm{C(黒鉛)}\\to\\mathrm{C(ダイヤモンド)}$ の $\\Delta G^\\circ=+2.90\\,\\mathrm{kJ/mol}$ である．密度は黒鉛 $2.25$，ダイヤモンド $3.51\\,\\mathrm{g/cm^3}$，C のモル質量 $12.01\\,\\mathrm{g/mol}$ とし，密度は圧力によらないとする．\n\\begin{enumerate}\n\\item 転移のモル体積変化 $\\Delta V$（$\\mathrm{cm^3/mol}$）を有効数字3桁で求めよ．\n\\item $\\left(\\dfrac{\\partial\\Delta G}{\\partial p}\\right)_T=\\Delta V$ を用いて，$298\\,\\mathrm K$ でダイヤモンドが安定になる最低の圧力（GPa）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-1.92\\,\\mathrm{cm^3/mol}$ \\quad (2) $1.5\\,\\mathrm{GPa}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Delta V=12.01\\left(\\dfrac{1}{3.51}-\\dfrac{1}{2.25}\\right)=\\boldsymbol{-1.92\\,\\mathrm{cm^3/mol}}$．\n\n(2) $\\Delta G(p)=\\Delta G^\\circ+\\Delta V(p-p^\\circ)=0$ より $p-p^\\circ=\\dfrac{2900}{1.92\\times10^{-6}}=1.51\\times10^9\\,\\mathrm{Pa}$．$\\boldsymbol{p\\approx1.5\\,\\mathrm{GPa}}$．\n\n密な相ほど高圧で安定になる．実際の合成は反応を速めるため $2000\\,\\mathrm K$ 前後で行い，$\\Delta S$ の分だけ必要な圧力は 5 GPa 程度に上がる．室温・常圧のダイヤモンドは熱力学的には不安定だが，変換の活性化エネルギーが大きく速度論的に安定である．"
+   }
+  ],
+  "idea": {
+   "tex": "$(\\partial G/\\partial p)_T=V$．固体は $\\Delta V$ が小さいので，$G$ を変えるには巨大な圧力が要る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ΔV [cm^3/mol]：≈-1.92\n(2) p [GPa]：≈1.51 (3%)"
+  },
+  "methods": [],
+  "tags": [
+   "ギブズエネルギー",
+   "圧力依存",
+   "相転移",
+   "ダイヤモンド"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TH-03-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-03",
+  "level": 3,
+  "minutes": 18,
+  "theme": "ギブズ＝ヘルムホルツの式／ΔG(T) から ΔH・ΔS・ΔC_p",
+  "unit": "ギブズ＝ヘルムホルツの式",
+  "topic": "ΔG(T) から ΔH・ΔS・ΔC_p",
+  "statement": {
+   "tex": "ある反応の標準反応ギブズエネルギーが，温度の関数として $\\Delta G(T)=a+bT+cT^2$（$a,b,c$ は定数）と測定された．\n\\begin{enumerate}\n\\item $\\Delta S(T)$ を求めよ．\n\\item $\\Delta H(T)$ を求めよ．\n\\item $\\Delta C_p(T)$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-b-2cT$ \\quad (2) $a-cT^2$ \\quad (3) $-2cT$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\left(\\dfrac{\\partial\\Delta G}{\\partial T}\\right)_p=-\\Delta S$ より $\\boldsymbol{\\Delta S=-b-2cT}$．\n\n(2) $\\Delta H=\\Delta G+T\\Delta S=a+bT+cT^2-bT-2cT^2=\\boldsymbol{a-cT^2}$．ギブズ＝ヘルムホルツの式 $\\dfrac{\\partial(\\Delta G/T)}{\\partial T}=-\\dfrac{\\Delta H}{T^2}$ でも同じ結果になる：$\\dfrac{\\partial}{\\partial T}\\left(\\dfrac aT+b+cT\\right)=-\\dfrac{a}{T^2}+c$．\n\n(3) $\\Delta C_p=\\dfrac{\\partial\\Delta H}{\\partial T}=\\boldsymbol{-2cT}$（$=T\\,\\partial\\Delta S/\\partial T$ とも一致）．\n\n起電力の温度変化から電池反応の $\\Delta H,\\Delta S$ を求めるのも同じ手法である．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\Delta G$ を温度で1回微分すると $\\Delta S$，もう1回で $\\Delta C_p/T$．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ΔS：-b-2c T\n(2) ΔH：a-c T^2\n(3) ΔC_p：-2c T"
+  },
+  "methods": [],
+  "tags": [
+   "ギブズ＝ヘルムホルツの式",
+   "エントロピー",
+   "熱容量"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TH-03-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-03",
+  "level": 4,
+  "minutes": 25,
+  "theme": "実在気体の化学ポテンシャルとフガシティー",
+  "topic": "実在気体の化学ポテンシャルとフガシティー",
+  "statement": {
+   "tex": "実在気体の化学ポテンシャルを $\\mu=\\mu^\\circ+RT\\ln\\dfrac{f}{p^\\circ}$（$f$ はフガシティー）と書く．フガシティー係数 $\\phi=f/p$ は $\\ln\\phi=\\displaystyle\\int_0^p\\frac{Z-1}{p'}dp'$ で与えられる．状態方程式が $Z=1+\\dfrac{Bp}{RT}$（$B$ は第2ビリアル係数）で近似できるとする．\n\\begin{enumerate}\n\\item $\\ln\\phi$ を $B,p,R,T$ で表せ．\n\\item ファンデルワールス定数 $a=0.137\\,\\mathrm{Pa\\,m^6mol^{-2}}$，$b=3.87\\times10^{-5}\\,\\mathrm{m^3mol^{-1}}$ の $\\mathrm{N_2}$ について，$B=b-\\dfrac{a}{RT}$ として $300\\,\\mathrm K$ の $B$（$\\mathrm{m^3/mol}$）を有効数字3桁で求めよ（$R=8.314$）．\n\\item $300\\,\\mathrm K$，$100\\,\\mathrm{bar}$ の $\\phi$ を有効数字3桁で求めよ．\n\\item 同じ条件で，理想気体との化学ポテンシャルの差 $\\mu-\\mu_{\\mathrm{ideal}}$（J/mol）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{Bp}{RT}$ \\quad (2) $-1.62\\times10^{-5}\\,\\mathrm{m^3/mol}$ \\quad (3) $0.937$ \\quad (4) $-1.6\\times10^2\\,\\mathrm{J/mol}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{Z-1}{p}=\\dfrac{B}{RT}$ は一定なので $\\boldsymbol{\\ln\\phi=\\dfrac{Bp}{RT}}$．\n\n(2) $\\dfrac{a}{RT}=5.49\\times10^{-5}$，$B=3.87\\times10^{-5}-5.49\\times10^{-5}=\\boldsymbol{-1.62\\times10^{-5}\\,\\mathrm{m^3/mol}}$．\n\n(3) $\\ln\\phi=\\dfrac{-1.62\\times10^{-5}\\times1.00\\times10^7}{2494}=-0.0651$，$\\boldsymbol{\\phi=0.937}$．$f=93.7\\,\\mathrm{bar}$．\n\n(4) $\\mu-\\mu_{\\mathrm{ideal}}=RT\\ln\\phi=\\boldsymbol{-1.6\\times10^2\\,\\mathrm{J/mol}}$．引力が勝つ条件（$B<0$）では化学ポテンシャルが下がり，気体は「逃げにくい」．高圧の化学平衡（アンモニア合成など）では $K$ を圧力でなくフガシティーで書く必要がある．"
+   }
+  ],
+  "idea": {
+   "tex": "フガシティーは実在気体の「有効圧力」．$\\ln\\phi$ は $Z-1$ を圧力で積分した量で，第2ビリアル係数の符号で $\\phi\\gtrless1$ が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ln φ：B p/(R T)\n(2) B [m^3/mol]：≈-1.62e-5\n(3) φ：≈0.937\n(4) Δμ [J/mol]：≈-162 (5%)"
+  },
+  "methods": [],
+  "tags": [
+   "フガシティー",
+   "化学ポテンシャル",
+   "ビリアル係数",
+   "実在気体"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

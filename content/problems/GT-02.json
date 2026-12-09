@@ -1,0 +1,250 @@
+[
+ {
+  "id": "GT-02-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GT-02",
+  "level": 0,
+  "minutes": 8,
+  "theme": "動かない原子を数える／水の表現の指標",
+  "unit": "動かない原子を数える",
+  "topic": "水の表現の指標",
+  "statement": {
+   "tex": "$\\mathrm{H_2O}$（点群 $C_{2v}$）が $xz$ 面内にあり，$z$ 軸が $C_2$ 軸であるとする．各対称操作 $E,\\ C_2,\\ \\sigma_v(xz),\\ \\sigma_v'(yz)$ で位置が変わらない原子の数を，この順に答えよ．"
+  },
+  "answer": {
+   "tex": "$(3,1,3,1)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$E$ はすべて（3），$C_2$ は O だけ（1），分子面 $\\sigma_v(xz)$ はすべて（3），分子面に垂直な $\\sigma_v'(yz)$ は O だけ（1）：$\\boldsymbol{(3,1,3,1)}$．\n\n動かない原子の数に，原子1つあたりの $x,y,z$ の変換の指標（$E$：3，$C_2$：$-1$，$\\sigma$：1）を掛けると，全部で $3N$ 個の変位の表現 $\\Gamma_{3N}$ の指標 $(9,-1,3,1)$ が得られる．大学ではこれを既約表現に分解して基準振動の対称性を求める．"
+   }
+  ],
+  "idea": {
+   "tex": "動く原子は指標に寄与しない（対角成分が 0）．指標は「残る原子の数」から作る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(3, 1, 3, 1)"
+  },
+  "methods": [],
+  "tags": [
+   "指標",
+   "表現",
+   "点群",
+   "水"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GT-02-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GT-02",
+  "level": 1,
+  "minutes": 12,
+  "theme": "簡約公式／水の O–H 伸縮の対称性",
+  "unit": "簡約公式",
+  "topic": "水の O–H 伸縮の対称性",
+  "statement": {
+   "tex": "$C_{2v}$ の指標表（操作の順は $E,\\ C_2,\\ \\sigma_v(xz),\\ \\sigma_v'(yz)$）は\n\\[A_1:(1,1,1,1),\\quad A_2:(1,1,-1,-1),\\quad B_1:(1,-1,1,-1),\\quad B_2:(1,-1,-1,1)\\]\nである（$z$ は $A_1$，$x$ は $B_1$，$y$ は $B_2$）．分子は $xz$ 面内にある．\n\\begin{enumerate}\n\\item 2本の O–H 結合を基底とする表現の指標を答えよ．\n\\item 簡約公式 $n_i=\\dfrac1h\\sum_R\\chi(R)\\chi_i(R)$ で分解したときの $(n_{A_1},n_{A_2},n_{B_1},n_{B_2})$ を答えよ．\n\\item 2つの伸縮振動はともに赤外活性か．答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(2,0,2,0)$ \\quad (2) $(1,0,1,0)$ \\quad (3) ともに赤外活性"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 動かない結合の数：$E$ 2，$C_2$ 0（入れ替わる），$\\sigma_v(xz)$ 2，$\\sigma_v'(yz)$ 0．$\\boldsymbol{(2,0,2,0)}$．\n\n(2) $n_{A_1}=\\frac14(2+2)=1$，$n_{A_2}=\\frac14(2-2)=0$，$n_{B_1}=\\frac14(2+2)=1$，$n_{B_2}=0$．$\\boldsymbol{\\Gamma=A_1+B_1}$：対称伸縮（$A_1$，$3657\\,\\mathrm{cm^{-1}}$）と逆対称伸縮（$B_1$，$3756\\,\\mathrm{cm^{-1}}$）．\n\n(3) $A_1$ は $z$，$B_1$ は $x$ と同じ対称性なので，\\textbf{ともに赤外活性}．"
+   }
+  ],
+  "idea": {
+   "tex": "内部座標（結合）を基底にすると，伸縮振動だけの対称性が直接わかる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (2, 0, 2, 0)\n(2) (1, 0, 1, 0)\n(3) 記述：ともに赤外活性（A1 は z，B1 は x と同じ対称性）"
+  },
+  "methods": [],
+  "tags": [
+   "簡約公式",
+   "既約表現",
+   "指標表",
+   "赤外活性"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GT-02-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GT-02",
+  "level": 2,
+  "minutes": 15,
+  "theme": "水の全変位の分解と基準振動",
+  "topic": "水の全変位の分解と基準振動",
+  "statement": {
+   "tex": "前問と同じ $C_{2v}$ の指標表と配置（分子は $xz$ 面内）を用いる．$3N$ 個の変位の表現の指標は $\\Gamma_{3N}=(9,-1,3,1)$ である．並進は $x,y,z$（$B_1,B_2,A_1$），回転 $R_x,R_y,R_z$ は $B_2,B_1,A_2$ に属する．\n\\begin{enumerate}\n\\item $\\Gamma_{3N}$ を分解したときの $(n_{A_1},n_{A_2},n_{B_1},n_{B_2})$ を答えよ．\n\\item 基準振動の表現の $(n_{A_1},n_{A_2},n_{B_1},n_{B_2})$ を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(3,1,3,2)$ \\quad (2) $(2,0,1,0)$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n_{A_1}=\\frac14(9-1+3+1)=3$，$n_{A_2}=\\frac14(9-1-3-1)=1$，$n_{B_1}=\\frac14(9+1+3-1)=3$，$n_{B_2}=\\frac14(9+1-3+1)=2$．$\\boldsymbol{3A_1+A_2+3B_1+2B_2}$（次元の和 9）．\n\n(2) 並進 $A_1+B_1+B_2$ と回転 $A_2+B_1+B_2$ を引くと $\\boldsymbol{2A_1+B_1}$：対称伸縮と変角（$A_1$），逆対称伸縮（$B_1$）．3つとも赤外活性かつラマン活性である．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\Gamma_{3N}$ から並進と回転を除いた残りが振動．指標表の右の列（$x,y,z,R$）を使う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (3, 1, 3, 2)\n(2) (2, 0, 1, 0)"
+  },
+  "methods": [],
+  "tags": [
+   "既約表現",
+   "基準振動",
+   "簡約公式",
+   "水"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GT-02-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GT-02",
+  "level": 3,
+  "minutes": 18,
+  "theme": "アンモニアの基準振動の対称性",
+  "topic": "アンモニアの基準振動の対称性",
+  "statement": {
+   "tex": "$C_{3v}$ の指標表（類の順は $E,\\ 2C_3,\\ 3\\sigma_v$）は $A_1:(1,1,1)$，$A_2:(1,1,-1)$，$E:(2,-1,0)$ である．$z$ は $A_1$，$(x,y)$ は $E$，$R_z$ は $A_2$，$(R_x,R_y)$ は $E$ に属する．原子1つの変位の指標は $E$：3，$C_3$：0，$\\sigma$：1 である．\n\\begin{enumerate}\n\\item $\\mathrm{NH_3}$ の $\\Gamma_{3N}$ の指標を答えよ．\n\\item $\\Gamma_{3N}$ を分解したときの $(n_{A_1},n_{A_2},n_E)$ を答えよ．\n\\item 基準振動の $(n_{A_1},n_{A_2},n_E)$ を答えよ．\n\\item 赤外吸収に現れる振動の基本音は何本か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(12,0,2)$ \\quad (2) $(3,1,4)$ \\quad (3) $(2,0,2)$ \\quad (4) $4$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 動かない原子：$E$ 4，$C_3$ 1（N），$\\sigma_v$ 2（N と面内の H）．指標は $(4\\times3,\\ 1\\times0,\\ 2\\times1)=\\boldsymbol{(12,0,2)}$．\n\n(2) $n_{A_1}=\\frac16(12+0+3\\times2)=3$，$n_{A_2}=\\frac16(12-6)=1$，$n_E=\\frac16(24)=4$：$\\boldsymbol{(3,1,4)}$．\n\n(3) 並進 $A_1+E$，回転 $A_2+E$ を引いて $\\boldsymbol{2A_1+2E}$（$3N-6=6$ 個の振動．$E$ は2重縮重）．\n\n(4) $A_1$ も $E$ も赤外活性なので，縮重した振動を1本と数えて $\\boldsymbol4$ 本（$3337,\\ 950,\\ 3444,\\ 1627\\,\\mathrm{cm^{-1}}$）．950 の傘振動は反転による分裂（反転二重項）を示すことで有名．"
+   }
+  ],
+  "idea": {
+   "tex": "指標は類ごとに要素数を掛けて足す．縮重した振動は1本の吸収として現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (12, 0, 2)\n(2) (3, 1, 4)\n(3) (2, 0, 2)\n(4) 4"
+  },
+  "methods": [],
+  "tags": [
+   "既約表現",
+   "基準振動",
+   "指標表",
+   "アンモニア"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GT-02-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GT-02",
+  "level": 4,
+  "minutes": 25,
+  "theme": "メタンの基準振動と赤外・ラマン活性",
+  "topic": "メタンの基準振動と赤外・ラマン活性",
+  "statement": {
+   "tex": "$T_d$ の指標表（類の順は $E,\\ 8C_3,\\ 3C_2,\\ 6S_4,\\ 6\\sigma_d$）は\n\\[A_1:(1,1,1,1,1),\\ A_2:(1,1,1,-1,-1),\\ E:(2,-1,2,0,0),\\ T_1:(3,0,-1,1,-1),\\ T_2:(3,0,-1,-1,1)\\]\nで，$(x,y,z)$ は $T_2$，$(R_x,R_y,R_z)$ は $T_1$，2次の項 $x^2+y^2+z^2$ は $A_1$，$(2z^2-x^2-y^2,\\ x^2-y^2)$ は $E$，$(xy,yz,zx)$ は $T_2$ に属する．原子1つの変位の指標は $E$：3，$C_3$：0，$C_2$：$-1$，$S_4$：$-1$，$\\sigma$：1．\n\\begin{enumerate}\n\\item $\\mathrm{CH_4}$ の $\\Gamma_{3N}$ の指標を答えよ．\n\\item $\\Gamma_{3N}$ を分解したときの $(n_{A_1},n_{A_2},n_E,n_{T_1},n_{T_2})$ を答えよ．\n\\item 基準振動の $(n_{A_1},n_{A_2},n_E,n_{T_1},n_{T_2})$ を答えよ．\n\\item 赤外活性な基本音の本数とラマン活性な基本音の本数を，この順に答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $(15,0,-1,-1,3)$ \\quad (2) $(1,0,1,1,3)$ \\quad (3) $(1,0,1,0,2)$ \\quad (4) $2,\\ 4$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 動かない原子：$E$ 5，$C_3$ 2，$C_2$ 1，$S_4$ 1，$\\sigma_d$ 3．指標は $\\boldsymbol{(15,0,-1,-1,3)}$．\n\n(2) $n_i=\\frac{1}{24}\\sum(\\text{類の大きさ})\\chi\\chi_i$：\n$n_{A_1}=\\frac{1}{24}(15-3-6+18)=1$，$n_{A_2}=\\frac{1}{24}(15-3+6-18)=0$，$n_E=\\frac{1}{24}(30-6)=1$，$n_{T_1}=\\frac{1}{24}(45+3-6-18)=1$，$n_{T_2}=\\frac{1}{24}(45+3+6+18)=3$．$\\boldsymbol{(1,0,1,1,3)}$（次元の和 $1+2+3+9=15$）．\n\n(3) 並進 $T_2$，回転 $T_1$ を引いて $\\boldsymbol{A_1+E+2T_2}$（$3N-6=9$）．\n\n(4) 赤外活性は $(x,y,z)$ と同じ $T_2$ の \\textbf{2} 本（$3019,\\ 1306\\,\\mathrm{cm^{-1}}$）．ラマン活性は2次の項と同じ $A_1,E,T_2$ の \\textbf{4} 本．対称中心がないので交互禁制律は成り立たず，$T_2$ は両方に現れる．"
+   }
+  ],
+  "idea": {
+   "tex": "簡約公式では類の大きさの重みを忘れない．活性は指標表の1次（赤外）・2次（ラマン）の列で判定する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (15, 0, -1, -1, 3)\n(2) (1, 0, 1, 1, 3)\n(3) (1, 0, 1, 0, 2)\n(4) 2 ; 4"
+  },
+  "methods": [],
+  "tags": [
+   "既約表現",
+   "基準振動",
+   "赤外活性",
+   "ラマン活性",
+   "メタン"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

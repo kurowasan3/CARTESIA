@@ -1,0 +1,247 @@
+[
+ {
+  "id": "IN-01-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-01",
+  "level": 0,
+  "minutes": 8,
+  "theme": "逐次イオン化エネルギーから族を決める",
+  "topic": "逐次イオン化エネルギーから族を決める",
+  "statement": {
+   "tex": "ある第3周期の元素の逐次イオン化エネルギー（kJ/mol）は，第1 $738$，第2 $1451$，第3 $7733$，第4 $10543$ である．\n\\begin{enumerate}\n\\item この元素の価電子の数を答えよ．\n\\item この元素の原子番号を答えよ．\n\\item 第2イオン化エネルギーが第1より大きい理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2$ \\quad (2) $12$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 第2から第3で約 5 倍に跳ね上がるので，2個の電子を取ると内側の閉殻（Ne 型）に達する．価電子は $\\boldsymbol2$ 個．\n\n(2) 第3周期の2族で Mg，原子番号 $\\boldsymbol{12}$．\n\n(3) 電子を1個取り去った陽イオンでは，残りの電子が感じる正電荷が大きく（電子間反発も減り），より強く引きつけられるため．\n\nイオン化エネルギーの大きな跳びは電子殻の存在の直接の証拠で，大学では有効核電荷や軌道エネルギーで定量的に説明する．"
+   }
+  ],
+  "idea": {
+   "tex": "逐次イオン化エネルギーが急に跳ぶ所が「殻の境目」．その前までの電子数が価電子数．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2\n(2) 12\n(3) 記述：陽イオンでは残りの電子がより強く核に引かれる（有効核電荷が大きい）ため"
+  },
+  "methods": [],
+  "tags": [
+   "イオン化エネルギー",
+   "電子殻",
+   "周期表"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-01-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "マリケンの電気陰性度",
+  "topic": "マリケンの電気陰性度",
+  "statement": {
+   "tex": "マリケンの電気陰性度は $\\chi_M=\\dfrac{I+A}{2}$（$I$ はイオン化エネルギー，$A$ は電子親和力，eV）で定義される．\n\\begin{enumerate}\n\\item F（$I=17.42$，$A=3.40\\,\\mathrm{eV}$）の $\\chi_M$ を求めよ．\n\\item Cl（$I=12.97$，$A=3.61\\,\\mathrm{eV}$）の $\\chi_M$ を求めよ．\n\\item 電子親和力は Cl の方が大きいのに，電気陰性度は F の方が大きい．その理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $10.41\\,\\mathrm{eV}$ \\quad (2) $8.29\\,\\mathrm{eV}$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(17.42+3.40)/2=\\boldsymbol{10.41\\,\\mathrm{eV}}$．\n\n(2) $(12.97+3.61)/2=\\boldsymbol{8.29\\,\\mathrm{eV}}$．\n\n(3) 電気陰性度は「電子を引きつける力」と「電子を手放さない力」の平均で，F は $I$ が非常に大きい．F の $A$ が Cl より小さいのは，小さな 2p 殻に電子を詰め込むと電子間反発が大きいためで，引きつける力が弱いわけではない．マリケンの値をおよそ 3 で割るとポーリングの値に近くなる（F 4.0，Cl 3.2）．"
+   }
+  ],
+  "idea": {
+   "tex": "電気陰性度は $I$ と $A$ の平均．小さな原子は電子間反発のため $A$ が下がることがある．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) χ [eV]：≈10.41\n(2) χ [eV]：≈8.29\n(3) 記述：F は I が非常に大きい．A が小さいのは小さな 2p 殻での電子間反発のため"
+  },
+  "methods": [],
+  "tags": [
+   "電気陰性度",
+   "イオン化エネルギー",
+   "電子親和力"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-01-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "オールレッド＝ロコウの電気陰性度／C と Si",
+  "unit": "オールレッド＝ロコウの電気陰性度",
+  "topic": "C と Si",
+  "statement": {
+   "tex": "オールレッド＝ロコウの電気陰性度は $\\chi_{AR}=\\dfrac{0.359Z_{\\mathrm{eff}}}{r^2}+0.744$（$r$ は共有結合半径，Å）で与えられる．\n\\begin{enumerate}\n\\item C（$Z_{\\mathrm{eff}}=3.25$，$r=0.77\\,\\text{Å}$）の値を有効数字3桁で求めよ．\n\\item Si（$Z_{\\mathrm{eff}}=4.15$，$r=1.17\\,\\text{Å}$）の値を有効数字3桁で求めよ．\n\\item Si の $Z_{\\mathrm{eff}}$ は C より大きいのに電気陰性度が小さい理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.71$ \\quad (2) $1.83$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{0.359\\times3.25}{0.593}+0.744=\\boldsymbol{2.71}$．\n\n(2) $\\dfrac{0.359\\times4.15}{1.369}+0.744=\\boldsymbol{1.83}$．\n\n(3) 電気陰性度は結合電子が感じる静電的な力 $\\propto Z_{\\mathrm{eff}}/r^2$ で決まる．Si は1つ外側の殻を使うので半径が大きく，$r^2$ の効果が $Z_{\\mathrm{eff}}$ の増加を上回る．Si–H 結合で H 側が負になる（シランがヒドリド的にふるまう）のはこのためである．"
+   }
+  ],
+  "idea": {
+   "tex": "電気陰性度は「有効核電荷÷半径の2乗」の目安．同族では半径の効果が勝つ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) χ：≈2.71\n(2) χ：≈1.83\n(3) 記述：Si は半径が大きく，Z_eff/r^2 が小さくなるため"
+  },
+  "methods": [],
+  "tags": [
+   "電気陰性度",
+   "有効核電荷",
+   "原子半径",
+   "周期性"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-01-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-01",
+  "level": 3,
+  "minutes": 18,
+  "theme": "量子欠損／ナトリウムの価電子",
+  "unit": "量子欠損",
+  "topic": "ナトリウムの価電子",
+  "statement": {
+   "tex": "アルカリ原子の価電子の準位は $E=-\\dfrac{R_\\infty hc}{(n-\\delta_l)^2}$（$R_\\infty hc=13.606\\,\\mathrm{eV}$，$\\delta_l$ は量子欠損）と書ける．Na のイオン化エネルギーは $5.139\\,\\mathrm{eV}$，D 線（3p→3s）のエネルギーは $2.104\\,\\mathrm{eV}$ である．\n\\begin{enumerate}\n\\item 3s 電子の有効主量子数 $n^*=n-\\delta$ を有効数字3桁で求めよ．\n\\item 3s の量子欠損 $\\delta_s$ を有効数字3桁で求めよ．\n\\item 3p の量子欠損 $\\delta_p$ を有効数字2桁で求めよ．\n\\item $\\delta_s>\\delta_p$ となる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.63$ \\quad (2) $1.37$ \\quad (3) $0.88$ \\quad (4) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n^*=\\sqrt{13.606/5.139}=\\boldsymbol{1.63}$．\n\n(2) $\\delta_s=3-1.627=\\boldsymbol{1.37}$．\n\n(3) 3p のエネルギーは $-(5.139-2.104)=-3.035\\,\\mathrm{eV}$，$n^*=\\sqrt{13.606/3.035}=2.12$，$\\delta_p=\\boldsymbol{0.88}$．\n\n(4) s 軌道は核の近くまで内殻に入り込み（貫入），遮蔽されていない大きな核電荷を感じる時間が長い．そのため水素型よりも強く束縛され，量子欠損が大きい．角運動量の大きい d・f 軌道は遠心力の障壁で貫入しにくく，$\\delta\\approx0$（水素型）になる．"
+   }
+  ],
+  "idea": {
+   "tex": "量子欠損は内殻への貫入の程度を表す．$l$ が小さいほど貫入が深く欠損が大きい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) n*：≈1.63\n(2) δ_s：≈1.37\n(3) δ_p：≈0.88 (3%)\n(4) 記述：s 軌道は内殻に深く貫入して大きな核電荷を感じるため"
+  },
+  "methods": [],
+  "tags": [
+   "量子欠損",
+   "貫入効果",
+   "アルカリ金属",
+   "原子スペクトル"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-01-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-01",
+  "level": 4,
+  "minutes": 22,
+  "theme": "相対論効果と金の性質",
+  "topic": "相対論効果と金の性質",
+  "statement": {
+   "tex": "水素様原子の 1s 電子の速さは，原子単位でおよそ $v/c\\approx Z/137$ である．相対論的質量の増加 $\\gamma=1/\\sqrt{1-(v/c)^2}$ によって，ボーア半径は $1/\\gamma$ 倍に縮むと見積もれる．\n\\begin{enumerate}\n\\item 金（$Z=79$）の 1s 電子の $v/c$ を有効数字3桁で求めよ．\n\\item $\\gamma$ を有効数字3桁で求めよ．\n\\item 1s 軌道の半径は何倍に縮むか．有効数字2桁で求めよ．\n\\item 金が黄色いこと，および 6s 電子が安定化して Au$^-$（オーリド）が存在できることを，相対論効果で説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.577$ \\quad (2) $1.22$ \\quad (3) $0.82$ \\quad (4) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $79/137=\\boldsymbol{0.577}$．\n\n(2) $1/\\sqrt{1-0.333}=\\boldsymbol{1.22}$．\n\n(3) $1/1.22=\\boldsymbol{0.82}$ 倍（約 18 % 収縮）．\n\n(4) 内殻の s 軌道の収縮に直交するため，6s 軌道も収縮・安定化する．一方，d 軌道は収縮した s・p による遮蔽が強まり膨張・不安定化する．その結果，5d と 6s の間隔が狭まり，5d→6s の吸収が青色の領域（約 2.4 eV）に来て，補色の黄色に見える（銀では紫外）．6s の安定化で電子親和力が大きく（2.31 eV），CsAu のような化合物で $\\mathrm{Au^-}$ が存在する．水銀が液体なのも，6s$^2$ が強く束縛されて金属結合が弱いためと説明される．"
+   }
+  ],
+  "idea": {
+   "tex": "重い原子では内殻電子が光速に近く，s 軌道の収縮と d 軌道の膨張が化学的性質を変える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) v/c：≈0.577\n(2) γ：≈1.22\n(3) ≈0.82 (3%)\n(4) 記述：6s が収縮・安定化，5d が膨張し 5d–6s の間隔が縮んで青を吸収．6s の安定化で電子親和力が大きく Au− ができる"
+  },
+  "methods": [],
+  "tags": [
+   "相対論効果",
+   "金",
+   "6s軌道",
+   "周期性"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

@@ -1,0 +1,247 @@
+[
+ {
+  "id": "IN-02-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-02",
+  "level": 0,
+  "minutes": 8,
+  "theme": "VSEPR 理論／非共有電子対の数と形",
+  "unit": "VSEPR 理論",
+  "topic": "非共有電子対の数と形",
+  "statement": {
+   "tex": "VSEPR 理論では，中心原子のまわりの電子対（結合電子対＋非共有電子対）が互いに反発してできるだけ離れるように配置する．\n\\begin{enumerate}\n\\item $\\mathrm{ClF_3}$ の中心原子 Cl の非共有電子対の数を答えよ．\n\\item $\\mathrm{XeF_4}$ の中心原子 Xe の非共有電子対の数を答えよ．\n\\item $\\mathrm{SF_4}$ の中心原子 S の非共有電子対の数を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2$ \\quad (2) $2$ \\quad (3) $1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) Cl の価電子 7 のうち 3 個を F との結合に使い，残り 4 個で $\\boldsymbol2$ 対．電子対 5 個（三方両錐）のうち非共有電子対がエクアトリアルに入り，分子は T 字形．\n\n(2) Xe の価電子 8 のうち 4 個を結合に使い，残り 4 個で $\\boldsymbol2$ 対．電子対 6 個（八面体）のうち非共有電子対が反対側に入り，平面四角形．\n\n(3) S の価電子 6 のうち 4 個を結合に使い $\\boldsymbol1$ 対．シーソー形．\n\n大学では，この形を分子軌道法（3中心4電子結合など）でも説明する．"
+   }
+  ],
+  "idea": {
+   "tex": "非共有電子対の数＝（中心原子の価電子数−結合に使う電子数）÷2．形は非共有電子対を除いて見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2\n(2) 2\n(3) 1"
+  },
+  "methods": [],
+  "tags": [
+   "VSEPR",
+   "分子の形",
+   "非共有電子対"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-02-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-02",
+  "level": 1,
+  "minutes": 10,
+  "theme": "形式電荷と共鳴／硝酸イオン",
+  "unit": "形式電荷と共鳴",
+  "topic": "硝酸イオン",
+  "statement": {
+   "tex": "硝酸イオン $\\mathrm{NO_3^-}$ のルイス構造の1つでは，N に二重結合の O が1つ，単結合の O が2つ結合している．形式電荷は（価電子数）−（非共有電子の数）−（結合の数）である．\n\\begin{enumerate}\n\\item N の形式電荷を答えよ．\n\\item 単結合の O の形式電荷を答えよ．\n\\item 3つの等価な共鳴構造を平均したときの N–O の結合次数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $+1$ \\quad (2) $-1$ \\quad (3) $\\dfrac43$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) N は非共有電子 0，結合 4 本：$5-0-4=\\boldsymbol{+1}$．\n\n(2) 単結合の O は非共有電子 6，結合 1 本：$6-6-1=\\boldsymbol{-1}$（2つで $-2$，全体で $+1-2=-1$ に合う）．\n\n(3) 二重結合が3つの位置に $\\frac13$ ずつあるので $1+\\frac13=\\boldsymbol{\\dfrac43}$．3本の N–O 結合は実測でも等しい長さ（122 pm）で，単結合と二重結合の中間である．"
+   }
+  ],
+  "idea": {
+   "tex": "形式電荷は電子の分け方の帳簿．共鳴構造の平均で結合次数を出す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) +1\n(2) -1\n(3) 4/3"
+  },
+  "methods": [],
+  "tags": [
+   "形式電荷",
+   "共鳴",
+   "ルイス構造",
+   "結合次数"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-02-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "結合エンタルピーによる反応熱の見積もり",
+  "topic": "結合エンタルピーによる反応熱の見積もり",
+  "statement": {
+   "tex": "平均結合エンタルピー（kJ/mol）は C–H $413$，Cl–Cl $242$，C–Cl $328$，H–Cl $431$ である．\n\\begin{enumerate}\n\\item $\\mathrm{CH_4}+\\mathrm{Cl_2}\\to\\mathrm{CH_3Cl}+\\mathrm{HCl}$ の反応エンタルピー（kJ/mol）を見積もれ．\n\\item この反応の開始段階 $\\mathrm{Cl_2}\\to2\\mathrm{Cl}$ に必要な光の最長の波長（nm）を有効数字3桁で求めよ（$hcN_A=1.196\\times10^5\\,\\mathrm{kJ\\,nm/mol}$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-104\\,\\mathrm{kJ/mol}$ \\quad (2) $494\\,\\mathrm{nm}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 切る結合 C–H と Cl–Cl で $413+242=655$，できる結合 C–Cl と H–Cl で $328+431=759$．$\\Delta H\\approx655-759=\\boldsymbol{-104\\,\\mathrm{kJ/mol}}$（実測 $-99.6$）．\n\n(2) $\\lambda=\\dfrac{1.196\\times10^5}{242}=\\boldsymbol{494\\,\\mathrm{nm}}$．可視光（青〜緑）で Cl–Cl を切ってラジカル連鎖を始められる．\n\n平均結合エンタルピーは多くの化合物の平均なので，見積もりの誤差は数〜10 kJ/mol ある．"
+   }
+  ],
+  "idea": {
+   "tex": "反応熱≈（切る結合の和）−（できる結合の和）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ΔH [kJ/mol]：-104\n(2) λ [nm]：≈494"
+  },
+  "methods": [],
+  "tags": [
+   "結合エンタルピー",
+   "反応エンタルピー",
+   "ラジカル"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-02-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-02",
+  "level": 3,
+  "minutes": 15,
+  "theme": "双極子モーメントのベクトル和",
+  "topic": "双極子モーメントのベクトル和",
+  "statement": {
+   "tex": "結合双極子（結合モーメント）をベクトルとして足し合わせると，分子の双極子モーメントが見積もれる．\n\\begin{enumerate}\n\\item $\\mathrm{H_2O}$ の O–H の結合モーメントを $1.51\\,\\mathrm D$，結合角を $104.5^\\circ$ として，分子の双極子モーメント（D）を有効数字3桁で求めよ．\n\\item cis-1,2-ジクロロエテンと trans 体のうち，双極子モーメントが 0 になるのはどちらか．\n\\item $\\mathrm{NF_3}$（$0.23\\,\\mathrm D$）が $\\mathrm{NH_3}$（$1.47\\,\\mathrm D$）より小さい理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.85\\,\\mathrm{D}$ \\quad (2) trans 体 \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $2\\times1.51\\cos52.25^\\circ=\\boldsymbol{1.85\\,\\mathrm D}$（実測 1.85）．\n\n(2) \\textbf{trans 体}：対称中心があり，2つの C–Cl 結合モーメントが打ち消し合う．\n\n(3) N の非共有電子対は N から外向きの双極子をもつ．$\\mathrm{NH_3}$ では N–H 結合モーメント（H→N）も同じ向きで足し合うが，$\\mathrm{NF_3}$ では N–F（N→F）が逆向きで打ち消し合う．電気陰性度だけでなく非共有電子対の寄与も効くことを示す例である．"
+   }
+  ],
+  "idea": {
+   "tex": "双極子はベクトル．対称性で打ち消し，非共有電子対の寄与も忘れない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) μ [D]：≈1.85\n(2) 記述：trans 体\n(3) 記述：非共有電子対の双極子と N–F 結合モーメントが逆向きで打ち消し合うため"
+  },
+  "methods": [],
+  "tags": [
+   "双極子モーメント",
+   "結合モーメント",
+   "分子の形"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-02-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-02",
+  "level": 4,
+  "minutes": 22,
+  "theme": "3中心結合の分子軌道／XeF₂ とジボラン",
+  "unit": "3中心結合の分子軌道",
+  "topic": "XeF₂ とジボラン",
+  "statement": {
+   "tex": "直線形の3中心系（原子 1–2–3，隣どうしの共鳴積分 $\\beta$，同じ $\\alpha$）の σ 軌道は，エネルギー $\\alpha+\\sqrt2\\beta$（結合性，$\\frac12\\phi_1+\\frac{1}{\\sqrt2}\\phi_2+\\frac12\\phi_3$），$\\alpha$（非結合性，$\\frac{1}{\\sqrt2}\\phi_1-\\frac{1}{\\sqrt2}\\phi_3$），$\\alpha-\\sqrt2\\beta$（反結合性）をもつ．ここでは結合次数を「（結合性軌道の電子数−反結合性軌道の電子数）÷2」を2つの結合で等しく分けたものとする．\n\\begin{enumerate}\n\\item $\\mathrm{XeF_2}$ の F–Xe–F の σ 系には電子が4個ある（3中心4電子結合）．1つの Xe–F 結合の結合次数を求めよ．\n\\item ジボランの B–H–B 架橋は3中心2電子結合である．架橋の1つの B–H の結合次数を求めよ．\n\\item $\\mathrm{XeF_2}$ の非結合性軌道の2電子はどこにあるか．各 F の部分電荷の目安（電子1個を単位とする負の数）を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac12$ \\quad (2) $\\dfrac12$ \\quad (3) $-\\dfrac12$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 結合性軌道に2個，非結合性軌道に2個．結合は $(2-0)/2=1$ 本で，2つの Xe–F で分けて $\\boldsymbol{\\frac12}$．Xe–F（200 pm）が通常の単結合より長く弱いことと合う．\n\n(2) 結合性軌道だけに2個で1本，2つの B–H で分けて $\\boldsymbol{\\frac12}$．電子が足りない分を，3原子で1対の電子を共有して補う．\n\n(3) 非結合性軌道は両端の F だけに広がる（中心に係数がない）．その2電子が F に乗り，結合性軌道の電子も F 側に偏るので，各 F はおよそ $\\boldsymbol{-\\frac12}$，Xe は $+1$ になる．d 軌道を使わずに「超原子価」を説明できるモデルで，電気陰性度の大きい配位子ほど安定になる（$\\mathrm{XeF_2}$ はあるが $\\mathrm{XeH_2}$ は不安定）．"
+   }
+  ],
+  "idea": {
+   "tex": "3中心の結合は1つの結合性軌道を3原子で共有する．非結合性軌道の電子は端の原子に乗る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1/2\n(2) 1/2\n(3) -1/2"
+  },
+  "methods": [],
+  "tags": [
+   "3中心4電子結合",
+   "3中心2電子結合",
+   "超原子価",
+   "分子軌道"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

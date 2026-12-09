@@ -1,0 +1,244 @@
+[
+ {
+  "id": "EC-03-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-03",
+  "level": 0,
+  "minutes": 8,
+  "theme": "ファラデーの法則／銅の電解析出",
+  "unit": "ファラデーの法則",
+  "topic": "銅の電解析出",
+  "statement": {
+   "tex": "硫酸銅(II) 水溶液を $2.00\\,\\mathrm A$ で $30.0$ 分間電気分解した．$F=96485\\,\\mathrm{C/mol}$，Cu のモル質量は $63.55\\,\\mathrm{g/mol}$ とする．\n\\begin{enumerate}\n\\item 流れた電子の物質量（mol）を有効数字3桁で求めよ．\n\\item 陰極に析出する Cu の質量（g）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.0373\\,\\mathrm{mol}$ \\quad (2) $1.19\\,\\mathrm{g}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $Q=2.00\\times1800=3600\\,\\mathrm C$，$n=3600/96485=\\boldsymbol{0.0373\\,\\mathrm{mol}}$．\n\n(2) $\\mathrm{Cu^{2+}}+2e^-\\to\\mathrm{Cu}$ なので Cu は $0.01866\\,\\mathrm{mol}$，$\\boldsymbol{1.19\\,\\mathrm g}$．\n\n電気量は物質量を数える．大学では，電流と電位の関係（電極反応速度論）まで扱う．"
+   }
+  ],
+  "idea": {
+   "tex": "電気量÷ファラデー定数＝電子の物質量．半反応式の電子数で割る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) n [mol]：≈0.0373\n(2) Cu [g]：≈1.19"
+  },
+  "methods": [],
+  "tags": [
+   "ファラデーの法則",
+   "電気分解"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-03-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-03",
+  "level": 1,
+  "minutes": 10,
+  "theme": "水の電気分解で発生する気体の体積",
+  "topic": "水の電気分解で発生する気体の体積",
+  "statement": {
+   "tex": "希硫酸を $1.00\\,\\mathrm A$ で 1 時間電気分解した．$F=96485\\,\\mathrm{C/mol}$，気体のモル体積は $0\\,^\\circ\\mathrm C$，1 atm で $22.4\\,\\mathrm{L/mol}$ とする．\n\\begin{enumerate}\n\\item 陰極で発生する $\\mathrm{H_2}$ の体積（L，$0\\,^\\circ\\mathrm C$，1 atm）を有効数字3桁で求めよ．\n\\item 陽極で発生する $\\mathrm{O_2}$ の体積（L）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.418\\,\\mathrm{L}$ \\quad (2) $0.209\\,\\mathrm{L}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "電子 $3600/96485=0.03731\\,\\mathrm{mol}$．\n\n(1) $2\\mathrm H^++2e^-\\to\\mathrm{H_2}$：$0.01866\\,\\mathrm{mol}$，$\\boldsymbol{0.418\\,\\mathrm L}$．\n\n(2) $2\\mathrm{H_2O}\\to\\mathrm{O_2}+4\\mathrm H^++4e^-$：$0.00933\\,\\mathrm{mol}$，$\\boldsymbol{0.209\\,\\mathrm L}$．体積比は $2:1$．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ電気量でも，半反応の電子数によって生成物の物質量が変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) H2 [L]：≈0.418\n(2) O2 [L]：≈0.209"
+  },
+  "methods": [],
+  "tags": [
+   "ファラデーの法則",
+   "水の電気分解"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-03-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-03",
+  "level": 2,
+  "minutes": 15,
+  "theme": "起電力の温度係数から反応エンタルピー・エントロピー",
+  "topic": "起電力の温度係数から反応エンタルピー・エントロピー",
+  "statement": {
+   "tex": "ある電池（$n=2$）の $298\\,\\mathrm K$ の標準起電力は $1.10\\,\\mathrm V$，温度係数は $\\left(\\dfrac{\\partial E^\\circ}{\\partial T}\\right)_p=-4.0\\times10^{-4}\\,\\mathrm{V/K}$ である．$F=96485\\,\\mathrm{C/mol}$．\n\\begin{enumerate}\n\\item $\\Delta S^\\circ=nF\\left(\\dfrac{\\partial E^\\circ}{\\partial T}\\right)_p$（$\\mathrm{J\\,K^{-1}mol^{-1}}$）を有効数字3桁で求めよ．\n\\item $\\Delta H^\\circ$（kJ/mol）を有効数字3桁で求めよ．\n\\item 電池を可逆に放電させるとき，1 mol の反応あたり外界に出す熱（kJ）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-77.2\\,\\mathrm{J\\,K^{-1}mol^{-1}}$ \\quad (2) $-235\\,\\mathrm{kJ/mol}$ \\quad (3) $23.0\\,\\mathrm{kJ}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $2\\times96485\\times(-4.0\\times10^{-4})=\\boldsymbol{-77.2\\,\\mathrm{J\\,K^{-1}mol^{-1}}}$．\n\n(2) $\\Delta G^\\circ=-212.3\\,\\mathrm{kJ/mol}$，$\\Delta H^\\circ=\\Delta G^\\circ+T\\Delta S^\\circ=-212.3-23.0=\\boldsymbol{-235\\,\\mathrm{kJ/mol}}$．\n\n(3) 可逆な熱は $q=T\\Delta S^\\circ=-23.0\\,\\mathrm{kJ}$：外界へ $\\boldsymbol{23.0\\,\\mathrm{kJ}}$ 放出．電気としては $\\Delta G$ 分（212 kJ）が取り出せる．起電力の精密な温度変化の測定は，熱量計を使わずに反応の熱力学量を求める方法になる．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\Delta G=-nFE$ を温度で微分すると $\\Delta S$．電気化学測定で熱力学量がそろう．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ΔS [J/(K mol)]：≈-77.2\n(2) ΔH [kJ/mol]：≈-235\n(3) q [kJ]：≈23.0"
+  },
+  "methods": [],
+  "tags": [
+   "起電力",
+   "温度係数",
+   "エントロピー",
+   "エンタルピー"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-03-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-03",
+  "level": 3,
+  "minutes": 15,
+  "theme": "濃淡電池と膜電位",
+  "topic": "濃淡電池と膜電位",
+  "statement": {
+   "tex": "$\\dfrac{RT\\ln10}{F}=0.05916\\,\\mathrm V$（$298\\,\\mathrm K$），$R=8.314$，$F=96485$（SI）とする．\n\\begin{enumerate}\n\\item 濃淡電池 $\\mathrm{Ag|Ag^+(0.0010\\,M)||Ag^+(0.10\\,M)|Ag}$ の起電力（V）を有効数字3桁で求めよ．\n\\item 神経細胞の $\\mathrm{K^+}$ 濃度は細胞内 $140\\,\\mathrm{mM}$，細胞外 $5\\,\\mathrm{mM}$ である．$310\\,\\mathrm K$ での $\\mathrm{K^+}$ の平衡電位 $E=\\dfrac{RT}{F}\\ln\\dfrac{[\\mathrm K^+]_{\\text{外}}}{[\\mathrm K^+]_{\\text{内}}}$（細胞内の電位，mV）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.118\\,\\mathrm{V}$ \\quad (2) $-89.0\\,\\mathrm{mV}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $E^\\circ=0$，$E=0.05916\\log\\dfrac{0.10}{0.0010}=\\boldsymbol{0.118\\,\\mathrm V}$．濃い側が正極（$\\mathrm{Ag^+}$ が還元される）．\n\n(2) $\\dfrac{8.314\\times310}{96485}\\ln\\dfrac{5}{140}=26.7\\,\\mathrm{mV}\\times(-3.33)=\\boldsymbol{-89.0\\,\\mathrm{mV}}$．静止膜電位（約 $-70\\,\\mathrm{mV}$）はこれに近く，静止状態の膜が主に $\\mathrm{K^+}$ を通すことを示す．$\\mathrm{Na^+}$ の透過性が急に上がると電位が正に跳ね上がる（活動電位）．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ化学種の濃度差だけでも起電力（電位差）が生じる．生体膜の電位も同じ式で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) E [V]：≈0.118\n(2) E [mV]：≈-89.0"
+  },
+  "methods": [],
+  "tags": [
+   "濃淡電池",
+   "膜電位",
+   "ネルンストの式",
+   "神経"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-03-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-03",
+  "level": 4,
+  "minutes": 20,
+  "theme": "燃料電池の理論効率",
+  "topic": "燃料電池の理論効率",
+  "statement": {
+   "tex": "水素燃料電池 $\\mathrm{H_2}+\\frac12\\mathrm{O_2}\\to\\mathrm{H_2O(l)}$ の $298\\,\\mathrm K$ での $\\Delta G^\\circ=-237.1\\,\\mathrm{kJ/mol}$，$\\Delta H^\\circ=-285.8\\,\\mathrm{kJ/mol}$，$F=96485\\,\\mathrm{C/mol}$ である．\n\\begin{enumerate}\n\\item 標準起電力（V）を有効数字4桁で求めよ．\n\\item 理論効率 $\\Delta G^\\circ/\\Delta H^\\circ$ を有効数字3桁で求めよ．\n\\item 熱中性電圧 $-\\Delta H^\\circ/nF$（V）を有効数字4桁で求めよ．\n\\item 実際の動作電圧が $0.70\\,\\mathrm V$ のときの効率（燃焼熱に対する電気エネルギーの割合）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.229\\,\\mathrm{V}$ \\quad (2) $0.830$ \\quad (3) $1.481\\,\\mathrm{V}$ \\quad (4) $0.47$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{237100}{2\\times96485}=\\boldsymbol{1.229\\,\\mathrm V}$．\n\n(2) $\\boldsymbol{0.830}$．熱機関のカルノー効率の制約を受けず，熱を経ないで化学エネルギーを電気に変えられる．$T\\Delta S$ の分（48.7 kJ）は熱として出る．\n\n(3) $\\dfrac{285800}{2\\times96485}=\\boldsymbol{1.481\\,\\mathrm V}$．水の電気分解をこの電圧で行うと，外から熱を出し入れせずに進む．\n\n(4) $0.70/1.481=\\boldsymbol{0.47}$．電極の過電圧（特に酸素還元）と内部抵抗のため，実際の効率は理論値よりかなり低い．触媒の改良は過電圧を減らすことである．"
+   }
+  ],
+  "idea": {
+   "tex": "電気として取り出せる上限は $\\Delta G$，発生する熱の総量は $\\Delta H$．動作電圧と熱中性電圧の比が実効効率．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) E [V]：≈1.229 (0.2%)\n(2) ≈0.830\n(3) E [V]：≈1.481 (0.2%)\n(4) ≈0.47 (3%)"
+  },
+  "methods": [],
+  "tags": [
+   "燃料電池",
+   "起電力",
+   "エネルギー効率",
+   "過電圧"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

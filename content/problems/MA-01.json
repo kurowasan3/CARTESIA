@@ -1,0 +1,252 @@
+[
+ {
+  "id": "MA-01-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MA-01",
+  "level": 0,
+  "minutes": 8,
+  "theme": "1次の微分方程式／指数関数的な減衰と半減期",
+  "unit": "1次の微分方程式",
+  "topic": "指数関数的な減衰と半減期",
+  "statement": {
+   "tex": "量 $x(t)$ が微分方程式 $\\dfrac{dx}{dt}=-kx$（$k>0$ は定数），初期条件 $x(0)=a$ を満たす．これは1次反応で反応物の濃度が減っていく様子を表す．\n\\begin{enumerate}\n\\item $\\dfrac{dx}{x}=-k\\,dt$ と変数を分離して両辺を積分し，$x(t)$ を $a,k,t$ で表せ．\n\\item $x$ が初めの半分 $a/2$ になる時刻（半減期）$t_{1/2}$ を $k$ で表せ．\n\\item $k=0.0231\\,\\mathrm{s^{-1}}$ のとき，$t_{1/2}$ は何秒か．有効数字3桁で答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $x=ae^{-kt}$ \\quad (2) $t_{1/2}=\\dfrac{\\ln 2}{k}$ \\quad (3) $30.0\\,\\mathrm{s}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\int_a^{x}\\dfrac{dx}{x}=-k\\int_0^t dt$ より $\\ln\\dfrac{x}{a}=-kt$．よって $\\boldsymbol{x=ae^{-kt}}$．\n\n(2) $\\dfrac a2=ae^{-kt_{1/2}}$ より $e^{kt_{1/2}}=2$，$\\boldsymbol{t_{1/2}=\\dfrac{\\ln2}{k}}$．半減期は初めの量 $a$ によらない．これが1次反応の目印である．\n\n(3) $t_{1/2}=0.693/0.0231\\,\\mathrm{s^{-1}}=\\boldsymbol{30.0\\,\\mathrm{s}}$．\n\n大学では，この式が反応速度論（積分速度式）や放射性崩壊の出発点になる．"
+   }
+  ],
+  "idea": {
+   "tex": "変数分離で積分すると対数が現れ，指数関数の解になる．半減期が初濃度によらないのは1次の減衰だけの性質．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) x：a e^(-k t)\n(2) t_{1/2}：ln(2)/k\n(3) t_{1/2} [s]：≈30.0"
+  },
+  "methods": [],
+  "tags": [
+   "変数分離",
+   "1次反応",
+   "半減期",
+   "指数関数"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MA-01-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MA-01",
+  "level": 1,
+  "minutes": 12,
+  "theme": "偏微分と全微分／ファンデルワールス気体の偏微分係数と循環則",
+  "unit": "偏微分と全微分",
+  "topic": "ファンデルワールス気体の偏微分係数と循環則",
+  "statement": {
+   "tex": "1 mol のファンデルワールス気体の圧力は $p=\\dfrac{RT}{V-b}-\\dfrac{a}{V^2}$（$V$ はモル体積，$a,b,R$ は定数）である．\n\\begin{enumerate}\n\\item $\\left(\\dfrac{\\partial p}{\\partial T}\\right)_V$ を求めよ．\n\\item $\\left(\\dfrac{\\partial p}{\\partial V}\\right)_T$ を求めよ．\n\\item 循環則 $\\left(\\dfrac{\\partial p}{\\partial T}\\right)_V\\left(\\dfrac{\\partial T}{\\partial V}\\right)_p\\left(\\dfrac{\\partial V}{\\partial p}\\right)_T=-1$ を用いて，$\\left(\\dfrac{\\partial V}{\\partial T}\\right)_p$ を $R,T,V,a,b$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{R}{V-b}$ \\quad (2) $-\\dfrac{RT}{(V-b)^2}+\\dfrac{2a}{V^3}$ \\quad (3) $\\dfrac{\\frac{R}{V-b}}{\\frac{RT}{(V-b)^2}-\\frac{2a}{V^3}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V$ を固定して $T$ で微分すると第2項は消え，$\\boldsymbol{\\left(\\dfrac{\\partial p}{\\partial T}\\right)_V=\\dfrac{R}{V-b}}$．\n\n(2) $\\boldsymbol{\\left(\\dfrac{\\partial p}{\\partial V}\\right)_T=-\\dfrac{RT}{(V-b)^2}+\\dfrac{2a}{V^3}}$．\n\n(3) 循環則を書き直すと $\\left(\\dfrac{\\partial V}{\\partial T}\\right)_p=-\\dfrac{(\\partial p/\\partial T)_V}{(\\partial p/\\partial V)_T}$．よって\n\\[\\left(\\dfrac{\\partial V}{\\partial T}\\right)_p=\\boldsymbol{\\dfrac{\\frac{R}{V-b}}{\\frac{RT}{(V-b)^2}-\\frac{2a}{V^3}}}.\\]\n$a=b=0$ で $R/p=V/T$（理想気体の値）に戻ることを確かめよ．"
+   }
+  ],
+  "idea": {
+   "tex": "$V(T,p)$ を陽に解けない状態方程式でも，循環則を使えば $p(T,V)$ の偏微分だけで $(\\partial V/\\partial T)_p$ が求まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) R/(V-b)\n(2) -R T/(V-b)^2+2a/V^3\n(3) (R/(V-b))/(R T/(V-b)^2-2a/V^3)"
+  },
+  "methods": [],
+  "tags": [
+   "偏微分",
+   "循環則",
+   "状態方程式",
+   "ファンデルワールス気体"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MA-01-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MA-01",
+  "level": 2,
+  "minutes": 15,
+  "theme": "ガウス型の積分／マクスウェル＝ボルツマン分布の平均",
+  "unit": "ガウス型の積分",
+  "topic": "マクスウェル＝ボルツマン分布の平均",
+  "statement": {
+   "tex": "質量 $m$ の気体分子の速さ $v$ の分布はマクスウェル＝ボルツマン分布\n\\[f(v)=4\\pi\\left(\\frac{m}{2\\pi k_BT}\\right)^{3/2}v^2\\exp\\left(-\\frac{mv^2}{2k_BT}\\right)\\]\nで与えられる．必要なら $\\displaystyle\\int_0^\\infty v^{3}e^{-\\lambda v^2}dv=\\frac{1}{2\\lambda^2}$，$\\displaystyle\\int_0^\\infty v^{4}e^{-\\lambda v^2}dv=\\frac{3}{8}\\sqrt{\\frac{\\pi}{\\lambda^5}}$ を用いよ．\n\\begin{enumerate}\n\\item 最大確率の速さ $v_{\\mathrm{mp}}$ を求めよ．\n\\item 平均の速さ $\\langle v\\rangle$ を求めよ．\n\\item 二乗平均 $\\langle v^2\\rangle$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sqrt{\\dfrac{2k_BT}{m}}$ \\quad (2) $\\sqrt{\\dfrac{8k_BT}{\\pi m}}$ \\quad (3) $\\dfrac{3k_BT}{m}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\lambda=\\dfrac{m}{2k_BT}$ とおく．$f(v)\\propto v^2e^{-\\lambda v^2}$．\n\n(1) $\\dfrac{d}{dv}(v^2e^{-\\lambda v^2})=2v(1-\\lambda v^2)e^{-\\lambda v^2}=0$ より $v^2=1/\\lambda$，$\\boldsymbol{v_{\\mathrm{mp}}=\\sqrt{2k_BT/m}}$．\n\n(2) 規格化定数は $4\\pi(\\lambda/\\pi)^{3/2}$．$\\langle v\\rangle=4\\pi\\left(\\dfrac{\\lambda}{\\pi}\\right)^{3/2}\\dfrac{1}{2\\lambda^2}=\\dfrac{2}{\\sqrt{\\pi\\lambda}}=\\boldsymbol{\\sqrt{\\dfrac{8k_BT}{\\pi m}}}$．\n\n(3) $\\langle v^2\\rangle=4\\pi\\left(\\dfrac{\\lambda}{\\pi}\\right)^{3/2}\\dfrac38\\sqrt{\\dfrac{\\pi}{\\lambda^5}}=\\dfrac{3}{2\\lambda}=\\boldsymbol{\\dfrac{3k_BT}{m}}$．これは $\\frac12m\\langle v^2\\rangle=\\frac32k_BT$（エネルギー等分配）と一致する．\n\n大小は $v_{\\mathrm{mp}}<\\langle v\\rangle<\\sqrt{\\langle v^2\\rangle}$（比 $\\sqrt2:\\sqrt{8/\\pi}:\\sqrt3$）．"
+   }
+  ],
+  "idea": {
+   "tex": "ガウス型積分は $\\lambda$ についての微分や公式表で処理する．規格化定数を先に出しておくと平均の計算が機械的になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) v_mp：sqrt(2k_B T/m)\n(2) ⟨v⟩：sqrt(8k_B T/(pi m))\n(3) ⟨v^2⟩：3k_B T/m"
+  },
+  "methods": [],
+  "tags": [
+   "ガウス積分",
+   "マクスウェル分布",
+   "期待値",
+   "気体分子運動論"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MA-01-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MA-01",
+  "level": 3,
+  "minutes": 20,
+  "theme": "連立1次微分方程式／可逆反応の緩和と固有値",
+  "unit": "連立1次微分方程式",
+  "topic": "可逆反応の緩和と固有値",
+  "statement": {
+   "tex": "可逆反応 $\\mathrm{A}\\rightleftharpoons\\mathrm{B}$（正反応の速度定数 $k_1$，逆反応の速度定数 $k_2$）の濃度 $x=[\\mathrm A]$，$y=[\\mathrm B]$ は\n\\[\\frac{d}{dt}\\begin{pmatrix}x\\\\ y\\end{pmatrix}=\\begin{pmatrix}-k_1&k_2\\\\ k_1&-k_2\\end{pmatrix}\\begin{pmatrix}x\\\\ y\\end{pmatrix}\\]\nに従う．初期条件は $x(0)=a$，$y(0)=0$ とする．\n\\begin{enumerate}\n\\item 係数行列の固有値をすべて求めよ．\n\\item $x(t)$ を求めよ．\n\\item $x$ が平衡値に近づく緩和時間 $\\tau$（平衡値からのずれが $e^{-t/\\tau}$ で減る）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0,\\ -(k_1+k_2)$ \\quad (2) $x=\\dfrac{a\\left(k_2+k_1e^{-(k_1+k_2)t}\\right)}{k_1+k_2}$ \\quad (3) $\\tau=\\dfrac{1}{k_1+k_2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 特性方程式 $(\\lambda+k_1)(\\lambda+k_2)-k_1k_2=\\lambda(\\lambda+k_1+k_2)=0$ より $\\boldsymbol{\\lambda=0,\\ -(k_1+k_2)}$．固有値 $0$ は保存量 $x+y=a$ に対応する．\n\n(2) $y=a-x$ を代入すると $\\dfrac{dx}{dt}=-(k_1+k_2)x+k_2a$．平衡値 $x_{\\mathrm{eq}}=\\dfrac{k_2a}{k_1+k_2}$ からのずれ $x-x_{\\mathrm{eq}}$ は $e^{-(k_1+k_2)t}$ で減るので，$x(0)=a$ を使って\n\\[x=\\boldsymbol{\\frac{a\\left(k_2+k_1e^{-(k_1+k_2)t}\\right)}{k_1+k_2}}.\\]\n\n(3) $\\boldsymbol{\\tau=\\dfrac{1}{k_1+k_2}}$．緩和の速さは正逆の速度定数の和で決まる（温度ジャンプ法などの緩和法で $k_1+k_2$ が測れる理由）．平衡定数 $K=k_1/k_2$ と組み合わせると $k_1,k_2$ が個別に求まる．"
+   }
+  ],
+  "idea": {
+   "tex": "線形の反応系は係数行列の固有値で緩和の速さが決まる．固有値0は保存量（全濃度）に対応する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) {0, -(k_1+k_2)}\n(2) x：a (k_2+k_1 e^(-(k_1+k_2) t))/(k_1+k_2)\n(3) τ：1/(k_1+k_2)"
+  },
+  "methods": [],
+  "tags": [
+   "固有値",
+   "連立微分方程式",
+   "可逆反応",
+   "緩和法"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MA-01-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MA-01",
+  "level": 4,
+  "minutes": 25,
+  "theme": "ラグランジュの未定乗数法／エントロピー最大化と2準位系の熱容量",
+  "unit": "ラグランジュの未定乗数法",
+  "topic": "エントロピー最大化と2準位系の熱容量",
+  "statement": {
+   "tex": "エネルギー $E_i$ の状態をとる確率 $p_i$ について，$\\sum_i p_i=1$，$\\sum_ip_iE_i=U$ の条件の下で $S=-k_B\\sum_ip_i\\ln p_i$ を最大にする．\n\\begin{enumerate}\n\\item ラグランジュの未定乗数法で，$p_i\\propto e^{-\\beta E_i}$（$\\beta$ は乗数に由来する定数）となることを示せ．\n\\item エネルギー $0$ と $\\varepsilon$ の2準位のとき，$U$ を $\\beta,\\varepsilon$ で表せ．\n\\item $\\beta=\\dfrac{1}{k_BT}$ として，熱容量 $C=\\dfrac{dU}{dT}$ を $k_B,\\beta,\\varepsilon$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 略（解説参照） \\quad (2) $U=\\dfrac{\\varepsilon}{e^{\\beta\\varepsilon}+1}$ \\quad (3) $C=\\dfrac{k_B(\\beta\\varepsilon)^2e^{\\beta\\varepsilon}}{(e^{\\beta\\varepsilon}+1)^2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathcal L=-k_B\\sum p_i\\ln p_i-\\lambda\\left(\\sum p_i-1\\right)-\\mu\\left(\\sum p_iE_i-U\\right)$ を $p_i$ で微分して $0$ とおくと $-k_B(\\ln p_i+1)-\\lambda-\\mu E_i=0$．よって $p_i=\\exp\\left(-1-\\dfrac{\\lambda}{k_B}\\right)e^{-\\mu E_i/k_B}$ で，$\\beta=\\mu/k_B$ とおけば $p_i\\propto e^{-\\beta E_i}$（ボルツマン分布）．\n\n(2) $p_1=\\dfrac{e^{-\\beta\\varepsilon}}{1+e^{-\\beta\\varepsilon}}$ なので $U=\\varepsilon p_1=\\boldsymbol{\\dfrac{\\varepsilon}{e^{\\beta\\varepsilon}+1}}$．\n\n(3) $\\dfrac{d\\beta}{dT}=-k_B\\beta^2$ より $C=\\dfrac{dU}{d\\beta}\\dfrac{d\\beta}{dT}=\\dfrac{\\varepsilon^2e^{\\beta\\varepsilon}}{(e^{\\beta\\varepsilon}+1)^2}\\cdot k_B\\beta^2=\\boldsymbol{\\dfrac{k_B(\\beta\\varepsilon)^2e^{\\beta\\varepsilon}}{(e^{\\beta\\varepsilon}+1)^2}}$．\n\n$C$ は $k_BT\\approx0.42\\varepsilon$ 付近で極大をもつ（ショットキー異常）．高温では $C\\approx k_B(\\beta\\varepsilon)^2/4\\to0$，低温では指数関数的に $0$ になる．"
+   }
+  ],
+  "idea": {
+   "tex": "制約つき最大化の乗数が逆温度になる．2準位系は「上限のあるエネルギー」のため熱容量が山をもつ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：ラグランジアンを p_i で微分して p_i ∝ e^{-βE_i}\n(2) U：ε/(e^(β ε)+1)\n(3) C：k_B (β ε)^2 e^(β ε)/(e^(β ε)+1)^2"
+  },
+  "methods": [],
+  "tags": [
+   "ラグランジュの未定乗数法",
+   "ボルツマン分布",
+   "2準位系",
+   "熱容量"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

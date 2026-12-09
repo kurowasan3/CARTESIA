@@ -1,0 +1,245 @@
+[
+ {
+  "id": "KI-05-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-05",
+  "level": 0,
+  "minutes": 8,
+  "theme": "光化学の量子収率と光子のエネルギー",
+  "topic": "光化学の量子収率と光子のエネルギー",
+  "statement": {
+   "tex": "$h=6.626\\times10^{-34}\\,\\mathrm{J\\,s}$，$c=2.998\\times10^8\\,\\mathrm{m/s}$，$N_A=6.022\\times10^{23}\\,\\mathrm{mol^{-1}}$ とする．\n\\begin{enumerate}\n\\item 波長 $400\\,\\mathrm{nm}$ の光子 1 mol のエネルギー（kJ）を有効数字3桁で求めよ．\n\\item 光子を $1.0\\times10^{-6}\\,\\mathrm{mol}$ 吸収して生成物が $2.5\\times10^{-7}\\,\\mathrm{mol}$ できた．量子収率を求めよ．\n\\item 量子収率が1を大きく超える反応は何を意味するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $299\\,\\mathrm{kJ}$ \\quad (2) $0.25$ \\quad (3) 連鎖反応"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{hc}{\\lambda}N_A=\\dfrac{6.626\\times10^{-34}\\times2.998\\times10^8}{4.00\\times10^{-7}}\\times6.022\\times10^{23}=\\boldsymbol{299\\,\\mathrm{kJ}}$．C–C 結合（約 350 kJ/mol）に近いエネルギーで，紫外〜可視光が化学結合を切れる理由がわかる．\n\n(2) $2.5\\times10^{-7}/1.0\\times10^{-6}=\\boldsymbol{0.25}$．\n\n(3) 1個の光子で多数の分子が反応する，すなわち\\textbf{連鎖反応}が起こっている（$\\mathrm{H_2}+\\mathrm{Cl_2}$ の光反応では $10^6$ に達する）．"
+   }
+  ],
+  "idea": {
+   "tex": "量子収率＝反応した分子数／吸収した光子数．1 を超えれば連鎖が働く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) E [kJ]：≈299\n(2) Φ：0.25\n(3) 記述：連鎖反応"
+  },
+  "methods": [],
+  "tags": [
+   "量子収率",
+   "光化学",
+   "光子のエネルギー",
+   "連鎖反応"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "KI-05-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-05",
+  "level": 1,
+  "minutes": 10,
+  "theme": "拡散律速の速度定数",
+  "topic": "拡散律速の速度定数",
+  "statement": {
+   "tex": "溶液中で2つの分子が出会うたびに反応するとき，速度定数は拡散で決まり，同程度の大きさの分子では $k_D\\approx\\dfrac{8RT}{3\\eta}$（$\\eta$ は粘度）と見積もれる．$R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$．\n\\begin{enumerate}\n\\item 水（$\\eta=8.9\\times10^{-4}\\,\\mathrm{Pa\\,s}$）中，$298\\,\\mathrm K$ での $k_D$ を $\\mathrm{L\\,mol^{-1}s^{-1}}$ 単位で有効数字2桁で求めよ．\n\\item ヘキサン（$\\eta=2.9\\times10^{-4}\\,\\mathrm{Pa\\,s}$）では何倍になるか．有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $7.4\\times10^9\\,\\mathrm{L\\,mol^{-1}s^{-1}}$ \\quad (2) $3.1$ 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{8\\times8.314\\times298}{3\\times8.9\\times10^{-4}}=7.4\\times10^6\\,\\mathrm{m^3mol^{-1}s^{-1}}=\\boldsymbol{7.4\\times10^9\\,\\mathrm{L\\,mol^{-1}s^{-1}}}$．\n\n(2) 粘度に反比例するので $8.9/2.9=\\boldsymbol{3.1}$ 倍．\n\n測った速度定数がこの値に近ければ反応は拡散律速で，活性化エネルギーは溶媒の粘度の温度変化（水では約 $17\\,\\mathrm{kJ/mol}$）程度になる．"
+   }
+  ],
+  "idea": {
+   "tex": "拡散律速の速度定数は分子の大きさによらず，溶媒の粘度だけでおおよそ決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) k [L/(mol s)]：≈7.4e9 (3%)\n(2) ≈3.07 (3%)"
+  },
+  "methods": [],
+  "tags": [
+   "拡散律速",
+   "溶液反応",
+   "粘度"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "KI-05-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-05",
+  "level": 2,
+  "minutes": 15,
+  "theme": "スモルコフスキーの式とストークス＝アインシュタインの式",
+  "topic": "スモルコフスキーの式とストークス＝アインシュタインの式",
+  "statement": {
+   "tex": "球形の分子 A，B の拡散律速の速度定数は $k_D=4\\pi(D_A+D_B)R^*N_A$（$R^*$ は反応距離）で，拡散係数は $D=\\dfrac{k_BT}{6\\pi\\eta r}$ である．\n\\begin{enumerate}\n\\item $D_A+D_B=2.0\\times10^{-9}\\,\\mathrm{m^2/s}$，$R^*=0.50\\,\\mathrm{nm}$ のとき，$k_D$ を $\\mathrm{L\\,mol^{-1}s^{-1}}$ 単位で有効数字2桁で求めよ．\n\\item A と B の半径がともに $r$ で $R^*=2r$ のとき，$k_D$ を $R,T,\\eta$ で表せ（$k_BN_A=R$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $7.6\\times10^9\\,\\mathrm{L\\,mol^{-1}s^{-1}}$ \\quad (2) $\\dfrac{8RT}{3\\eta}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $4\\pi\\times2.0\\times10^{-9}\\times5.0\\times10^{-10}\\times6.022\\times10^{23}=7.6\\times10^6\\,\\mathrm{m^3mol^{-1}s^{-1}}=\\boldsymbol{7.6\\times10^9\\,\\mathrm{L\\,mol^{-1}s^{-1}}}$．\n\n(2) $D_A+D_B=\\dfrac{2k_BT}{6\\pi\\eta r}$，$R^*=2r$ を代入すると $k_D=4\\pi\\cdot\\dfrac{k_BT}{3\\pi\\eta r}\\cdot2r\\cdot N_A=\\boldsymbol{\\dfrac{8RT}{3\\eta}}$．半径が打ち消し合う：大きな分子は遅いが的も大きい．イオンどうしの反応では，これにクーロン相互作用の補正（デバイの因子）がかかる．"
+   }
+  ],
+  "idea": {
+   "tex": "拡散係数（遅さ）と反応距離（的の大きさ）が分子の大きさについて打ち消し合う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) k [L/(mol s)]：≈7.57e9 (3%)\n(2) 8R T/(3η)"
+  },
+  "methods": [],
+  "tags": [
+   "スモルコフスキーの式",
+   "ストークス＝アインシュタインの式",
+   "拡散律速"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "KI-05-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-05",
+  "level": 3,
+  "minutes": 18,
+  "theme": "温度ジャンプ法による緩和時間の解析",
+  "topic": "温度ジャンプ法による緩和時間の解析",
+  "statement": {
+   "tex": "$\\mathrm A+\\mathrm B\\underset{k_{-1}}{\\overset{k_1}{\\rightleftharpoons}}\\mathrm C$ の平衡を温度ジャンプでわずかにずらすと，ずれは時定数 $\\tau$ で緩和し，$\\dfrac1\\tau=k_1([\\mathrm A]_{\\mathrm{eq}}+[\\mathrm B]_{\\mathrm{eq}})+k_{-1}$ が成り立つ．$[\\mathrm A]_{\\mathrm{eq}}+[\\mathrm B]_{\\mathrm{eq}}=1.0\\times10^{-3}\\,\\mathrm{mol/L}$ で $1/\\tau=2.0\\times10^4\\,\\mathrm{s^{-1}}$，$2.0\\times10^{-3}\\,\\mathrm{mol/L}$ で $3.0\\times10^4\\,\\mathrm{s^{-1}}$ であった．\n\\begin{enumerate}\n\\item $k_1$（$\\mathrm{L\\,mol^{-1}s^{-1}}$）を求めよ．\n\\item $k_{-1}$（$\\mathrm{s^{-1}}$）を求めよ．\n\\item 平衡定数 $K=k_1/k_{-1}$（L/mol）を求めよ．\n\\item 緩和式を，ずれ $x$ の1次までの展開から導け．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.0\\times10^7$ \\quad (2) $1.0\\times10^4\\,\\mathrm{s^{-1}}$ \\quad (3) $1.0\\times10^3\\,\\mathrm{L/mol}$ \\quad (4) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 傾き $=\\dfrac{1.0\\times10^4}{1.0\\times10^{-3}}=\\boldsymbol{1.0\\times10^7\\,\\mathrm{L\\,mol^{-1}s^{-1}}}$．\n\n(2) 切片 $=2.0\\times10^4-1.0\\times10^7\\times1.0\\times10^{-3}=\\boldsymbol{1.0\\times10^4\\,\\mathrm{s^{-1}}}$．\n\n(3) $\\boldsymbol{1.0\\times10^3\\,\\mathrm{L/mol}}$．\n\n(4) $[\\mathrm A]=a+x$，$[\\mathrm B]=b+x$，$[\\mathrm C]=c-x$（$a,b,c$ は新しい平衡値）とすると $\\dfrac{dx}{dt}=-k_1(a+x)(b+x)+k_{-1}(c-x)$．平衡条件 $k_1ab=k_{-1}c$ を使い，$x^2$ を無視すると $\\dfrac{dx}{dt}=-[k_1(a+b)+k_{-1}]x$．よって $\\dfrac1\\tau=k_1(a+b)+k_{-1}$．\n\nずれが小さければ2次の反応でも1次の緩和になる．混合では追えない ns〜ms の速い反応の速度定数が，濃度を変えた緩和時間の測定から求まる（アイゲン）．"
+   }
+  ],
+  "idea": {
+   "tex": "平衡の近くでは速度式を線形化でき，緩和の速さは正逆の速度の寄与の和．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) k_1：1.0e7\n(2) k_{-1} [s^-1]：1.0e4\n(3) K [L/mol]：1.0e3\n(4) 記述：ずれ x の2次を無視すると dx/dt = −[k_1(a+b)+k_{-1}]x"
+  },
+  "methods": [],
+  "tags": [
+   "緩和法",
+   "温度ジャンプ",
+   "速い反応",
+   "線形化"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "KI-05-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-05",
+  "level": 4,
+  "minutes": 25,
+  "theme": "マーカス理論と逆転領域",
+  "topic": "マーカス理論と逆転領域",
+  "statement": {
+   "tex": "電子移動反応の活性化ギブズエネルギーは，マーカス理論で $\\Delta G^\\ddagger=\\dfrac{(\\lambda+\\Delta G^\\circ)^2}{4\\lambda}$（$\\lambda$ は再配列エネルギー）である．$\\lambda=1.0\\,\\mathrm{eV}$ とする．\n\\begin{enumerate}\n\\item $\\Delta G^\\circ=0$ のときの $\\Delta G^\\ddagger$（eV）を求めよ．\n\\item $\\Delta G^\\ddagger$ が最小になる $\\Delta G^\\circ$ を求めよ．\n\\item $\\Delta G^\\circ=-0.5\\,\\mathrm{eV}$ と $-1.5\\,\\mathrm{eV}$ の $\\Delta G^\\ddagger$（eV）を順に求めよ．\n\\item (3) の結果の意味を「逆転領域」の語を使って説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.25\\,\\mathrm{eV}$ \\quad (2) $-1.0\\,\\mathrm{eV}$ \\quad (3) $0.0625,\\ 0.0625\\,\\mathrm{eV}$ \\quad (4) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\lambda/4=\\boldsymbol{0.25\\,\\mathrm{eV}}$．\n\n(2) $\\boldsymbol{\\Delta G^\\circ=-\\lambda=-1.0\\,\\mathrm{eV}}$ で $\\Delta G^\\ddagger=0$（障壁なし）．\n\n(3) $\\dfrac{0.5^2}{4}=\\boldsymbol{0.0625}$，$\\dfrac{(-0.5)^2}{4}=\\boldsymbol{0.0625\\,\\mathrm{eV}}$：同じ．\n\n(4) 反応物と生成物の自由エネルギー曲線を同じ曲率の放物線で表すと，発エルゴン性が $\\lambda$ を超えると交点が生成物の放物線の反対側に回り込み，障壁が再び上がる．そのため「より発熱的なのに遅くなる」\\textbf{逆転領域}が現れる．マーカスの予言は 1984 年にミラーらの実験で確かめられ，光合成の反応中心で逆電子移動（電荷再結合）が遅く保たれる仕組みもこれで説明される．"
+   }
+  ],
+  "idea": {
+   "tex": "2つの放物線の交点が障壁．$-\\Delta G^\\circ$ が $\\lambda$ を超えると障壁が増える（逆転領域）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ΔG [eV]：0.25\n(2) ΔG° [eV]：-1.0\n(3) 0.0625 ; 0.0625\n(4) 記述：発エルゴン性が λ を超えると放物線の交点が反対側に回り障壁が増える（逆転領域）"
+  },
+  "methods": [],
+  "tags": [
+   "マーカス理論",
+   "電子移動",
+   "再配列エネルギー",
+   "逆転領域"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

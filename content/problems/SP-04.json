@@ -1,0 +1,245 @@
+[
+ {
+  "id": "SP-04-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SP-04",
+  "level": 0,
+  "minutes": 8,
+  "theme": "化学シフトの定義",
+  "topic": "化学シフトの定義",
+  "statement": {
+   "tex": "$^1$H NMR の化学シフトは $\\delta=\\dfrac{\\nu-\\nu_{\\mathrm{TMS}}}{\\nu_0}\\times10^6$（ppm）で定義される（$\\nu_0$ は装置の周波数）．\n\\begin{enumerate}\n\\item $400\\,\\mathrm{MHz}$ の装置で TMS より $2920\\,\\mathrm{Hz}$ 高周波側に現れたシグナルの $\\delta$（ppm）を求めよ．\n\\item 同じ化合物を $600\\,\\mathrm{MHz}$ の装置で測ると，TMS から何 Hz 離れて現れるか．\n\\item $\\delta$ を Hz でなく ppm で表す利点を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $7.30\\,\\mathrm{ppm}$ \\quad (2) $4380\\,\\mathrm{Hz}$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $2920/(400\\times10^6)\\times10^6=\\boldsymbol{7.30\\,\\mathrm{ppm}}$（ベンゼン環の H の領域）．\n\n(2) $7.30\\times600=\\boldsymbol{4380\\,\\mathrm{Hz}}$．\n\n(3) 化学シフトの周波数差は磁場（装置の周波数）に比例するので，ppm で表すと装置によらず同じ値になる．一方，スピン–スピン結合定数 $J$ は磁場によらない（Hz で表す）ので，高磁場の装置ほどシグナルどうしが ppm の上で離れ，スペクトルが読みやすくなる．"
+   }
+  ],
+  "idea": {
+   "tex": "化学シフトは磁場に比例するので，比（ppm）にすれば装置に依存しない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) δ [ppm]：7.30\n(2) [Hz]：4380\n(3) 記述：周波数差は磁場に比例するので，比で表すと装置によらない"
+  },
+  "methods": [],
+  "tags": [
+   "NMR",
+   "化学シフト"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SP-04-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SP-04",
+  "level": 1,
+  "minutes": 10,
+  "theme": "スピン–スピン結合による分裂",
+  "topic": "スピン–スピン結合による分裂",
+  "statement": {
+   "tex": "1次のスペクトルでは，等価な $n$ 個の $^1$H と結合したシグナルは $n+1$ 本に分かれ，強度比は二項係数になる．\n\\begin{enumerate}\n\\item エタノールの $\\mathrm{CH_2}$ のシグナル（$\\mathrm{CH_3}$ と結合，OH とは結合しないとする）の強度比を答えよ．\n\\item イソプロピル基の CH のシグナルは何本に分かれるか．\n\\item ある H が，等価な3個の H（結合定数 $J_1$）と，別の等価な2個の H（$J_2\\neq J_1$）と結合している．何本に分かれるか（線が重ならないとする）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1:3:3:1$ \\quad (2) $7$ \\quad (3) $12$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 3個の H の向きの組み合わせ（$\\uparrow\\uparrow\\uparrow$ 1通り，2上1下 3通り，…）から $\\boldsymbol{1:3:3:1}$ の四重線．\n\n(2) 等価な6個の $\\mathrm{CH_3}$ の H と結合して $6+1=\\boldsymbol7$ 本（七重線）．\n\n(3) まず $J_1$ で4本，それぞれが $J_2$ で3本に分かれて $4\\times3=\\boldsymbol{12}$ 本（四重線の三重線）．$J_1=J_2$ なら重なって $5+1=6$ 本になる．"
+   }
+  ],
+  "idea": {
+   "tex": "$n+1$ 則は等価な核について．異なる結合定数をもつ組ごとに掛け算で本数が増える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1:3:3:1\n(2) 7\n(3) 12"
+  },
+  "methods": [],
+  "tags": [
+   "NMR",
+   "スピン-スピン結合",
+   "分裂パターン"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SP-04-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SP-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "ラーモア周波数と占有数の差",
+  "topic": "ラーモア周波数と占有数の差",
+  "statement": {
+   "tex": "$^1$H の磁気回転比は $\\gamma=2.675\\times10^8\\,\\mathrm{rad\\,s^{-1}T^{-1}}$，$^{13}$C は $6.728\\times10^7\\,\\mathrm{rad\\,s^{-1}T^{-1}}$ である．$h=6.626\\times10^{-34}\\,\\mathrm{J\\,s}$，$k_B=1.381\\times10^{-23}\\,\\mathrm{J/K}$．\n\\begin{enumerate}\n\\item $B_0=9.40\\,\\mathrm T$ での $^1$H の共鳴周波数 $\\nu=\\gamma B_0/2\\pi$（MHz）を有効数字3桁で求めよ．\n\\item 同じ磁場での $^{13}$C の共鳴周波数（MHz）を有効数字3桁で求めよ．\n\\item $298\\,\\mathrm K$ で $^1$H の2つのスピン状態の占有数の差の割合 $\\dfrac{\\Delta N}{N}\\approx\\dfrac{h\\nu}{2k_BT}$ を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $400\\,\\mathrm{MHz}$ \\quad (2) $101\\,\\mathrm{MHz}$ \\quad (3) $3.2\\times10^{-5}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{2.675\\times10^8\\times9.40}{2\\pi}=4.00\\times10^8\\,\\mathrm{Hz}=\\boldsymbol{400\\,\\mathrm{MHz}}$（「400 MHz の装置」の意味）．\n\n(2) $\\boldsymbol{101\\,\\mathrm{MHz}}$．\n\n(3) $\\dfrac{6.626\\times10^{-34}\\times4.00\\times10^8}{2\\times1.381\\times10^{-23}\\times298}=\\boldsymbol{3.2\\times10^{-5}}$．10万個のうち数個の差しか信号にならないので NMR は感度が低い．高磁場化・低温化・超偏極（DNP など）で感度を上げる．$^{13}$C は $\\gamma$ が小さく天然存在比も 1.1 % なので，さらに約 6000 分の 1 の感度になる．"
+   }
+  ],
+  "idea": {
+   "tex": "共鳴周波数は $\\gamma B_0$ に比例し，信号の元になる占有数の差は $h\\nu/k_BT$ に比例して非常に小さい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ν [MHz]：≈400\n(2) ν [MHz]：≈100.7 (1%)\n(3) ΔN/N：≈3.2e-5 (3%)"
+  },
+  "methods": [],
+  "tags": [
+   "NMR",
+   "ラーモア周波数",
+   "磁気回転比",
+   "感度"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SP-04-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SP-04",
+  "level": 3,
+  "minutes": 15,
+  "theme": "ESR の g 値と超微細構造",
+  "topic": "ESR の g 値と超微細構造",
+  "statement": {
+   "tex": "ESR では共鳴条件 $h\\nu=g\\mu_BB$ が成り立つ．$h=6.626\\times10^{-34}\\,\\mathrm{J\\,s}$，$\\mu_B=9.274\\times10^{-24}\\,\\mathrm{J/T}$ とする．\n\\begin{enumerate}\n\\item $\\nu=9.500\\,\\mathrm{GHz}$ でラジカルの共鳴が $B=0.3390\\,\\mathrm T$ に観測された．$g$ 値を有効数字4桁で求めよ．\n\\item メチルラジカル $\\cdot\\mathrm{CH_3}$ の超微細構造は何本に分かれ，強度比はどうなるか．本数を答えよ．\n\\item ナフタレンのラジカルアニオン（等価な H が 4 個ずつ 2 組，結合定数が異なる）の超微細構造の本数を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.002$ \\quad (2) $4$ 本 \\quad (3) $25$ 本"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $g=\\dfrac{h\\nu}{\\mu_BB}=\\dfrac{6.626\\times10^{-34}\\times9.500\\times10^9}{9.274\\times10^{-24}\\times0.3390}=\\boldsymbol{2.002}$．自由電子の $g_e=2.0023$ に近く，スピン軌道相互作用の小さい有機ラジカルであることがわかる．\n\n(2) 等価な $^1$H（$I=\\frac12$）3個で $3+1=\\boldsymbol4$ 本，強度比 $1:3:3:1$．\n\n(3) $(4+1)\\times(4+1)=\\boldsymbol{25}$ 本．各結合定数は不対電子のスピン密度に比例し（マッコーネルの関係），ヒュッケル法の SOMO の係数の二乗とよく対応する．"
+   }
+  ],
+  "idea": {
+   "tex": "ESR の分裂の規則は NMR と同じ（$2nI+1$ 本）．$g$ 値のずれはスピン軌道相互作用を反映する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) g：≈2.002 (0.1%)\n(2) 4\n(3) 25"
+  },
+  "methods": [],
+  "tags": [
+   "ESR",
+   "g値",
+   "超微細構造",
+   "ラジカル"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SP-04-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SP-04",
+  "level": 4,
+  "minutes": 22,
+  "theme": "動的 NMR／合体温度から回転障壁",
+  "unit": "動的 NMR",
+  "topic": "合体温度から回転障壁",
+  "statement": {
+   "tex": "$N,N$-ジメチルホルムアミドの2つのメチル基は，C–N 結合の回転が遅いと別々のシグナル（$400\\,\\mathrm{MHz}$ で $\\Delta\\nu=50.0\\,\\mathrm{Hz}$ 離れる）を与え，昇温すると $T_c=330\\,\\mathrm K$ で1本に合体した．合体点での交換速度定数は $k_c=\\dfrac{\\pi\\Delta\\nu}{\\sqrt2}$ である．$k_B=1.381\\times10^{-23}\\,\\mathrm{J/K}$，$h=6.626\\times10^{-34}\\,\\mathrm{J\\,s}$，$R=8.314$ とする．\n\\begin{enumerate}\n\\item $k_c$（$\\mathrm{s^{-1}}$）を有効数字3桁で求めよ．\n\\item アイリングの式 $k=\\dfrac{k_BT}{h}e^{-\\Delta G^\\ddagger/RT}$ から $\\Delta G^\\ddagger$（kJ/mol）を有効数字3桁で求めよ．\n\\item 同じ試料を $600\\,\\mathrm{MHz}$ の装置で測ると，合体温度は高くなるか低くなるか．理由とともに答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $111\\,\\mathrm{s^{-1}}$ \\quad (2) $68.2\\,\\mathrm{kJ/mol}$ \\quad (3) 高くなる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $k_c=\\pi\\times50.0/\\sqrt2=\\boldsymbol{111\\,\\mathrm{s^{-1}}}$．\n\n(2) $\\Delta G^\\ddagger=RT\\ln\\dfrac{k_BT}{hk_c}=8.314\\times330\\ln\\dfrac{6.88\\times10^{12}}{111}=\\boldsymbol{68.2\\,\\mathrm{kJ/mol}}$．アミドの C–N 結合が共鳴で部分的な二重結合性をもつため，回転障壁が大きい．\n\n(3) 600 MHz では $\\Delta\\nu$ が $1.5$ 倍の $75\\,\\mathrm{Hz}$ になり，合体に必要な $k_c$ も 1.5 倍になる．同じ障壁でより速い交換が必要なので，合体温度は\\textbf{高くなる}．NMR は「$\\Delta\\nu$ 程度の速さ（$10^{1}$〜$10^{3}\\,\\mathrm{s^{-1}}$）の化学交換」を測る時計である．"
+   }
+  ],
+  "idea": {
+   "tex": "NMR の時間尺度は周波数差 $\\Delta\\nu$ の逆数．交換がこれより速いと平均化され1本になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) k [s^-1]：≈111\n(2) ΔG [kJ/mol]：≈68.2\n(3) 記述：高くなる（Δν が大きくなり合体に必要な交換速度が増える）"
+  },
+  "methods": [],
+  "tags": [
+   "動的NMR",
+   "化学交換",
+   "アイリングの式",
+   "回転障壁"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

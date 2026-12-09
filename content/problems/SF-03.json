@@ -1,0 +1,246 @@
+[
+ {
+  "id": "SF-03-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SF-03",
+  "level": 0,
+  "minutes": 8,
+  "theme": "ラングミュアの吸着等温式",
+  "topic": "ラングミュアの吸着等温式",
+  "statement": {
+   "tex": "被覆率 $\\theta$ はラングミュアの式 $\\theta=\\dfrac{Kp}{1+Kp}$ に従い，$K=0.50\\,\\mathrm{kPa^{-1}}$ である．\n\\begin{enumerate}\n\\item $p=2.0\\,\\mathrm{kPa}$ での $\\theta$ を求めよ．\n\\item $\\theta=0.90$ となる圧力（kPa）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.50$ \\quad (2) $18\\,\\mathrm{kPa}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{1.0}{2.0}=\\boldsymbol{0.50}$．\n\n(2) $\\dfrac{Kp}{1+Kp}=0.9$ より $Kp=9$，$p=\\boldsymbol{18\\,\\mathrm{kPa}}$．被覆率を 0.5 から 0.9 に上げるのに 9 倍の圧力が要る．\n\nラングミュアの式は「吸着サイトが等価で，1サイトに1分子まで，吸着分子どうしは相互作用しない」という仮定から導かれる．"
+   }
+  ],
+  "idea": {
+   "tex": "低圧では $\\theta\\propto p$，高圧では飽和して 1 に近づく．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) θ：0.50\n(2) p [kPa]：18"
+  },
+  "methods": [],
+  "tags": [
+   "ラングミュアの吸着等温式",
+   "被覆率",
+   "吸着"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SF-03-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SF-03",
+  "level": 1,
+  "minutes": 10,
+  "theme": "BET 法による比表面積",
+  "topic": "BET 法による比表面積",
+  "statement": {
+   "tex": "ある粉体の窒素吸着の BET 解析から，単分子層の吸着量が $v_m=20.0\\,\\mathrm{cm^3(STP)/g}$ と求まった．$\\mathrm{N_2}$ 1 分子の占める面積は $0.162\\,\\mathrm{nm^2}$，STP のモル体積は $22414\\,\\mathrm{cm^3/mol}$，$N_A=6.022\\times10^{23}$ とする．\n\\begin{enumerate}\n\\item 単分子層の $\\mathrm{N_2}$ の物質量（mol/g）を有効数字3桁で求めよ．\n\\item 比表面積（$\\mathrm{m^2/g}$）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $8.92\\times10^{-4}\\,\\mathrm{mol/g}$ \\quad (2) $87.0\\,\\mathrm{m^2/g}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $20.0/22414=\\boldsymbol{8.92\\times10^{-4}\\,\\mathrm{mol/g}}$．\n\n(2) $8.92\\times10^{-4}\\times6.022\\times10^{23}\\times0.162\\times10^{-18}=\\boldsymbol{87.0\\,\\mathrm{m^2/g}}$．\n\nBET 理論はラングミュアの考えを多分子層に拡張したもので，触媒・吸着剤（活性炭 $1000\\,\\mathrm{m^2/g}$ 以上，MOF では $7000\\,\\mathrm{m^2/g}$ に達する）の表面積を評価する標準的な方法である．"
+   }
+  ],
+  "idea": {
+   "tex": "単分子層の分子数×1分子の面積＝表面積．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [mol/g]：≈8.92e-4\n(2) S [m^2/g]：≈87.0"
+  },
+  "methods": [],
+  "tags": [
+   "BET法",
+   "比表面積",
+   "物理吸着"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SF-03-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SF-03",
+  "level": 2,
+  "minutes": 12,
+  "theme": "等量吸着熱",
+  "topic": "等量吸着熱",
+  "statement": {
+   "tex": "同じ被覆率を与える圧力が，$300\\,\\mathrm K$ で $10\\,\\mathrm{kPa}$，$330\\,\\mathrm K$ で $40\\,\\mathrm{kPa}$ であった．$R=8.314$．\n\\begin{enumerate}\n\\item クラウジウス＝クラペイロン型の式 $\\ln\\dfrac{p_2}{p_1}=-\\dfrac{\\Delta H_{\\mathrm{ads}}}{R}\\left(\\dfrac{1}{T_2}-\\dfrac{1}{T_1}\\right)$ から，吸着エンタルピー（kJ/mol）を有効数字3桁で求めよ．\n\\item この値から物理吸着と化学吸着のどちらと考えられるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-38.0\\,\\mathrm{kJ/mol}$ \\quad (2) 物理吸着"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Delta H_{\\mathrm{ads}}=-\\dfrac{R\\ln4}{1/300-1/330}=-\\dfrac{11.53}{3.03\\times10^{-4}}=\\boldsymbol{-38.0\\,\\mathrm{kJ/mol}}$．吸着は発熱（同じ被覆率に高温ほど高い圧力が要る）．\n\n(2) 物理吸着（ファンデルワールス力，凝縮熱程度の $-10$〜$-40\\,\\mathrm{kJ/mol}$）の範囲で，化学吸着（化学結合の形成，$-100\\,\\mathrm{kJ/mol}$ 以上）より小さい．\\textbf{物理吸着}と考えられる．"
+   }
+  ],
+  "idea": {
+   "tex": "被覆率一定の等量線は蒸気圧曲線と同じ扱いで，傾きから吸着熱が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ΔH [kJ/mol]：≈-38.0\n(2) 記述：物理吸着"
+  },
+  "methods": [],
+  "tags": [
+   "吸着熱",
+   "等量線",
+   "物理吸着",
+   "化学吸着"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SF-03-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SF-03",
+  "level": 3,
+  "minutes": 15,
+  "theme": "表面滞在時間",
+  "topic": "表面滞在時間",
+  "statement": {
+   "tex": "吸着分子の平均滞在時間はフレンケルの式 $\\tau=\\tau_0\\exp\\left(\\dfrac{Q}{RT}\\right)$（$\\tau_0=1.0\\times10^{-13}\\,\\mathrm s$，$Q$ は吸着熱）で見積もれる．$R=8.314$，$T=300\\,\\mathrm K$．\n\\begin{enumerate}\n\\item $Q=40\\,\\mathrm{kJ/mol}$ のときの $\\tau$（s）を有効数字2桁で求めよ．\n\\item $Q=100\\,\\mathrm{kJ/mol}$ のときの $\\tau$（s）を有効数字2桁で求めよ．\n\\item 触媒の表面で反応物の吸着が強すぎると活性が下がる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $9.2\\times10^{-7}\\,\\mathrm{s}$ \\quad (2) $2.6\\times10^4\\,\\mathrm{s}$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $10^{-13}\\times e^{16.04}=\\boldsymbol{9.2\\times10^{-7}\\,\\mathrm s}$．\n\n(2) $10^{-13}\\times e^{40.09}=\\boldsymbol{2.6\\times10^4\\,\\mathrm s}$（約 7 時間）．\n\n(3) 吸着が強すぎると，反応物や生成物が表面に居すわってサイトをふさぎ（被毒），生成物の脱離が律速になる．弱すぎると表面に十分とどまらず活性化されない．活性は吸着の強さに対して山形になり（火山型プロット，サバティエの原理），最適な触媒は中程度の強さで吸着する．"
+   }
+  ],
+  "idea": {
+   "tex": "滞在時間は吸着熱の指数関数．触媒には強すぎず弱すぎない吸着が最適．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) τ [s]：≈9.2e-7 (5%)\n(2) τ [s]：≈2.6e4 (5%)\n(3) 記述：吸着が強すぎると分子が居すわりサイトをふさぐ（脱離が律速）．活性は吸着の強さに対し山形（サバティエの原理）"
+  },
+  "methods": [],
+  "tags": [
+   "表面滞在時間",
+   "吸着熱",
+   "触媒",
+   "サバティエの原理"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SF-03-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SF-03",
+  "level": 4,
+  "minutes": 22,
+  "theme": "昇温脱離法（TPD）／レッドヘッドの式",
+  "unit": "昇温脱離法（TPD）",
+  "topic": "レッドヘッドの式",
+  "statement": {
+   "tex": "吸着した分子を一定の速さ $\\beta$ で昇温し，脱離速度が最大になる温度 $T_p$ を測る．1次の脱離では，レッドヘッドの近似 $E_d\\approx RT_p\\left[\\ln\\dfrac{\\nu T_p}{\\beta}-3.64\\right]$（$\\nu$ は前指数因子）が成り立つ．$\\nu=1.0\\times10^{13}\\,\\mathrm{s^{-1}}$，$\\beta=10\\,\\mathrm{K/s}$，$T_p=400\\,\\mathrm K$，$R=8.314$．\n\\begin{enumerate}\n\\item 脱離の活性化エネルギー $E_d$（kJ/mol）を有効数字3桁で求めよ．\n\\item 1次の脱離で，最大脱離温度は初期被覆率によって変わるか．\n\\item 2次の脱離（解離吸着した原子の再結合脱離）では，初期被覆率を増やすとピークはどちらにずれるか．理由とともに述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $99.7\\,\\mathrm{kJ/mol}$ \\quad (2) 変わらない \\quad (3) 低温側"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\ln\\dfrac{10^{13}\\times400}{10}=31.32$，$E_d=8.314\\times400\\times(31.32-3.64)=\\boldsymbol{99.7\\,\\mathrm{kJ/mol}}$．\n\n(2) \\textbf{変わらない}．1次の脱離速度 $\\nu\\theta e^{-E_d/RT}$ の最大条件 $\\dfrac{E_d\\beta}{RT_p^2}=\\nu e^{-E_d/RT_p}$ に $\\theta$ が含まれない．\n\n(3) \\textbf{低温側}．2次の速度は $\\theta^2$ に比例し，最大条件に初期被覆率 $\\theta_0$ が入る（$\\propto\\theta_0e^{-E_d/RT_p}$）．被覆率が大きいと出会いが多く，低い温度で速く脱離する．ピーク位置の被覆率依存から脱離の次数（分子状か解離か）がわかる．"
+   }
+  ],
+  "idea": {
+   "tex": "TPD のピーク温度は脱離の活性化エネルギーを反映し，その被覆率依存が反応次数を示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) E_d [kJ/mol]：≈99.7\n(2) 記述：変わらない\n(3) 記述：低温側（2次の速度は被覆率の2乗に比例し，多いと低温で速く脱離する）"
+  },
+  "methods": [],
+  "tags": [
+   "昇温脱離",
+   "レッドヘッドの式",
+   "脱離",
+   "表面反応速度論"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

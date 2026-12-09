@@ -1,0 +1,247 @@
+[
+ {
+  "id": "CO-03-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CO-03",
+  "level": 0,
+  "minutes": 8,
+  "theme": "スピンだけの磁気モーメント",
+  "topic": "スピンだけの磁気モーメント",
+  "statement": {
+   "tex": "不対電子 $n$ 個の錯体の有効磁気モーメントは，スピンの寄与だけを考えると $\\mu=\\sqrt{n(n+2)}\\,\\mu_B$ である．次の $n$ の値の $\\mu$（$\\mu_B$）を有効数字3桁で求めよ．\n\\begin{enumerate}\n\\item $n=1$\n\\item $n=3$\n\\item $n=5$\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.73$ \\quad (2) $3.87$ \\quad (3) $5.92$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sqrt3=\\boldsymbol{1.73}$（$\\mathrm{Cu^{2+}}$ など）．\n\n(2) $\\sqrt{15}=\\boldsymbol{3.87}$（$\\mathrm{Cr^{3+}}$ など）．\n\n(3) $\\sqrt{35}=\\boldsymbol{5.92}$（高スピン $\\mathrm{Fe^{3+}}$，$\\mathrm{Mn^{2+}}$）．\n\n磁化率を測って $\\mu$ を出せば不対電子の数がわかり，高スピンか低スピンかを判定できる．"
+   }
+  ],
+  "idea": {
+   "tex": "不対電子の数と磁気モーメントは $\\sqrt{n(n+2)}$ で結びつく．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) μ：≈1.73\n(2) μ：≈3.87\n(3) μ：≈5.92"
+  },
+  "methods": [],
+  "tags": [
+   "磁気モーメント",
+   "不対電子",
+   "磁化率"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CO-03-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CO-03",
+  "level": 1,
+  "minutes": 10,
+  "theme": "磁気モーメントからスピン状態を判定する",
+  "topic": "磁気モーメントからスピン状態を判定する",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $[\\mathrm{CoF_6}]^{3-}$（$\\mathrm{Co^{3+}}$，$d^6$）の有効磁気モーメントは $5.3\\,\\mu_B$ である．不対電子の数を答えよ．\n\\item $[\\mathrm{Co(NH_3)_6}]^{3+}$ は反磁性である．不対電子の数を答えよ．\n\\item 2つの錯体の $\\Delta_o$ のどちらが大きいか，配位子の違いから説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4$ \\quad (2) $0$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sqrt{n(n+2)}\\approx5.3$ に最も近いのは $n=4$（4.90）．軌道の寄与で少し大きい．高スピン $t_{2g}^4e_g^2$：$\\boldsymbol4$．\n\n(2) 低スピン $t_{2g}^6$：$\\boldsymbol0$．\n\n(3) $\\mathrm{F^-}$ は分光化学系列で弱い配位子（π供与性で $t_{2g}$ を押し上げ $\\Delta_o$ を小さくする），$\\mathrm{NH_3}$ は中程度の強さの σ供与性配位子で $\\Delta_o$ が大きい．同じ $\\mathrm{Co^{3+}}$ でも配位子でスピン状態が変わる．"
+   }
+  ],
+  "idea": {
+   "tex": "磁気モーメントの実測値に最も近い $\\sqrt{n(n+2)}$ を探す．配位子の強さで $\\Delta_o$ が変わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 4\n(2) 0\n(3) 記述：F− は弱い（π供与性）配位子で Δ_o が小さく，NH3 は強いので [Co(NH3)6]3+ の Δ_o が大きい"
+  },
+  "methods": [],
+  "tags": [
+   "磁気モーメント",
+   "スピン状態",
+   "分光化学系列",
+   "コバルト錯体"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CO-03-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CO-03",
+  "level": 2,
+  "minutes": 15,
+  "theme": "配位子場パラメーターと電子雲拡大効果",
+  "topic": "配位子場パラメーターと電子雲拡大効果",
+  "statement": {
+   "tex": "$[\\mathrm{Cr(H_2O)_6}]^{3+}$（$d^3$）の最も低いエネルギーの吸収帯は $17400\\,\\mathrm{cm^{-1}}$ にあり，$d^3$ 八面体ではこれが $\\Delta_o$ に等しい．スペクトルの解析からラカーのパラメーター $B=725\\,\\mathrm{cm^{-1}}$ が得られた．自由イオン $\\mathrm{Cr^{3+}}$ では $B=918\\,\\mathrm{cm^{-1}}$ である．$1\\,\\mathrm{cm^{-1}}=11.96\\,\\mathrm{J/mol}$．\n\\begin{enumerate}\n\\item $\\Delta_o$ を kJ/mol で有効数字3桁で求めよ．\n\\item 電子雲拡大比 $\\beta=B_{\\text{錯体}}/B_{\\text{自由イオン}}$ を有効数字2桁で求めよ．\n\\item $\\beta<1$ の意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $208\\,\\mathrm{kJ/mol}$ \\quad (2) $0.79$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $17400\\times11.96=\\boldsymbol{208\\,\\mathrm{kJ/mol}}$．\n\n(2) $725/918=\\boldsymbol{0.79}$．\n\n(3) $B$ は d 電子間の反発の大きさを表す．錯体ではそれが自由イオンより小さく，d 電子が配位子の方に広がっている（電子雲拡大，nephelauxetic 効果）．つまり金属–配位子結合に共有結合性があり，純粋なイオンモデル（結晶場理論）では説明できない．$\\beta$ が小さい配位子ほど共有結合性が強い（$\\mathrm{F^-}>\\mathrm{H_2O}>\\mathrm{NH_3}>\\mathrm{Cl^-}>\\mathrm{Br^-}$ の順に小さくなる）．"
+   }
+  ],
+  "idea": {
+   "tex": "電子間反発が自由イオンより減ることが，金属–配位子結合の共有結合性の証拠．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) Δ_o [kJ/mol]：≈208\n(2) β：≈0.79\n(3) 記述：d 電子間の反発が減り d 電子が配位子へ広がっている（共有結合性がある）"
+  },
+  "methods": [],
+  "tags": [
+   "ラカーパラメーター",
+   "電子雲拡大効果",
+   "配位子場理論",
+   "吸収スペクトル"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CO-03-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CO-03",
+  "level": 3,
+  "minutes": 15,
+  "theme": "キュリーの法則と軌道の寄与",
+  "topic": "キュリーの法則と軌道の寄与",
+  "statement": {
+   "tex": "常磁性錯体のモル磁化率はキュリーの法則に従い，$\\chi_mT=\\dfrac{\\mu_{\\mathrm{eff}}^2}{8}$（$\\chi_m$ は $\\mathrm{cm^3\\,mol^{-1}}$，$\\mu_{\\mathrm{eff}}$ は $\\mu_B$ 単位）と近似できる．\n\\begin{enumerate}\n\\item 高スピン $\\mathrm{Mn^{2+}}$（$\\mu_{\\mathrm{eff}}=5.92\\,\\mu_B$）の $\\chi_mT$ を有効数字3桁で求めよ．\n\\item 高スピン $[\\mathrm{Co(H_2O)_6}]^{2+}$（$d^7$）のスピンだけの $\\mu$ を有効数字3桁で求めよ．\n\\item 実測値は $4.8$〜$5.2\\,\\mu_B$ とスピンだけの値より大きい．理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4.38\\,\\mathrm{cm^3\\,K\\,mol^{-1}}$ \\quad (2) $3.87$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $5.92^2/8=\\boldsymbol{4.38\\,\\mathrm{cm^3\\,K\\,mol^{-1}}}$（$S=5/2$ の理論値 $4.375$）．\n\n(2) 不対電子 3 個で $\\boldsymbol{3.87}$．\n\n(3) 高スピン $d^7$ 八面体の基底状態 ${}^4T_{1g}$ は軌道の縮重（$t_{2g}$ の中で電子の置き方が複数ある）をもち，軌道角運動量が消えきらない（クエンチが不完全）．その寄与が磁気モーメントに加わる．一方 $\\mathrm{Mn^{2+}}$ の ${}^6A_{1g}$ や $\\mathrm{Ni^{2+}}$ の ${}^3A_{2g}$ のような A 状態では軌道の寄与がなく，スピンだけの値によく合う．"
+   }
+  ],
+  "idea": {
+   "tex": "T 状態（軌道縮重あり）では軌道の寄与が残り，A・E 状態ではほぼスピンだけになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) χT：≈4.38\n(2) μ：≈3.87\n(3) 記述：基底状態が T 状態で軌道縮重があり，軌道角運動量の寄与が残るため"
+  },
+  "methods": [],
+  "tags": [
+   "キュリーの法則",
+   "磁化率",
+   "軌道角運動量",
+   "クエンチ"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CO-03-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CO-03",
+  "level": 4,
+  "minutes": 22,
+  "theme": "反強磁性的に結合した二核錯体／酢酸銅(II)",
+  "unit": "反強磁性的に結合した二核錯体",
+  "topic": "酢酸銅(II)",
+  "statement": {
+   "tex": "酢酸銅(II) 一水和物は2つの $\\mathrm{Cu^{2+}}$（$S=\\frac12$）が反強磁性的に結合した二量体で，一重項（基底）と三重項の間隔は $2J=300\\,\\mathrm{cm^{-1}}$ である．$k_B/hc=0.695\\,\\mathrm{cm^{-1}/K}$．\n\\begin{enumerate}\n\\item 三重項の割合 $\\dfrac{3e^{-2J/k_BT}}{1+3e^{-2J/k_BT}}$ を $300\\,\\mathrm K$ で有効数字2桁で求めよ．\n\\item 同じ量を $77\\,\\mathrm K$ で有効数字2桁で求めよ．\n\\item 磁化率 $\\chi T$ の温度変化はどうなるか．また高温極限での三重項の割合を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.42$ \\quad (2) $0.011$ \\quad (3) $\\dfrac34$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $k_BT/hc=208.5\\,\\mathrm{cm^{-1}}$，$e^{-300/208.5}=0.237$．$\\dfrac{0.712}{1.712}=\\boldsymbol{0.42}$．\n\n(2) $k_BT/hc=53.5$，$e^{-5.61}=0.0037$，$\\boldsymbol{0.011}$．\n\n(3) 磁性を担うのは三重項だけなので，$\\chi T$ は低温で 0 に向かって減る（ブリーニー＝バウワーズの式）．高温では一重項と三重項の重みが $1:3$ になり，三重項の割合は $\\boldsymbol{\\frac34}$，$\\chi T$ は独立な2つの $S=\\frac12$ の値に近づく．2つの銅の間の相互作用は，酢酸の架橋を通した超交換相互作用による．"
+   }
+  ],
+  "idea": {
+   "tex": "磁性は熱的に占有されたスピン多重項からの寄与．低温では基底一重項だけになり非磁性．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈0.42 (3%)\n(2) ≈0.011 (5%)\n(3) 3/4"
+  },
+  "methods": [],
+  "tags": [
+   "反強磁性",
+   "交換相互作用",
+   "二核錯体",
+   "磁化率"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

@@ -1,0 +1,248 @@
+[
+ {
+  "id": "ST-01-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ST-01",
+  "level": 0,
+  "minutes": 8,
+  "theme": "ボルツマン因子と縮重",
+  "topic": "ボルツマン因子と縮重",
+  "statement": {
+   "tex": "エネルギー差 $\\Delta E$ の2つの準位の占有数の比は，温度 $T$ で $\\dfrac{N_{\\mathrm{上}}}{N_{\\mathrm{下}}}=\\dfrac{g_{\\mathrm{上}}}{g_{\\mathrm{下}}}\\exp\\left(-\\dfrac{\\Delta E}{k_BT}\\right)$（$g$ は縮重度）である．$k_B=1.381\\times10^{-23}\\,\\mathrm{J/K}$．\n\\begin{enumerate}\n\\item $\\Delta E=2.0\\times10^{-21}\\,\\mathrm J$，$T=300\\,\\mathrm K$，$g_{\\mathrm{上}}=g_{\\mathrm{下}}=1$ のときの比を有効数字3桁で求めよ．\n\\item 同じ条件で上の準位が3重に縮重しているときの比を有効数字3桁で求めよ．\n\\item 温度を無限大にすると (2) の比はいくらに近づくか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.617$ \\quad (2) $1.85$ \\quad (3) $3$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{\\Delta E}{k_BT}=\\dfrac{2.0\\times10^{-21}}{4.14\\times10^{-21}}=0.483$，$e^{-0.483}=\\boldsymbol{0.617}$．\n\n(2) $3\\times0.617=\\boldsymbol{1.85}$．縮重していれば，エネルギーの高い準位の方が多く占有されることもある．\n\n(3) 指数関数が 1 に近づくので，比は縮重度の比 $\\boldsymbol3$ に近づく．高温ではすべての「状態」が等しく占有される．大学では，すべての状態のボルツマン因子の和（分配関数）から熱力学量を計算する．"
+   }
+  ],
+  "idea": {
+   "tex": "ボルツマン因子は「状態」ごと．準位の占有数は縮重度（状態の数）を掛ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈0.617\n(2) ≈1.85\n(3) 3"
+  },
+  "methods": [],
+  "tags": [
+   "ボルツマン分布",
+   "縮重度",
+   "ボルツマン因子"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ST-01-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ST-01",
+  "level": 1,
+  "minutes": 12,
+  "theme": "3準位系の分配関数",
+  "topic": "3準位系の分配関数",
+  "statement": {
+   "tex": "エネルギー $0,\\ \\varepsilon,\\ 2\\varepsilon$ の3つの非縮重の準位をもつ系がある．$x=e^{-\\varepsilon/k_BT}$ とおく．\n\\begin{enumerate}\n\\item 分配関数 $q$ を $x$ で表せ．\n\\item 平均エネルギー $\\langle E\\rangle$ を $\\varepsilon,x$ で表せ．\n\\item $k_BT=\\varepsilon$ のとき，基底準位の占有率を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1+x+x^2$ \\quad (2) $\\dfrac{\\varepsilon(x+2x^2)}{1+x+x^2}$ \\quad (3) $0.665$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $q=\\sum e^{-E_i/k_BT}=\\boldsymbol{1+x+x^2}$．\n\n(2) $\\langle E\\rangle=\\dfrac{\\sum E_ie^{-E_i/k_BT}}{q}=\\boldsymbol{\\dfrac{\\varepsilon(x+2x^2)}{1+x+x^2}}$（$-\\partial\\ln q/\\partial\\beta$ でも同じ）．\n\n(3) $x=e^{-1}$，$q=1.503$，基底の占有率は $1/q=\\boldsymbol{0.665}$．$q$ は「熱的に占有できる状態の実効的な数」と読める．"
+   }
+  ],
+  "idea": {
+   "tex": "分配関数はボルツマン因子の和．占有率は各因子を $q$ で割ったもの．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) q：1+x+x^2\n(2) ⟨E⟩：ε(x+2x^2)/(1+x+x^2)\n(3) ≈0.665"
+  },
+  "methods": [],
+  "tags": [
+   "分配関数",
+   "ボルツマン分布",
+   "平均エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ST-01-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ST-01",
+  "level": 2,
+  "minutes": 15,
+  "theme": "振動の分配関数と励起状態の占有率／I₂",
+  "unit": "振動の分配関数と励起状態の占有率",
+  "topic": "I₂",
+  "statement": {
+   "tex": "調和振動子の分配関数は，零点準位をエネルギーの原点にとると $q_{\\mathrm{vib}}=\\dfrac{1}{1-e^{-hc\\tilde\\nu/k_BT}}$ である．$\\mathrm{I_2}$（$\\tilde\\nu=214.5\\,\\mathrm{cm^{-1}}$）について，$298\\,\\mathrm K$ で $k_BT/hc=207.1\\,\\mathrm{cm^{-1}}$ とする．\n\\begin{enumerate}\n\\item $q_{\\mathrm{vib}}$ を有効数字3桁で求めよ．\n\\item $v=0$ の占有率を有効数字3桁で求めよ．\n\\item 平均の振動量子数 $\\langle v\\rangle=\\dfrac{1}{e^{hc\\tilde\\nu/k_BT}-1}$ を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.55$ \\quad (2) $0.645$ \\quad (3) $0.550$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$x=e^{-214.5/207.1}=0.355$．\n\n(1) $q=1/(1-0.355)=\\boldsymbol{1.55}$．\n\n(2) $1/q=1-x=\\boldsymbol{0.645}$．$\\mathrm{I_2}$ は重く結合が弱いので，室温でも 3 分の 1 以上の分子が振動励起状態にある（ホットバンドが現れる）．$\\mathrm{H_2}$（$4160\\,\\mathrm{cm^{-1}}$）ではほぼ全部が $v=0$．\n\n(3) $\\dfrac{x}{1-x}=\\boldsymbol{0.550}$（ボース＝アインシュタイン分布と同じ形）．"
+   }
+  ],
+  "idea": {
+   "tex": "振動の分配関数は等比級数．$hc\\tilde\\nu$ と $k_BT$ の比で励起の程度が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) q：≈1.55\n(2) ≈0.645\n(3) ≈0.550"
+  },
+  "methods": [],
+  "tags": [
+   "分配関数",
+   "調和振動子",
+   "振動励起",
+   "占有率"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ST-01-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ST-01",
+  "level": 3,
+  "minutes": 20,
+  "theme": "サッカー＝テトロードの式／アルゴンの標準エントロピー",
+  "unit": "サッカー＝テトロードの式",
+  "topic": "アルゴンの標準エントロピー",
+  "statement": {
+   "tex": "単原子理想気体のモルエントロピーは $S_m=R\\left[\\ln\\dfrac{V_m}{N_A\\Lambda^3}+\\dfrac52\\right]$（$\\Lambda=h/\\sqrt{2\\pi mk_BT}$ は熱的ド・ブロイ波長）で与えられる．Ar（原子の質量 $6.634\\times10^{-26}\\,\\mathrm{kg}$），$T=298.15\\,\\mathrm K$，$p=1.000\\times10^5\\,\\mathrm{Pa}$ とする．$h=6.626\\times10^{-34}$，$k_B=1.381\\times10^{-23}$，$N_A=6.022\\times10^{23}$，$R=8.314$（SI）．\n\\begin{enumerate}\n\\item $\\Lambda$（pm）を有効数字3桁で求めよ．\n\\item $S_m$（$\\mathrm{J\\,K^{-1}mol^{-1}}$）を有効数字4桁で求めよ．\n\\item 圧力を 10 倍にすると $S_m$ はいくら変わるか（$\\mathrm{J\\,K^{-1}mol^{-1}}$，有効数字3桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $16.0\\,\\mathrm{pm}$ \\quad (2) $154.8\\,\\mathrm{J\\,K^{-1}mol^{-1}}$ \\quad (3) $-19.1\\,\\mathrm{J\\,K^{-1}mol^{-1}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Lambda=\\dfrac{6.626\\times10^{-34}}{\\sqrt{2\\pi\\times6.634\\times10^{-26}\\times1.381\\times10^{-23}\\times298.15}}=1.60\\times10^{-11}\\,\\mathrm m=\\boldsymbol{16.0\\,\\mathrm{pm}}$．\n\n(2) $V_m=RT/p=0.02479\\,\\mathrm{m^3}$，$\\dfrac{V_m}{N_A\\Lambda^3}=1.007\\times10^7$，$\\ln=16.12$．$S_m=8.314\\times18.62=\\boldsymbol{154.8\\,\\mathrm{J\\,K^{-1}mol^{-1}}}$（熱測定の値 154.8 と一致）．\n\n(3) $V_m$ が $1/10$ になるので $\\Delta S=-R\\ln10=\\boldsymbol{-19.1\\,\\mathrm{J\\,K^{-1}mol^{-1}}}$．\n\n$V_m/(N_A\\Lambda^3)\\gg1$ は「1分子あたりの体積が量子力学的な波の広がりより十分大きい」ことを表し，古典統計が使える条件である．"
+   }
+  ],
+  "idea": {
+   "tex": "並進のエントロピーは「1分子あたりの体積を $\\Lambda^3$ で測った数」の対数．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) Λ [pm]：≈16.0\n(2) S [J/(K mol)]：≈154.8 (0.5%)\n(3) ΔS [J/(K mol)]：≈-19.1"
+  },
+  "methods": [],
+  "tags": [
+   "サッカー＝テトロードの式",
+   "エントロピー",
+   "熱的ド・ブロイ波長",
+   "並進分配関数"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "ST-01-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ST-01",
+  "level": 4,
+  "minutes": 22,
+  "theme": "2原子分子の定容熱容量と振動の寄与／Cl₂",
+  "unit": "2原子分子の定容熱容量と振動の寄与",
+  "topic": "Cl₂",
+  "statement": {
+   "tex": "$\\mathrm{Cl_2}$（$\\tilde\\nu=560\\,\\mathrm{cm^{-1}}$）の $298\\,\\mathrm K$ での定容モル熱容量を統計力学で求める．$k_BT/hc=207.1\\,\\mathrm{cm^{-1}}$，$R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$ とし，回転は古典的に扱う．\n\\begin{enumerate}\n\\item 並進と回転の寄与の和を $R$ の何倍かで答えよ．\n\\item 振動の寄与は $C_{\\mathrm{vib}}=R\\dfrac{u^2e^u}{(e^u-1)^2}$（$u=hc\\tilde\\nu/k_BT$）である．$C_{\\mathrm{vib}}/R$ を有効数字3桁で求めよ．\n\\item $C_{V,m}$（$\\mathrm{J\\,K^{-1}mol^{-1}}$）を有効数字3桁で求めよ．\n\\item 高温極限での $C_{V,m}$ を $R$ で答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac52$ \\quad (2) $0.562$ \\quad (3) $25.5\\,\\mathrm{J\\,K^{-1}mol^{-1}}$ \\quad (4) $\\dfrac72R$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 並進 $\\frac32R$，直線分子の回転 $R$ で $\\boldsymbol{\\frac52}$．\n\n(2) $u=560/207.1=2.704$．$\\dfrac{u^2e^u}{(e^u-1)^2}=\\dfrac{7.31\\times14.9}{13.9^2}=\\boldsymbol{0.562}$．\n\n(3) $(2.5+0.562)R=\\boldsymbol{25.5\\,\\mathrm{J\\,K^{-1}mol^{-1}}}$（実測 25.6）．\n\n(4) $u\\to0$ で振動の寄与は $R$ に近づき（等分配：運動エネルギーと位置エネルギーで $\\frac12R$ ずつ），$\\boldsymbol{\\frac72R}$．室温の $\\mathrm{N_2}$（$2330\\,\\mathrm{cm^{-1}}$）では振動がほとんど凍結していて $\\frac52R$ になる．古典論で説明できなかったこの「凍結」が，量子化の初期の証拠の1つである．"
+   }
+  ],
+  "idea": {
+   "tex": "自由度ごとの寄与は $k_BT$ と準位間隔の比で決まる．間隔が大きい自由度は熱容量に効かない（凍結）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 5/2\n(2) ≈0.562\n(3) C [J/(K mol)]：≈25.46\n(4) 7R/2"
+  },
+  "methods": [],
+  "tags": [
+   "熱容量",
+   "等分配則",
+   "振動の分配関数",
+   "アインシュタイン関数"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

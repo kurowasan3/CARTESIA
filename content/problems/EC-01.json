@@ -1,0 +1,247 @@
+[
+ {
+  "id": "EC-01-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-01",
+  "level": 0,
+  "minutes": 8,
+  "theme": "イオン強度",
+  "topic": "イオン強度",
+  "statement": {
+   "tex": "イオン強度は $I=\\dfrac12\\sum_ic_iz_i^2$（$c_i$ はイオンのモル濃度，$z_i$ は電荷数）で定義される．次の溶液の $I$（mol/L）を求めよ．塩は完全に電離するとする．\n\\begin{enumerate}\n\\item $0.010\\,\\mathrm{mol/L}$ の NaCl\n\\item $0.010\\,\\mathrm{mol/L}$ の $\\mathrm{MgCl_2}$\n\\item $0.010\\,\\mathrm{mol/L}$ の $\\mathrm{MgSO_4}$\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.010$ \\quad (2) $0.030$ \\quad (3) $0.040$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\frac12(0.010\\times1+0.010\\times1)=\\boldsymbol{0.010}$．\n\n(2) $\\frac12(0.010\\times4+0.020\\times1)=\\boldsymbol{0.030}$．\n\n(3) $\\frac12(0.010\\times4+0.010\\times4)=\\boldsymbol{0.040}$．\n\n電荷数の二乗が効くので，多価のイオンを含む溶液はイオン強度が大きい．大学では，イオン強度から活量係数（「実効的な濃度」の割合）をデバイ＝ヒュッケルの式で見積もる．"
+   }
+  ],
+  "idea": {
+   "tex": "イオン強度は電荷数の二乗で重みをつけた濃度の和の半分．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) I：0.010\n(2) I：0.030\n(3) I：0.040"
+  },
+  "methods": [],
+  "tags": [
+   "イオン強度",
+   "電解質"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-01-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "デバイ＝ヒュッケルの極限法則",
+  "topic": "デバイ＝ヒュッケルの極限法則",
+  "statement": {
+   "tex": "$25\\,^\\circ\\mathrm C$ の水溶液で，平均活量係数はデバイ＝ヒュッケルの極限法則 $\\log_{10}\\gamma_\\pm=-0.509|z_+z_-|\\sqrt I$ で近似できる．\n\\begin{enumerate}\n\\item $0.010\\,\\mathrm{mol/L}$ NaCl の $\\gamma_\\pm$ を有効数字3桁で求めよ．\n\\item $0.010\\,\\mathrm{mol/L}$ $\\mathrm{MgCl_2}$ の $\\gamma_\\pm$ を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.889$ \\quad (2) $0.666$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $I=0.010$，$\\log\\gamma_\\pm=-0.509\\times0.100=-0.0509$，$\\boldsymbol{\\gamma_\\pm=0.889}$．\n\n(2) $I=0.030$，$|z_+z_-|=2$，$\\log\\gamma_\\pm=-0.509\\times2\\times0.173=-0.176$，$\\boldsymbol{\\gamma_\\pm=0.666}$．\n\nイオンのまわりには反対符号のイオンが多く集まる「イオン雰囲気」ができ，イオンを安定化して化学ポテンシャルを下げる．多価のイオンほど効果が大きい．この式は $I\\lesssim0.01$ でよく合う．"
+   }
+  ],
+  "idea": {
+   "tex": "極限法則は $\\sqrt I$ に比例して $\\ln\\gamma$ が下がる．電荷の積が効く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) γ：≈0.889\n(2) γ：≈0.666"
+  },
+  "methods": [],
+  "tags": [
+   "デバイ＝ヒュッケルの式",
+   "活量係数",
+   "イオン強度"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-01-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-01",
+  "level": 2,
+  "minutes": 15,
+  "theme": "モル伝導率とオストワルドの希釈律／酢酸の電離定数",
+  "unit": "モル伝導率とオストワルドの希釈律",
+  "topic": "酢酸の電離定数",
+  "statement": {
+   "tex": "$25\\,^\\circ\\mathrm C$ の無限希釈のモル伝導率は HCl $426.2$，NaAc（酢酸ナトリウム）$91.0$，NaCl $126.5\\,\\mathrm{S\\,cm^2mol^{-1}}$ である．$0.010\\,\\mathrm{mol/L}$ の酢酸のモル伝導率は $16.2\\,\\mathrm{S\\,cm^2mol^{-1}}$ であった．\n\\begin{enumerate}\n\\item コールラウシュのイオン独立移動の法則から，酢酸の無限希釈のモル伝導率を求めよ．\n\\item 電離度 $\\alpha=\\Lambda_m/\\Lambda_m^\\circ$ を有効数字3桁で求めよ．\n\\item 酸解離定数 $K_a=\\dfrac{c\\alpha^2}{1-\\alpha}$ を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $390.7\\,\\mathrm{S\\,cm^2mol^{-1}}$ \\quad (2) $0.0415$ \\quad (3) $1.79\\times10^{-5}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Lambda^\\circ(\\mathrm{HAc})=\\Lambda^\\circ(\\mathrm{HCl})+\\Lambda^\\circ(\\mathrm{NaAc})-\\Lambda^\\circ(\\mathrm{NaCl})=\\boldsymbol{390.7}$．弱電解質は希釈しても完全には電離しないので，強電解質の値の組み合わせで求める．\n\n(2) $16.2/390.7=\\boldsymbol{0.0415}$．\n\n(3) $\\dfrac{0.010\\times0.0415^2}{0.9585}=\\boldsymbol{1.79\\times10^{-5}}$．pH 測定による値（$1.75\\times10^{-5}$）とよく合う．"
+   }
+  ],
+  "idea": {
+   "tex": "各イオンの伝導率は独立に足し合わせられる．弱電解質の電離度は伝導率の比．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) Λ：390.7\n(2) α：≈0.0415\n(3) K_a：≈1.79e-5"
+  },
+  "methods": [],
+  "tags": [
+   "モル伝導率",
+   "コールラウシュの法則",
+   "電離度",
+   "オストワルドの希釈律"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-01-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-01",
+  "level": 3,
+  "minutes": 18,
+  "theme": "輸率とイオンの移動度／水素イオンの特異性",
+  "unit": "輸率とイオンの移動度",
+  "topic": "水素イオンの特異性",
+  "statement": {
+   "tex": "$25\\,^\\circ\\mathrm C$ のイオンのモル伝導率は $\\mathrm{H^+}$ $349.8$，$\\mathrm{Cl^-}$ $76.3\\,\\mathrm{S\\,cm^2mol^{-1}}$，ファラデー定数は $F=96485\\,\\mathrm{C/mol}$ である．\n\\begin{enumerate}\n\\item 希薄な HCl 水溶液での $\\mathrm{H^+}$ の輸率を有効数字3桁で求めよ．\n\\item $\\mathrm{H^+}$ の移動度 $u=\\lambda/F$（$\\mathrm{m^2V^{-1}s^{-1}}$）を有効数字3桁で求めよ．\n\\item 電場 $100\\,\\mathrm{V/m}$ での $\\mathrm{H^+}$ の移動速度（m/s）を有効数字3桁で求めよ．\n\\item $\\mathrm{H^+}$ の移動度が他の陽イオン（$\\mathrm{Na^+}$ の約 7 倍）より非常に大きい理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.821$ \\quad (2) $3.63\\times10^{-7}\\,\\mathrm{m^2V^{-1}s^{-1}}$ \\quad (3) $3.63\\times10^{-5}\\,\\mathrm{m/s}$ \\quad (4) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{349.8}{349.8+76.3}=\\boldsymbol{0.821}$．電流の 8 割を $\\mathrm{H^+}$ が運ぶ．\n\n(2) $349.8\\,\\mathrm{S\\,cm^2mol^{-1}}=3.498\\times10^{-2}\\,\\mathrm{S\\,m^2mol^{-1}}$．$u=\\boldsymbol{3.63\\times10^{-7}\\,\\mathrm{m^2V^{-1}s^{-1}}}$．\n\n(3) $uE=\\boldsymbol{3.63\\times10^{-5}\\,\\mathrm{m/s}}$（1 時間で約 13 cm）．\n\n(4) $\\mathrm{H^+}$（$\\mathrm{H_3O^+}$）は自分が移動するのでなく，水素結合でつながった水分子の間でプロトンが次々に受け渡される（グロットゥス機構）．電荷だけが「リレー」で伝わるので速い．$\\mathrm{OH^-}$ も同じ理由で移動度が大きい．"
+   }
+  ],
+  "idea": {
+   "tex": "輸率は伝導率の割合．移動度＝伝導率／ファラデー定数．プロトンはリレーで伝わる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) t：≈0.821\n(2) u：≈3.63e-7\n(3) v [m/s]：≈3.63e-5\n(4) 記述：水素結合の網目でプロトンが受け渡される（グロットゥス機構）ため"
+  },
+  "methods": [],
+  "tags": [
+   "輸率",
+   "移動度",
+   "モル伝導率",
+   "グロットゥス機構"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-01-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-01",
+  "level": 4,
+  "minutes": 22,
+  "theme": "デバイ長と塩効果／難溶性塩の溶解度",
+  "unit": "デバイ長と塩効果",
+  "topic": "難溶性塩の溶解度",
+  "statement": {
+   "tex": "$25\\,^\\circ\\mathrm C$ の水溶液について考える．デバイ長は $\\kappa^{-1}=\\dfrac{0.304}{\\sqrt{I}}\\,\\mathrm{nm}$（$I$ は mol/L），拡張デバイ＝ヒュッケルの式は $\\log_{10}\\gamma_\\pm=-\\dfrac{0.509|z_+z_-|\\sqrt I}{1+\\sqrt I}$（イオンの大きさの項を 1 とした近似）とする．AgCl の溶解度積は $K_{sp}=1.8\\times10^{-10}$．\n\\begin{enumerate}\n\\item $I=0.10$ のデバイ長（nm）を有効数字3桁で求めよ．\n\\item $I=0.10$ での 1:1 電解質の $\\gamma_\\pm$ を有効数字3桁で求めよ．\n\\item 純水中の AgCl の溶解度（mol/L）を有効数字3桁で求めよ（活量係数は 1）．\n\\item $0.10\\,\\mathrm{mol/L}$ $\\mathrm{KNO_3}$ 中の AgCl の溶解度を，(2) の $\\gamma_\\pm$ を用いて有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.961\\,\\mathrm{nm}$ \\quad (2) $0.755$ \\quad (3) $1.34\\times10^{-5}\\,\\mathrm{mol/L}$ \\quad (4) $1.78\\times10^{-5}\\,\\mathrm{mol/L}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0.304/\\sqrt{0.10}=\\boldsymbol{0.961\\,\\mathrm{nm}}$．イオン雰囲気の厚さで，濃くなるほど薄くなる（電荷が遮蔽される距離）．\n\n(2) $\\log\\gamma_\\pm=-\\dfrac{0.509\\times0.316}{1.316}=-0.122$，$\\boldsymbol{\\gamma_\\pm=0.755}$．\n\n(3) $s=\\sqrt{K_{sp}}=\\boldsymbol{1.34\\times10^{-5}\\,\\mathrm{mol/L}}$．\n\n(4) 熱力学的な溶解度積は活量で書く：$K_{sp}=\\gamma_\\pm^2s^2$．$s=\\dfrac{1.34\\times10^{-5}}{0.755}=\\boldsymbol{1.78\\times10^{-5}\\,\\mathrm{mol/L}}$．共通イオンを含まない塩を加えると，イオン雰囲気で $\\mathrm{Ag^+}$・$\\mathrm{Cl^-}$ が安定化され，溶解度が増える（塩効果，塩溶）．"
+   }
+  ],
+  "idea": {
+   "tex": "平衡定数は活量で書く．イオン強度が上がると活量係数が下がり，同じ $K_{sp}$ でも溶ける量が増える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) κ^-1 [nm]：≈0.961\n(2) γ：≈0.755\n(3) s [mol/L]：≈1.34e-5\n(4) s [mol/L]：≈1.78e-5"
+  },
+  "methods": [],
+  "tags": [
+   "デバイ長",
+   "活量係数",
+   "塩効果",
+   "溶解度積"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

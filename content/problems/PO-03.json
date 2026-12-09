@@ -1,0 +1,246 @@
+[
+ {
+  "id": "PO-03-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PO-03",
+  "level": 0,
+  "minutes": 8,
+  "theme": "フローリー＝フォックスの式／ガラス転移温度の分子量依存",
+  "unit": "フローリー＝フォックスの式",
+  "topic": "ガラス転移温度の分子量依存",
+  "statement": {
+   "tex": "ガラス転移温度は，数平均分子量 $M_n$ に対してフローリー＝フォックスの式 $T_g=T_g^\\infty-\\dfrac{K}{M_n}$ に従う．ポリスチレンで $T_g^\\infty=373\\,\\mathrm K$，$K=1.0\\times10^5\\,\\mathrm{K\\,g/mol}$ とする．\n\\begin{enumerate}\n\\item $M_n=5000$ の $T_g$（K）を求めよ．\n\\item $T_g$ が $T_g^\\infty$ より $1\\,\\mathrm K$ だけ低くなる $M_n$ を求めよ．\n\\item 分子量が小さいと $T_g$ が下がる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $353\\,\\mathrm{K}$ \\quad (2) $1.0\\times10^5$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $373-10^5/5000=\\boldsymbol{353\\,\\mathrm K}$．\n\n(2) $K/M_n=1$ より $\\boldsymbol{1.0\\times10^5}$．\n\n(3) 鎖の末端は動きやすく，まわりに余分な空間（自由体積）をつくる．分子量が小さいほど末端が多いので，低い温度でも分子が動き始める．"
+   }
+  ],
+  "idea": {
+   "tex": "鎖の末端が自由体積をもちこみ，ガラス転移を下げる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) T_g [K]：353\n(2) M_n：1.0e5\n(3) 記述：鎖の末端が自由体積をもちこみ分子が動きやすくなるため"
+  },
+  "methods": [],
+  "tags": [
+   "ガラス転移温度",
+   "自由体積",
+   "フローリー＝フォックスの式"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PO-03-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PO-03",
+  "level": 1,
+  "minutes": 12,
+  "theme": "ゴム弾性の弾性率と応力",
+  "topic": "ゴム弾性の弾性率と応力",
+  "statement": {
+   "tex": "架橋ゴムのずり弾性率は $G=\\dfrac{\\rho RT}{M_c}$（$M_c$ は架橋点間の分子量）で，一軸伸長の応力は $\\sigma=G\\left(\\lambda-\\dfrac{1}{\\lambda^2}\\right)$（$\\lambda$ は伸長比）である．$\\rho=1000\\,\\mathrm{kg/m^3}$，$M_c=5.0\\,\\mathrm{kg/mol}$，$T=300\\,\\mathrm K$，$R=8.314$ とする．\n\\begin{enumerate}\n\\item $G$（MPa）を有効数字3桁で求めよ．\n\\item $\\lambda=2$ での応力（MPa）を有効数字3桁で求めよ．\n\\item 架橋を増やして $M_c$ を半分にすると $G$ は何倍になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.499\\,\\mathrm{MPa}$ \\quad (2) $0.873\\,\\mathrm{MPa}$ \\quad (3) $2$ 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{1000\\times8.314\\times300}{5.0}=4.99\\times10^5\\,\\mathrm{Pa}=\\boldsymbol{0.499\\,\\mathrm{MPa}}$．\n\n(2) $0.499\\times(2-0.25)=\\boldsymbol{0.873\\,\\mathrm{MPa}}$．\n\n(3) $\\boldsymbol2$ 倍．弾性率は「単位体積あたりの網目の鎖の数×$k_BT$」で，理想気体の圧力（$nRT/V$）と同じ形をしている．"
+   }
+  ],
+  "idea": {
+   "tex": "ゴムの弾性率は網目鎖の数密度×$k_BT$．理想気体の圧力と同じ形．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) G [MPa]：≈0.499\n(2) σ [MPa]：≈0.873\n(3) 2"
+  },
+  "methods": [],
+  "tags": [
+   "ゴム弾性",
+   "弾性率",
+   "架橋",
+   "エントロピー弾性"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PO-03-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PO-03",
+  "level": 2,
+  "minutes": 12,
+  "theme": "エントロピー弾性",
+  "topic": "エントロピー弾性",
+  "statement": {
+   "tex": "理想的なゴムでは内部エネルギーが伸長によらず，張力 $f$ は $f=-T\\left(\\dfrac{\\partial S}{\\partial L}\\right)_T$ だけで決まる．\n\\begin{enumerate}\n\\item 長さを一定に保って温度を $300\\,\\mathrm K$ から $330\\,\\mathrm K$ に上げると，張力は何倍になるか．\n\\item 一定の荷重をつり下げたゴムを温めると，ゴムは伸びるか縮むか．\n\\item ゴムを急に（断熱的に）引き伸ばすと温度はどうなるか．理由とともに述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.1$ 倍 \\quad (2) 縮む \\quad (3) 上がる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(\\partial S/\\partial L)_T$ は鎖の配置の数だけで決まり温度によらないので，$f\\propto T$：$330/300=\\boldsymbol{1.1}$ 倍．\n\n(2) 張力が増えるので\\textbf{縮む}（金属のばねとは逆）．\n\n(3) \\textbf{上がる}．伸ばすと鎖がそろって配置のエントロピーが減る．断熱では全エントロピーが一定なので，減った分は熱運動のエントロピーに移り温度が上がる（唇に当てると温かい）．伸びたゴムを戻すと冷える．"
+   }
+  ],
+  "idea": {
+   "tex": "ゴムの張力は配置のエントロピーを減らすことへの抵抗で，絶対温度に比例する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈1.1 (1%)\n(2) 記述：縮む\n(3) 記述：上がる（配置のエントロピーの減少分が熱運動に移る）"
+  },
+  "methods": [],
+  "tags": [
+   "エントロピー弾性",
+   "ゴム",
+   "熱力学"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PO-03-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PO-03",
+  "level": 3,
+  "minutes": 15,
+  "theme": "WLF 式と時間–温度換算",
+  "topic": "WLF 式と時間–温度換算",
+  "statement": {
+   "tex": "ガラス転移温度より上の高分子の緩和時間の温度依存はウィリアムズ＝ランデル＝フェリー（WLF）式 $\\log_{10}a_T=-\\dfrac{C_1(T-T_g)}{C_2+T-T_g}$（$C_1=17.44$，$C_2=51.6\\,\\mathrm K$）で表される．$a_T$ は $T_g$ での緩和時間に対する比である．\n\\begin{enumerate}\n\\item $T=T_g+20\\,\\mathrm K$ での $\\log_{10}a_T$ を有効数字3桁で求めよ．\n\\item そのときの $a_T$ を有効数字2桁で求めよ．\n\\item $T_g$ で 1 日かかる緩和は，$T_g+20\\,\\mathrm K$ では何秒で起こるか．有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-4.87$ \\quad (2) $1.3\\times10^{-5}$ \\quad (3) $1.16\\,\\mathrm{s}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $-\\dfrac{17.44\\times20}{71.6}=\\boldsymbol{-4.87}$．\n\n(2) $10^{-4.87}=\\boldsymbol{1.3\\times10^{-5}}$．\n\n(3) $86400\\times1.34\\times10^{-5}=\\boldsymbol{1.16\\,\\mathrm s}$．わずか 20 K で 5 桁速くなる．逆に，高温で短時間に測った粘弾性のデータを横にずらして（時間–温度換算），室温での何年もの長期のふるまい（クリープ）を予測できる．アレニウス型ではなく，自由体積の増加による急激な変化である．"
+   }
+  ],
+  "idea": {
+   "tex": "$T_g$ 付近では緩和時間が温度に極めて敏感で，温度の変化が時間尺度のずれと同等になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈-4.87\n(2) a_T：≈1.3e-5 (5%)\n(3) t [s]：≈1.16 (5%)"
+  },
+  "methods": [],
+  "tags": [
+   "WLF式",
+   "時間-温度換算",
+   "ガラス転移",
+   "粘弾性"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PO-03-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PO-03",
+  "level": 4,
+  "minutes": 22,
+  "theme": "結晶化度と結晶化速度（アブラミの式）",
+  "topic": "結晶化度と結晶化速度（アブラミの式）",
+  "statement": {
+   "tex": "ポリエチレンの結晶の密度は $\\rho_c=1.000$，非晶の密度は $\\rho_a=0.855\\,\\mathrm{g/cm^3}$ である．\n\\begin{enumerate}\n\\item 密度 $0.950\\,\\mathrm{g/cm^3}$ の試料の質量結晶化度 $w_c=\\dfrac{\\rho_c(\\rho-\\rho_a)}{\\rho(\\rho_c-\\rho_a)}$ を有効数字3桁で求めよ．\n\\item 等温結晶化がアブラミの式 $X(t)=1-\\exp(-kt^n)$ に従い，$n=3$，$k=1.0\\times10^{-3}\\,\\mathrm{min^{-3}}$ である．半結晶化時間（min）を有効数字3桁で求めよ．\n\\item $n=3$ と $n=4$ はそれぞれどのような核生成と成長に対応するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.690$ \\quad (2) $8.85\\,\\mathrm{min}$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{1.000\\times0.095}{0.950\\times0.145}=\\boldsymbol{0.690}$．\n\n(2) $kt^3=\\ln2$ より $t_{1/2}=(693)^{1/3}=\\boldsymbol{8.85\\,\\mathrm{min}}$．\n\n(3) 3次元の球晶が成長する場合，核が最初にすべてできている（不均一核生成）なら $n=3$，核が一定の速さで次々に生まれる（均一核生成）なら $n=4$．結晶化の初期は成長する球晶どうしが重ならないとして，のちの衝突（インピンジメント）を指数関数で取り込んだのがアブラミの式である．"
+   }
+  ],
+  "idea": {
+   "tex": "密度から結晶化度を出す（体積の加成性）．アブラミの指数は核生成の仕方と成長の次元を表す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) w_c：≈0.690\n(2) t [min]：≈8.85\n(3) 記述：n=3 は核があらかじめある3次元成長，n=4 は核が一定速度で生まれる3次元成長"
+  },
+  "methods": [],
+  "tags": [
+   "結晶化度",
+   "アブラミの式",
+   "球晶",
+   "高分子結晶"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

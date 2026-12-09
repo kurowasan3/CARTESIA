@@ -1,0 +1,244 @@
+[
+ {
+  "id": "OR-09-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-09",
+  "level": 0,
+  "minutes": 8,
+  "theme": "多段階合成の全収率",
+  "topic": "多段階合成の全収率",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 各段階の収率が 80 % の5段階の合成の全収率（％）を有効数字3桁で求めよ．\n\\item 各段階の収率が 90 % の6段階の直線的な合成の全収率（％）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $32.8\\,\\%$ \\quad (2) $53.1\\,\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0.80^5=0.328$：$\\boldsymbol{32.8\\,\\%}$．\n\n(2) $0.90^6=0.531$：$\\boldsymbol{53.1\\,\\%}$．\n\n収率は掛け算で効くので，段階数が多い合成ほど1段ごとの収率の改善が大きく効く．大学では段階数を減らす戦略（収束合成，ワンポット反応）を学ぶ．"
+   }
+  ],
+  "idea": {
+   "tex": "全収率は各段階の収率の積．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [%]：≈32.8\n(2) [%]：≈53.1"
+  },
+  "methods": [],
+  "tags": [
+   "全収率",
+   "多段階合成"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-09-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-09",
+  "level": 1,
+  "minutes": 12,
+  "theme": "直線的合成と収束的合成",
+  "topic": "直線的合成と収束的合成",
+  "statement": {
+   "tex": "同じ目的物を，各段階 90 % の収率で合成する2つの経路を比べる．\n\\begin{enumerate}\n\\item A→B→C→D→E→F→G と6段階を直線的につなぐ経路の全収率（％）を有効数字3桁で求めよ．\n\\item 2つの断片をそれぞれ3段階で作り，最後に1段階で結合する収束的な経路（最長直線段階数 4）の全収率（目的物を基準）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $53.1\\,\\%$ \\quad (2) $65.6\\,\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0.9^6=\\boldsymbol{53.1\\,\\%}$．\n\n(2) 各断片は $0.9^3$，結合で $\\times0.9$．最長の直線段階数で収率が決まり $0.9^4=\\boldsymbol{65.6\\,\\%}$．\n\n総段階数（7）は多くても，最長直線段階数が短いほど全収率が高く，失敗したときのやり直しも短くて済む．逆合成では分子の中央付近で切断して同程度の大きさの断片に分けると収束的になる．"
+   }
+  ],
+  "idea": {
+   "tex": "収束合成では全収率が最長直線段階数で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [%]：≈53.1\n(2) [%]：≈65.6"
+  },
+  "methods": [],
+  "tags": [
+   "収束合成",
+   "逆合成",
+   "全収率"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-09-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-09",
+  "level": 2,
+  "minutes": 12,
+  "theme": "アトムエコノミー／ウィッティヒ反応",
+  "unit": "アトムエコノミー",
+  "topic": "ウィッティヒ反応",
+  "statement": {
+   "tex": "ウィッティヒ反応 $\\mathrm{Ph_3P{=}CH_2}+$ シクロヘキサノン $\\to$ メチレンシクロヘキサン $+\\mathrm{Ph_3P{=}O}$ を考える．モル質量は $\\mathrm{Ph_3P{=}CH_2}$ $276.3$，シクロヘキサノン $98.1$，メチレンシクロヘキサン $96.2\\,\\mathrm{g/mol}$ とする．\n\\begin{enumerate}\n\\item アトムエコノミー（目的物のモル質量 ÷ 反応物のモル質量の和，％）を有効数字3桁で求めよ．\n\\item アトムエコノミーの低さを補う工夫を1つ挙げよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $25.7\\,\\%$ \\quad (2) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{96.2}{276.3+98.1}\\times100=\\boldsymbol{25.7\\,\\%}$．重いトリフェニルホスフィンオキシドが副生物として捨てられる．\n\n(2) 副生する $\\mathrm{Ph_3PO}$ を還元してホスフィンに戻す触媒的ウィッティヒ反応，あるいは同じ変換を触媒的なオレフィンメタセシスや付加反応で行う．アトムエコノミーは収率とは別の「原子の無駄」の指標で，グリーンケミストリーでは E ファクター（廃棄物の質量 ÷ 製品の質量）と合わせて評価する．"
+   }
+  ],
+  "idea": {
+   "tex": "収率 100 % でも，副生物として捨てる原子が多ければ効率は低い．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [%]：≈25.7\n(2) 記述：副生物を再生する触媒化や，付加・メタセシスなど副生物の少ない反応で置き換える"
+  },
+  "methods": [],
+  "tags": [
+   "アトムエコノミー",
+   "グリーンケミストリー",
+   "ウィッティヒ反応"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-09-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-09",
+  "level": 3,
+  "minutes": 15,
+  "theme": "保護基の戦略",
+  "topic": "保護基の戦略",
+  "statement": {
+   "tex": "4-ブロモブタナール $\\mathrm{BrCH_2CH_2CH_2CHO}$ からグリニャール試薬をつくって，アセトンと反応させたい．\n\\begin{enumerate}\n\\item そのままグリニャール試薬をつくれない理由を述べよ．\n\\item アルデヒドをどのような官能基に変えて保護するか．\n\\item 保護・グリニャール反応・脱保護を含めた反応段階の数を答えよ（保護 1，グリニャール試薬の生成 1，アセトンとの反応 1，脱保護 1 とする）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1)(2) 解説参照 \\quad (3) $4$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 生じたグリニャール試薬が，同じ分子や他の分子のアルデヒドと直ちに反応してしまう（自己反応）．\n\n(2) エチレングリコールと酸触媒で環状アセタール（1,3-ジオキソラン）にする．アセタールは塩基・求核剤・グリニャール試薬に安定で，酸性の水で元のアルデヒドに戻せる．\n\n(3) $\\boldsymbol4$ 段階．保護基は余分な2段階と原子を消費するので，できれば官能基を選択的に反応させる方法（化学選択性）で避けるのが望ましい（保護基のない合成）．"
+   }
+  ],
+  "idea": {
+   "tex": "保護基は「反応させたくない官能基を一時的に不活性にする」．入れる・外す条件を他の官能基と両立させる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：生じたグリニャール試薬が分子内・分子間のアルデヒドと反応してしまうため\n(2) 記述：環状アセタール（1,3-ジオキソラン）\n(3) 4"
+  },
+  "methods": [],
+  "tags": [
+   "保護基",
+   "アセタール",
+   "グリニャール試薬",
+   "化学選択性"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-09-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-09",
+  "level": 4,
+  "minutes": 20,
+  "theme": "ジアステレオ選択性と温度",
+  "topic": "ジアステレオ選択性と温度",
+  "statement": {
+   "tex": "キラル補助基を使った不斉アルドール反応で，2つのジアステレオマーを与える遷移状態の活性化ギブズエネルギーの差が $\\Delta\\Delta G^\\ddagger=8.0\\,\\mathrm{kJ/mol}$ である．$R=8.314$．\n\\begin{enumerate}\n\\item $-78\\,^\\circ\\mathrm C$（$195\\,\\mathrm K$）でのジアステレオマー比を有効数字2桁で求めよ．\n\\item そのときのジアステレオマー過剰率（de，％）を有効数字3桁で求めよ．\n\\item $25\\,^\\circ\\mathrm C$（$298\\,\\mathrm K$）での de（％）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.4\\times10^2$ \\quad (2) $98.6\\,\\%$ \\quad (3) $92.4\\,\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 速度支配では生成比は速度定数の比 $e^{\\Delta\\Delta G^\\ddagger/RT}=e^{8000/(8.314\\times195)}=e^{4.93}=\\boldsymbol{1.4\\times10^2}$．\n\n(2) $\\dfrac{139-1}{139+1}=\\boldsymbol{98.6\\,\\%}$．\n\n(3) $e^{8000/2478}=25.3$，$\\dfrac{24.3}{26.3}=\\boldsymbol{92.4\\,\\%}$．\n\n同じエネルギー差でも低温ほど選択性が高い．10 kJ/mol 程度の遷移状態の差（水素結合1本ほど）を作り出すのが不斉合成の設計である．"
+   }
+  ],
+  "idea": {
+   "tex": "選択性は遷移状態のエネルギー差のボルツマン因子．低温で選択性が上がる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) dr：≈139 (5%)\n(2) de [%]：≈98.6\n(3) de [%]：≈92.4"
+  },
+  "methods": [],
+  "tags": [
+   "不斉合成",
+   "ジアステレオ選択性",
+   "速度支配",
+   "遷移状態"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

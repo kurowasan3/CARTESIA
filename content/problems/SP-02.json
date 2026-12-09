@@ -1,0 +1,251 @@
+[
+ {
+  "id": "SP-02-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SP-02",
+  "level": 0,
+  "minutes": 8,
+  "theme": "波数・波長と換算質量／C=O と C–D",
+  "unit": "波数・波長と換算質量",
+  "topic": "C=O と C–D",
+  "statement": {
+   "tex": "赤外吸収の位置は波数 $\\tilde\\nu=1/\\lambda$（$\\mathrm{cm^{-1}}$）で表す．調和振動子の波数は $\\tilde\\nu\\propto\\sqrt{k/\\mu}$（$k$ は力の定数，$\\mu$ は換算質量）である．\n\\begin{enumerate}\n\\item ケトンの C=O 伸縮 $1715\\,\\mathrm{cm^{-1}}$ の波長（$\\mu\\mathrm m$）を有効数字3桁で求めよ．\n\\item C–H 伸縮が $3000\\,\\mathrm{cm^{-1}}$ のとき，H を D に置き換えた C–D 伸縮の波数（$\\mathrm{cm^{-1}}$）を有効数字3桁で求めよ．質量数は C 12，H 1，D 2 とし，力の定数は変わらないとする．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $5.83\\,\\mathrm{\\mu m}$ \\quad (2) $2.20\\times10^3\\,\\mathrm{cm^{-1}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\lambda=1/1715\\,\\mathrm{cm}=5.83\\times10^{-4}\\,\\mathrm{cm}=\\boldsymbol{5.83\\,\\mu\\mathrm m}$．\n\n(2) $\\mu_{\\mathrm{CH}}=\\dfrac{12\\times1}{13}=0.923$，$\\mu_{\\mathrm{CD}}=\\dfrac{12\\times2}{14}=1.714$．$\\tilde\\nu_{\\mathrm{CD}}=3000\\sqrt{0.923/1.714}=\\boldsymbol{2.20\\times10^3\\,\\mathrm{cm^{-1}}}$．重水素化でバンドの位置が大きく動くので，どの振動がどの結合に由来するかの帰属に使える．"
+   }
+  ],
+  "idea": {
+   "tex": "振動数は $\\sqrt{k/\\mu}$．軽い原子ほど，また強い結合ほど高波数．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) λ [μm]：≈5.83\n(2) 波数 [cm^-1]：≈2201"
+  },
+  "methods": [],
+  "tags": [
+   "赤外分光",
+   "振動数",
+   "換算質量",
+   "同位体効果"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SP-02-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SP-02",
+  "level": 1,
+  "minutes": 10,
+  "theme": "基準振動の数／CO₂・H₂O・ベンゼン",
+  "unit": "基準振動の数",
+  "topic": "CO₂・H₂O・ベンゼン",
+  "statement": {
+   "tex": "$N$ 原子分子の基準振動の数は，非直線分子で $3N-6$，直線分子で $3N-5$ である．\n\\begin{enumerate}\n\\item $\\mathrm{CO_2}$ の基準振動の数を答えよ．\n\\item $\\mathrm{H_2O}$ の基準振動の数を答えよ．\n\\item ベンゼン $\\mathrm{C_6H_6}$ の基準振動の数を答えよ．\n\\item $\\mathrm{CO_2}$ の基準振動のうち，双極子モーメントが変化する（赤外活性な）ものはいくつか．縮重したものは別々に数える．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4$ \\quad (2) $3$ \\quad (3) $30$ \\quad (4) $3$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $3\\times3-5=\\boldsymbol4$：対称伸縮，逆対称伸縮，変角（2重縮重）．\n\n(2) $3\\times3-6=\\boldsymbol3$．\n\n(3) $36-6=\\boldsymbol{30}$（縮重を含む）．\n\n(4) 対称伸縮は双極子モーメントが 0 のまま（赤外不活性・ラマン活性），逆対称伸縮（$2349\\,\\mathrm{cm^{-1}}$）と変角 2 つ（$667\\,\\mathrm{cm^{-1}}$）が活性で $\\boldsymbol3$．大気中の $\\mathrm{CO_2}$ が温室効果をもつのは，この変角振動が地表からの赤外放射を吸収するためである．"
+   }
+  ],
+  "idea": {
+   "tex": "自由度 $3N$ から並進 3，回転 3（直線は 2）を引く．赤外活性は双極子モーメントの変化で判定する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 4\n(2) 3\n(3) 30\n(4) 3"
+  },
+  "methods": [],
+  "tags": [
+   "基準振動",
+   "赤外活性",
+   "自由度"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SP-02-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SP-02",
+  "level": 2,
+  "minutes": 15,
+  "theme": "非調和性と倍音／HCl の解離エネルギーの見積もり",
+  "unit": "非調和性と倍音",
+  "topic": "HCl の解離エネルギーの見積もり",
+  "statement": {
+   "tex": "非調和振動子の準位は $G(v)=\\tilde\\omega_e\\left(v+\\frac12\\right)-\\tilde\\omega_ex_e\\left(v+\\frac12\\right)^2$ である．HCl の基本音（$0\\to1$）は $2886\\,\\mathrm{cm^{-1}}$，第1倍音（$0\\to2$）は $5668\\,\\mathrm{cm^{-1}}$ に観測される．\n\\begin{enumerate}\n\\item $\\tilde\\omega_ex_e$（$\\mathrm{cm^{-1}}$）を求めよ．\n\\item $\\tilde\\omega_e$（$\\mathrm{cm^{-1}}$）を求めよ．\n\\item モースポテンシャルの関係 $D_e=\\dfrac{\\tilde\\omega_e^2}{4\\tilde\\omega_ex_e}$ から $D_e$（$\\mathrm{cm^{-1}}$）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $52\\,\\mathrm{cm^{-1}}$ \\quad (2) $2990\\,\\mathrm{cm^{-1}}$ \\quad (3) $4.3\\times10^4\\,\\mathrm{cm^{-1}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$G(1)-G(0)=\\tilde\\omega_e-2\\tilde\\omega_ex_e$，$G(2)-G(0)=2\\tilde\\omega_e-6\\tilde\\omega_ex_e$．\n\n(1) 第1式の2倍から第2式を引くと $2\\tilde\\omega_ex_e=2\\times2886-5668=104$，$\\boldsymbol{\\tilde\\omega_ex_e=52\\,\\mathrm{cm^{-1}}}$．\n\n(2) $\\tilde\\omega_e=2886+104=\\boldsymbol{2990\\,\\mathrm{cm^{-1}}}$．\n\n(3) $D_e=\\dfrac{2990^2}{4\\times52}=\\boldsymbol{4.3\\times10^4\\,\\mathrm{cm^{-1}}}$（約 $5.3\\,\\mathrm{eV}$）．実測（$D_e\\approx4.6\\,\\mathrm{eV}$）より大きめに出るのは，実際のポテンシャルがモース関数より早く平らになるため．倍音は調和振動子では禁制だが，非調和性のため弱く現れる．"
+   }
+  ],
+  "idea": {
+   "tex": "基本音と倍音の2本で $\\tilde\\omega_e$ と $\\tilde\\omega_ex_e$ が決まる．準位の間隔が縮む速さから解離エネルギーを外挿する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ω_e x_e [cm^-1]：52\n(2) ω_e [cm^-1]：2990\n(3) D_e [cm^-1]：≈4.3e4 (2%)"
+  },
+  "methods": [],
+  "tags": [
+   "非調和性",
+   "倍音",
+   "モースポテンシャル",
+   "解離エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SP-02-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SP-02",
+  "level": 3,
+  "minutes": 18,
+  "theme": "モースポテンシャルの束縛準位と解離エネルギー／H₂",
+  "unit": "モースポテンシャルの束縛準位と解離エネルギー",
+  "topic": "H₂",
+  "statement": {
+   "tex": "$\\mathrm{H_2}$ の振動定数は $\\tilde\\omega_e=4401\\,\\mathrm{cm^{-1}}$，$\\tilde\\omega_ex_e=121.3\\,\\mathrm{cm^{-1}}$ である．準位は $G(v)=\\tilde\\omega_e(v+\\frac12)-\\tilde\\omega_ex_e(v+\\frac12)^2$ とする．$1\\,\\mathrm{eV}=8065.5\\,\\mathrm{cm^{-1}}$．\n\\begin{enumerate}\n\\item $D_e=\\dfrac{\\tilde\\omega_e^2}{4\\tilde\\omega_ex_e}$（$\\mathrm{cm^{-1}}$）を有効数字3桁で求めよ．\n\\item 零点準位から測った解離エネルギー $D_0=D_e-G(0)$ を eV で有効数字3桁で求めよ．\n\\item $G(v+1)-G(v)>0$ を満たす最大の $v$ を求め，束縛された振動準位の数を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3.99\\times10^4\\,\\mathrm{cm^{-1}}$ \\quad (2) $4.68\\,\\mathrm{eV}$ \\quad (3) $18$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $D_e=\\dfrac{4401^2}{485.2}=\\boldsymbol{3.99\\times10^4\\,\\mathrm{cm^{-1}}}$．\n\n(2) $G(0)=\\frac12\\tilde\\omega_e-\\frac14\\tilde\\omega_ex_e=2170\\,\\mathrm{cm^{-1}}$．$D_0=37750\\,\\mathrm{cm^{-1}}=\\boldsymbol{4.68\\,\\mathrm{eV}}$（実測 $4.48\\,\\mathrm{eV}$）．\n\n(3) $G(v+1)-G(v)=\\tilde\\omega_e-2\\tilde\\omega_ex_e(v+1)>0$ より $v+1<18.1$，最大の $v$ は 17．準位は $v=0,\\dots,17$ の $\\boldsymbol{18}$ 個（実際は 15 個）．準位間隔が 0 に近づく所が解離限界で，間隔を $v$ について外挿する方法をバージ＝スポーナーのプロットという．"
+   }
+  ],
+  "idea": {
+   "tex": "準位の間隔は $v$ について直線的に減り，0 になる所が解離限界．零点エネルギーの分だけ $D_0<D_e$．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) D_e [cm^-1]：≈39920\n(2) D_0 [eV]：≈4.68\n(3) 18"
+  },
+  "methods": [],
+  "tags": [
+   "モースポテンシャル",
+   "解離エネルギー",
+   "零点エネルギー",
+   "バージ＝スポーナー"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SP-02-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SP-02",
+  "level": 4,
+  "minutes": 22,
+  "theme": "ラマン散乱／ストークス線と反ストークス線の強度比",
+  "unit": "ラマン散乱",
+  "topic": "ストークス線と反ストークス線の強度比",
+  "statement": {
+   "tex": "$\\mathrm{CCl_4}$ の全対称伸縮振動（$459\\,\\mathrm{cm^{-1}}$）を，波長 $532\\,\\mathrm{nm}$（$18797\\,\\mathrm{cm^{-1}}$）のレーザーで励起してラマン散乱を測る．$298\\,\\mathrm K$ で $k_BT/hc=207\\,\\mathrm{cm^{-1}}$ とする．散乱強度は散乱光の波数の4乗に比例する．\n\\begin{enumerate}\n\\item ストークス線と反ストークス線の波数（$\\mathrm{cm^{-1}}$）を順に答えよ．\n\\item ボルツマン因子だけを考えた反ストークス／ストークスの強度比を有効数字3桁で求めよ．\n\\item 波数の4乗の因子も含めた強度比を有効数字3桁で求めよ．\n\\item この強度比から何がわかるか．また，対称中心をもつ分子での赤外とラマンの関係（交互禁制律）を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $18338,\\ 19256$ \\quad (2) $0.109$ \\quad (3) $0.133$ \\quad (4) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ストークス $18797-459=\\boldsymbol{18338}$，反ストークス $18797+459=\\boldsymbol{19256\\,\\mathrm{cm^{-1}}}$．\n\n(2) 反ストークスは $v=1$ から始まるので比はその占有率 $e^{-459/207}=\\boldsymbol{0.109}$．\n\n(3) $\\left(\\dfrac{19256}{18338}\\right)^4=1.215$ を掛けて $\\boldsymbol{0.133}$．\n\n(4) 比はボルツマン因子を通して温度で決まるので，試料の局所温度を非接触で測れる（ラマン温度計）．対称中心をもつ分子では，反転に対して対称（g）な振動はラマン活性で赤外不活性，反対称（u）な振動は赤外活性でラマン不活性で，両方に現れる振動はない．"
+   }
+  ],
+  "idea": {
+   "tex": "反ストークス散乱は励起振動準位からの散乱なので，強度比は占有率の比（温度の関数）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (18338, 19256)\n(2) ≈0.109\n(3) ≈0.133\n(4) 記述：比はボルツマン因子で温度が測れる．対称中心をもつ分子では g の振動はラマン活性，u は赤外活性で重ならない"
+  },
+  "methods": [],
+  "tags": [
+   "ラマン散乱",
+   "ストークス線",
+   "ボルツマン分布",
+   "交互禁制律"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

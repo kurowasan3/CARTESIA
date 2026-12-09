@@ -1,0 +1,246 @@
+[
+ {
+  "id": "BC-03-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-03",
+  "level": 0,
+  "minutes": 8,
+  "theme": "ATP によるエネルギーの保存効率",
+  "topic": "ATP によるエネルギーの保存効率",
+  "statement": {
+   "tex": "グルコースの完全酸化の $\\Delta G^{\\circ\\prime}=-2870\\,\\mathrm{kJ/mol}$，ATP の加水分解の $\\Delta G^{\\circ\\prime}=-30.5\\,\\mathrm{kJ/mol}$ とする．\n\\begin{enumerate}\n\\item グルコース1分子から ATP が 32 分子できるとき，ATP に蓄えられるエネルギー（kJ/mol）を求めよ．\n\\item そのエネルギー変換の効率（％）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $976\\,\\mathrm{kJ/mol}$ \\quad (2) $34\\,\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $32\\times30.5=\\boldsymbol{976\\,\\mathrm{kJ/mol}}$．\n\n(2) $976/2870=\\boldsymbol{34\\,\\%}$．細胞内の実際の条件では ATP の加水分解のエネルギーは約 50 kJ/mol なので，効率は 50 % を超える．残りは熱として体温の維持に使われる．"
+   }
+  ],
+  "idea": {
+   "tex": "効率＝蓄えたギブズエネルギー÷放出されたギブズエネルギー．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [kJ/mol]：976\n(2) [%]：≈34"
+  },
+  "methods": [],
+  "tags": [
+   "ATP",
+   "エネルギー効率",
+   "呼吸"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-03-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-03",
+  "level": 1,
+  "minutes": 12,
+  "theme": "細胞内の ATP 加水分解のギブズエネルギー",
+  "topic": "細胞内の ATP 加水分解のギブズエネルギー",
+  "statement": {
+   "tex": "$\\mathrm{ATP}+\\mathrm{H_2O}\\to\\mathrm{ADP}+\\mathrm{P_i}$ の $\\Delta G^{\\circ\\prime}=-30.5\\,\\mathrm{kJ/mol}$ である．細胞内で $[\\mathrm{ATP}]=5.0$，$[\\mathrm{ADP}]=0.50$，$[\\mathrm{P_i}]=5.0\\,\\mathrm{mmol/L}$，$T=310\\,\\mathrm K$，$R=8.314$ とする．\n\\begin{enumerate}\n\\item 反応商 $Q=\\dfrac{[\\mathrm{ADP}][\\mathrm{P_i}]}{[\\mathrm{ATP}]}$（mol/L 単位）を求めよ．\n\\item 細胞内での $\\Delta G$（kJ/mol）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $5.0\\times10^{-4}$ \\quad (2) $-50.1\\,\\mathrm{kJ/mol}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{(5.0\\times10^{-4})(5.0\\times10^{-3})}{5.0\\times10^{-3}}=\\boldsymbol{5.0\\times10^{-4}}$．\n\n(2) $\\Delta G=-30.5+8.314\\times310\\times10^{-3}\\ln(5.0\\times10^{-4})=-30.5-19.6=\\boldsymbol{-50.1\\,\\mathrm{kJ/mol}}$．\n\n細胞は ATP を平衡から遠く離れた高い濃度に保つことで，標準値よりずっと大きな駆動力を得ている．"
+   }
+  ],
+  "idea": {
+   "tex": "実際の駆動力は $\\Delta G^{\\circ\\prime}$ ではなく濃度を入れた $\\Delta G$．平衡から離れているほど大きい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) Q：5.0e-4\n(2) ΔG [kJ/mol]：≈-50.1"
+  },
+  "methods": [],
+  "tags": [
+   "ATP",
+   "ギブズエネルギー",
+   "反応商",
+   "生体エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-03-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-03",
+  "level": 2,
+  "minutes": 12,
+  "theme": "共役反応／ヘキソキナーゼ",
+  "unit": "共役反応",
+  "topic": "ヘキソキナーゼ",
+  "statement": {
+   "tex": "グルコース $+\\mathrm{P_i}\\to$ グルコース 6-リン酸 の $\\Delta G^{\\circ\\prime}=+13.8\\,\\mathrm{kJ/mol}$，ATP の加水分解は $-30.5\\,\\mathrm{kJ/mol}$ である．$T=310\\,\\mathrm K$，$R=8.314$．\n\\begin{enumerate}\n\\item 共役反応 グルコース $+\\mathrm{ATP}\\to$ グルコース 6-リン酸 $+\\mathrm{ADP}$ の $\\Delta G^{\\circ\\prime}$ を求めよ．\n\\item その平衡定数を有効数字2桁で求めよ．\n\\item $[\\mathrm{ATP}]/[\\mathrm{ADP}]=10$ のとき，平衡での $[\\mathrm{G6P}]/[\\mathrm{Glc}]$ を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-16.7\\,\\mathrm{kJ/mol}$ \\quad (2) $6.5\\times10^2$ \\quad (3) $6.5\\times10^3$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $13.8-30.5=\\boldsymbol{-16.7\\,\\mathrm{kJ/mol}}$．\n\n(2) $K=e^{16700/(8.314\\times310)}=\\boldsymbol{6.5\\times10^2}$．\n\n(3) $\\dfrac{[\\mathrm{G6P}][\\mathrm{ADP}]}{[\\mathrm{Glc}][\\mathrm{ATP}]}=K$ より $[\\mathrm{G6P}]/[\\mathrm{Glc}]=6.5\\times10^2\\times10=\\boldsymbol{6.5\\times10^3}$．単独では起こらない反応も，ATP の加水分解と1つの酵素の上で共役させることで進められる．"
+   }
+  ],
+  "idea": {
+   "tex": "共役させた反応の $\\Delta G^\\circ$ は足し算，平衡定数は掛け算．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ΔG [kJ/mol]：-16.7\n(2) K：≈6.5e2 (5%)\n(3) ≈6.5e3 (5%)"
+  },
+  "methods": [],
+  "tags": [
+   "共役反応",
+   "ATP",
+   "平衡定数",
+   "ヘキソキナーゼ"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-03-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-03",
+  "level": 3,
+  "minutes": 15,
+  "theme": "電子伝達系の酸化還元電位",
+  "topic": "電子伝達系の酸化還元電位",
+  "statement": {
+   "tex": "標準酸化還元電位（pH 7）は $\\mathrm{NAD^+/NADH}$ $-0.320\\,\\mathrm V$，$\\frac12\\mathrm{O_2/H_2O}$ $+0.816\\,\\mathrm V$ である．$F=96485\\,\\mathrm{C/mol}$．\n\\begin{enumerate}\n\\item NADH から $\\mathrm{O_2}$ への2電子移動の電位差（V）を求めよ．\n\\item そのときの $\\Delta G^{\\circ\\prime}$（kJ/mol）を有効数字3桁で求めよ．\n\\item NADH 1 分子あたり約 2.5 分子の ATP（各 $50\\,\\mathrm{kJ/mol}$ とする）がつくられるときの効率（％）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.136\\,\\mathrm{V}$ \\quad (2) $-219\\,\\mathrm{kJ/mol}$ \\quad (3) $57\\,\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0.816-(-0.320)=\\boldsymbol{1.136\\,\\mathrm V}$．\n\n(2) $-2\\times96485\\times1.136=\\boldsymbol{-219\\,\\mathrm{kJ/mol}}$．\n\n(3) $2.5\\times50/219=\\boldsymbol{57\\,\\%}$．電子は電位の低い複合体から高い複合体へ段階的に渡され，その間に放出されるエネルギーでプロトンを膜の外へくみ出す（化学浸透説）．"
+   }
+  ],
+  "idea": {
+   "tex": "電子伝達系は電位の坂を下る電子の流れ．$\\Delta G=-nF\\Delta E$．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ΔE [V]：1.136\n(2) ΔG [kJ/mol]：≈-219\n(3) [%]：≈57 (3%)"
+  },
+  "methods": [],
+  "tags": [
+   "電子伝達系",
+   "酸化還元電位",
+   "酸化的リン酸化"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-03-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-03",
+  "level": 4,
+  "minutes": 22,
+  "theme": "プロトン駆動力と ATP 合成",
+  "topic": "プロトン駆動力と ATP 合成",
+  "statement": {
+   "tex": "ミトコンドリア内膜を隔てて，膜電位 $\\Delta\\psi=150\\,\\mathrm{mV}$（内側が負），$\\Delta\\mathrm{pH}=0.75$（内側がアルカリ性）である．$T=310\\,\\mathrm K$，$\\dfrac{2.303RT}{F}=61.5\\,\\mathrm{mV}$，$F=96485\\,\\mathrm{C/mol}$．\n\\begin{enumerate}\n\\item プロトン駆動力 $\\Delta p=\\Delta\\psi+\\dfrac{2.303RT}{F}\\Delta\\mathrm{pH}$（大きさ，mV）を有効数字3桁で求めよ．\n\\item プロトン 1 mol が内側に流れ込むときに放出されるギブズエネルギー（kJ/mol）を有効数字3桁で求めよ．\n\\item 細胞内で ATP の合成に $50\\,\\mathrm{kJ/mol}$ が必要なとき，ATP 1 分子あたり最低何個のプロトンが必要か．整数で答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $196\\,\\mathrm{mV}$ \\quad (2) $18.9\\,\\mathrm{kJ/mol}$ \\quad (3) $3$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $150+61.5\\times0.75=\\boldsymbol{196\\,\\mathrm{mV}}$．電気的な成分と濃度差の成分の和．\n\n(2) $F\\Delta p=96485\\times0.196=\\boldsymbol{18.9\\,\\mathrm{kJ/mol}}$．\n\n(3) $50/18.9=2.6$ なので最低 $\\boldsymbol3$ 個．実際の ATP 合成酵素では，c リングのサブユニット数（哺乳類で 8）で1回転あたり 8 個のプロトンが 3 個の ATP をつくり（2.7 個/ATP），さらに ATP・ADP・リン酸の輸送に 1 個使われる．回転する分子モーターとして，化学エネルギーと電気化学ポテンシャルを相互変換している．"
+   }
+  ],
+  "idea": {
+   "tex": "膜を隔てたプロトンの電気化学ポテンシャル差が ATP 合成の駆動力．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) Δp [mV]：≈196\n(2) [kJ/mol]：≈18.9\n(3) 3"
+  },
+  "methods": [],
+  "tags": [
+   "プロトン駆動力",
+   "化学浸透説",
+   "ATP合成酵素",
+   "膜電位"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

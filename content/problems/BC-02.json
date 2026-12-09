@@ -1,0 +1,248 @@
+[
+ {
+  "id": "BC-02-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-02",
+  "level": 0,
+  "minutes": 8,
+  "theme": "解糖系の収支",
+  "topic": "解糖系の収支",
+  "statement": {
+   "tex": "解糖系ではグルコース1分子がピルビン酸2分子になり，その間に ATP を2分子消費し4分子つくり，$\\mathrm{NAD^+}$ 2分子を NADH に還元する．\n\\begin{enumerate}\n\\item グルコース1分子あたりの正味の ATP の生成数を答えよ．\n\\item 生じる NADH の数を答えよ．\n\\item 酸素がないとき，筋肉で NADH を $\\mathrm{NAD^+}$ に戻すためにピルビン酸から作られる物質を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2$ \\quad (2) $2$ \\quad (3) 乳酸"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $4-2=\\boldsymbol2$．\n\n(2) $\\boldsymbol2$．\n\n(3) \\textbf{乳酸}（乳酸脱水素酵素）．$\\mathrm{NAD^+}$ を再生しないと解糖系が止まってしまうため．酸素があるとピルビン酸はミトコンドリアでクエン酸回路と電子伝達系に送られ，グルコース1分子から ATP 約 30 分子が得られる．"
+   }
+  ],
+  "idea": {
+   "tex": "解糖系は ATP の投資と回収．$\\mathrm{NAD^+}$ の再生が経路を回し続ける条件．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2\n(2) 2\n(3) 記述：乳酸"
+  },
+  "methods": [],
+  "tags": [
+   "解糖系",
+   "ATP",
+   "NADH",
+   "代謝"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-02-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-02",
+  "level": 1,
+  "minutes": 10,
+  "theme": "代謝回転数",
+  "topic": "代謝回転数",
+  "statement": {
+   "tex": "ある酵素の溶液（酵素濃度 $1.0\\times10^{-8}\\,\\mathrm{mol/L}$）で，基質を飽和させたときの最大速度は $V_{\\max}=1.0\\times10^{-4}\\,\\mathrm{mol\\,L^{-1}s^{-1}}$ であった．\n\\begin{enumerate}\n\\item 代謝回転数 $k_{\\mathrm{cat}}=V_{\\max}/[\\mathrm E]_0$（$\\mathrm{s^{-1}}$）を求めよ．\n\\item 1回の触媒サイクルにかかる平均時間（$\\mu\\mathrm s$）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.0\\times10^4\\,\\mathrm{s^{-1}}$ \\quad (2) $100\\,\\mathrm{\\mu s}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{1.0\\times10^{-4}}{1.0\\times10^{-8}}=\\boldsymbol{1.0\\times10^4\\,\\mathrm{s^{-1}}}$．酵素1分子が毎秒 1 万個の基質を変換する．\n\n(2) $1/k_{\\mathrm{cat}}=1.0\\times10^{-4}\\,\\mathrm s=\\boldsymbol{100\\,\\mu\\mathrm s}$．炭酸脱水酵素（$10^6\\,\\mathrm{s^{-1}}$）のように非常に速い酵素から，リブロース二リン酸カルボキシラーゼ（約 $3\\,\\mathrm{s^{-1}}$）のように遅い酵素まである．"
+   }
+  ],
+  "idea": {
+   "tex": "$k_{\\mathrm{cat}}$ は飽和条件で酵素1分子が1秒に回る回数．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) k_cat [s^-1]：1.0e4\n(2) [μs]：100"
+  },
+  "methods": [],
+  "tags": [
+   "代謝回転数",
+   "酵素反応",
+   "kcat"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-02-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "2点から Km と Vmax を求める",
+  "topic": "2点から Km と Vmax を求める",
+  "statement": {
+   "tex": "ある酵素反応で，$[\\mathrm S]=1.0\\,\\mathrm{mmol/L}$ で $v=5.0$，$[\\mathrm S]=4.0\\,\\mathrm{mmol/L}$ で $v=8.0\\,\\mu\\mathrm{mol\\,L^{-1}s^{-1}}$ であった．ミカエリス＝メンテンの式 $v=\\dfrac{V_{\\max}[\\mathrm S]}{K_m+[\\mathrm S]}$ に従うとする．\n\\begin{enumerate}\n\\item $K_m$（mmol/L）を求めよ．\n\\item $V_{\\max}$（$\\mu\\mathrm{mol\\,L^{-1}s^{-1}}$）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.0\\,\\mathrm{mmol/L}$ \\quad (2) $10$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "2式 $5.0(K_m+1.0)=V_{\\max}$，$8.0(K_m+4.0)=4.0V_{\\max}$ を連立する．第2式に第1式を代入して $8K_m+32=20K_m+20$，$12K_m=12$．\n\n(1) $\\boldsymbol{K_m=1.0\\,\\mathrm{mmol/L}}$．\n\n(2) $V_{\\max}=5.0\\times2.0=\\boldsymbol{10}$．\n\nラインウィーバー＝バークの両逆数プロットでは，2点 $(1/[\\mathrm S],1/v)=(1.0,0.20),(0.25,0.125)$ を結ぶ直線の切片が $1/V_{\\max}=0.10$，傾きが $K_m/V_{\\max}=0.10$ になる．"
+   }
+  ],
+  "idea": {
+   "tex": "2つの未知数には2つの測定点．両逆数にすると直線になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) K_m [mmol/L]：1.0\n(2) V_max：10"
+  },
+  "methods": [],
+  "tags": [
+   "ミカエリス＝メンテンの式",
+   "Km",
+   "Vmax",
+   "ラインウィーバー＝バークプロット"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-02-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-02",
+  "level": 3,
+  "minutes": 18,
+  "theme": "ヒルの式と協同的結合／ヘモグロビン",
+  "unit": "ヒルの式と協同的結合",
+  "topic": "ヘモグロビン",
+  "statement": {
+   "tex": "ヘモグロビンの酸素飽和度はヒルの式 $Y=\\dfrac{p^n}{P_{50}^n+p^n}$ で近似でき，$n=2.8$，$P_{50}=26\\,\\mathrm{Torr}$ である．\n\\begin{enumerate}\n\\item 肺（$p=100\\,\\mathrm{Torr}$）での $Y$ を有効数字3桁で求めよ．\n\\item 静止時の組織（$p=40\\,\\mathrm{Torr}$）での $Y$ を有効数字3桁で求めよ．\n\\item 肺と組織の間で放出される割合を有効数字2桁で求めよ．\n\\item $n=1$（ミオグロビン型）だと，同じ $P_{50}$ でも放出量が小さくなることを示し，協同性の意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.978$ \\quad (2) $0.770$ \\quad (3) $0.21$ \\quad (4) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{1}{1+(26/100)^{2.8}}=\\boldsymbol{0.978}$．\n\n(2) $\\dfrac{1}{1+(26/40)^{2.8}}=\\boldsymbol{0.770}$．\n\n(3) $0.978-0.770=\\boldsymbol{0.21}$．\n\n(4) $n=1$ なら $Y(100)=0.794$，$Y(40)=0.606$ で差は 0.19，また肺で十分に飽和しない．運動時（組織 20 Torr）では差が $n=2.8$ で約 0.65，$n=1$ で約 0.36 と大きく開く．協同性（シグモイド型の曲線）により，狭い分圧の範囲で「結合」と「放出」が切り替わり，効率よく酸素を運べる．"
+   }
+  ],
+  "idea": {
+   "tex": "ヒル係数が大きいほど曲線が急になり，2つの分圧の間で大きな量を受け渡せる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) Y：≈0.978\n(2) Y：≈0.770\n(3) ≈0.21 (5%)\n(4) 記述：n=1 では肺と組織の差が小さい．協同性により狭い分圧範囲で結合と放出が切り替わる"
+  },
+  "methods": [],
+  "tags": [
+   "ヒルの式",
+   "協同性",
+   "ヘモグロビン",
+   "アロステリック"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-02-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-02",
+  "level": 4,
+  "minutes": 20,
+  "theme": "代謝制御解析／流束制御係数の総和則",
+  "unit": "代謝制御解析",
+  "topic": "流束制御係数の総和則",
+  "statement": {
+   "tex": "直線的な代謝経路の各酵素 $i$ の流束制御係数を $C_i=\\dfrac{\\partial\\ln J}{\\partial\\ln E_i}$（$J$ は経路の流束，$E_i$ は酵素量）と定義する．総和則 $\\sum_iC_i=1$ が成り立つ．\n\\begin{enumerate}\n\\item 3つの酵素からなる経路で $C_1=0.60$，$C_2=0.30$ のとき $C_3$ を求めよ．\n\\item 酵素1の量を 10 % 増やすと流束はおよそ何 % 増えるか．\n\\item 酵素3を2倍にしても流束はおよそ何 % しか増えないか．$J\\propto E_3^{C_3}$ として有効数字2桁で求めよ．\n\\item 「律速酵素を1つ増やせば流束が大きく増える」という考え方の問題点を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.10$ \\quad (2) $6\\,\\%$ \\quad (3) $7.2\\,\\%$ \\quad (4) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $1-0.60-0.30=\\boldsymbol{0.10}$．\n\n(2) $0.60\\times10\\,\\%=\\boldsymbol{6\\,\\%}$．\n\n(3) $2^{0.10}=1.072$：$\\boldsymbol{7.2\\,\\%}$．\n\n(4) 制御は1つの酵素に集中せず，経路の全体に分散していることが多い（総和則）．しかも1つの酵素を増やすとその制御係数は下がり，制御は他の段階へ移る．流束を大きく変えるには複数の酵素を協調して増やす必要がある．代謝工学で目的物の生産を上げる戦略の基礎である．"
+   }
+  ],
+  "idea": {
+   "tex": "制御係数の和は1．制御は経路全体に分散し，1つを増やすと他へ移る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) C_3：0.10\n(2) [%]：6\n(3) [%]：≈7.2 (3%)\n(4) 記述：制御は経路全体に分散し，1つの酵素を増やすと制御が他の段階へ移るため"
+  },
+  "methods": [],
+  "tags": [
+   "代謝制御解析",
+   "流束制御係数",
+   "総和則",
+   "代謝"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

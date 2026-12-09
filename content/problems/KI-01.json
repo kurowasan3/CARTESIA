@@ -1,0 +1,244 @@
+[
+ {
+  "id": "KI-01-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-01",
+  "level": 0,
+  "minutes": 8,
+  "theme": "1次反応の残存率と所要時間",
+  "topic": "1次反応の残存率と所要時間",
+  "statement": {
+   "tex": "1次反応 $\\mathrm A\\to$ 生成物の速度定数は $k=2.0\\times10^{-3}\\,\\mathrm{s^{-1}}$ で，$[\\mathrm A]=[\\mathrm A]_0e^{-kt}$ に従う．\n\\begin{enumerate}\n\\item 10 分後に残っている A の割合を有効数字3桁で求めよ．\n\\item A が初めの 10 % になるまでの時間（s）を有効数字3桁で求めよ．\n\\item 初濃度を2倍にすると，(2) の時間は何倍になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.301$ \\quad (2) $1.15\\times10^3\\,\\mathrm{s}$ \\quad (3) $1$ 倍"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $kt=2.0\\times10^{-3}\\times600=1.2$，$e^{-1.2}=\\boldsymbol{0.301}$．\n\n(2) $e^{-kt}=0.1$ より $t=\\dfrac{\\ln10}{k}=\\boldsymbol{1.15\\times10^3\\,\\mathrm s}$（約 19 分）．\n\n(3) 1次反応では割合だけで時間が決まり，初濃度によらない：$\\boldsymbol1$ 倍．2次反応ではこれが成り立たないことが，反応次数の見分け方の1つになる．"
+   }
+  ],
+  "idea": {
+   "tex": "1次反応は「一定の時間ごとに一定の割合で減る」．時間は割合の対数で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈0.301\n(2) t [s]：≈1151\n(3) 1"
+  },
+  "methods": [],
+  "tags": [
+   "1次反応",
+   "積分速度式",
+   "半減期"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "KI-01-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "2次反応の半減期",
+  "topic": "2次反応の半減期",
+  "statement": {
+   "tex": "反応 $2\\mathrm A\\to\\mathrm P$ の速度式を $-\\dfrac{d[\\mathrm A]}{dt}=k[\\mathrm A]^2$（$k=0.050\\,\\mathrm{L\\,mol^{-1}s^{-1}}$），$[\\mathrm A]_0=0.20\\,\\mathrm{mol/L}$ とする．\n\\begin{enumerate}\n\\item 積分して $\\dfrac{1}{[\\mathrm A]}$ を $t$ の式で表したとき，$[\\mathrm A]$ を $[\\mathrm A]_0,k,t$ で表せ（$[\\mathrm A]_0$ は文字 $a$ とせよ）．\n\\item 半減期（s）を求めよ．\n\\item $300\\,\\mathrm s$ 後の $[\\mathrm A]$（mol/L）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{a}{1+akt}$ \\quad (2) $100\\,\\mathrm{s}$ \\quad (3) $0.050\\,\\mathrm{mol/L}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{d[\\mathrm A]}{[\\mathrm A]^2}=-k\\,dt$ を積分して $\\dfrac{1}{[\\mathrm A]}=\\dfrac1a+kt$，$\\boldsymbol{[\\mathrm A]=\\dfrac{a}{1+akt}}$．\n\n(2) $\\dfrac{2}{a}=\\dfrac1a+kt_{1/2}$ より $t_{1/2}=\\dfrac{1}{ka}=\\boldsymbol{100\\,\\mathrm s}$．初濃度に反比例する．\n\n(3) $\\dfrac1{[\\mathrm A]}=5+0.050\\times300=20$，$\\boldsymbol{0.050\\,\\mathrm{mol/L}}$．$t=100,\\ 300$ s で $\\frac12,\\ \\frac14$．2次反応では半減期が次第に長くなる（$100\\to200$ s）．"
+   }
+  ],
+  "idea": {
+   "tex": "2次反応は $1/[\\mathrm A]$ が時間に比例して増える．半減期は初濃度に反比例．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) a/(1+a k t)\n(2) t [s]：100\n(3) [A] [mol/L]：0.050"
+  },
+  "methods": [],
+  "tags": [
+   "2次反応",
+   "積分速度式",
+   "半減期"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "KI-01-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "初速度法で次数と速度定数を決める",
+  "topic": "初速度法で次数と速度定数を決める",
+  "statement": {
+   "tex": "$\\mathrm A+\\mathrm B\\to\\mathrm P$ の初速度を測り，次の結果を得た．速度式を $v=k[\\mathrm A]^m[\\mathrm B]^n$ とする．\n\\begin{tabular}{c|ccc}\n実験 & $[\\mathrm A]_0$ (mol/L) & $[\\mathrm B]_0$ (mol/L) & $v_0$ (mol/(L s))\\\\ \\hline\n1 & 0.10 & 0.10 & $2.0\\times10^{-4}$\\\\\n2 & 0.20 & 0.10 & $8.0\\times10^{-4}$\\\\\n3 & 0.10 & 0.20 & $4.0\\times10^{-4}$\n\\end{tabular}\n\\begin{enumerate}\n\\item $m$ と $n$ を順に答えよ．\n\\item $k$（$\\mathrm{L^2\\,mol^{-2}s^{-1}}$）を求めよ．\n\\item $[\\mathrm A]_0=0.30$，$[\\mathrm B]_0=0.050\\,\\mathrm{mol/L}$ のときの初速度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $m=2,\\ n=1$ \\quad (2) $0.20$ \\quad (3) $9.0\\times10^{-4}\\,\\mathrm{mol\\,L^{-1}s^{-1}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 実験1→2 で [A] が2倍，速度が4倍なので $m=\\boldsymbol2$．実験1→3 で [B] が2倍，速度が2倍なので $n=\\boldsymbol1$．\n\n(2) $k=\\dfrac{2.0\\times10^{-4}}{0.10^2\\times0.10}=\\boldsymbol{0.20\\,\\mathrm{L^2mol^{-2}s^{-1}}}$．\n\n(3) $0.20\\times0.30^2\\times0.050=\\boldsymbol{9.0\\times10^{-4}}$．\n\n反応次数は化学反応式の係数とは無関係で，実験で決める．次数から反応機構（素反応の組み合わせ）を推定するのが次の段階である．"
+   }
+  ],
+  "idea": {
+   "tex": "1つの濃度だけを変えた実験の組を比べると，その成分の次数が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) m：2 ; n：1\n(2) k：0.20\n(3) v：9.0e-4"
+  },
+  "methods": [],
+  "tags": [
+   "初速度法",
+   "反応次数",
+   "速度式"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "KI-01-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-01",
+  "level": 3,
+  "minutes": 18,
+  "theme": "異なる初濃度の2次反応 A+B",
+  "topic": "異なる初濃度の2次反応 A+B",
+  "statement": {
+   "tex": "$\\mathrm A+\\mathrm B\\to\\mathrm P$（$v=k[\\mathrm A][\\mathrm B]$）で，$[\\mathrm A]_0=a$，$[\\mathrm B]_0=b$（$b>a$）とする．積分速度式は\n\\[\\ln\\frac{[\\mathrm B][\\mathrm A]_0}{[\\mathrm A][\\mathrm B]_0}=(b-a)kt\\]\nである．\n\\begin{enumerate}\n\\item A が半分になる時間 $t$ を $a,b,k$ で表せ．\n\\item $a=0.010$，$b=0.020\\,\\mathrm{mol/L}$，$k=0.50\\,\\mathrm{L\\,mol^{-1}s^{-1}}$ のとき，その時間（s）を有効数字3桁で求めよ．\n\\item $b\\gg a$ のとき (1) の式はどうなるか．$a,b,k$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{1}{(b-a)k}\\ln\\dfrac{2b-a}{b}$ \\quad (2) $81.1\\,\\mathrm{s}$ \\quad (3) $\\dfrac{\\ln2}{kb}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[\\mathrm A]=a/2$ のとき $[\\mathrm B]=b-a/2$．$\\ln\\dfrac{(b-a/2)a}{(a/2)b}=\\ln\\dfrac{2b-a}{b}$ より $\\boldsymbol{t=\\dfrac{1}{(b-a)k}\\ln\\dfrac{2b-a}{b}}$．\n\n(2) $\\dfrac{\\ln1.5}{0.010\\times0.50}=\\boldsymbol{81.1\\,\\mathrm s}$．\n\n(3) $\\ln\\dfrac{2b-a}{b}\\approx\\dfrac ab$ … ではなく，$\\ln(2-a/b)\\to\\ln2$，$b-a\\to b$ なので $\\boldsymbol{t\\approx\\dfrac{\\ln2}{kb}}$：見かけの1次反応（擬1次，$k_{\\mathrm{obs}}=kb$）．一方の反応物を大過剰にして次数を1つずつ調べる方法を孤立法という．"
+   }
+  ],
+  "idea": {
+   "tex": "過剰な成分の濃度はほとんど変わらないので，速度式から外に出せる（擬1次）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ln((2b-a)/b)/((b-a)k)\n(2) t [s]：≈81.1\n(3) ln(2)/(k b)"
+  },
+  "methods": [],
+  "tags": [
+   "2次反応",
+   "擬1次反応",
+   "孤立法",
+   "積分速度式"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "KI-01-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-01",
+  "level": 4,
+  "minutes": 22,
+  "theme": "自己触媒反応の時間変化",
+  "topic": "自己触媒反応の時間変化",
+  "statement": {
+   "tex": "自己触媒反応 $\\mathrm A+\\mathrm B\\to2\\mathrm B$（$\\dfrac{d[\\mathrm B]}{dt}=k[\\mathrm A][\\mathrm B]$）で，$[\\mathrm A]+[\\mathrm B]=c$（一定），$[\\mathrm B]_0=b$（$0<b<c/2$）とする．\n\\begin{enumerate}\n\\item $[\\mathrm B](t)$ を $b,c,k,t$ で表せ．\n\\item 反応速度 $d[\\mathrm B]/dt$ が最大になるときの $[\\mathrm B]$ を求めよ．\n\\item そのときの時刻 $t^*$ を $b,c,k$ で表せ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{c}{1+\\frac{c-b}{b}e^{-kct}}$ \\quad (2) $\\dfrac c2$ \\quad (3) $\\dfrac{1}{kc}\\ln\\dfrac{c-b}{b}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x=[\\mathrm B]$ として $\\dfrac{dx}{dt}=kx(c-x)$（ロジスティック方程式）．部分分数で $\\dfrac1c\\left(\\dfrac1x+\\dfrac{1}{c-x}\\right)dx=k\\,dt$，積分して $\\ln\\dfrac{x}{c-x}=kct+\\ln\\dfrac{b}{c-b}$．よって $\\boldsymbol{x=\\dfrac{c}{1+\\frac{c-b}{b}e^{-kct}}}$．\n\n(2) $kx(c-x)$ は $x=\\boldsymbol{c/2}$ で最大．\n\n(3) $\\dfrac{x}{c-x}=1$ より $\\boldsymbol{t^*=\\dfrac{1}{kc}\\ln\\dfrac{c-b}{b}}$．\n\n時間変化は S 字形で，はじめは触媒 B が少ないため遅く（誘導期），中ほどで加速し，A が尽きて止まる．誘導期の長さは初めの B の量の対数で決まる．BZ 反応などの振動反応やタンパク質の凝集（アミロイド形成）もこの型の正のフィードバックを含む．"
+   }
+  ],
+  "idea": {
+   "tex": "生成物が自分の生成を速める系はロジスティック方程式になり，S 字の時間変化と誘導期を示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) c/(1+((c-b)/b) e^(-k c t))\n(2) c/2\n(3) t：ln((c-b)/b)/(k c)"
+  },
+  "methods": [],
+  "tags": [
+   "自己触媒",
+   "ロジスティック方程式",
+   "誘導期",
+   "微分方程式"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

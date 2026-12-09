@@ -1,0 +1,247 @@
+[
+ {
+  "id": "QC-05-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QC-05",
+  "level": 0,
+  "minutes": 8,
+  "theme": "ヒュッケル則と π 電子の数",
+  "topic": "ヒュッケル則と π 電子の数",
+  "statement": {
+   "tex": "平面の環状共役系で，$\\pi$ 電子の数が $4n+2$（$n=0,1,2,\\dots$）のとき芳香族（特に安定），$4n$ のとき反芳香族（不安定）になる（ヒュッケル則）．次の化学種の環の $\\pi$ 電子の数を答えよ．\n\\begin{enumerate}\n\\item シクロペンタジエニルアニオン $\\mathrm{C_5H_5^-}$\n\\item シクロプロペニルカチオン $\\mathrm{C_3H_3^+}$\n\\item シクロオクタテトラエン $\\mathrm{C_8H_8}$\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $6$ \\quad (2) $2$ \\quad (3) $8$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 二重結合2つで4個，負電荷の炭素の非共有電子対2個で $\\boldsymbol6$（$n=1$，芳香族）．シクロペンタジエン（$\\mathrm pK_a\\approx16$）が炭化水素としては異常に酸性なのはこのため．\n\n(2) 二重結合1つの2個，陽イオンの炭素の空の p 軌道は 0 個で $\\boldsymbol2$（$n=0$，芳香族）．\n\n(3) $\\boldsymbol8$（$4n$）．平面だと反芳香族になるので，実際には桶型に曲がって共役を切り，ふつうのポリエンとしてふるまう．\n\n大学ではヒュッケル分子軌道法で環のエネルギー準位を計算し，$4n+2$ で閉殻になることを確かめる．"
+   }
+  ],
+  "idea": {
+   "tex": "環の π 電子：二重結合は2個，カルボアニオンの孤立電子対は2個，カルボカチオンは0個．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 6\n(2) 2\n(3) 8"
+  },
+  "methods": [],
+  "tags": [
+   "ヒュッケル則",
+   "芳香族性",
+   "π電子"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QC-05-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QC-05",
+  "level": 1,
+  "minutes": 12,
+  "theme": "ブタジエンのヒュッケル分子軌道と非局在化エネルギー",
+  "topic": "ブタジエンのヒュッケル分子軌道と非局在化エネルギー",
+  "statement": {
+   "tex": "1,3-ブタジエンの永年方程式は $x=\\dfrac{\\alpha-E}{\\beta}$ として $x^4-3x^2+1=0$ である（$\\beta<0$）．\n\\begin{enumerate}\n\\item 正の解 $x$ をすべて求めよ．\n\\item 基底状態の全 $\\pi$ 電子エネルギーを $\\alpha,\\beta$ で表せ．\n\\item 孤立した2つのエチレン（$4\\alpha+4\\beta$）と比べた非局在化エネルギー（正の数で答える．単位は $|\\beta|$）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{1+\\sqrt5}{2},\\ \\dfrac{\\sqrt5-1}{2}$ \\quad (2) $4\\alpha+2\\sqrt5\\beta$ \\quad (3) $0.472$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x^2=\\dfrac{3\\pm\\sqrt5}{2}$ より $x=\\pm\\dfrac{1+\\sqrt5}{2},\\ \\pm\\dfrac{\\sqrt5-1}{2}$（$\\pm1.618,\\ \\pm0.618$）．正の解は $\\boldsymbol{1.618,\\ 0.618}$．\n\n(2) $E=\\alpha-x\\beta$ なので低い2準位は $\\alpha+1.618\\beta,\\ \\alpha+0.618\\beta$．4電子で $4\\alpha+2(1.618+0.618)\\beta=\\boldsymbol{4\\alpha+2\\sqrt5\\beta}$（$4\\alpha+4.472\\beta$）．\n\n(3) $4.472\\beta-4\\beta=0.472\\beta$ だけ低い．$\\boldsymbol{0.472}\\,|\\beta|$．中央の C2–C3 結合にも部分的な二重結合性（π結合次数 0.447）が生じる．"
+   }
+  ],
+  "idea": {
+   "tex": "永年方程式は $x^2$ の2次方程式．非局在化エネルギーは孤立した二重結合との差．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) {(1+sqrt(5))/2, (sqrt(5)-1)/2}\n(2) E：4α+2sqrt(5)β\n(3) ≈0.472"
+  },
+  "methods": [],
+  "tags": [
+   "ヒュッケル法",
+   "ブタジエン",
+   "非局在化エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QC-05-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QC-05",
+  "level": 2,
+  "minutes": 15,
+  "theme": "環状共役系の準位／ベンゼンとシクロブタジエン",
+  "unit": "環状共役系の準位",
+  "topic": "ベンゼンとシクロブタジエン",
+  "statement": {
+   "tex": "$N$ 員環の環状ポリエンのヒュッケル準位は $E_k=\\alpha+2\\beta\\cos\\dfrac{2\\pi k}{N}$（$k=0,1,\\dots,N-1$，$\\beta<0$）である．\n\\begin{enumerate}\n\\item ベンゼン（$N=6$）の全 $\\pi$ 電子エネルギーを求めよ．\n\\item ベンゼンの共鳴エネルギー（3つのエチレン $6\\alpha+6\\beta$ との差，単位 $|\\beta|$）を求めよ．\n\\item シクロブタジエン（$N=4$）の全 $\\pi$ 電子エネルギーを求め，その不対電子の数を答えよ（フントの規則に従う）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $6\\alpha+8\\beta$ \\quad (2) $2$ \\quad (3) $4\\alpha+4\\beta$，不対電子 $2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $k=0$：$\\alpha+2\\beta$，$k=1,5$：$\\alpha+\\beta$（2重縮重），$k=2,4$：$\\alpha-\\beta$，$k=3$：$\\alpha-2\\beta$．6電子で $2(\\alpha+2\\beta)+4(\\alpha+\\beta)=\\boldsymbol{6\\alpha+8\\beta}$．\n\n(2) $\\boldsymbol2\\,|\\beta|$（約 $150\\,\\mathrm{kJ/mol}$ に相当）．\n\n(3) 準位は $\\alpha+2\\beta$，$\\alpha$（2重縮重），$\\alpha-2\\beta$．4電子で $\\boldsymbol{4\\alpha+4\\beta}$：共鳴安定化はゼロ．縮重した非結合性軌道に2個入るので不対電子 $\\boldsymbol2$（実際は長方形にひずんで縮重を解き，一重項になる）．"
+   }
+  ],
+  "idea": {
+   "tex": "環の準位は円に内接する多角形の頂点（フロストの円）．$4n+2$ で閉殻，$4n$ で縮重軌道が半分空く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) E：6α+8β\n(2) 2\n(3) E：4α+4β ; 不対電子：2"
+  },
+  "methods": [],
+  "tags": [
+   "ヒュッケル法",
+   "芳香族性",
+   "ベンゼン",
+   "反芳香族性"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QC-05-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QC-05",
+  "level": 3,
+  "minutes": 18,
+  "theme": "π 電子密度と結合次数／アリルカチオン・アニオン",
+  "unit": "π 電子密度と結合次数",
+  "topic": "アリルカチオン・アニオン",
+  "statement": {
+   "tex": "アリル系のヒュッケル分子軌道（原子 1,2,3）は\n\\[\\psi_1=\\tfrac12\\phi_1+\\tfrac{1}{\\sqrt2}\\phi_2+\\tfrac12\\phi_3\\ (\\alpha+\\sqrt2\\beta),\\quad \\psi_2=\\tfrac{1}{\\sqrt2}\\phi_1-\\tfrac{1}{\\sqrt2}\\phi_3\\ (\\alpha),\\quad \\psi_3=\\tfrac12\\phi_1-\\tfrac{1}{\\sqrt2}\\phi_2+\\tfrac12\\phi_3\\ (\\alpha-\\sqrt2\\beta)\\]\nである．原子 $r$ の $\\pi$ 電子密度は $q_r=\\sum_jn_jc_{jr}^2$，$\\pi$ 結合次数は $p_{rs}=\\sum_jn_jc_{jr}c_{js}$（$n_j$ は軌道 $j$ の電子数）．\n\\begin{enumerate}\n\\item アリルカチオン（2電子）の $p_{12}$ を求めよ．\n\\item アリルカチオンの末端炭素の $\\pi$ 電子密度 $q_1$ を求めよ．\n\\item アリルアニオン（4電子）の $q_1$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{\\sqrt2}{2}$ \\quad (2) $\\dfrac12$ \\quad (3) $\\dfrac32$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p_{12}=2\\cdot\\frac12\\cdot\\frac{1}{\\sqrt2}=\\boldsymbol{\\dfrac{\\sqrt2}{2}}\\approx0.707$．$\\psi_2$ は C2 に係数がないので，アニオンでも同じ値．\n\n(2) $q_1=2\\cdot\\frac14=\\boldsymbol{\\dfrac12}$．正電荷 $+\\frac12$ ずつが両端に分布する（中央の $q_2=1$）．\n\n(3) $q_1=2\\cdot\\frac14+2\\cdot\\frac12=\\boldsymbol{\\dfrac32}$．負電荷 $-\\frac12$ ずつが両端に．アリル系のカチオン・アニオンが末端で求核剤・求電子剤と反応すること，および共鳴構造（電荷が1位と3位を行き来する）の描像と一致する．"
+   }
+  ],
+  "idea": {
+   "tex": "電子密度と結合次数は占有軌道の係数の二乗・積の和．非結合性軌道 $\\psi_2$ は末端だけに広がる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) p_12：sqrt(2)/2\n(2) q_1：1/2\n(3) q_1：3/2"
+  },
+  "methods": [],
+  "tags": [
+   "ヒュッケル法",
+   "電子密度",
+   "結合次数",
+   "アリル"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QC-05-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QC-05",
+  "level": 4,
+  "minutes": 25,
+  "theme": "直鎖ポリエンの HOMO-LUMO ギャップの鎖長依存",
+  "topic": "直鎖ポリエンの HOMO-LUMO ギャップの鎖長依存",
+  "statement": {
+   "tex": "$N$ 個の炭素からなる直鎖共役ポリエン（$N$ は偶数）のヒュッケル準位は $E_k=\\alpha+2\\beta\\cos\\dfrac{k\\pi}{N+1}$（$k=1,\\dots,N$，$\\beta<0$）である．\n\\begin{enumerate}\n\\item HOMO と LUMO の $k$ を $N$ で表せ（順に）．\n\\item HOMO-LUMO ギャップ $E_{\\mathrm{LUMO}}-E_{\\mathrm{HOMO}}$ を $\\beta,N$ で表せ（正の量になるよう $-\\beta$ を使う）．\n\\item ヘキサトリエン（$N=6$）のギャップは $|\\beta|$ の何倍か．有効数字3桁で求めよ．\n\\item $N$ が大きいとき，ギャップは $|\\beta|$ と $N$ でどのように近似できるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac N2,\\ \\dfrac N2+1$ \\quad (2) $-4\\beta\\sin\\dfrac{\\pi}{2(N+1)}$ \\quad (3) $0.890$ \\quad (4) $\\dfrac{2\\pi|\\beta|}{N+1}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $N$ 電子が下から $N/2$ 個の準位を占めるので HOMO は $\\boldsymbol{k=N/2}$，LUMO は $\\boldsymbol{N/2+1}$．\n\n(2) $\\Delta E=2\\beta\\left[\\cos\\dfrac{(N/2+1)\\pi}{N+1}-\\cos\\dfrac{(N/2)\\pi}{N+1}\\right]$．$\\dfrac{N/2\\cdot\\pi}{N+1}=\\dfrac\\pi2-\\dfrac{\\pi}{2(N+1)}$ を使うと $\\Delta E=\\boldsymbol{-4\\beta\\sin\\dfrac{\\pi}{2(N+1)}}$．\n\n(3) $4\\sin(\\pi/14)=\\boldsymbol{0.890}$．\n\n(4) $\\sin x\\approx x$ より $\\Delta E\\approx\\boldsymbol{\\dfrac{2\\pi|\\beta|}{N+1}}$：鎖長に反比例してゼロに近づく．実際のポリアセチレンは結合交替（パイエルス転移）のため約 $1.5\\,\\mathrm{eV}$ のギャップが残り，半導体になる（ドーピングで導電性高分子となる）．"
+   }
+  ],
+  "idea": {
+   "tex": "準位は余弦の形で並び，中央付近の間隔は $1/N$ で縮む．結合交替がギャップを開く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) (N/2, N/2+1)\n(2) ΔE：-4β sin(pi/(2(N+1)))\n(3) ≈0.890\n(4) 2pi(-β)/(N+1)"
+  },
+  "methods": [],
+  "tags": [
+   "ヒュッケル法",
+   "ポリエン",
+   "HOMO-LUMOギャップ",
+   "パイエルス転移"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

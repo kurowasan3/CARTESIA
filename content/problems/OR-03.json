@@ -1,0 +1,247 @@
+[
+ {
+  "id": "OR-03-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-03",
+  "level": 0,
+  "minutes": 8,
+  "theme": "pKa と酸の強さの比",
+  "topic": "pKa と酸の強さの比",
+  "statement": {
+   "tex": "$\\mathrm pK_a$ はエタノール $16$，フェノール $10.0$，酢酸 $4.8$ である．\n\\begin{enumerate}\n\\item 酢酸の $K_a$ はフェノールの何倍か．有効数字2桁で求めよ．\n\\item pH 7 の水溶液中でフェノールのうち電離している割合を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.6\\times10^5$ 倍 \\quad (2) $1.0\\times10^{-3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $10^{10.0-4.8}=\\boldsymbol{1.6\\times10^5}$ 倍．\n\n(2) $\\dfrac{[\\mathrm{A^-}]}{[\\mathrm{HA}]}=10^{\\mathrm{pH}-\\mathrm pK_a}=10^{-3}$．電離している割合は $\\boldsymbol{1.0\\times10^{-3}}$．\n\n$\\mathrm pK_a$ が1違うと強さは10倍違う．大学では共役塩基の安定化（共鳴・誘起効果・混成・溶媒和）で $\\mathrm pK_a$ を説明する．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\mathrm pK_a$ の差が強さの比の常用対数．電離の割合は $\\mathrm{pH}-\\mathrm pK_a$ で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈1.6e5 (3%)\n(2) ≈1.0e-3 (3%)"
+  },
+  "methods": [],
+  "tags": [
+   "pKa",
+   "酸性度",
+   "フェノール",
+   "酢酸"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-03-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-03",
+  "level": 1,
+  "minutes": 10,
+  "theme": "誘起効果／クロロ酢酸",
+  "unit": "誘起効果",
+  "topic": "クロロ酢酸",
+  "statement": {
+   "tex": "$\\mathrm pK_a$ は酢酸 $4.76$，クロロ酢酸 $2.86$，ジクロロ酢酸 $1.29$，トリクロロ酢酸 $0.65$ である．\n\\begin{enumerate}\n\\item pH 3.00 でクロロ酢酸の電離している割合を有効数字2桁で求めよ．\n\\item Cl が1つ増えるごとに $\\mathrm pK_a$ が下がる理由を述べよ．\n\\item 4-クロロブタン酸の $\\mathrm pK_a$（4.52）が酢酸に近い理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.58$ \\quad (2)(3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{1}{1+10^{2.86-3.00}}=\\boldsymbol{0.58}$．\n\n(2) 電気陰性な Cl が σ 結合を通して電子を引き（誘起効果），カルボキシラートの負電荷を分散・安定化するため．\n\n(3) 誘起効果は σ 結合を伝わるうちに急速に弱まる（1 結合あたり約 1/2〜1/3）．カルボキシ基から 3 つ離れた Cl の効果はわずかしか届かない．"
+   }
+  ],
+  "idea": {
+   "tex": "誘起効果は距離とともに急に弱まる．電子求引基は共役塩基を安定化して酸性を強める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈0.58\n(2) 記述：Cl の電子求引（誘起効果）でカルボキシラートが安定化するため\n(3) 記述：誘起効果は σ 結合を通して距離とともに急に弱まるため"
+  },
+  "methods": [],
+  "tags": [
+   "誘起効果",
+   "pKa",
+   "カルボン酸"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-03-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-03",
+  "level": 2,
+  "minutes": 15,
+  "theme": "ハメット則",
+  "topic": "ハメット則",
+  "statement": {
+   "tex": "置換安息香酸の電離ではハメット則 $\\log_{10}\\dfrac{K}{K_0}=\\rho\\sigma$（$\\rho=1.00$）が成り立つ．安息香酸の $\\mathrm pK_a$ は $4.20$ である．置換基定数は p-$\\mathrm{NO_2}$ $0.78$，p-$\\mathrm{OCH_3}$ $-0.27$ とする．\n\\begin{enumerate}\n\\item p-ニトロ安息香酸の $\\mathrm pK_a$ を求めよ．\n\\item p-メトキシ安息香酸の $\\mathrm pK_a$ を求めよ．\n\\item フェノールの電離（$\\rho=2.23$，$\\mathrm pK_a=9.99$）では p-$\\mathrm{NO_2}$ に $\\sigma^-=1.27$ を使う．p-ニトロフェノールの $\\mathrm pK_a$ を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3.42$ \\quad (2) $4.47$ \\quad (3) $7.16$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $4.20-0.78=\\boldsymbol{3.42}$．\n\n(2) $4.20+0.27=\\boldsymbol{4.47}$．メトキシ基は共鳴で電子を供与し，酸性を弱める．\n\n(3) $9.99-2.23\\times1.27=\\boldsymbol{7.16}$（実測 7.15）．フェノキシドの負電荷がニトロ基まで直接共鳴で非局在化するので，通常の $\\sigma$ より大きな $\\sigma^-$ を使う．$\\rho$ が大きいほど反応中心が置換基の電子的効果に敏感で，反応機構の解析（電荷の発生の程度）に使える．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\sigma$ は置換基の電子的効果，$\\rho$ は反応の感度．直接共鳴があるときは $\\sigma^-$・$\\sigma^+$ を使う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) pKa：3.42\n(2) pKa：4.47\n(3) pKa：≈7.16"
+  },
+  "methods": [],
+  "tags": [
+   "ハメット則",
+   "置換基効果",
+   "pKa",
+   "直線自由エネルギー関係"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-03-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-03",
+  "level": 3,
+  "minutes": 15,
+  "theme": "アミンの塩基性",
+  "topic": "アミンの塩基性",
+  "statement": {
+   "tex": "共役酸の $\\mathrm pK_a$（$\\mathrm pK_{aH}$）は，シクロヘキシルアミン $10.6$，アニリン $4.6$，ピペリジン $11.1$，ピリジン $5.2$，ピロール $-3.8$ である．\n\\begin{enumerate}\n\\item pH 7.0 でアニリンのうちプロトン化している割合を有効数字2桁で求めよ．\n\\item シクロヘキシルアミンはアニリンの何倍強い塩基か（$K_b$ の比）．\n\\item ピロールがほとんど塩基性を示さない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4.0\\times10^{-3}$ \\quad (2) $1.0\\times10^6$ 倍 \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{1}{1+10^{7.0-4.6}}=\\boldsymbol{4.0\\times10^{-3}}$．\n\n(2) $10^{10.6-4.6}=\\boldsymbol{1.0\\times10^6}$ 倍．アニリンでは N の非共有電子対がベンゼン環と共役して安定化しており，プロトン化でその共鳴を失う．\n\n(3) ピロールの N の非共有電子対は芳香族 6π 電子系の一部なので，プロトン化すると芳香族性を失う．プロトン化は N でなく C で起こる．ピリジンの N の非共有電子対は環の面内の $sp^2$ 軌道にあり芳香族系に含まれないので塩基として働くが，s 性が大きいため $sp^3$ のピペリジンより弱い．"
+   }
+  ],
+  "idea": {
+   "tex": "非共有電子対が共鳴・芳香族性に使われているほど，また s 性が大きいほど塩基性は弱い．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈4.0e-3 (3%)\n(2) ≈1.0e6\n(3) 記述：N の非共有電子対が芳香族 6π 系の一部で，プロトン化すると芳香族性を失うため"
+  },
+  "methods": [],
+  "tags": [
+   "アミン",
+   "塩基性",
+   "pKa",
+   "芳香族性"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-03-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-03",
+  "level": 4,
+  "minutes": 22,
+  "theme": "炭素酸の酸性度とエノラートの生成",
+  "topic": "炭素酸の酸性度とエノラートの生成",
+  "statement": {
+   "tex": "$\\mathrm pK_a$（水中の値に換算）はエタノール $16$，アセトン $19.3$，マロン酸ジエチル $13.0$ とする．\n\\begin{enumerate}\n\\item エトキシドでマロン酸ジエチルを脱プロトン化する反応の平衡定数を求めよ．\n\\item エトキシドでアセトンを脱プロトン化する反応の平衡定数を有効数字2桁で求めよ．\n\\item マロン酸エステル合成でエトキシドが塩基として十分な理由と，アセトンの完全なエノラート化に LDA（共役酸のジイソプロピルアミン $\\mathrm pK_a\\approx36$）を使う理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.0\\times10^3$ \\quad (2) $5.0\\times10^{-4}$ \\quad (3) 解説参照"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $K=10^{\\mathrm pK_a(\\text{EtOH})-\\mathrm pK_a(\\text{マロン酸エステル})}=10^{3}=\\boldsymbol{1.0\\times10^3}$．\n\n(2) $10^{16-19.3}=\\boldsymbol{5.0\\times10^{-4}}$．\n\n(3) マロン酸エステルの C–H は2つのカルボニルで挟まれ，生じる負電荷が両方の O に非局在化するので酸性が強く，エトキシドでほぼ完全にエノラートになる．アセトンのエノラートは1つのカルボニルでしか安定化されず，エトキシドでは平衡でわずかしかできない（残りのケトンと自己アルドール反応を起こす）．LDA では $K\\approx10^{17}$ となり，低温で速やかに完全かつ不可逆にエノラートにできる（速度支配のエノラート）．"
+   }
+  ],
+  "idea": {
+   "tex": "脱プロトン化の平衡定数は $\\mathrm pK_a$ の差で決まる．塩基は共役酸の $\\mathrm pK_a$ が十分大きいものを選ぶ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) K：1.0e3\n(2) K：≈5.0e-4 (3%)\n(3) 記述：マロン酸エステルは負電荷が2つのカルボニルに非局在化し強い酸．アセトンは弱いので LDA で完全・不可逆にエノラート化する"
+  },
+  "methods": [],
+  "tags": [
+   "炭素酸",
+   "エノラート",
+   "pKa",
+   "塩基の選択"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

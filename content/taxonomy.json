@@ -1,0 +1,575 @@
+{
+ "schema": "lemma.taxonomy/1",
+ "note": "分野ID（key）は一度決めたら変えない・再利用しない。分野を消すときは retiredNumbers に番号を移す。並びは order。",
+ "subjects": [
+  {
+   "id": "MA",
+   "name": "化学数学"
+  },
+  {
+   "id": "GC",
+   "name": "基礎化学"
+  },
+  {
+   "id": "TH",
+   "name": "化学熱力学"
+  },
+  {
+   "id": "QC",
+   "name": "量子化学"
+  },
+  {
+   "id": "SP",
+   "name": "分光学"
+  },
+  {
+   "id": "GT",
+   "name": "対称性と群論"
+  },
+  {
+   "id": "ST",
+   "name": "統計熱力学"
+  },
+  {
+   "id": "KI",
+   "name": "反応速度論"
+  },
+  {
+   "id": "EC",
+   "name": "電気化学"
+  },
+  {
+   "id": "AN",
+   "name": "分析化学"
+  },
+  {
+   "id": "IN",
+   "name": "無機化学"
+  },
+  {
+   "id": "CO",
+   "name": "錯体化学"
+  },
+  {
+   "id": "OR",
+   "name": "有機化学"
+  },
+  {
+   "id": "PO",
+   "name": "高分子化学"
+  },
+  {
+   "id": "BC",
+   "name": "生化学"
+  },
+  {
+   "id": "SF",
+   "name": "固体・表面化学"
+  },
+  {
+   "id": "X",
+   "name": "融合"
+  }
+ ],
+ "fields": [
+  {
+   "key": "MA-01",
+   "subject": "化学数学",
+   "name": "微分積分と微分方程式",
+   "idPrefix": "MA-01",
+   "order": 1
+  },
+  {
+   "key": "MA-02",
+   "subject": "化学数学",
+   "name": "線形代数と行列",
+   "idPrefix": "MA-02",
+   "order": 2
+  },
+  {
+   "key": "MA-03",
+   "subject": "化学数学",
+   "name": "確率・統計と誤差",
+   "idPrefix": "MA-03",
+   "order": 3
+  },
+  {
+   "key": "GC-01",
+   "subject": "基礎化学",
+   "name": "物質量と化学量論",
+   "idPrefix": "GC-01",
+   "order": 4
+  },
+  {
+   "key": "GC-02",
+   "subject": "基礎化学",
+   "name": "気体の性質",
+   "idPrefix": "GC-02",
+   "order": 5
+  },
+  {
+   "key": "GC-03",
+   "subject": "基礎化学",
+   "name": "溶液と束一的性質",
+   "idPrefix": "GC-03",
+   "order": 6
+  },
+  {
+   "key": "TH-01",
+   "subject": "化学熱力学",
+   "name": "第1法則とエンタルピー",
+   "idPrefix": "TH-01",
+   "order": 7
+  },
+  {
+   "key": "TH-02",
+   "subject": "化学熱力学",
+   "name": "第2法則とエントロピー",
+   "idPrefix": "TH-02",
+   "order": 8
+  },
+  {
+   "key": "TH-03",
+   "subject": "化学熱力学",
+   "name": "ギブズエネルギーと化学ポテンシャル",
+   "idPrefix": "TH-03",
+   "order": 9
+  },
+  {
+   "key": "TH-04",
+   "subject": "化学熱力学",
+   "name": "相平衡と相図",
+   "idPrefix": "TH-04",
+   "order": 10
+  },
+  {
+   "key": "TH-05",
+   "subject": "化学熱力学",
+   "name": "溶液の熱力学",
+   "idPrefix": "TH-05",
+   "order": 11
+  },
+  {
+   "key": "TH-06",
+   "subject": "化学熱力学",
+   "name": "化学平衡",
+   "idPrefix": "TH-06",
+   "order": 12
+  },
+  {
+   "key": "QC-01",
+   "subject": "量子化学",
+   "name": "量子力学の基礎と簡単な系",
+   "idPrefix": "QC-01",
+   "order": 13
+  },
+  {
+   "key": "QC-02",
+   "subject": "量子化学",
+   "name": "水素原子と原子軌道",
+   "idPrefix": "QC-02",
+   "order": 14
+  },
+  {
+   "key": "QC-03",
+   "subject": "量子化学",
+   "name": "多電子原子と周期性",
+   "idPrefix": "QC-03",
+   "order": 15
+  },
+  {
+   "key": "QC-04",
+   "subject": "量子化学",
+   "name": "分子軌道法と化学結合",
+   "idPrefix": "QC-04",
+   "order": 16
+  },
+  {
+   "key": "QC-05",
+   "subject": "量子化学",
+   "name": "ヒュッケル法と共役系",
+   "idPrefix": "QC-05",
+   "order": 17
+  },
+  {
+   "key": "QC-06",
+   "subject": "量子化学",
+   "name": "計算化学の方法",
+   "idPrefix": "QC-06",
+   "order": 18
+  },
+  {
+   "key": "SP-01",
+   "subject": "分光学",
+   "name": "回転スペクトル",
+   "idPrefix": "SP-01",
+   "order": 19
+  },
+  {
+   "key": "SP-02",
+   "subject": "分光学",
+   "name": "振動スペクトル",
+   "idPrefix": "SP-02",
+   "order": 20
+  },
+  {
+   "key": "SP-03",
+   "subject": "分光学",
+   "name": "電子スペクトルと光物理過程",
+   "idPrefix": "SP-03",
+   "order": 21
+  },
+  {
+   "key": "SP-04",
+   "subject": "分光学",
+   "name": "磁気共鳴",
+   "idPrefix": "SP-04",
+   "order": 22
+  },
+  {
+   "key": "GT-01",
+   "subject": "対称性と群論",
+   "name": "分子の対称性と点群",
+   "idPrefix": "GT-01",
+   "order": 23
+  },
+  {
+   "key": "GT-02",
+   "subject": "対称性と群論",
+   "name": "指標表と既約表現",
+   "idPrefix": "GT-02",
+   "order": 24
+  },
+  {
+   "key": "GT-03",
+   "subject": "対称性と群論",
+   "name": "選択律と分子軌道の対称性",
+   "idPrefix": "GT-03",
+   "order": 25
+  },
+  {
+   "key": "ST-01",
+   "subject": "統計熱力学",
+   "name": "ボルツマン分布と分配関数",
+   "idPrefix": "ST-01",
+   "order": 26
+  },
+  {
+   "key": "ST-02",
+   "subject": "統計熱力学",
+   "name": "分子の分配関数",
+   "idPrefix": "ST-02",
+   "order": 27
+  },
+  {
+   "key": "ST-03",
+   "subject": "統計熱力学",
+   "name": "統計熱力学による平衡定数と熱力学量",
+   "idPrefix": "ST-03",
+   "order": 28
+  },
+  {
+   "key": "KI-01",
+   "subject": "反応速度論",
+   "name": "速度式と積分速度式",
+   "idPrefix": "KI-01",
+   "order": 29
+  },
+  {
+   "key": "KI-02",
+   "subject": "反応速度論",
+   "name": "複合反応と反応機構",
+   "idPrefix": "KI-02",
+   "order": 30
+  },
+  {
+   "key": "KI-03",
+   "subject": "反応速度論",
+   "name": "温度依存性と遷移状態理論",
+   "idPrefix": "KI-03",
+   "order": 31
+  },
+  {
+   "key": "KI-04",
+   "subject": "反応速度論",
+   "name": "触媒と酵素反応",
+   "idPrefix": "KI-04",
+   "order": 32
+  },
+  {
+   "key": "KI-05",
+   "subject": "反応速度論",
+   "name": "溶液反応・光化学と速い反応",
+   "idPrefix": "KI-05",
+   "order": 33
+  },
+  {
+   "key": "EC-01",
+   "subject": "電気化学",
+   "name": "電解質溶液とイオンの活量",
+   "idPrefix": "EC-01",
+   "order": 34
+  },
+  {
+   "key": "EC-02",
+   "subject": "電気化学",
+   "name": "電極電位とネルンスト式",
+   "idPrefix": "EC-02",
+   "order": 35
+  },
+  {
+   "key": "EC-03",
+   "subject": "電気化学",
+   "name": "電池と電気分解",
+   "idPrefix": "EC-03",
+   "order": 36
+  },
+  {
+   "key": "EC-04",
+   "subject": "電気化学",
+   "name": "電極反応速度論",
+   "idPrefix": "EC-04",
+   "order": 37
+  },
+  {
+   "key": "AN-01",
+   "subject": "分析化学",
+   "name": "酸塩基平衡と滴定",
+   "idPrefix": "AN-01",
+   "order": 38
+  },
+  {
+   "key": "AN-02",
+   "subject": "分析化学",
+   "name": "錯形成・沈殿平衡",
+   "idPrefix": "AN-02",
+   "order": 39
+  },
+  {
+   "key": "AN-03",
+   "subject": "分析化学",
+   "name": "酸化還元滴定",
+   "idPrefix": "AN-03",
+   "order": 40
+  },
+  {
+   "key": "AN-04",
+   "subject": "分析化学",
+   "name": "機器分析と定量",
+   "idPrefix": "AN-04",
+   "order": 41
+  },
+  {
+   "key": "IN-01",
+   "subject": "無機化学",
+   "name": "原子構造と元素の周期性",
+   "idPrefix": "IN-01",
+   "order": 42
+  },
+  {
+   "key": "IN-02",
+   "subject": "無機化学",
+   "name": "化学結合と分子構造",
+   "idPrefix": "IN-02",
+   "order": 43
+  },
+  {
+   "key": "IN-03",
+   "subject": "無機化学",
+   "name": "固体の構造と格子エネルギー",
+   "idPrefix": "IN-03",
+   "order": 44
+  },
+  {
+   "key": "IN-04",
+   "subject": "無機化学",
+   "name": "酸塩基と酸化還元の無機化学",
+   "idPrefix": "IN-04",
+   "order": 45
+  },
+  {
+   "key": "IN-05",
+   "subject": "無機化学",
+   "name": "典型元素の化学",
+   "idPrefix": "IN-05",
+   "order": 46
+  },
+  {
+   "key": "CO-01",
+   "subject": "錯体化学",
+   "name": "錯体の構造と異性",
+   "idPrefix": "CO-01",
+   "order": 47
+  },
+  {
+   "key": "CO-02",
+   "subject": "錯体化学",
+   "name": "結晶場・配位子場理論",
+   "idPrefix": "CO-02",
+   "order": 48
+  },
+  {
+   "key": "CO-03",
+   "subject": "錯体化学",
+   "name": "錯体の電子スペクトルと磁性",
+   "idPrefix": "CO-03",
+   "order": 49
+  },
+  {
+   "key": "CO-04",
+   "subject": "錯体化学",
+   "name": "錯体の反応",
+   "idPrefix": "CO-04",
+   "order": 50
+  },
+  {
+   "key": "CO-05",
+   "subject": "錯体化学",
+   "name": "有機金属化学",
+   "idPrefix": "CO-05",
+   "order": 51
+  },
+  {
+   "key": "OR-01",
+   "subject": "有機化学",
+   "name": "構造と結合・共鳴",
+   "idPrefix": "OR-01",
+   "order": 52
+  },
+  {
+   "key": "OR-02",
+   "subject": "有機化学",
+   "name": "立体化学",
+   "idPrefix": "OR-02",
+   "order": 53
+  },
+  {
+   "key": "OR-03",
+   "subject": "有機化学",
+   "name": "酸性度と塩基性度",
+   "idPrefix": "OR-03",
+   "order": 54
+  },
+  {
+   "key": "OR-04",
+   "subject": "有機化学",
+   "name": "求核置換と脱離",
+   "idPrefix": "OR-04",
+   "order": 55
+  },
+  {
+   "key": "OR-05",
+   "subject": "有機化学",
+   "name": "付加反応",
+   "idPrefix": "OR-05",
+   "order": 56
+  },
+  {
+   "key": "OR-06",
+   "subject": "有機化学",
+   "name": "芳香族化合物の反応",
+   "idPrefix": "OR-06",
+   "order": 57
+  },
+  {
+   "key": "OR-07",
+   "subject": "有機化学",
+   "name": "カルボニル化合物の反応",
+   "idPrefix": "OR-07",
+   "order": 58
+  },
+  {
+   "key": "OR-08",
+   "subject": "有機化学",
+   "name": "ペリ環状反応と転位",
+   "idPrefix": "OR-08",
+   "order": 59
+  },
+  {
+   "key": "OR-09",
+   "subject": "有機化学",
+   "name": "有機合成と逆合成",
+   "idPrefix": "OR-09",
+   "order": 60
+  },
+  {
+   "key": "OR-10",
+   "subject": "有機化学",
+   "name": "スペクトルによる構造決定",
+   "idPrefix": "OR-10",
+   "order": 61
+  },
+  {
+   "key": "PO-01",
+   "subject": "高分子化学",
+   "name": "重合反応",
+   "idPrefix": "PO-01",
+   "order": 62
+  },
+  {
+   "key": "PO-02",
+   "subject": "高分子化学",
+   "name": "分子量と分子量分布",
+   "idPrefix": "PO-02",
+   "order": 63
+  },
+  {
+   "key": "PO-03",
+   "subject": "高分子化学",
+   "name": "高分子の物性",
+   "idPrefix": "PO-03",
+   "order": 64
+  },
+  {
+   "key": "BC-01",
+   "subject": "生化学",
+   "name": "生体分子の構造",
+   "idPrefix": "BC-01",
+   "order": 65
+  },
+  {
+   "key": "BC-02",
+   "subject": "生化学",
+   "name": "酵素と代謝",
+   "idPrefix": "BC-02",
+   "order": 66
+  },
+  {
+   "key": "BC-03",
+   "subject": "生化学",
+   "name": "生体エネルギー論",
+   "idPrefix": "BC-03",
+   "order": 67
+  },
+  {
+   "key": "SF-01",
+   "subject": "固体・表面化学",
+   "name": "結晶と回折",
+   "idPrefix": "SF-01",
+   "order": 68
+  },
+  {
+   "key": "SF-02",
+   "subject": "固体・表面化学",
+   "name": "固体の電子構造と物性",
+   "idPrefix": "SF-02",
+   "order": 69
+  },
+  {
+   "key": "SF-03",
+   "subject": "固体・表面化学",
+   "name": "表面と吸着",
+   "idPrefix": "SF-03",
+   "order": 70
+  },
+  {
+   "key": "X-01",
+   "subject": "融合",
+   "name": "分野横断",
+   "idPrefix": "X-01",
+   "order": 71
+  }
+ ],
+ "retiredNumbers": [],
+ "builtinUnits": {}
+}
