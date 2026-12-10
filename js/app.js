@@ -19,6 +19,8 @@ import { parseSpec, checkField, fieldHint, fieldUnit, fieldTeX, condTeX, exprTeX
 import { parseFormula, formulaTeX, parseReaction, reactionTeX, smilesFormulaTeX } from './chem.js';
 import { ICON, play, setSound, applyTheme, BIRD_SVG, BIRD_NAME, birdMessage } from './ui.js';
 import { renderDrillHome } from './drill.js';
+import { renderAtlas, relatedSlot, mountRelated, clearRelatedLayout } from './atlas.js';   // 図鑑と「関連」パネル（v0.3）
+import { renderTools } from './tools.js';   // ツールのタブ（v0.3）
 import { CARDS, cardById, problemById, unitById, subjectById } from './content.js';
 import { review, retrievability, dayKey } from './scheduler.js';
 import {
@@ -386,13 +388,17 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
+  // 旧 URL（v0.2 までの「グラフ」「計算」タブ）は「ツール」の中へ
+  if (tab === 'graph' || tab === 'drill') { history.replaceState(null, '', '#tools=' + tab); arg = tab; tab = 'tools'; }
   $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets'].includes(tab) ? 'today' : tab)));
   document.body.dataset.tab = tab;
   clearGraphs();
+  clearRelatedLayout(view);
   document.body.classList.remove('immersive');
   window.scrollTo(0, 0);
   $('#bird')?.classList.remove('talk'); // 画面を移ったら吹き出しは閉じる
-  if (tab === 'graph') return renderGraphPage();
+  if (tab === 'atlas') return renderAtlas(view, relCtx(), arg);
+  if (tab === 'tools') return renderTools(view, toolsCtx(), arg);
   if (tab === 'map') return renderMap();
   if (tab === 'settings') return renderSettings();
   if (tab === 'practice') return renderPractice(arg);
@@ -400,7 +406,6 @@ function route() {
   if (tab === 'search') return renderSearch(arg);
   if (tab === 'techs') return renderTechs(arg);
   if (tab === 'tech') return renderTech(arg);
-  if (tab === 'drill') return renderDrillHome(view, drillCtx);
   // 結果画面を見たあとに「今日」へ戻ったら、ホームを出す
   if (session && session.shown && !session.steps[session.i]) session = null;
   if (session) return renderStep();
@@ -2010,6 +2015,7 @@ function renderWritten(step, e) {
       <div id="after"></div>`;
     math(fb);
     mountAnswerFigures(fb);
+    mountRelated(fb, relCtx());
     addDisputeButtons();
     $$('#self button').forEach(btn => btn.addEventListener('click', () => grade(btn.dataset.g)));
     if (spec && !selfParts.length) grade(null);
@@ -2025,6 +2031,7 @@ function renderWritten(step, e) {
         ${techChipsHTML(e.id)}
         ${e.th || e.tg ? `<div class="methods">${e.th ? `<span class="chip plain">${e.th}</span>` : ''}${(e.tg || []).map(t => `<span class="chip plain">${esc(t)}</span>`).join('')}</div>` : ''}
         ${glossaryHTML(b.q + b.s + b.k)}
+        ${relatedSlot('problem', e.id)}
       </div>`;
   }
 
@@ -2124,7 +2131,7 @@ function renderWritten(step, e) {
         ${similarTo(state, e.id, session.steps.map(st => st.pid), TECH && TECH.byProblem) ? `<button class="btn" id="similar">類題を1問追加</button>` : ''}
         <button class="btn primary" id="next">${session.i + 1 < session.steps.length ? '次へ' : '結果を見る'}</button>
       </div>`;
-    math(after); mountAnswerFigures(after);
+    math(after); mountAnswerFigures(after); mountRelated(view, relCtx());
     $('#similar')?.addEventListener('click', (ev) => addSimilar(e.id, ev.currentTarget));
     bindRecall(e.id, sg);
     $$('#feel button').forEach(btn => btn.addEventListener('click', () => {
@@ -2267,44 +2274,17 @@ const PRESETS = [
   { name: 'ラングミュアの吸着等温式', exprs: ['y=K x/(1+K x)', 'K=2'] },
 ];
 
+// 空間の例（化学のものだけ。数学の例・空間ベクトルの例は v0.3 で外した。エンジンの plane.js・graph3d.js はそのまま）
 const PRESETS3 = [
-  { name: '鞍点', exprs: ['z=x^2-y^2'] },
-  { name: '球と平面', exprs: ['x^2+y^2+z^2=4', 'x+y+z=k', 'k=1'] },
-  { name: '楕円面', exprs: ['x^2/4+y^2+z^2/2=1'] },
-  { name: 'らせん', exprs: ['(cos(t), sin(t), t/4) t:-10..10'] },
-  { name: '円柱と平面', exprs: ['(cos(u), sin(u), v) u:0..2pi v:-3..3', 'z=y+a', 'a=0'] },
-  { name: '回転体', exprs: ['(v, sin(v)cos(u), sin(v)sin(u)) u:0..2pi v:0..pi'] },
-  { name: '曲面と接平面', exprs: ['z=x^2+y^2', 'z=2a(x-a)+a^2', 'a=1'] },
-  // 空間ベクトル（p が動く点の位置ベクトル。plane.js の vector3 が読む）
-  { name: 'ベクトル：直線と平面', exprs: ['A=(1,0,2)', 'a=(1,2,2)', 'p=A+ta', 'n=(2,-1,1)', 'n·(p-A)=0'] },
-  { name: 'ベクトル：三角形', exprs: ['A=(2,0,0)', 'B=(0,2,0)', 'C=(0,0,2)', 'p=A+s(B-A)+t(C-A), s>=0, t>=0, s+t<=1', 'p=A+t(B-A), 0<=t<=1'] },
-  { name: 'ベクトル：球', exprs: ['A=(1,1,0)', '|p-A|=r', 'r=2', 'B=(0,0,3)', '(p-B)·(p-A)=0'] },
   { name: 'ポテンシャルエネルギー面（鞍点）', exprs: ['z=(x^2-1)^2+y^2-0.5x y'] },
-  { name: '2p 軌道の角度部分', exprs: ['(cos(v)^2 sin(v)cos(u), cos(v)^2 sin(v)sin(u), cos(v)^3) u:0..2pi v:0..pi'] },
+  { name: '2p 軌道の角度部分', exprs: ['(cos(v)^2 sin(v)cos(u), cos(v)^2 sin(v)sin(u), cos(v)^3) u:0..2*pi v:0..pi'] },
   { name: '2次元の箱の中の粒子', exprs: ['z=sin(x)sin(2y)'] },
-  { name: 'ベクトル：外積', exprs: ['a=(2,0,1)', 'b=(0,2,1)', 'a×b', 'p=sa+tb, 0<=s<=1, 0<=t<=1', '|a×b|'] },
 ];
 
-// 複素数平面・ベクトルの例（plane.js が解析する）
-const PRESETS_C = [
-  { name: '円・アポロニウス', exprs: ['|z-1|=2', '|z+1|=2|z-1|', 'α=1+i', '|z-α|=k', 'k=1'] },
-  { name: '垂直二等分線', exprs: ['α=2+i', 'β=-1+2i', '|z-α|=|z-β|'] },
-  { name: '偏角', exprs: ['arg(z)=π/4', 'arg((z-1)/(z+1))=π/2'] },
-  { name: '1の3乗根', exprs: ['z^3=1', '|z|=1'] },
-  { name: '領域', exprs: ['1<=|z|<=2, Re(z)>=0'] },
-  { name: '回転', exprs: ['α=2+i', 'β=α(cos(θ)+i sin(θ))', 'θ=1', '|z|=|α|'] },
-  { name: '曲線 z(t)', exprs: ['z=e^(it)+e^(3it)/3 t:0..2π'] },
-];
-const PRESETS_V = [
-  { name: '直線と線分', exprs: ['A=(1,3)', 'B=(4,1)', 'p=A+t(B-A)', 'p=A+t(B-A), 0<=t<=1'] },
-  { name: '円', exprs: ['A=(1,1)', 'B=(4,3)', '|p-A|=2', '(p-A)·(p-B)=0'] },
-  { name: '三角形の内部', exprs: ['a=(3,1)', 'b=(1,2)', 'p=sa+tb, s>=0, t>=0, s+t<=1'] },
-  { name: '平行四辺形', exprs: ['a=(3,0)', 'b=(1,2)', 'p=sa+tb, 0<=s<=1, 0<=t<=1', 'a+b'] },
-  { name: '法線ベクトル', exprs: ['n=(1,2)', 'A=(2,1)', 'n·(p-A)=0', 'n·A'] },
-  { name: '内分点', exprs: ['A=(0,3)', 'B=(5,0)', 'P=(2A+3B)/5', 'p=A+t(B-A), 0<=t<=1'] },
-];
 // グラフのモードは3つ：平面（ベクトルを含む）・空間（ベクトルを含む）・複素数平面。旧版の「ベクトル」は平面に入った
 const GMODES = [['2d', '平面'], ['3d', '空間'], ['complex', '複素数平面']];
+// CARTESIA：画面のモード切替は平面と空間だけ（複素数平面はエンジンに残し、問題の「図の式」では使える）
+const GMODES_UI = GMODES.filter(([m]) => m !== 'complex');
 const gmodeOf = (m) => (m === 'vector' ? '2d' : GKEYS[m] ? m : '2d');
 const GKEYS = { '2d': 'graphExprs', complex: 'graphCExprs', vector: 'graphVExprs', '3d': 'graph3Exprs' };
 const GSYNTAX = {
@@ -2336,17 +2316,17 @@ const GSYNTAX = {
 // figure：問題の図（{ m: モード, e: [式], s: 'auto'|'manual' }）を渡すと、その式で開く（保存はしない。モードの切り替えもなし）
 function graphWorkspace(root, { compact = false, figure = null } = {}) {
   migrateVectorGraphs();
-  const mode = gmodeOf(figure ? figure.m : state.graphMode);
+  const mode = figure ? gmodeOf(figure.m) : (gmodeOf(state.graphMode) === 'complex' ? '2d' : gmodeOf(state.graphMode));
   const is3 = mode === '3d';
   const key = figure ? null : GKEYS[mode];
-  const presets = { '2d': [...PRESETS, ...PRESETS_V.map(p => ({ ...p, name: `ベクトル：${p.name}` }))], complex: PRESETS_C, '3d': PRESETS3 }[mode];
-  const defaults = is3 ? PRESETS3[1].exprs : mode === 'complex' ? PRESETS_C[0].exprs.slice(0, 2) : DEFAULT_EXPRS;
+  const presets = { '2d': PRESETS, complex: [], '3d': PRESETS3 }[mode];   // 例は化学のものだけ（数学の例は v0.3 で外した）
+  const defaults = is3 ? PRESETS3[1].exprs : mode === 'complex' ? ['|z|=1'] : DEFAULT_EXPRS;
   const exprs = figure ? figure.e.map(src => ({ src })) : state[key] && state[key].length ? state[key] : defaults.map(src => ({ src }));
   const modeName = (GMODES.find(([m]) => m === mode) || [, ''])[1];
   root.innerHTML = `
       ${figure ? `<p class="muted fig-note">${figure.s === 'manual' ? '' : '問題文から自動で取り出した式です。'}${modeName}のグラフ。文字はスライダーで動かせます。式を足したり直したりしても、ここでの変更は保存されません。</p>`
         : `<div class="segment mode-switch gmode">
-        ${GMODES.map(([m, label]) => `<button data-m="${m}" class="${m === mode ? 'on' : ''}">${label}</button>`).join('')}
+        ${GMODES_UI.map(([m, label]) => `<button data-m="${m}" class="${m === mode ? 'on' : ''}">${label}</button>`).join('')}
       </div>`}
       <div class="gp"></div>
       <div class="expr-list"></div>
@@ -2795,7 +2775,7 @@ function renderSettings() {
   const newCount = state.log.filter(l => l.t > since).length;
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">CARTESIA v0.2（エンジン v${VERSION}）</div>
+      <div class="kicker">CARTESIA v0.3（エンジン v${VERSION}）</div>
       <h1>設定</h1>
       ${sync ? '<h2>アカウントと同期</h2><div class="panel" id="acct"></div>' : ''}
       <h2>解答の形式</h2>
@@ -2941,6 +2921,21 @@ setSound(state.settings.sound !== false);
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => applyTheme(state.settings.theme || 'auto'));
 mountBird();
 const drillCtx = { state, save, math, tex, esc, toast, play, ICON, birdSay, setImmersive: (on) => document.body.classList.toggle('immersive', on), go: (h) => { location.hash = h; } };
+// 図鑑・関連パネル（js/atlas.js）とツールのタブ（js/tools.js）に渡すもの（v0.3）
+const relCtx = () => ({ view, state, math, tex, techName: (id) => (TECH && TECH.byId.has(id) ? plainName(id) : id) });
+// グラフの化学の例を、自由グラフの式として入れる（例のボタンを押したときと同じ）。シミュレーターの開き先
+function applyPreset(name, mode) {
+  const p = (mode === '3d' ? PRESETS3 : PRESETS).find(x => x.name === name);
+  if (!p) return false;
+  state.graphMode = mode; state[GKEYS[mode]] = p.exprs.map(src => ({ src })); save();
+  return true;
+}
+const toolsCtx = () => ({
+  ...relCtx(), applyPreset,
+  openGraph: (root) => graphWorkspace(root),
+  openGraphPage: () => renderGraphPage(),
+  openDrill: (topic) => { renderDrillHome(view, drillCtx); if (topic) view.querySelector(`.drill-card[data-t="${topic}"]`)?.click(); },
+});
 route();
 bootWarn();
 loadCatalog().then((meta) => {

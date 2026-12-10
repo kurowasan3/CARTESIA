@@ -78,7 +78,10 @@ export const SCREENS = [
   { id: 'search_id', name: '番号検索', go: async (p, U) => { await p.goto(U + '#search=TH-01-005'); await settle(p, 1400); } },
   { id: 'techs', name: '解法', go: async (p, U) => { await p.goto(U + '#techs'); await settle(p, 1400); } },
   { id: 'settings', name: '設定', go: async (p, U) => { await p.goto(U + '#settings'); await settle(p, 1200); } },
-  { id: 'graph', name: 'グラフ', go: async (p, U) => { await p.goto(U + '#graph'); await settle(p, 1400); } },
-  { id: 'drill', name: '計算', go: async (p, U) => { await p.goto(U + '#drill'); await settle(p, 1200); } },
+  { id: 'graph', name: 'グラフ', go: async (p, U) => { await p.goto(U + '#tools=graph'); await settle(p, 1400); } },
+  { id: 'drill', name: '計算', go: async (p, U) => { await p.goto(U + '#tools=drill'); await settle(p, 1200); } },
+  { id: 'tools', name: 'ツール', go: async (p, U) => { await p.goto(U + '#tools'); await settle(p, 1200); } },
+  { id: 'atlas', name: '図鑑', go: async (p, U) => { await p.goto(U + '#atlas'); await settle(p, 1200); } },
+  { id: 'atlas_item', name: '図鑑の項目', go: async (p, U) => { await p.goto(U + '#atlas=law.van-t-hoff'); await settle(p, 1400); await p.locator('.rel-panel summary').click(); await settle(p, 300); } },
 ];
 export { quit, reveal };

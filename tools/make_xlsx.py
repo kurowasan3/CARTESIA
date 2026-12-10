@@ -21,9 +21,9 @@ from chem_fields import SUBJECTS, LEVELS, SHEET_ORDER  # noqa: E402
 
 COLS = ['ID', '作成日', '科目', '分野', '単元・テーマ', '難易度', '想定時間(分)', '問題文（LaTeX）', '答え', '解答・解説',
         '核となるアイデア', '参考元（非公開）', '作成方法', '検証:二重解答', '検証:SymPy等', '検証:人間確認', '検証済み', 'タグ', 'メモ',
-        '入力用の答え', '図']
+        '入力用の答え', '図', '図鑑', '主な解法', '補助の解法']
 WIDTH = {'ID': 13, '作成日': 11, '科目': 12, '分野': 20, '単元・テーマ': 26, '難易度': 7, '想定時間(分)': 8,
-         '問題文（LaTeX）': 60, '答え': 34, '解答・解説': 60, '核となるアイデア': 34, 'タグ': 18, '入力用の答え': 34, '図': 24}
+         '問題文（LaTeX）': 60, '答え': 34, '解答・解説': 60, '核となるアイデア': 34, 'タグ': 18, '入力用の答え': 34, '図': 24, '図鑑': 24, '主な解法': 18, '補助の解法': 18}
 HEAD = PatternFill('solid', fgColor='1F3478')
 SUBJ_ORDER = list(SUBJECTS)
 
@@ -90,7 +90,9 @@ def main():
                '難易度': it['level'], '想定時間(分)': it['minutes'], '問題文（LaTeX）': it['q'], '答え': it['answer'],
                '解答・解説': it['solution'], '核となるアイデア': it['idea'], '参考元（非公開）': '', '作成方法': 'AI作成',
                '検証:二重解答': '', '検証:SymPy等': '✓', '検証:人間確認': '', '検証済み': '', 'タグ': it['tags'],
-               'メモ': '', '入力用の答え': it['input'], '図': it.get('figs', '')}
+               'メモ': '', '入力用の答え': it['input'], '図': it.get('figs', ''),
+               '図鑑': '、'.join(it['atlas']) if isinstance(it.get('atlas'), list) else it.get('atlas', ''),
+               '主な解法': it.get('technique_main', ''), '補助の解法': '、'.join(it.get('technique_support', []))}
         pv = private.get(it.get('tid') or '')
         if pv:
             ck = pv.get('checks') or {}
@@ -143,6 +145,9 @@ def main():
         '(9) 反応式 2H2 + O2 -> 2H2O        ← 物質と係数で照合（物質の区切りの + の前後は空白、平衡は <=>）',
         '(10) 生成物：構造式 CC(=O)O        ← SMILES。原子のつながりで照合（別解は「 | 」で区切る）',
         '変数は1文字（＋添字）だけ。ab は a×b。e はネイピア数、E は変数。',
+        '',
+        '■ 図鑑（この問題が扱う図鑑の項目の ID。読点区切り。空欄ならタグから自動で結ぶ）',
+        'law.van-t-hoff、con.chemical-potential       ← ID は content/atlas/*.json（python3 tools/atlas.py で検査）',
         '',
         '■ 図（figs/<名前>.svg。tools/figsrc.py で描く）',
         '問題：or-da                       ← 問題文の下に出す（「問題：」は省略できる）',

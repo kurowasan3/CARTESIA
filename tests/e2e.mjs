@@ -139,13 +139,13 @@ try {
     await page.click('#lvdone'); await page.waitForTimeout(200);
     await page.click('#todaygo'); await page.waitForTimeout(1200);
     ok((await page.locator('.chip').allInnerTexts()).includes('基礎'), '基礎だけ選ぶと基礎の問題が出る');
-    await page.goto(U + '#drill'); await page.waitForTimeout(600);
+    await page.goto(U + '#tools=drill'); await page.waitForTimeout(600);
     await page.locator('.drill-card').first().click(); await page.waitForTimeout(500);
     ok(await page.locator('.drill input').count() > 0, '計算トレーニングが始まる');
     await page.goto(U + '#settings'); await page.waitForTimeout(600);
     await page.locator('.segment.theme button:has-text("ダーク")').click();
     ok(await page.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'ダークモード');
-    await page.goto(U + '#graph'); await page.waitForTimeout(800);
+    await page.goto(U + '#tools=graph'); await page.waitForTimeout(800);
     ok(await page.locator('canvas').count() > 0, 'グラフ画面');
     await page.goto(U + '#map'); await page.waitForTimeout(600);
     ok((await page.locator('#view').innerText()).includes('定着度'), '定着度画面');
@@ -601,42 +601,139 @@ try {
     const real = (es) => es.filter(e => !/status of 403/.test(e));   // わざと違うコードを入れたときの 403 は除く
     ok(real(A.errors).length === 0 && real(B.errors).length === 0, `ページのエラーなし ${A.errors} ${B.errors}`);
   }
-  // 10. グラフ：平面（ベクトルを含む）・空間・複素数平面のモード、問題を解きながら開くシート
+  // 9b. 図鑑・ツール・「関連」パネル（v0.3）
+  {
+    const page = await newPage();
+    const LINKS = JSON.parse(fs.readFileSync(path.join(root, 'data/links.json'), 'utf8'));
+    await page.goto(U + '#today'); await page.waitForTimeout(1000);
+    ok((await page.locator('.tabbar a').evaluateAll(xs => xs.map(x => x.dataset.tab))).join() === 'today,atlas,tools,map,settings', 'タブは 今日・図鑑・ツール・定着度・設定の5つ');
+    await page.goto(U + '#drill'); await page.waitForTimeout(800);
+    ok(page.url().endsWith('#tools=drill') && await page.locator('.drill-card').count() > 0, '旧 URL #drill は「ツール」の計算トレーニングへ');
+    ok(await page.locator('.tabbar a.on').getAttribute('data-tab') === 'tools', '旧 URL #drill で開くと「ツール」のタブが選ばれる');
+    // 図鑑：一覧・検索・項目（式・導出を1段ずつ）・関連パネル
+    await page.goto(U + '#atlas'); await page.waitForTimeout(1200);
+    ok(await page.locator('.atlas-sec').count() === 6, '図鑑：6部門が並ぶ（準備中の部門も見える）');
+    ok(await page.locator('.atlas-row').count() >= 10, `図鑑：物理化学の項目（${await page.locator('.atlas-row').count()}）`);
+    await page.fill('#aq', 'ファントホッフ'); await page.press('#aq', 'Enter'); await page.waitForTimeout(600);
+    ok(decodeURIComponent(page.url()).endsWith('#atlas=q=ファントホッフ'), '図鑑：検索の URL');
+    ok((await page.locator('.atlas-list').first().locator('.atlas-row__title').allInnerTexts()).some(t => t.startsWith('ファントホッフの式')), '図鑑：名前の一部で見つかる');
+    await page.locator('.atlas-list').first().locator('.atlas-row').first().click(); await page.waitForTimeout(1000);
+    ok(page.url().endsWith('#atlas=law.van-t-hoff') && (await page.locator('h1').innerText()) === 'ファントホッフの式', '図鑑：項目のページ');
+    ok(await page.locator('#atex .katex').count() === 1, '図鑑：代表の式を KaTeX で表示');
+    ok(await page.locator('#ader li:visible').count() === 1, '図鑑：導出は1段目だけ見えている');
+    await page.click('#dnext'); await page.waitForTimeout(200);
+    ok(await page.locator('#ader li:visible').count() === 2, '図鑑：「次の段を開く」で1段ずつ開く');
+    await page.waitForSelector('.rel-panel:not([hidden])');
+    ok(await page.locator('.rel-panel details').evaluate(d => d.open) === false, '関連パネル：iPhone の幅では折りたたむ');
+    ok(await page.locator('#view > .rel-panel').count() === 1, '関連パネル：図鑑の項目の下');
+    await page.locator('.rel-panel summary').click(); await page.waitForTimeout(200);
+    const groups = await page.locator('.rel-group h3').allInnerTexts();
+    ok(groups.includes('前提の概念・法則') && groups.includes('この内容の問題'), `関連パネル：前提と問題（${groups}）`);
+    await page.locator('.rel-group[data-g="requires"] .rel-row').first().click(); await page.waitForTimeout(800);
+    ok(/#atlas=law\.(dg-k|gibbs-helmholtz)$/.test(page.url()), `関連パネル：前提の項目へ移れる（${page.url()}）`);
+    await page.goto(U + '#atlas=law.nothing'); await page.waitForTimeout(600);
+    ok((await page.locator('#view').innerText()).includes('見つかりません'), '図鑑：無い ID は「見つかりません」');
+    // 関連の問題の順：要復習 → 未着手 → 解いた（同じ部品を図鑑・問題・シミュレーターで使う）
+    const order = await page.evaluate(async () => {
+      const A = await import('./js/atlas.js'); const S = await import('./js/scheduler.js');
+      await A.loadAtlas();
+      const ids = A.linksData().nodes['law.mass-action'].problems;
+      const now = Date.now(), DAY = 864e5;
+      const st = { pstat: { [ids[0]]: S.review(null, 3, now - 60000), [ids[1]]: S.review(null, 3, now - 400 * DAY) } };
+      const g = A.relatedGroups('atlas', 'law.mass-action', { state: st, now }).groups.find(x => x.key === 'problems');
+      return { ids: ids.slice(0, 3), got: g.items.map(x => [x.id, x.status]) };
+    });
+    const rank = { due: 0, new: 1, done: 2 };
+    ok(order.got.length === 3 && order.got[0][0] === order.ids[1] && order.got[0][1] === 'due' && !order.got.some(x => x[0] === order.ids[0])
+       && order.got.every((x, i) => !i || rank[order.got[i - 1][1]] <= rank[x[1]]), `関連の問題は 要復習 → 未着手 → 解いた の順・最大3件（${JSON.stringify(order.got)}）`);
+    const order2 = await page.evaluate(async () => {   // 未着手が無いとき、解いた問題は後ろに
+      const A = await import('./js/atlas.js'); const S = await import('./js/scheduler.js');
+      const ids = A.linksData().nodes['law.mass-action'].problems, now = Date.now();
+      const st = { pstat: Object.fromEntries(ids.map((id, i) => [id, S.review(null, 3, i === 2 ? now - 400 * 864e5 : now - 60000)])) };
+      return { ids, got: A.relatedGroups('atlas', 'law.mass-action', { state: st, now }).groups.find(x => x.key === 'problems').items.map(x => [x.id, x.status]) };
+    });
+    ok(order2.got[0][0] === order2.ids[2] && order2.got[0][1] === 'due' && order2.got.slice(1).every(x => x[1] === 'done'), `要復習が先・解いた問題は後ろ（${JSON.stringify(order2.got)}）`);
+    // ツール：ハブ・シミュレーター（グラフの化学の例＋関連）・計算（計算トレーニングの種目）
+    await page.goto(U + '#tools'); await page.waitForTimeout(1000);
+    ok(await page.locator('.tool-card').count() === 3, 'ツール：計算トレーニング・自由グラフ・計算ワークベンチ（準備中）');
+    ok(await page.locator('a[href^="#tools=sim/"]').count() >= 14, 'ツール：シミュレーターの一覧');
+    await page.goto(U + '#tools=sim/sim.preset.arrhenius'); await page.waitForTimeout(1400);
+    ok(await page.locator('#gwrap canvas').count() > 0 && (await page.locator('h1').innerText()) === 'アレニウスプロット', 'シミュレーター：グラフの例を開く');
+    await page.waitForSelector('.rel-panel:not([hidden])');
+    ok((await page.locator('.rel-panel .rel-name').allTextContents()).includes('アレニウスの式'), 'シミュレーター：下に関連パネル（使う法則）');
+    await page.goto(U + '#tools=calc/calc.drill.ph'); await page.waitForTimeout(1000);
+    ok(await page.locator('.drill input').count() > 0, '計算：計算トレーニングの種目が始まる');
+    // 問題の解答後：関連パネル（明示の図鑑・タグから自動の印）
+    const specOf = Object.fromEntries(fs.readdirSync(path.join(root, 'content/problems')).flatMap(f => JSON.parse(fs.readFileSync(path.join(root, 'content/problems', f), 'utf8')).map(p => [p.id, (p.grading || {}).spec || ''])));
+    const autoPid = Object.entries(LINKS.problems).find(([id, v]) => v.auto && !/化学式|反応式|構造式|記述/.test(specOf[id] || ''))[0];
+    for (const [pid, auto] of [['KI-03-006', false], [autoPid, true]]) {
+      await page.goto(U + '#today'); await page.waitForTimeout(800);
+      await page.evaluate(`__lemma.open(['${pid}'])`); await page.waitForTimeout(1000);
+      await page.locator('#conf button').nth(0).click();
+      ok(await page.locator('.rel-panel:not([hidden])').count() === 0, `問題 ${pid}：解答前は関連パネルを出さない`);
+      if (await page.locator('#reveal').count()) await page.click('#reveal');
+      else {
+        const inp = page.locator('#inputs input');
+        for (let i = 0; i < await inp.count(); i++) await inp.nth(i).fill('0');
+        await page.click('#judge'); await page.waitForTimeout(400);
+        if (await page.locator('#giveup').count()) await page.click('#giveup');
+      }
+      await page.waitForTimeout(1200);
+      if (await page.locator('#self button').count()) { await page.locator('#self button').first().click(); await page.waitForTimeout(800); }
+      await page.waitForSelector('.rel-panel:not([hidden])', { timeout: 4000 }).catch(() => {});
+      ok(await page.locator('#view > .rel-panel:not([hidden])').count() === 1, `問題 ${pid}：解答後に関連パネル`);
+      ok((await page.locator('.rel-group[data-g="seeds"] h3').textContent()).includes('（自動）') === auto, `問題 ${pid}：${auto ? 'タグから自動の結びつきには（自動）' : '「図鑑」列の指定には（自動）を付けない'}`);
+    }
+    // 広い画面（iPad 横・PC）では右の列に置き、開いておく
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(U + '#atlas=law.van-t-hoff'); await page.waitForTimeout(1200);
+    await page.waitForSelector('.rel-panel:not([hidden])');
+    const lay = await page.evaluate(() => { const v = document.getElementById('view'); const m = v.querySelector('.atlas-item').getBoundingClientRect(), r = v.querySelector('.rel-panel').getBoundingClientRect(); return { cls: v.classList.contains('has-rel'), open: v.querySelector('.rel-panel details').open, right: r.left >= m.right, top: Math.abs(r.top - m.top) < 40 }; });
+    ok(lay.cls && lay.open && lay.right && lay.top, `関連パネル：広い画面では右の列に開いて置く ${JSON.stringify(lay)}`);
+    await page.goto(U + '#map'); await page.waitForTimeout(800);
+    ok(!(await page.evaluate(() => document.getElementById('view').classList.contains('has-rel'))), '関連パネルの無い画面では右の列をやめる');
+    ok(page.errors.length === 0, `図鑑・ツール：ページのエラーなし ${page.errors}`);
+  }
+  // 10. グラフ：平面（ベクトルを含む）・空間のモード（v0.3 で複素数平面と数学の例は画面から外した。エンジンはそのまま）、問題を解きながら開くシート
   {
     const G = await newPage();
     // 旧版の「ベクトル」モードの式は、平面の式へ移る
     await G.goto(U + '#today'); await G.waitForTimeout(600);
     await G.evaluate(() => { const s = JSON.parse(localStorage.getItem('cartesia.v1') || '{}'); s.graphMode = 'vector'; s.graphVExprs = [{ src: 'Q=(3,3)' }]; localStorage.setItem('cartesia.v1', JSON.stringify(s)); });
     await G.reload(); await G.goto(U + '#graph'); await G.waitForTimeout(1200);
-    ok(await G.locator('.gmode button').count() === 3, 'グラフ：平面・空間・複素数平面の3モード');
-    ok((await G.locator('.gmode button').allInnerTexts()).join() === '平面,空間,複素数平面', 'グラフ：モードの名前');
+    ok(G.url().endsWith('#tools=graph'), `旧 URL #graph は「ツール」の自由グラフへ（${G.url()}）`);
+    ok(await G.locator('.tabbar a.on').getAttribute('data-tab') === 'tools', '旧 URL #graph で開くと「ツール」のタブが選ばれる');
+    ok(await G.locator('.gmode button').count() === 2, 'グラフ：平面・空間の2モード');
+    ok((await G.locator('.gmode button').allInnerTexts()).join() === '平面,空間', 'グラフ：モードの名前（複素数平面は出さない）');
     ok(await G.locator('.gmode button.on').innerText() === '平面', '旧版のベクトルモードは平面で開く');
     const mig = await G.evaluate(() => JSON.parse(localStorage.getItem('cartesia.v1')));
     ok(mig.graphExprs.some(e => e.src === 'Q=(3,3)') && !(mig.graphVExprs && mig.graphVExprs.length), '旧版のベクトルの式は平面の式へ移る');
+    // 旧版で複素数平面を選んでいた端末は平面で開く
+    await G.evaluate(() => { const s = JSON.parse(localStorage.getItem('cartesia.v1')); s.graphMode = 'complex'; localStorage.setItem('cartesia.v1', JSON.stringify(s)); });
+    await G.reload(); await G.goto(U + '#tools=graph'); await G.waitForTimeout(1200);
+    ok(await G.locator('.gmode button.on').innerText() === '平面', '旧版の複素数平面のモードは平面で開く');
     const ink = async () => G.evaluate(() => {   // グラフに色の付いた線・点があるか（背景と格子以外の画素）
       const c = document.querySelector('.gp canvas'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
       let n = 0; for (let i = 0; i < d.length; i += 4) { const [r, g, b] = [d[i], d[i + 1], d[i + 2]]; if (Math.max(r, g, b) - Math.min(r, g, b) > 80) n++; } return n;
     });
-    // CARTESIAの例は物理用に差し替わっているので、名前で選ぶ（平面の例のあとに「ベクトル：…」が続く）
-    // アプリの不具合：平面の例「プランク分布」「フェルミ分布」は、温度のスライダー名 t が媒介変数 t と重なって何も描かれない（エラーも出ない）。直るまで外す
-    const BROKEN_2D = [];
-    const preIndex = async (name) => (await G.locator('.gpre button').allInnerTexts()).indexOf(name);
-    for (const m of ['complex', '2d']) {
+    const MATH = ['球と平面', '鞍点', '楕円面', 'らせん', '円・アポロニウス', '1の3乗根'];
+    for (const m of ['3d', '2d']) {
       await G.click(`.gmode button[data-m="${m}"]`); await G.waitForTimeout(400);
       const names = await G.locator('.gpre button').allInnerTexts();
+      ok(!names.some(n => MATH.includes(n) || n.startsWith('ベクトル：')), `グラフ（${m}）の例は化学のものだけ（${names.join('・')}）`);
       for (let i = 0; i < names.length; i++) {
-        if (m === '2d' && BROKEN_2D.includes(names[i])) continue;
         await G.click(`.gpre button[data-i="${i}"]`); await G.waitForTimeout(250);
         const errs = await G.$$eval('.expr-err', xs => xs.filter(x => !x.classList.contains('note')).map(x => x.textContent).filter(Boolean));
         ok(errs.length === 0, `グラフ（${m}）の例 ${i + 1}「${names[i]}」：式のエラーなし ${errs}`);
         ok(await ink() > 200, `グラフ（${m}）の例 ${i + 1}「${names[i]}」：描かれている`);
       }
     }
-    await G.click('.gmode button[data-m="2d"]'); await G.waitForTimeout(300);
-    await G.click(`.gpre button[data-i="${await preIndex('ベクトル：法線ベクトル')}"]`); await G.waitForTimeout(300);
+    // 例を外しても、平面・空間のベクトルの式はエンジンで読める（問題の「図の式」のため）
+    await G.evaluate(() => { const s = JSON.parse(localStorage.getItem('cartesia.v1')); s.graphMode = '2d'; s.graphExprs = ['A=(2,1)', 'n=(1,2)', 'n·(p-A)=0', 'n·A'].map(src => ({ src })); s.graph3Exprs = ['a=(2,0,1)', 'b=(0,2,1)', 'a×b', '|a×b|'].map(src => ({ src })); localStorage.setItem('cartesia.v1', JSON.stringify(s)); });
+    await G.reload(); await G.goto(U + '#tools=graph'); await G.waitForTimeout(1200);
     ok((await G.locator('.expr-err.note').allInnerTexts()).includes('= 4'), '平面のベクトル：内積 n·A の値を表示');
-    const saved = await G.evaluate(() => JSON.parse(localStorage.getItem('cartesia.v1')).graphExprs.map(e => e.src));
-    ok(saved.includes('n·(p-A)=0'), 'ベクトルの式も平面の式として保存される（同期の対象）');
+    await G.click('.gmode button[data-m="3d"]'); await G.waitForTimeout(500);
+    ok((await G.locator('.expr-err.note').allInnerTexts()).some(t => /^= 4\.89/.test(t)), '空間ベクトル：|a×b| の値を表示');
     await G.click('.gmode button[data-m="2d"]'); await G.waitForTimeout(300);
     // 問題を解きながら：シートを開いて閉じても、入力中の答え・経過時間はそのまま
     await G.goto(U + '#today'); await G.waitForTimeout(800);
@@ -645,8 +742,8 @@ try {
     await G.locator('#inputs input').nth(0).fill(P3_ANS[0]);
     await G.click('[data-graph-sheet]'); await G.waitForTimeout(700);
     ok(await G.locator('.gsheet canvas').count() === 1, 'シート：問題の画面からグラフを開ける');
-    await G.click('.gsheet .gmode button[data-m="complex"]'); await G.waitForTimeout(400);
-    ok(await G.locator('.gsheet .gmode button.on').innerText() === '複素数平面', 'シート：モードを切り替えられる');
+    await G.click('.gsheet .gmode button[data-m="3d"]'); await G.waitForTimeout(400);
+    ok(await G.locator('.gsheet .gmode button.on').innerText() === '空間', 'シート：モードを切り替えられる');
     await G.keyboard.press('Escape'); await G.waitForTimeout(300);
     ok(await G.locator('.gsheet').count() === 0, 'シート：Esc で閉じる');
     ok(await G.locator('#inputs input').nth(0).inputValue() === P3_ANS[0], 'シートを閉じても、入力中の答えが残る');
@@ -656,19 +753,6 @@ try {
     await inp.nth(1).fill(P3_ANS[1]); await inp.nth(2).fill(P3_ANS[2]);
     await G.click('#judge'); await G.waitForTimeout(500);
     ok(await G.locator('#inputs .is-ok').count() >= 1, 'シートを使ったあとも、そのまま採点できる');
-    // 空間ベクトル（空間のモードの「ベクトル：…」の例）
-    await G.goto(U + '#graph'); await G.waitForTimeout(1000);
-    await G.click('.gmode button[data-m="3d"]'); await G.waitForTimeout(400);
-    const vec3 = (await G.locator('.gpre button').allInnerTexts()).map((n, i) => [n, i]).filter(([n]) => n.startsWith('ベクトル：')).map(([, i]) => i);
-    ok(vec3.length === 4, `空間ベクトルの例が4つ（${vec3}）`);
-    for (const i of vec3) {
-      await G.click(`.gpre button[data-i="${i}"]`); await G.waitForTimeout(500);
-      const errs = await G.$$eval('.expr-err', xs => xs.filter(x => !x.classList.contains('note')).map(x => x.textContent).filter(Boolean));
-      ok(errs.length === 0, `空間ベクトルの例 ${i + 1}：式のエラーなし ${errs}`);
-      ok(await ink() > 200, `空間ベクトルの例 ${i + 1}：描かれている`);
-    }
-    ok((await G.locator('.expr-err.note').allInnerTexts()).some(t => /^= 4\.89/.test(t)), '空間ベクトル：|a×b| の値を表示');
-    await G.click('.gmode button[data-m="2d"]'); await G.waitForTimeout(300);
     // 問題の図：CARTESIAでは自動の図を作らない（content/figures.json は空）。図のある問題が無いときは、
     // 問題の画面に「問題の図」のボタンが出ないことを確かめる。図が入ったら元の検査（開く・直しても自分のグラフは変わらない・答えになる図は鍵）が働く
     const figPre = FIG_IDS.find(x => !x.fg.a), figAfter = FIG_IDS.find(x => x.fg.a);

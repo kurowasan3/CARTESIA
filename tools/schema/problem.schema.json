@@ -400,6 +400,16 @@
           }
         }
       }
+    },
+    "atlas": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(con|law|mol|rx|mech|spec|xtal|pg|poly|bio)\\.[A-Za-z0-9][A-Za-z0-9.+-]*$"
+      },
+      "description": "この問題が扱う図鑑の項目（管理表の「図鑑」列）。無ければタグから自動で結ぶ"
     }
   }
 }

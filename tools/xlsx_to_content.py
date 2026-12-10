@@ -33,7 +33,7 @@ HEADERS = {'ID': 'id', '作成日': 'date', '科目': 'subject', '分野': 'fiel
            '核となるアイデア': 'idea', '参考元（非公開）': 'source', '作成方法': 'method', '検証:二重解答': 'v1',
            '検証:SymPy等': 'v2', '検証:人間確認': 'v3', '検証済み': 'verified', 'タグ': 'tags', 'メモ': 'memo',
            '入力用の答え': 'input', '図': 'images', '図の式': 'figure', '答えの図': 'answer_figures', '頻出度': 'value', '教育的価値': 'value',
-           '主な解法': 'technique_main', '補助の解法': 'technique_support', '解法': 'legacy_techniques'}
+           '図鑑': 'atlas', '主な解法': 'technique_main', '補助の解法': 'technique_support', '解法': 'legacy_techniques'}
 PRIVATE = {'source', 'memo'}          # 決して書き出さない列
 INCLUDE_METHOD = False                # 「作成方法」を公開データに入れるか（未決定のため入れない）
 SCHEMA = 'lemma.problem/1'
@@ -165,6 +165,25 @@ def parse_images(raw):
         if cap.strip():
             im['caption'] = cap.strip()
         out.append(im)
+    return out or None
+
+
+ATLAS_ID = re.compile(r'^(con|law|mol|rx|mech|spec|xtal|pg|poly|bio)\.[A-Za-z0-9][A-Za-z0-9.+-]*$')
+
+
+def parse_atlas(raw):
+    """「図鑑」列：この問題が扱う図鑑の項目の ID を読点・カンマ・空白・改行区切りで（書いた順を保つ）。
+    空欄なら None（タグから自動で結ぶ）。ID が図鑑にあるかは build_app_data.py（tools/atlas.py）が調べる"""
+    if raw is None or not str(raw).strip():
+        return None
+    out = []
+    for x in re.split(r'[、,，;；\s]+', str(raw).strip()):
+        if not x:
+            continue
+        if not ATLAS_ID.match(x):
+            raise ImportFailure(f'「図鑑」列の「{x}」は図鑑の ID ではありません（con.・law.・mol. などで始まる ID を書く）')
+        if x not in out:
+            out.append(x)
     return out or None
 
 
@@ -330,6 +349,9 @@ def to_problem(rec, key, issues):
     ims = parse_images(rec.get('images'))
     if ims:
         p['images'] = ims
+    at = parse_atlas(rec.get('atlas'))
+    if at:
+        p['atlas'] = at
     fig = parse_figure(rec.get('figure'))
     if fig:
         p['figure'] = fig
@@ -377,6 +399,14 @@ def convert(src, content=ROOT / 'content', new_fields=False):
             raise ImportFailure(f'管理表に「主な解法」「補助の解法」の列がありません。取り込むと content の明示の指定 {len(have)}問'
                                 f'（{"・".join(have[:5])}{" など" if len(have) > 5 else ""}）が消えるので止めました。'
                                 '列のある管理表（tools/xlsx_technique_columns.py で作れます）で取り込んでください')
+    if recs and 'atlas' not in recs[0]['_cols']:
+        # 「図鑑」列が無い管理表で取り込むと、content の明示の図鑑の指定がすべて消える。あれば止める
+        have = sorted(p['id'] for f in (content / 'problems').glob('*.json') if f.name != 'builtin.json'
+                      for p in json.loads(f.read_text(encoding='utf-8')) if 'atlas' in p)
+        if have:
+            raise ImportFailure(f'管理表に「図鑑」の列がありません。取り込むと content の図鑑の指定 {len(have)}問'
+                                f'（{"・".join(have[:5])}{" など" if len(have) > 5 else ""}）が消えるので止めました。'
+                                '「図鑑」列のある管理表（python3 tools/make_xlsx.py で作れます）で取り込んでください')
     for rec in recs:
         pid = str(rec['id']).strip()
         where = f'{pid}（{rec["_row"]}行目）'

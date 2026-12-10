@@ -1,0 +1,268 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "cartesia.atlas/1",
+ "title": "CARTESIA 図鑑（部門ごとの1ファイル）",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "section",
+  "name",
+  "items"
+ ],
+ "properties": {
+  "schema": {
+   "const": "cartesia.atlas/1"
+  },
+  "section": {
+   "enum": [
+    "molecules",
+    "reactions",
+    "physchem",
+    "spectroscopy",
+    "inorganic",
+    "biopoly"
+   ]
+  },
+  "name": {
+   "type": "string"
+  },
+  "desc": {
+   "type": "string"
+  },
+  "order": {
+   "type": "integer"
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "kind",
+     "name",
+     "aliases",
+     "field",
+     "summary",
+     "tex",
+     "conditions",
+     "derivation",
+     "facts",
+     "links",
+     "calc",
+     "sim",
+     "misconceptions",
+     "cards",
+     "reviewed",
+     "sources"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^(con|law|mol|rx|mech|spec|xtal|pg|poly|bio)\\.[A-Za-z0-9][A-Za-z0-9.+-]*$",
+      "description": "共通 ID（接頭辞で種類が決まる。公開後は変えない・消さない）"
+     },
+     "former": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^(con|law|mol|rx|mech|spec|xtal|pg|poly|bio)\\.[A-Za-z0-9][A-Za-z0-9.+-]*$"
+      },
+      "uniqueItems": true,
+      "description": "旧 ID（改名したとき。台帳の消失検査で使う）"
+     },
+     "kind": {
+      "enum": [
+       "concept",
+       "law",
+       "molecule",
+       "reaction",
+       "mechanism",
+       "spectral",
+       "crystal",
+       "pointgroup",
+       "polymer",
+       "biomolecule"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "aliases": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "uniqueItems": true,
+      "description": "別名・表記ゆれ。問題のタグとの自動の結びつきにも使う"
+     },
+     "field": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,3}-[0-9]{2}$",
+      "description": "主な分野（taxonomy.json の key）"
+     },
+     "summary": {
+      "type": "string",
+      "minLength": 1
+     },
+     "tex": {
+      "type": "string",
+      "description": "代表の式（TeX。$ は付けない。概念で式が無ければ空文字）"
+     },
+     "conditions": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "text"
+       ],
+       "properties": {
+        "text": {
+         "type": "string",
+         "minLength": 1
+        },
+        "check": {
+         "type": "string",
+         "pattern": "^[a-z][a-z0-9_]*$",
+         "description": "計算ワークベンチの検査の名前（v0.5〜）"
+        }
+       }
+      }
+     },
+     "derivation": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "step"
+       ],
+       "properties": {
+        "step": {
+         "type": "string",
+         "minLength": 1
+        },
+        "why": {
+         "type": "string",
+         "pattern": "^((con|law|mol|rx|mech|spec|xtal|pg|poly|bio|tech|calc|sim)\\.[A-Za-z0-9][A-Za-z0-9.+-]*|[A-Z]{2,3}-[0-9]{2}-[0-9]{3})$"
+        }
+       }
+      }
+     },
+     "facts": {
+      "type": "object",
+      "description": "部門ごとの事実（SMILES・数値など）"
+     },
+     "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "requires": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^(con|law|mol|rx|mech|spec|xtal|pg|poly|bio)\\.[A-Za-z0-9][A-Za-z0-9.+-]*$"
+        },
+        "uniqueItems": true
+       },
+       "uses": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^(con|law|mol|rx|mech|spec|xtal|pg|poly|bio)\\.[A-Za-z0-9][A-Za-z0-9.+-]*$"
+        },
+        "uniqueItems": true
+       },
+       "related": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^(con|law|mol|rx|mech|spec|xtal|pg|poly|bio)\\.[A-Za-z0-9][A-Za-z0-9.+-]*$"
+        },
+        "uniqueItems": true
+       },
+       "contrasts": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^(con|law|mol|rx|mech|spec|xtal|pg|poly|bio)\\.[A-Za-z0-9][A-Za-z0-9.+-]*$"
+        },
+        "uniqueItems": true
+       },
+       "example": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^((con|law|mol|rx|mech|spec|xtal|pg|poly|bio|tech|calc|sim)\\.[A-Za-z0-9][A-Za-z0-9.+-]*|[A-Z]{2,3}-[0-9]{2}-[0-9]{3})$"
+        },
+        "uniqueItems": true
+       }
+      }
+     },
+     "calc": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^calc\\.[a-z0-9][a-z0-9.-]*$"
+      },
+      "uniqueItems": true
+     },
+     "sim": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^sim\\.[a-z0-9][a-z0-9.-]*$"
+      },
+      "uniqueItems": true
+     },
+     "misconceptions": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "wrong",
+        "right"
+       ],
+       "properties": {
+        "wrong": {
+         "type": "string",
+         "minLength": 1
+        },
+        "right": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     },
+     "cards": {
+      "oneOf": [
+       {
+        "const": "auto"
+       },
+       {
+        "const": "none"
+       }
+      ]
+     },
+     "reviewed": {
+      "type": "boolean",
+      "description": "人が内容を確かめたら true"
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   }
+  }
+ }
+}

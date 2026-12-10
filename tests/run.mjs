@@ -36,6 +36,8 @@ for (const f of ['problems/builtin.json', 'methods.json']) {
 }
 process.exit(ok ? 0 : 1);`]],
   ['解法カードと問題の結びつき（参照先・循環・ID の消失・索引との整合）', py, ['tools/audit_techniques.py']],
+  ['図鑑と計算・シミュレーターの台帳（Schema・参照先・前提の循環・ID の台帳 tests/golden/atlas.txt・開き先）', py, ['tools/atlas.py']],
+  ['図鑑の検査と逆引き（tools/atlas.py）の単体テスト', py, ['tests/atlas_test.py']],
   ['入力用の答え（読める・正解を入れると正解になる）', 'node', ['tools/check_answers.mjs', 'data']],
   ['選択式の選択肢（content/choices.json）が入力用の答えと合っている', 'node', ['tools/make_choices.mjs', 'content', '--check']],
   // CARTESIA：自動の図（make_figures.mjs）は使わないので、figures.json と問題文の照合はしない（tests/figures.test.mjs が空であることを確かめる）

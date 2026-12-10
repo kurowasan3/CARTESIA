@@ -56,6 +56,17 @@ data/                          … アプリ用（index.json・f-<分野ID>.json
 **入れない列**：L「参考元（非公開）」、S「メモ」。`python3 tools/audit_data.py --xlsx 管理表.xlsx` で、
 これらの文字列が公開ファイル（content/・data/・js/）に無いことを確かめられる。
 
+## 図鑑（`content/atlas/<部門>.json`、`cartesia.atlas/1`）と計算・シミュレーターの台帳（`content/tools.json`、`cartesia.tools/1`）
+
+- 部門：`physchem`（物理化学）・`reactions`・`molecules`・`spectroscopy`・`inorganic`・`biopoly`。1部門1ファイル
+- 項目の共通の欄（すべて必須。無いものは空の配列・空文字）：`id`・`kind`・`name`・`aliases`・`field`（taxonomy の key）・`summary`・`tex`・`conditions`（`{text, check?}`）・`derivation`（`{step, why?}`。why は根拠の ID）・`facts`・`links`・`calc`・`sim`・`misconceptions`（`{wrong, right}`）・`cards`（`auto`｜`none`）・`reviewed`・`sources`。改名したら `former` に旧 ID
+- 共通 ID の接頭辞：`con.` 概念・`law.` 法則・`mol.` 分子・`rx.` 反応・`mech.` 反応機構・`spec.` 分光・`xtal.` 結晶構造・`pg.` 点群・`poly.` 高分子・`bio.` 生体分子・`tech.` 解法カード・`calc.` 計算・`sim.` シミュレーター。種類と接頭辞は一致させる
+- `links` の種類は5つだけ：`requires`（前提。循環は誤り）・`uses`・`related`・`contrasts`（この2つは向きなし）・`example`（図鑑の項目か問題 ID）
+- 問題の `atlas`（管理表の「図鑑」列）：項目の ID の配列。無ければタグ（正規名）を項目の名前・別名と照らして自動で結ぶ（関連パネルに「（自動）」）
+- `tools.json`：`{id, kind: calc|sim, name, open: {drill: 種目} | {preset: グラフの例の名前, mode}}`。開き先が js/drill.js・js/app.js にあるかを検査する
+- 検査（`python3 tools/atlas.py`、テストで毎回）：Schema、ID の重複と接頭辞、参照先の存在（links・calc・sim・導出の根拠・問題の「図鑑」列）、前提の循環、分野、ID の台帳 `tests/golden/atlas.txt`（消えたら誤り。`--write-golden` で書き足す）
+- 書き出し：`data/atlas.json`（表示用）・`data/links.json`（`nodes`：項目・ツールごとの problems／auto／techniques／calc／sim／requires／requiredBy／uses／usedBy／related／contrasts／example／exampleOf、`problems`：問題ごとの `{a, auto?}`、`techniques`）
+
 ## 分類（`content/taxonomy.json`、`lemma.taxonomy/1`）
 
 `fields[]` = `{key, subject, name, idPrefix, order}`。`builtinUnits` = 内蔵問題の単元（`i-quad` など）→ 分野ID。

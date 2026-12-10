@@ -130,7 +130,11 @@
   "idea": "半当量点の pH が $\\mathrm pK_a$．当量点は弱塩基 $\\mathrm{A^-}$ の水溶液として計算する．",
   "tags": "滴定曲線,pKa,ヘンダーソン＝ハッセルバルヒの式",
   "input": "(1) c [mol/L]：0.0800\n(2) pK_a：≈4.20\n(3) pH：≈8.42 (1%)",
-  "figs": "問題：an-titration-curve"
+  "figs": "問題：an-titration-curve",
+  "atlas": [
+   "law.henderson-hasselbalch",
+   "law.mass-action"
+  ]
  },
  {
   "tid": "ZKI03-1",
@@ -145,7 +149,10 @@
   "idea": "$\\ln k$ と $1/T$ のグラフの傾きが $-E_a/R$．",
   "tags": "アレニウスの式,活性化エネルギー,頻度因子",
   "input": "(1) E_a [kJ/mol]：≈83.1\n(2) ln A：≈28.0",
-  "figs": "問題：ki-arrhenius"
+  "figs": "問題：ki-arrhenius",
+  "atlas": [
+   "law.arrhenius"
+  ]
  },
  {
   "tid": "ZKI02-1",

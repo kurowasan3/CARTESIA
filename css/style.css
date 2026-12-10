@@ -1018,3 +1018,56 @@ body[data-tab="today"]:not(.immersive)::before { font-size: 16px; }
 /* ルートの吹き出し：出ているあいだは、ページの下の余白を吹き出しの高さだけ増やす（いちばん下の操作が隠れない） */
 body.bird-talk .view { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 28px + var(--bird-h, 0px)); }
 body.bird-talk.immersive .view { padding-bottom: calc(env(safe-area-inset-bottom) + 28px + var(--bird-h, 0px)); }
+
+/* ---------------------------------------------------------------- v0.3 図鑑・ツール・「関連」パネル */
+.atlas-sec { margin-top: 22px; }
+.atlas-sec h2 { margin-bottom: 2px; }
+.atlas-sec__desc { margin: 0 0 6px; }
+.atlas-list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.atlas-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: var(--tap); padding: 10px 2px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.atlas-row__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.atlas-row__title { font-weight: 600; }
+.atlas-row__desc { font-size: var(--fs-13); color: var(--ink-2); line-height: 1.6; }
+.atlas-row > .muted { flex-shrink: 0; }
+.atlas-kind { margin-left: 8px; font-weight: 400; vertical-align: 1px; }
+.atlas-aliases { margin: -6px 0 8px; }
+.atlas-summary { line-height: var(--lh-body); }
+.atlas-tex { margin: 12px 0 4px; padding: 12px; border-radius: var(--r-12); background: var(--card); border: 1px solid var(--line); overflow-x: auto; }
+.atlas-cond, .atlas-der { padding-left: 1.4em; line-height: var(--lh-body); }
+.atlas-der li { margin-bottom: 8px; }
+.atlas-why { display: block; }
+.atlas-mis__row { padding: 10px 12px; border-radius: var(--r-12); background: var(--card); border: 1px solid var(--line); margin-bottom: 8px; }
+.atlas-mis__row p { margin: 0 0 4px; }
+.mis-x { color: var(--bad-ink); }
+.mis-o { color: var(--good-ink); }
+.atlas-src { margin-top: 20px; }
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 8px 0 18px; }
+.tool-card { display: flex; flex-direction: column; gap: 4px; padding: 14px; min-height: var(--tap); border-radius: var(--r-12); background: var(--card); border: 1px solid var(--line); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-card); }
+.tool-card span { font-size: var(--fs-13); color: var(--ink-2); line-height: 1.6; }
+.tool-card.is-soon { box-shadow: none; background: transparent; border-style: dashed; }
+.tool-list { display: flex; flex-direction: column; border-top: 1px solid var(--line); margin-bottom: 8px; }
+.tool-list .tech-row { align-items: center; min-height: var(--tap); }
+.sim-head h1 { margin-bottom: 6px; }
+.st-done { background: var(--good-soft); color: var(--good-ink); }
+
+.rel-panel { margin: 18px 0 8px; }
+.rel-panel[hidden] { display: none; }
+.rel { border: 1px solid var(--line); border-radius: var(--r-12); background: var(--card); }
+.rel > summary { display: flex; justify-content: space-between; align-items: center; min-height: var(--tap); padding: 0 14px; font-weight: 600; cursor: pointer; list-style: none; }
+.rel > summary::-webkit-details-marker { display: none; }
+.rel > summary::after { content: '›'; margin-left: 8px; color: var(--ink-2); transform: rotate(90deg); transition: transform .15s; }
+.rel[open] > summary::after { transform: rotate(-90deg); }
+.rel > summary > .small { margin-left: auto; }
+.rel-body { padding: 0 14px 10px; }
+.rel-group h3 { font-size: var(--fs-12); font-weight: 700; color: var(--ink-2); margin: 10px 0 2px; letter-spacing: .04em; }
+.rel-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: var(--tap); padding: 6px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 14px; }
+.rel-name { min-width: 0; overflow-wrap: anywhere; }
+.rel-row > .muted, .rel-row > .chip { flex-shrink: 0; }
+.rel-more { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--primary); text-decoration: none; }
+@media (min-width: 1000px) {
+  .view.has-rel { max-width: 1060px; display: grid; grid-template-columns: minmax(0, 720px) 300px; column-gap: 28px; align-items: start; }
+  .view.has-rel > * { grid-column: 1; }
+  .view.has-rel > .rel-panel { grid-column: 2; grid-row: 1 / span 40; position: sticky; top: calc(var(--appbar-h) + 16px); margin-top: 0; }
+  .view.has-rel > .rel-panel .rel > summary { cursor: default; }
+}
+.atlas-why a, .atlas-item a:not(.back-link) { color: var(--primary); }

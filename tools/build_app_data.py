@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from latex_html import WARN, render  # noqa: E402
 import tags as TG  # noqa: E402
+import atlas as AT  # noqa: E402  図鑑（content/atlas/）と計算・シミュレーターの台帳（content/tools.json）
 import re  # noqa: E402
 
 FORMAT = 'lemma.data/1'
@@ -119,7 +120,8 @@ def load_content(content):
 
 def data_version(files, tax_path):
     h = hashlib.sha256()
-    extra = [tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json'] + sorted((tax_path.parent / 'collections').glob('*.json'))
+    extra = [tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json',
+             tax_path.parent / 'tools.json'] + sorted((tax_path.parent / 'collections').glob('*.json')) + sorted((tax_path.parent / 'atlas').glob('*.json'))
     for p in [tax_path] + list(files) + [x for x in extra if x.exists()]:
         h.update(p.name.encode())
         h.update(p.read_bytes())
@@ -264,6 +266,7 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
     tech_main = {t['id']: [] for t in techs}
     manual, nomain, bad_tech, links = [], [], [], {}
     missing_figs = []
+    patlas = []      # 図鑑の結びつき用：{id, atlas（管理表の「図鑑」列、無ければ None）, tg, lv}
     index, bodies, hidden, search = [], {}, 0, []
     for p in problems:
         if p['quality']['status'] != 'published':
@@ -324,9 +327,16 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
             b['ch'] = ch['f']      # 選択式の選択肢（欄の順。先頭が正解、表示のときに混ぜる。null の欄は入力式）
             e['ch'] = 1
         index.append(e)
+        patlas.append({'id': p['id'], 'atlas': p.get('atlas'), 'tg': e.get('tg', []), 'lv': e['lv']})
         bodies.setdefault(chunk_of(p['id'], p['field']), {})[p['id']] = b
     if missing_figs:
         raise SystemExit('図のファイルがありません：\n  ' + '\n  '.join(missing_figs))
+    # 図鑑：参照先・前提の循環などを検査してから、逆引き（data/links.json）と表示用（data/atlas.json）を作る
+    atlas = AT.load(content)
+    aerrs = AT.check(atlas, {x['id']: x['atlas'] for x in patlas} | {i: None for i in builtin_ids(content)},
+                     {t['id']: t.get('atlas') for t in techs}, {f['key'] for f in tax['fields']})
+    if aerrs:
+        raise SystemExit('図鑑の誤り（python3 tools/atlas.py で詳しく）：\n  ' + '\n  '.join(aerrs[:40]))
     used = {e['f'] for e in index}
     fields = [{'key': f['key'], 'subject': f['subject'], 'name': f['name']}
               for f in sorted(tax['fields'], key=lambda f: f['order']) if f['key'] in used]
@@ -373,7 +383,12 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
     (out / 'techniques.json').write_text(json.dumps({'dataVersion': version, 'groups': tdoc['groups'], 'kinds': tdoc.get('kinds', []),
                                                      'manual': sorted(manual), 'nomain': sorted(nomain), 'techniques': tout},
                                                     ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    return {'techniques': len(techs), 'tech_linked': len(links), 'tech_main': len({i for v in tech_main.values() for i in v}), 'bad_tech': bad_tech,
+    # 図鑑の逆引き：項目 → 問題（未指定の問題はタグから自動。auto に入る）・解法・計算・シミュレーター・前提と関連
+    L, ATD = AT.links(atlas, patlas, techs, version, cmap)
+    (out / 'links.json').write_text(json.dumps(L, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    (out / 'atlas.json').write_text(json.dumps(ATD, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    return {'atlas': len(atlas['items']), 'atlas_linked': len(L['problems']), 'atlas_auto': sum(1 for v in L['problems'].values() if v.get('auto')),
+            'techniques': len(techs), 'tech_linked': len(links), 'tech_main': len({i for v in tech_main.values() for i in v}), 'bad_tech': bad_tech,
             'collections': len(cols), 'count': len(index), 'choice': sum(1 for e in index if e.get('ch')), 'fields': len(fields), 'hidden': hidden, 'auto': sum(1 for e in index if e.get('in')),
             'dataVersion': version, 'unknown': sorted(unknown), 'warn': list(WARN)}
 
@@ -383,6 +398,7 @@ def main():
     r = build(args[0] if args else ROOT / 'content', args[1] if len(args) > 1 else ROOT / 'data')
     print(f"{r['count']}問を書き出しました（{r['fields']}分野、入力して採点できる問題 {r['auto']}問、"
           f"非表示 {r['hidden']}問、dataVersion {r['dataVersion']}）")
+    print(f"図鑑 {r['atlas']}項目（結びつく問題 {r['atlas_linked']}問・うちタグから自動 {r['atlas_auto']}問）")
     print(f"解法カード {r['techniques']}枚（結びつく問題 {r['tech_linked']}問・うち主な解法がある {r['tech_main']}問）")
     for b in r['bad_tech']:
         print('  解法の指定の誤り', b)

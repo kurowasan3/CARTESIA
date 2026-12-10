@@ -1,0 +1,79 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "cartesia.tools/1",
+ "title": "CARTESIA の計算・シミュレーターの台帳（calc. と sim. の ID）",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "tools"
+ ],
+ "properties": {
+  "schema": {
+   "const": "cartesia.tools/1"
+  },
+  "tools": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "kind",
+     "name",
+     "open"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^(calc|sim)\\.[a-z0-9][a-z0-9.-]*$"
+     },
+     "former": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^(calc|sim)\\.[a-z0-9][a-z0-9.-]*$"
+      },
+      "uniqueItems": true
+     },
+     "kind": {
+      "enum": [
+       "calc",
+       "sim"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "desc": {
+      "type": "string"
+     },
+     "open": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "maxProperties": 2,
+      "properties": {
+       "drill": {
+        "type": "string",
+        "pattern": "^[a-z]+$",
+        "description": "計算トレーニングの種目（js/drill.js の TOPICS の id）"
+       },
+       "preset": {
+        "type": "string",
+        "description": "グラフの例の名前（js/app.js の PRESETS・PRESETS3）"
+       },
+       "mode": {
+        "enum": [
+         "2d",
+         "3d"
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

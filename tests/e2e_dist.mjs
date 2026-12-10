@@ -67,8 +67,11 @@ try {
   ok(await page.locator('.katex').count() > 0, 'KaTeX で数式が出る');
   ok(await page.locator('#inputs .is-ok').count() === 3 && (await page.locator('.verdict').innerText()).includes('完答'), '採点できる（正しく答えて完答）');
   // グラフ（式を関数にする）
-  await page.goto(U + '#graph'); await page.waitForTimeout(1200);
+  await page.goto(U + '#tools=graph'); await page.waitForTimeout(1200);
   ok(await page.locator('canvas').count() > 0, 'グラフが描ける');
+  // 図鑑（data/atlas.json・links.json も配信される）と関連パネル
+  await page.goto(U + '#atlas=law.arrhenius'); await page.waitForTimeout(1200);
+  ok(await page.locator('.rel-panel:not([hidden]) .rel-row').count() > 0, 'dist：図鑑の項目と関連パネル');
   // 配信してはいけないもの
   for (const p of ['content/meta.json', 'tools/build_app_data.py', 'tests/run.mjs', 'README.md', 'supabase/schema.sql']) {
     const r = await page.request.get(U + p);

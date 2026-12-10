@@ -131,6 +131,9 @@
     "id": "ki-arrhenius"
    }
   ],
+  "atlas": [
+   "law.arrhenius"
+  ],
   "methods": [],
   "tags": [
    "アレニウスの式",

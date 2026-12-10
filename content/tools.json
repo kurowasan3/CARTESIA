@@ -1,0 +1,214 @@
+{
+ "schema": "cartesia.tools/1",
+ "tools": [
+  {
+   "id": "calc.drill.mol",
+   "kind": "calc",
+   "name": "物質量と濃度の計算トレーニング",
+   "open": {
+    "drill": "mol"
+   }
+  },
+  {
+   "id": "calc.drill.ph",
+   "kind": "calc",
+   "name": "pH の計算トレーニング",
+   "open": {
+    "drill": "ph"
+   }
+  },
+  {
+   "id": "calc.drill.gas",
+   "kind": "calc",
+   "name": "気体の計算トレーニング",
+   "open": {
+    "drill": "gas"
+   }
+  },
+  {
+   "id": "calc.drill.kin",
+   "kind": "calc",
+   "name": "反応速度の計算トレーニング",
+   "open": {
+    "drill": "kin"
+   }
+  },
+  {
+   "id": "calc.drill.thermo",
+   "kind": "calc",
+   "name": "熱力学（ΔG・平衡定数・起電力）の計算トレーニング",
+   "open": {
+    "drill": "thermo"
+   }
+  },
+  {
+   "id": "calc.drill.spec",
+   "kind": "calc",
+   "name": "分光の計算トレーニング",
+   "open": {
+    "drill": "spec"
+   }
+  },
+  {
+   "id": "calc.drill.mat",
+   "kind": "calc",
+   "name": "行列と固有値の計算トレーニング",
+   "open": {
+    "drill": "mat"
+   }
+  },
+  {
+   "id": "sim.preset.maxwell-boltzmann",
+   "kind": "sim",
+   "name": "マクスウェル＝ボルツマン分布",
+   "open": {
+    "preset": "マクスウェル＝ボルツマン分布",
+    "mode": "2d"
+   }
+  },
+  {
+   "id": "sim.preset.first-second-order",
+   "kind": "sim",
+   "name": "1次反応と2次反応",
+   "open": {
+    "preset": "1次反応と2次反応",
+    "mode": "2d"
+   }
+  },
+  {
+   "id": "sim.preset.consecutive",
+   "kind": "sim",
+   "name": "逐次反応 A→B→C",
+   "open": {
+    "preset": "逐次反応 A→B→C",
+    "mode": "2d"
+   }
+  },
+  {
+   "id": "sim.preset.arrhenius",
+   "kind": "sim",
+   "name": "アレニウスプロット",
+   "open": {
+    "preset": "アレニウスプロット",
+    "mode": "2d"
+   }
+  },
+  {
+   "id": "sim.preset.morse",
+   "kind": "sim",
+   "name": "モースポテンシャルと調和近似",
+   "open": {
+    "preset": "モースポテンシャルと調和近似",
+    "mode": "2d"
+   }
+  },
+  {
+   "id": "sim.preset.lennard-jones",
+   "kind": "sim",
+   "name": "レナード＝ジョーンズポテンシャル",
+   "open": {
+    "preset": "レナード＝ジョーンズポテンシャル",
+    "mode": "2d"
+   }
+  },
+  {
+   "id": "sim.preset.van-der-waals",
+   "kind": "sim",
+   "name": "ファンデルワールス気体の等温線",
+   "open": {
+    "preset": "ファンデルワールス気体の等温線",
+    "mode": "2d"
+   }
+  },
+  {
+   "id": "sim.preset.michaelis-menten",
+   "kind": "sim",
+   "name": "ミカエリス＝メンテン",
+   "open": {
+    "preset": "ミカエリス＝メンテン",
+    "mode": "2d"
+   }
+  },
+  {
+   "id": "sim.preset.hill",
+   "kind": "sim",
+   "name": "ヒルの式（協同性）",
+   "open": {
+    "preset": "ヒルの式（協同性）",
+    "mode": "2d"
+   }
+  },
+  {
+   "id": "sim.preset.weak-acid-titration",
+   "kind": "sim",
+   "name": "弱酸の滴定曲線",
+   "open": {
+    "preset": "弱酸の滴定曲線",
+    "mode": "2d"
+   }
+  },
+  {
+   "id": "sim.preset.hydrogen-radial",
+   "kind": "sim",
+   "name": "水素原子の動径分布",
+   "open": {
+    "preset": "水素原子の動径分布",
+    "mode": "2d"
+   }
+  },
+  {
+   "id": "sim.preset.schottky",
+   "kind": "sim",
+   "name": "2準位系の熱容量（ショットキー）",
+   "open": {
+    "preset": "2準位系の熱容量（ショットキー）",
+    "mode": "2d"
+   }
+  },
+  {
+   "id": "sim.preset.marcus",
+   "kind": "sim",
+   "name": "マーカス理論の放物線",
+   "open": {
+    "preset": "マーカス理論の放物線",
+    "mode": "2d"
+   }
+  },
+  {
+   "id": "sim.preset.langmuir",
+   "kind": "sim",
+   "name": "ラングミュアの吸着等温式",
+   "open": {
+    "preset": "ラングミュアの吸着等温式",
+    "mode": "2d"
+   }
+  },
+  {
+   "id": "sim.preset.pes-saddle",
+   "kind": "sim",
+   "name": "ポテンシャルエネルギー面（鞍点）",
+   "open": {
+    "preset": "ポテンシャルエネルギー面（鞍点）",
+    "mode": "3d"
+   }
+  },
+  {
+   "id": "sim.preset.p-orbital",
+   "kind": "sim",
+   "name": "2p 軌道の角度部分",
+   "open": {
+    "preset": "2p 軌道の角度部分",
+    "mode": "3d"
+   }
+  },
+  {
+   "id": "sim.preset.particle-box-2d",
+   "kind": "sim",
+   "name": "2次元の箱の中の粒子",
+   "open": {
+    "preset": "2次元の箱の中の粒子",
+    "mode": "3d"
+   }
+  }
+ ]
+}
