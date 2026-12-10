@@ -98,6 +98,170 @@
   }
  },
  {
+  "id": "OR-07-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-07",
+  "level": 1,
+  "minutes": 10,
+  "theme": "グリニャール反応",
+  "topic": "グリニャール反応",
+  "statement": {
+   "tex": "図の反応で得られる A（グリニャール試薬）と B の構造式を答えよ．構造式は SMILES で入力する（例：エタノール \\texttt{CCO}，酢酸 \\texttt{CC(=O)O}，ベンゼン \\texttt{c1ccccc1}，枝分かれは \\texttt{( )}，二重結合は \\texttt{=}）．金属の原子は \\texttt{[Mg]} のように角かっこで囲む．\n\\begin{enumerate}\n\\item A\n\\item B\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 臭化フェニルマグネシウム $\\mathrm{C_6H_5MgBr}$ \\quad (2) 2-フェニル-2-プロパノール"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) Mg が C–Br 結合に入り込む：A は $\\mathrm{C_6H_5MgBr}$（\\texttt{Br[Mg]c1ccccc1}）．ベンゼン環の炭素が負に分極した強い求核剤（かつ強い塩基）になる．水があると直ちにベンゼンになってしまうので乾燥エーテル中でつくる．\n\n(2) フェニル基がアセトンのカルボニル炭素を攻撃してアルコキシドになり，酸で処理すると第三級アルコールになる：B は 2-フェニル-2-プロパノール（\\texttt{CC(C)(O)c1ccccc1}）．\n\nホルムアルデヒドなら第一級，ほかのアルデヒドなら第二級，ケトンなら第三級のアルコールができる．"
+   }
+  ],
+  "idea": {
+   "tex": "グリニャール試薬は炭素の求核剤．ケトンに付けると第三級アルコール．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) A：構造式 Br[Mg]c1ccccc1\n(2) B：構造式 CC(C)(O)c1ccccc1"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "or-grignard"
+   },
+   {
+    "at": "s",
+    "id": "or-grignard-ans"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "グリニャール反応",
+   "求核付加",
+   "アルコールの合成"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-07-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-07",
+  "level": 1,
+  "minutes": 10,
+  "theme": "アルドール反応と縮合",
+  "topic": "アルドール反応と縮合",
+  "statement": {
+   "tex": "図のように，アセトアルデヒドに薄い水酸化ナトリウム水溶液を低温で作用させると A ができ，A を加熱すると水がとれて B ができた．A，B の構造式を答えよ．構造式は SMILES で入力する（例：エタノール \\texttt{CCO}，酢酸 \\texttt{CC(=O)O}，ベンゼン \\texttt{c1ccccc1}，枝分かれは \\texttt{( )}，二重結合は \\texttt{=}）．\n\\begin{enumerate}\n\\item A\n\\item B\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 3-ヒドロキシブタナール \\quad (2) 2-ブテナール（クロトンアルデヒド）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{OH^-}$ が α 水素を引き抜いてエノラート $\\mathrm{^-CH_2CHO}$ をつくり，もう1分子のカルボニル炭素を攻撃する：A は 3-ヒドロキシブタナール（\\texttt{CC(O)CC=O}，アルドール）．\n\n(2) α 水素と β 位の OH が水としてとれ，C=O と共役した C=C ができる（E1cB 機構）：B は 2-ブテナール（\\texttt{CC=CC=O}，主に E 体）．\n\n共役によって安定になるのが脱水の駆動力．"
+   }
+  ],
+  "idea": {
+   "tex": "エノラート（α 炭素の求核剤）がカルボニルを攻撃する．脱水で α,β-不飽和カルボニルになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) A：構造式 CC(O)CC=O\n(2) B：構造式 CC=CC=O"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "or-aldol"
+   },
+   {
+    "at": "s",
+    "id": "or-aldol-ans"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "アルドール反応",
+   "エノラート",
+   "アルドール縮合"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-07-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-07",
+  "level": 1,
+  "minutes": 10,
+  "theme": "フィッシャーエステル化と平衡",
+  "topic": "フィッシャーエステル化と平衡",
+  "statement": {
+   "tex": "酢酸 $1.0\\,\\mathrm{mol}$ とエタノール $1.0\\,\\mathrm{mol}$ に少量の濃硫酸を加えて加熱し，平衡に達させた．この温度での平衡定数は $K=4.0$ である．構造式は SMILES で入力する（例：エタノール \\texttt{CCO}，酢酸 \\texttt{CC(=O)O}，ベンゼン \\texttt{c1ccccc1}，枝分かれは \\texttt{( )}，二重結合は \\texttt{=}）．\n\\begin{enumerate}\n\\item 生成するエステルの構造式を答えよ．\n\\item この反応の化学反応式を書け（化学式は分子式で書いてよい）．\n\\item 平衡でのエステルの物質量（mol）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 酢酸エチル $\\mathrm{CH_3COOC_2H_5}$ \\quad (2) $\\mathrm{CH_3COOH+C_2H_5OH\\rightleftarrows CH_3COOC_2H_5+H_2O}$ \\quad (3) $\\dfrac23\\,\\mathrm{mol}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 酢酸エチル（\\texttt{CCOC(C)=O}）．\n\n(2) $\\mathrm{CH_3COOH+C_2H_5OH\\rightleftarrows CH_3COOC_2H_5+H_2O}$（分子式では $\\mathrm{C_2H_4O_2+C_2H_6O\\rightleftarrows C_4H_8O_2+H_2O}$）．\n\n(3) エステルを $x\\,\\mathrm{mol}$ とすると，体積は約分されて\n\\[K=\\frac{x^2}{(1.0-x)^2}=4.0\\quad\\Longrightarrow\\quad\\frac{x}{1.0-x}=2.0,\\qquad x=\\boldsymbol{\\frac23\\,\\mathrm{mol}}\\]\n\n硫酸は触媒（カルボニル O をプロトン化して求電子性を上げる）であり，脱水剤として水を除くことで平衡を右にずらす役目もある．$\\mathrm{^{18}O}$ で標識したエタノールを使うと $\\mathrm{^{18}O}$ はエステルに入り，水には入らない（酸の OH が抜ける）．"
+   }
+  ],
+  "idea": {
+   "tex": "エステル化は可逆．平衡定数の式で収率が決まり，水を除くと右に進む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) エステル：構造式 CCOC(C)=O\n(2) 反応式 CH3COOH + C2H5OH <=> CH3COOC2H5 + H2O\n(3) エステル [mol]：2/3"
+  },
+  "methods": [],
+  "tags": [
+   "エステル化",
+   "化学平衡",
+   "酢酸エチル"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "OR-07-003",
   "schema": "lemma.problem/1",
   "kind": "written",

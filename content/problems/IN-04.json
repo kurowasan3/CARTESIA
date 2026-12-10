@@ -98,6 +98,54 @@
   }
  },
  {
+  "id": "IN-04-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-04",
+  "level": 1,
+  "minutes": 12,
+  "theme": "半反応式とイオン反応式",
+  "topic": "半反応式とイオン反応式",
+  "statement": {
+   "tex": "酸性水溶液中での次の半反応式（電子 $\\mathrm{e^-}$ を含む式）と，イオン反応式を書け．\n\\begin{enumerate}\n\\item 過マンガン酸イオン $\\mathrm{MnO_4^-}$ が $\\mathrm{Mn^{2+}}$ になる．\n\\item 二クロム酸イオン $\\mathrm{Cr_2O_7^{2-}}$ が $\\mathrm{Cr^{3+}}$ になる．\n\\item 過酸化水素が還元剤としてはたらき，酸素になる．\n\\item 硫酸酸性の過マンガン酸カリウム水溶液と過酸化水素水の反応のイオン反応式．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{MnO_4^-+8H^++5e^-\\longrightarrow Mn^{2+}+4H_2O}$ \\quad (2) $\\mathrm{Cr_2O_7^{2-}+14H^++6e^-\\longrightarrow2Cr^{3+}+7H_2O}$ \\quad (3) $\\mathrm{H_2O_2\\longrightarrow O_2+2H^++2e^-}$ \\quad (4) $\\mathrm{2MnO_4^-+5H_2O_2+6H^+\\longrightarrow2Mn^{2+}+5O_2+8H_2O}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "半反応式は「酸化数の変化 → 電子 → O を $\\mathrm{H_2O}$ で → H を $\\mathrm{H^+}$ で」の順に合わせる．\n\n(1) Mn：$+7\\to+2$ で電子5個．O 4個を $\\mathrm{4H_2O}$ にし，H 8個を $\\mathrm{8H^+}$ で補う．\n\\[\\boldsymbol{\\mathrm{MnO_4^-+8H^++5e^-\\longrightarrow Mn^{2+}+4H_2O}}\\]\n電荷：左 $-1+8-5=+2$，右 $+2$．\n\n(2) Cr：$+6\\to+3$ が2個で電子6個．\n\\[\\boldsymbol{\\mathrm{Cr_2O_7^{2-}+14H^++6e^-\\longrightarrow2Cr^{3+}+7H_2O}}\\]\n\n(3) O：$-1\\to0$ が2個で電子2個を出す．\n\\[\\boldsymbol{\\mathrm{H_2O_2\\longrightarrow O_2+2H^++2e^-}}\\]\n\n(4) 電子をそろえる：(1)$\\times2$＋(3)$\\times5$．$\\mathrm{H^+}$ は左 $16$，右 $10$ で差し引き左に $6$．\n\\[\\boldsymbol{\\mathrm{2MnO_4^-+5H_2O_2+6H^+\\longrightarrow2Mn^{2+}+5O_2+8H_2O}}\\]"
+   }
+  ],
+  "idea": {
+   "tex": "半反応式は原子の数と電荷の両方を合わせる．イオン反応式は電子の数をそろえて足す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 反応式 MnO4^- + 8H^+ + 5e^- -> Mn^2+ + 4H2O\n(2) 反応式 Cr2O7^2- + 14H^+ + 6e^- -> 2Cr^3+ + 7H2O\n(3) 反応式 H2O2 -> O2 + 2H^+ + 2e^-\n(4) 反応式 2MnO4^- + 5H2O2 + 6H^+ -> 2Mn^2+ + 5O2 + 8H2O"
+  },
+  "methods": [],
+  "tags": [
+   "半反応式",
+   "酸化還元",
+   "過マンガン酸カリウム"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "IN-04-003",
   "schema": "lemma.problem/1",
   "kind": "written",

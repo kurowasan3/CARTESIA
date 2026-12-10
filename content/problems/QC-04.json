@@ -99,6 +99,60 @@
   }
  },
  {
+  "id": "QC-04-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QC-04",
+  "level": 1,
+  "minutes": 10,
+  "theme": "酸素分子の分子軌道",
+  "topic": "酸素分子の分子軌道",
+  "statement": {
+   "tex": "図は $\\mathrm{O_2}$ の 2p 原子軌道からできる分子軌道のエネルギー準位である（2s 由来の軌道は結合次数に寄与しないとしてよい）．\n\\begin{enumerate}\n\\item $\\mathrm{O_2}$ の結合次数を求めよ．\n\\item $\\mathrm{O_2}$ の不対電子の数を求めよ．\n\\item $\\mathrm{O_2^+}$ の結合次数を求めよ．\n\\item $\\mathrm{O_2^{2-}}$（過酸化物イオン）の結合次数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2$ \\quad (2) $2$ \\quad (3) $5/2$ \\quad (4) $1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "O 原子の 2p 電子は4個ずつで，2p 由来の分子軌道に計8個入る．下から $\\sigma_{2p}^2\\,\\pi_{2p}^4\\,\\pi_{2p}^{*2}$．\n\n(1) 結合次数 $=\\dfrac{(\\text{結合性})-(\\text{反結合性})}{2}=\\dfrac{6-2}{2}=\\boldsymbol2$（二重結合）．\n\n(2) 縮退した2つの $\\pi^*$ に2個の電子が入るので，フントの規則により別々の軌道に平行スピンで入る：不対電子 $\\boldsymbol2$ 個．$\\mathrm{O_2}$ が常磁性（液体酸素が磁石に引きつけられる）である理由で，ルイス構造では説明できない．\n\n(3) $\\pi^*$ から1個除く：$\\dfrac{6-1}{2}=\\boldsymbol{\\dfrac52}$．結合が強く・短くなる．\n\n(4) $\\pi^*$ に2個足して満杯：$\\dfrac{6-4}{2}=\\boldsymbol1$（単結合）．"
+   }
+  ],
+  "idea": {
+   "tex": "反結合性軌道の電子は結合を弱める．縮退した軌道にはフントの規則で入れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 結合次数：2\n(2) 不対電子の数：2\n(3) 結合次数：5/2\n(4) 結合次数：1"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "qc-o2-mo"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "分子軌道",
+   "結合次数",
+   "常磁性"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "QC-04-003",
   "schema": "lemma.problem/1",
   "kind": "written",

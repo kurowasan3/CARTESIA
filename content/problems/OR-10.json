@@ -96,6 +96,60 @@
   }
  },
  {
+  "id": "OR-10-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-10",
+  "level": 1,
+  "minutes": 8,
+  "theme": "IR スペクトルからケトンを決める",
+  "topic": "IR スペクトルからケトンを決める",
+  "statement": {
+   "tex": "分子式 $\\mathrm{C_3H_6O}$ の化合物 Y の IR スペクトルを図に示す．Y の $^1\\mathrm H$ NMR スペクトルには $\\delta\\,2.17$ に一重線が1本だけ現れた．構造式は SMILES で入力する（例：エタノール \\texttt{CCO}，酢酸 \\texttt{CC(=O)O}，ベンゼン \\texttt{c1ccccc1}，枝分かれは \\texttt{( )}，二重結合は \\texttt{=}）．\nY の構造式を答えよ．"
+  },
+  "answer": {
+   "tex": "アセトン $\\mathrm{CH_3COCH_3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "不飽和度は $\\dfrac{2\\times3+2-6}{2}=1$．IR の $1715\\,\\mathrm{cm^{-1}}$ の強い吸収は C=O（飽和のケトン）で，OH（$3300\\,\\mathrm{cm^{-1}}$ 付近の幅広い吸収）も C=C も無い．\n\n$\\mathrm{C_3H_6O}$ のカルボニル化合物はプロパナール $\\mathrm{CH_3CH_2CHO}$ とアセトンだけ．NMR が一重線1本（6個の H がすべて等価）なので Y は\\textbf{アセトン}（\\texttt{CC(C)=O}）．\n\nプロパナールならアルデヒドの H が $\\delta\\,9.8$ に，IR では $2720\\,\\mathrm{cm^{-1}}$ 付近にアルデヒドの C–H の吸収が出る．"
+   }
+  ],
+  "idea": {
+   "tex": "IR で官能基，NMR で H の環境の数を見る．等価な H は1本のシグナル．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "Y：構造式 CC(C)=O"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "or-ir-c3h6o"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "IRスペクトル",
+   "カルボニル基",
+   "構造決定"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "OR-10-003",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -133,6 +187,65 @@
   ],
   "provenance": {
    "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-10-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-10",
+  "level": 2,
+  "minutes": 15,
+  "theme": "1H NMR からエステルの構造を決める",
+  "topic": "1H NMR からエステルの構造を決める",
+  "statement": {
+   "tex": "分子式 $\\mathrm{C_4H_8O_2}$ の化合物 X は，IR スペクトルで $1740\\,\\mathrm{cm^{-1}}$ に強い吸収を示し，$3200$〜$3500\\,\\mathrm{cm^{-1}}$ には吸収がない．図は X の $^1\\mathrm H$ NMR スペクトル（$400\\,\\mathrm{MHz}$，$\\mathrm{CDCl_3}$）で，各シグナルの上に積分比（H の数）と分裂のようすを示した．構造式は SMILES で入力する（例：エタノール \\texttt{CCO}，酢酸 \\texttt{CC(=O)O}，ベンゼン \\texttt{c1ccccc1}，枝分かれは \\texttt{( )}，二重結合は \\texttt{=}）．\n\\begin{enumerate}\n\\item X の不飽和度を求めよ．\n\\item X の構造式を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1$ \\quad (2) 酢酸エチル $\\mathrm{CH_3COOCH_2CH_3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{2\\times4+2-8}{2}=\\boldsymbol1$．IR の $1740\\,\\mathrm{cm^{-1}}$ はエステルの C=O で，これで不飽和度を使いきる．OH の吸収がないのでカルボン酸（酪酸など）ではない．\n\n(2) シグナルの読み取り：\n\\begin{itemize}\n\\item $\\delta\\,4.12$（2H，四重線）：$\\mathrm{O{-}CH_2}$．O に結合して低磁場．となりに $\\mathrm{CH_3}$（3H）があるので $3+1=4$ 本に分裂．\n\\item $\\delta\\,2.04$（3H，一重線）：$\\mathrm{CH_3{-}C(=O)}$．となりに H がない．\n\\item $\\delta\\,1.26$（3H，三重線）：$\\mathrm{CH_2}$ のとなりの $\\mathrm{CH_3}$．\n\\end{itemize}\nエチル基は O に，メチル基はカルボニルにつくので，X は酢酸エチル（\\texttt{CCOC(C)=O}）．\n\n異性体のプロパン酸メチル $\\mathrm{CH_3CH_2COOCH_3}$ なら，$\\mathrm{OCH_3}$ の一重線が $\\delta\\,3.7$ 付近，$\\mathrm{CH_2}$ の四重線が $\\delta\\,2.3$ 付近に出るので区別できる．"
+   }
+  ],
+  "idea": {
+   "tex": "化学シフトで「何に結合しているか」，分裂（$n+1$ 則）で「となりに H が何個あるか」，積分で「H が何個か」がわかる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 不飽和度：1\n(2) X：構造式 CCOC(C)=O"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "or-nmr-c4h8o2"
+   },
+   {
+    "at": "s",
+    "id": "or-nmr-ans",
+    "caption": "X（酢酸エチル）の各 H の化学シフト"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "1H NMR",
+   "構造決定",
+   "スピン結合"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
   },
   "quality": {
    "status": "published",

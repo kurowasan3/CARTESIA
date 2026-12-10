@@ -16,6 +16,7 @@ import * as M_DRILL from './drill.js';
 import * as M_STORE from './store.js';
 import { freshState, createStore, audit, repair, makeBackup, readBackup, restoreState, counts, mergeState, BROKEN_PREFIX } from './store.js';
 import { parseSpec, checkField, fieldHint, fieldUnit, fieldTeX, condTeX, exprTeX } from './answer.js';
+import { parseFormula, formulaTeX, parseReaction, reactionTeX, smilesFormulaTeX } from './chem.js';
 import { ICON, play, setSound, applyTheme, BIRD_SVG, BIRD_NAME, birdMessage } from './ui.js';
 import { renderDrillHome } from './drill.js';
 import { CARDS, cardById, problemById, unitById, subjectById } from './content.js';
@@ -1087,6 +1088,11 @@ function answerFigureHTML(list) {
     ${af.n ? `<p class="afig-note">${af.n}</p>` : ''}</div>`).join('') +
     '<p class="muted small afig-help">境界の実線は含む，破線は含まない。指でずらす・＋−で拡大縮小できます。</p>';
 }
+// 絵の図（figs/*.svg。管理表の「図」列）。白い台紙にのせるので暗い表示でも読める
+function imagesHTML(list) {
+  return list.map(x => `<figure class="qfig"><img src="${esc(x.p)}" alt="${esc(x.c ? x.c.replace(/<[^>]+>/g, '') : '問題の図')}" loading="lazy" decoding="async">${x.c ? `<figcaption class="qhtml">${x.c}</figcaption>` : ''}</figure>`).join('');
+}
+
 function mountAnswerFigures(root) {
   $$('.afig-host:not([data-on])', root).forEach((host) => {
     host.dataset.on = '1';
@@ -1704,6 +1710,9 @@ const SELF = [
 ];
 const CONF_ICON = { low: 'low', mid: 'mid', high: 'high' };
 const KEYS = ['^', '(', ')', '/', '√', 'π', 'e', '_', 'ħ', 'ω', '×10^', '≈', 'sin', 'cos', 'log', ',', '<', '>', '≦', '≧', '±', '|'];
+// 化学式・反応式・構造式（SMILES）の欄だけのときのキー
+const CHEM_KINDS = new Set(['formula', 'reaction', 'smiles']);
+const CHEM_KEYS = ['(', ')', '[', ']', '^', '+', '-', '=', '#', '·', '->', '<=>', 'e^-', ' + '];
 
 // ラベル「m_1 [kg]」→ 記号は数式で、[単位] は立体の小さい文字で
 function labelHTML(label) {
@@ -1756,6 +1765,7 @@ function renderWritten(step, e) {
       </div>
       ${whyHTML()}
       <div class="question qhtml">${bigOps(b.q)}</div>
+      ${b.im ? imagesHTML(b.im) : ''}
       ${spec ? inputNote + '<div id="inputs" class="inputs"></div>' : '<p class="muted pen">この問題は紙に解いてから、答え合わせで自己採点します。</p>'}
       <div id="conf"><div class="label">${spec ? '判定の前に' : '答え合わせの前に'}：どのくらい自信がある？</div>
         <div class="segment conf">${CONF.map(c => `<button data-c="${c.id}">${ICON[CONF_ICON[c.id]]}<span>${c.label}</span></button>`).join('')}</div></div>
@@ -1785,7 +1795,7 @@ function renderWritten(step, e) {
       <div class="part">
         ${n ? `<div class="pn">(${esc(n)})</div>` : ''}
         <div class="pf">${ks.map(k => fieldHTML(k)).join('')}</div>
-      </div>`).join('') + (typedFields.length ? `<div class="keypad sticky" id="kp">${KEYS.map(k => `<button type="button" data-k="${esc(k)}">${esc(k)}</button>`).join('')}${extraKeys()}</div>` : '');
+      </div>`).join('') + (typedFields.length ? `<div class="keypad sticky" id="kp">${(typedFields.every(x => CHEM_KINDS.has(x.f.kind)) ? CHEM_KEYS : KEYS).map(k => `<button type="button" data-k="${esc(k)}"${k === ' + ' ? ' aria-label="物質の区切り（前後に空白のある＋）"' : ''}>${k === ' + ' ? '␣+␣' : esc(k)}</button>`).join('')}${typedFields.every(x => CHEM_KINDS.has(x.f.kind)) ? '' : extraKeys()}</div>` : '');
     math(box);
     bindInputs();
   }
@@ -1845,6 +1855,17 @@ function renderWritten(step, e) {
     if (!pv) return;
     const v = x.text.trim();
     if (!v || /^-?\d+(\.\d+)?$/.test(v)) { pv.textContent = ''; return; }
+    if (['formula', 'reaction', 'smiles'].includes(x.f.kind)) {
+      // 化学式・反応式は読み取った形を、構造式（SMILES）は読み取った分子式を出す
+      try {
+        const w = v.replace(/^(化学式|反応式|構造式)\s*[:：]?\s*/, '');
+        if (x.f.kind === 'formula') { parseFormula(w); tex(pv, formulaTeX(w)); }
+        else if (x.f.kind === 'reaction') { parseReaction(w); tex(pv, reactionTeX(w)); }
+        else tex(pv, `\\text{分子式 }${smilesFormulaTeX(w)}\\text{ として読みました}`);
+        pv.className = 'preview';
+      } catch (e) { pv.textContent = e.message; pv.className = 'preview err'; }
+      return;
+    }
     try {
       const t = x.f.kind === 'range' ? condTeX(v) : x.f.kind === 'set' ? v.split(/[,，、]/).map(s => exprTeX(s.trim()) ?? s).join(',\\ ') : (exprTeX(v.replace(/^[^=<>]*=(?!=)/, '').replace(/^(≈|~|約)\s*/, '').replace(/\s+[A-Za-zμΩ°/]+$/, '')) ?? null);
       if (t == null) throw new Error();
@@ -1887,7 +1908,7 @@ function renderWritten(step, e) {
       const inp = focused && document.body.contains(focused) ? focused : $('#inputs input:not([readonly])');
       if (!inp || inp.readOnly) return;
       const key = btn.dataset.k;
-      const ins = { 'sin': 'sin(', 'cos': 'cos(', 'log': 'log(', '√': 'sqrt(', '×10^': '*10^(', '≦': '<=', '≧': '>=', 'または': ' または ' }[key] ?? key;
+      const ins = { 'sin': 'sin(', 'cos': 'cos(', 'log': 'log(', '√': 'sqrt(', '×10^': '*10^(', '≦': '<=', '≧': '>=', 'または': ' または ', '->': ' -> ', '<=>': ' <=> ' }[key] ?? key;
       const st = inp.selectionStart ?? inp.value.length, en = inp.selectionEnd ?? st;
       inp.value = inp.value.slice(0, st) + ins + inp.value.slice(en);
       inp.focus(); inp.setSelectionRange(st + ins.length, st + ins.length);
@@ -1997,6 +2018,7 @@ function renderWritten(step, e) {
   function solutionHTML() {
     return `<div class="solution fade-in" id="solbox">
         <div class="title">解答・解説</div>
+        ${b.si ? imagesHTML(b.si) : ''}
         <div class="qhtml sol">${solutionSections(formatSolution(b.s)) || '（解説なし）'}</div>
         ${b.af ? answerFigureHTML(b.af) : ''}
         ${b.k ? `<div class="keypoint"><b>核となるアイデア</b>${b.k}</div>` : ''}
@@ -2773,7 +2795,7 @@ function renderSettings() {
   const newCount = state.log.filter(l => l.t > since).length;
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">CARTESIA v0.1（エンジン v${VERSION}）</div>
+      <div class="kicker">CARTESIA v0.2（エンジン v${VERSION}）</div>
       <h1>設定</h1>
       ${sync ? '<h2>アカウントと同期</h2><div class="panel" id="acct"></div>' : ''}
       <h2>解答の形式</h2>

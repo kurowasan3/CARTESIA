@@ -33,5 +33,16 @@ for bad, why in [('範囲：x 3..-3, y 0..1\ny=x', '範囲の左右が逆'), ('�
     except X.ImportFailure:
         ok(True, why)
 
+# 「図」列（絵の図 figs/<名前>.svg）
+I = X.parse_images
+ok(I(None) is None and I('  ') is None, '空の「図」列')
+ok(I('or-da\n解説：or-da-ans｜付加物 A\n問題：gc-combustion') == [{'at': 'q', 'id': 'or-da'}, {'at': 's', 'id': 'or-da-ans', 'caption': '付加物 A'},
+                                                               {'at': 'q', 'id': 'gc-combustion'}], '問題・解説の場所とキャプション（「問題：」は省略できる）')
+for bad in ['../etc/passwd', 'a b', '図：x']:
+    try:
+        I(bad); ok(False, f'読めない図の名前「{bad}」は取り込みを止める')
+    except X.ImportFailure:
+        ok(True, f'読めない図の名前「{bad}」')
+
 print(f'答えの図の読み取り：{passed} 件合格' + (f'，{failed} 件失敗' if failed else ''))
 sys.exit(1 if failed else 0)

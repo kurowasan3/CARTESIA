@@ -263,6 +263,7 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
     tech_ids = {t['id']: [] for t in techs}
     tech_main = {t['id']: [] for t in techs}
     manual, nomain, bad_tech, links = [], [], [], {}
+    missing_figs = []
     index, bodies, hidden, search = [], {}, 0, []
     for p in problems:
         if p['quality']['status'] != 'published':
@@ -284,6 +285,12 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
             af = figures.get(p['id'])
             if af and af['h'] == hashlib.sha1(p['statement']['tex'].encode('utf-8')).hexdigest()[:12]:
                 b['fg'] = {'m': af['mode'], 'e': af['exprs'], 'a': 1 if af['after'] else 0, 's': 'auto'}
+        # 絵の図：管理表の「図」列（figs/<id>.svg）。問題文の下（im）と解説の上（si）
+        for im in p.get('images') or []:
+            if not (ROOT / 'figs' / f"{im['id']}.svg").exists():
+                missing_figs.append(f"{p['id']}: figs/{im['id']}.svg が無い（python3 tools/figsrc.py で描く）")
+            x = {'p': f"figs/{im['id']}.svg", **({'c': render(im['caption'], {'id': p['id'], 'unknown': unknown})} if im.get('caption') else {})}
+            b.setdefault('im' if im['at'] == 'q' else 'si', []).append(x)
         # 答えの図：管理表の「答えの図」列（解説の中に描く）
         afgs = p.get('answer_figures')
         if afgs:
@@ -318,6 +325,8 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
             e['ch'] = 1
         index.append(e)
         bodies.setdefault(chunk_of(p['id'], p['field']), {})[p['id']] = b
+    if missing_figs:
+        raise SystemExit('図のファイルがありません：\n  ' + '\n  '.join(missing_figs))
     used = {e['f'] for e in index}
     fields = [{'key': f['key'], 'subject': f['subject'], 'name': f['name']}
               for f in sorted(tax['fields'], key=lambda f: f['order']) if f['key'] in used]

@@ -96,6 +96,60 @@
   }
  },
  {
+  "id": "KI-02-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-02",
+  "level": 1,
+  "minutes": 8,
+  "theme": "エネルギー図と律速段階",
+  "topic": "エネルギー図と律速段階",
+  "statement": {
+   "tex": "図は，中間体 I を経る2段階の反応 $\\mathrm{R\\to I\\to P}$ のエネルギー図である（数値は kJ/mol）．\n\\begin{enumerate}\n\\item 律速段階は第何段階か（1 または 2）．\n\\item 反応全体のエンタルピー変化（kJ/mol）を求めよ．\n\\item 逆反応 $\\mathrm{P\\to R}$ の見かけの活性化エネルギー（kJ/mol）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1$ \\quad (2) $-40\\,\\mathrm{kJ/mol}$ \\quad (3) $120\\,\\mathrm{kJ/mol}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 出発点 R から見て最も高い遷移状態は TS1（$80$）．TS2（$60$）は I からは $30$ 上がるが，R から見ると TS1 より低い．全体の速さは最も高い山で決まるので，律速段階は第 $\\boldsymbol1$ 段階．\n\n(2) $\\Delta H=-40-0=\\boldsymbol{-40\\,\\mathrm{kJ/mol}}$（発熱）．\n\n(3) P から見て最も高い遷移状態は TS1：$80-(-40)=\\boldsymbol{120\\,\\mathrm{kJ/mol}}$．\n\n「山が高い段階」ではなく「出発点から見て最も高い遷移状態」を含む段階が律速になる．I が非常に安定（深い谷）なら，I から見た山の高さが効くことに注意．"
+   }
+  ],
+  "idea": {
+   "tex": "見かけの活性化エネルギーは，出発系から最も高い遷移状態までの高さ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 律速段階：1\n(2) ΔH [kJ/mol]：-40\n(3) E_a [kJ/mol]：120"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "ki-profile"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "エネルギー図",
+   "律速段階",
+   "活性化エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "KI-02-003",
   "schema": "lemma.problem/1",
   "kind": "written",

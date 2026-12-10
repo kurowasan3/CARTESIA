@@ -99,6 +99,64 @@
   }
  },
  {
+  "id": "OR-04-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-04",
+  "level": 1,
+  "minutes": 10,
+  "theme": "ザイツェフ則とホフマン則",
+  "topic": "ザイツェフ則とホフマン則",
+  "statement": {
+   "tex": "2-ブロモ-2-メチルブタンを図の2つの条件で加熱すると，それぞれ主生成物としてアルケン A，B を得た．A，B の構造式を答えよ．構造式は SMILES で入力する（例：エタノール \\texttt{CCO}，酢酸 \\texttt{CC(=O)O}，ベンゼン \\texttt{c1ccccc1}，枝分かれは \\texttt{( )}，二重結合は \\texttt{=}）．\n\\begin{enumerate}\n\\item A（エトキシド）\n\\item B（tert-ブトキシド）\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 2-メチル-2-ブテン \\quad (2) 2-メチル-1-ブテン"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "どちらも強塩基による E2 脱離．Br のとなりの炭素（$\\mathrm{CH_2}$ 側と $\\mathrm{CH_3}$ 側）のどちらの H を引き抜くかで生成物が分かれる．\n\n(1) 小さな塩基のエトキシドは，置換基の多い（安定な）アルケンを主に与える（ザイツェフ則）：A は 2-メチル-2-ブテン（\\texttt{CC=C(C)C}）．\n\n(2) かさ高い tert-ブトキシドは，込み合った $\\mathrm{CH_2}$ の H に近づけず，端の $\\mathrm{CH_3}$ の H を引き抜く（ホフマン則）：B は 2-メチル-1-ブテン（\\texttt{C=C(C)CC}）．\n\n第三級ハロゲン化物なので $\\mathrm S_\\mathrm N2$ は起こらない．"
+   }
+  ],
+  "idea": {
+   "tex": "小さな塩基は安定なアルケン，かさ高い塩基は立体的に空いた H を引き抜く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) A：構造式 CC=C(C)C\n(2) B：構造式 C=C(C)CC"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "or-elim"
+   },
+   {
+    "at": "s",
+    "id": "or-elim-ans"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "E2反応",
+   "ザイツェフ則",
+   "ホフマン則"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "OR-04-003",
   "schema": "lemma.problem/1",
   "kind": "written",

@@ -31,6 +31,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import import_xlsx as IX  # noqa: E402
 import build_app_data as BA  # noqa: E402
+import xlsx_to_content as XC  # noqa: E402
 
 from chem_fields import FIELDS  # noqa: E402
 REQ = ['subject', 'field', 'level', 'theme', 'minutes', 'q', 'answer', 'solution', 'idea', 'tags', 'input']
@@ -89,6 +90,15 @@ def main():
         elif len(lines) != 1 or nums:
             errs.append(f'{tid}: 小問のない問題は、入力用の答えを番号なしの1行にする')
         specs[tid] = {'spec': inp}
+        if it.get('figs'):
+            try:
+                ims = XC.parse_images(it['figs'])
+            except Exception as e:  # noqa: BLE001
+                errs.append(f'{tid}: 「図」が読めない {e}')
+                ims = []
+            for im in ims or []:
+                if not (HERE.parent / 'figs' / f"{im['id']}.svg").exists():
+                    errs.append(f"{tid}: figs/{im['id']}.svg が無い（python3 tools/figsrc.py で描く）")
         rows.append([tid] + [''] * 7 + [it['answer']])
     (work / 'html').mkdir(exist_ok=True)
     (work / 'html' / 'f-new.json').write_text(json.dumps(html, ensure_ascii=False), encoding='utf-8')

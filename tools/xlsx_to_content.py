@@ -32,7 +32,7 @@ HEADERS = {'ID': 'id', '作成日': 'date', '科目': 'subject', '分野': 'fiel
            '想定時間(分)': 'minutes', '問題文（LaTeX）': 'q', '答え': 'answer', '解答・解説': 'solution',
            '核となるアイデア': 'idea', '参考元（非公開）': 'source', '作成方法': 'method', '検証:二重解答': 'v1',
            '検証:SymPy等': 'v2', '検証:人間確認': 'v3', '検証済み': 'verified', 'タグ': 'tags', 'メモ': 'memo',
-           '入力用の答え': 'input', '図の式': 'figure', '答えの図': 'answer_figures', '頻出度': 'value', '教育的価値': 'value',
+           '入力用の答え': 'input', '図': 'images', '図の式': 'figure', '答えの図': 'answer_figures', '頻出度': 'value', '教育的価値': 'value',
            '主な解法': 'technique_main', '補助の解法': 'technique_support', '解法': 'legacy_techniques'}
 PRIVATE = {'source', 'memo'}          # 決して書き出さない列
 INCLUDE_METHOD = False                # 「作成方法」を公開データに入れるか（未決定のため入れない）
@@ -135,6 +135,37 @@ def parse_figure(raw):
     if not exprs:
         return None
     return {'mode': mode, 'exprs': exprs, 'after': after}
+
+
+IMAGE_ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_-]{0,60}$')
+
+
+def parse_images(raw):
+    """「図」列：問題文・解説に入れる絵の図（figs/<名前>.svg。tools/figsrc.py で描く）。1行に1つ。
+      問題：OR-da-1｜反応のようす   … 問題文の下に出す（「問題：」は省略できる）
+      解説：OR-da-2               … 解説の上に出す
+    「｜」のあとは図の下に添える一言（$…$ の数式も書ける。省略できる）"""
+    if raw is None or not str(raw).strip():
+        return None
+    out = []
+    for line in str(raw).replace('\r\n', '\n').split('\n'):
+        t = line.strip()
+        if not t:
+            continue
+        at = 'q'
+        m = re.match(r'^(問題|解説|解答)\s*[:：]\s*(.+)$', t)
+        if m:
+            at = 'q' if m.group(1) == '問題' else 's'
+            t = m.group(2).strip()
+        fid, _, cap = t.partition('｜')
+        fid = fid.strip()
+        if not IMAGE_ID.match(fid):
+            raise ImportFailure(f'「図」列の図の名前「{fid}」が読めません（英数字と - _ だけ）')
+        im = {'at': at, 'id': fid}
+        if cap.strip():
+            im['caption'] = cap.strip()
+        out.append(im)
+    return out or None
 
 
 def parse_answer_figures(raw):
@@ -296,6 +327,9 @@ def to_problem(rec, key, issues):
         p['idea'] = {'tex': nl(rec['idea'])}
     if rec['input'] and str(rec['input']).strip():
         p['grading'] = {'format': 'lemma-input/1', 'spec': str(rec['input']).strip().replace('\r\n', '\n')}
+    ims = parse_images(rec.get('images'))
+    if ims:
+        p['images'] = ims
     fig = parse_figure(rec.get('figure'))
     if fig:
         p['figure'] = fig

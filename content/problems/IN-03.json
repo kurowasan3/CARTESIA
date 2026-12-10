@@ -96,6 +96,114 @@
   }
  },
  {
+  "id": "IN-03-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-03",
+  "level": 1,
+  "minutes": 10,
+  "theme": "ペロブスカイト型構造",
+  "topic": "ペロブスカイト型構造",
+  "statement": {
+   "tex": "図はチタン酸ストロンチウムの単位格子（立方晶）である．Sr は頂点，Ti は体心，O は面心にある．\n\\begin{enumerate}\n\\item 組成式を答えよ．\n\\item Ti に最も近い O の数（Ti の配位数）を答えよ．\n\\item Sr に最も近い O の数（Sr の配位数）を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{SrTiO_3}$ \\quad (2) $6$ \\quad (3) $12$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 単位格子あたり Sr：$8\\times\\dfrac18=1$，Ti：$1$，O：$6\\times\\dfrac12=3$．組成式は $\\boldsymbol{\\mathrm{SrTiO_3}}$．\n\n(2) 体心の Ti は6つの面心の O に囲まれる（$\\mathrm{TiO_6}$ 八面体）：$\\boldsymbol6$．\n\n(3) 頂点の Sr から最も近い O は，その頂点をふくむ面の面心で，距離は $a/\\sqrt2$．1つの頂点は12個の面（隣りあう8個の単位格子それぞれの3面のうち重複を除く）に共有されるので $\\boldsymbol{12}$．\n\n$\\mathrm{ABX_3}$ のペロブスカイト型は，$\\mathrm{BaTiO_3}$（強誘電体）や太陽電池のハロゲン化鉛ペロブスカイトなど，機能性材料に多い構造である．"
+   }
+  ],
+  "idea": {
+   "tex": "頂点 $\\tfrac18$，面心 $\\tfrac12$，辺心 $\\tfrac14$，体心 $1$ と数える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 組成式：化学式 SrTiO3\n(2) Ti の配位数：6\n(3) Sr の配位数：12"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "in-perovskite"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "ペロブスカイト",
+   "単位格子",
+   "配位数"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-03-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-03",
+  "level": 1,
+  "minutes": 12,
+  "theme": "ホタル石型構造と密度",
+  "topic": "ホタル石型構造と密度",
+  "statement": {
+   "tex": "図はフッ化カルシウム（ホタル石）の単位格子で，$\\mathrm{Ca^{2+}}$ が面心立方格子をつくり，$\\mathrm{F^-}$ は単位格子を8等分した小立方体の中心（四面体間隙）をすべて占める．格子定数は $a=546\\,\\mathrm{pm}$ である．\n\\begin{enumerate}\n\\item 組成式を答えよ．\n\\item $\\mathrm{Ca^{2+}}$ の配位数を答えよ．\n\\item $\\mathrm{F^-}$ の配位数を答えよ．\n\\item 密度（$\\mathrm{g/cm^3}$）を有効数字3桁で求めよ．式量 $78.08$，$N_A=6.022\\times10^{23}\\,\\mathrm{mol^{-1}}$．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{CaF_2}$ \\quad (2) $8$ \\quad (3) $4$ \\quad (4) $3.19\\,\\mathrm{g/cm^3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{Ca^{2+}}$：$8\\times\\dfrac18+6\\times\\dfrac12=4$，$\\mathrm{F^-}$：$8$．よって $\\boldsymbol{\\mathrm{CaF_2}}$．\n\n(3) 各 $\\mathrm{F^-}$ は小立方体の頂点のうち4つ（正四面体の位置）の $\\mathrm{Ca^{2+}}$ に囲まれる：$\\boldsymbol4$．\n\n(2) 数の比が $1:2$ なので，配位数の比は逆に $2:1$．$\\mathrm{Ca^{2+}}$ の配位数は $\\boldsymbol8$（立方体の8頂点の $\\mathrm{F^-}$）．\n\n(4) 単位格子に $\\mathrm{CaF_2}$ が4つ．$a^3=(5.46\\times10^{-8}\\,\\mathrm{cm})^3=1.628\\times10^{-22}\\,\\mathrm{cm^3}$ なので\n\\[\\rho=\\frac{4\\times78.08}{6.022\\times10^{23}\\times1.628\\times10^{-22}}=\\boldsymbol{3.19\\,\\mathrm{g/cm^3}}\\]"
+   }
+  ],
+  "idea": {
+   "tex": "配位数の比は個数の比の逆（$z_+N_+=z_-N_-$ と同じく，結合の本数を両側から数える）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 組成式：化学式 CaF2\n(2) Ca^{2+} の配位数：8\n(3) F^- の配位数：4\n(4) ρ [g/cm^3]：≈3.19"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "in-fluorite"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "ホタル石型",
+   "単位格子",
+   "密度"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "IN-03-003",
   "schema": "lemma.problem/1",
   "kind": "written",

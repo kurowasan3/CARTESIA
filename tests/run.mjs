@@ -41,6 +41,7 @@ process.exit(ok ? 0 : 1);`]],
   // CARTESIA：自動の図（make_figures.mjs）は使わないので、figures.json と問題文の照合はしない（tests/figures.test.mjs が空であることを確かめる）
   ['すべての数式を KaTeX で描画できる', 'node', ['tools/check_katex.cjs']],
   ['自動採点の回帰テスト', 'node', ['tests/answer.test.mjs']],
+  ['化学式・反応式・構造式（SMILES）の照合', 'node', ['tests/chem.test.mjs']],
   ['catalog.js の単体テスト（getProblem・v0.6 の学習記録）', 'node', ['tests/catalog.test.mjs']],
   ['解法の習熟度（mastery.js）の単体テスト', 'node', ['tests/mastery.test.mjs']],
   ['品質監査（人の記入の検証・優先順）の単体テスト', py, ['tests/audit_problems_test.py']],

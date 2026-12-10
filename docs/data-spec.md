@@ -44,7 +44,8 @@ data/                          … アプリ用（index.json・f-<分野ID>.json
 | `answer.tex` | ○ | 答え（LaTeX） | I |
 | `solutions[]` | ○ | `{id:"main", kind:"main", tex}`。別解は `alt1`… | J：解答・解説 |
 | `idea.tex` | | 核となるアイデア | K |
-| `grading` | | `{format:"lemma-input/1", spec}`（入力用の答え。書式は管理表の「使い方」シート）／内蔵は `{format:"builtin/1", type, ans, vars, choices}` | T |
+| `grading` | | `{format:"lemma-input/1", spec}`（入力用の答え。書式は管理表の「使い方」シート。CARTESIA では `化学式`・`反応式`・`構造式`（SMILES）も。tools/PROBLEM_GUIDE.md）／内蔵は `{format:"builtin/1", type, ans, vars, choices}` | T |
+| `images[]` | | 絵の図 `{at:"q"|"s", id, caption?}`（`figs/<id>.svg`。`q` は問題文の下、`s` は解説の上）。アプリ用データでは本文の `im`・`si` = `[{p:"figs/<id>.svg", c?:キャプションのHTML}]` | 「図」（CARTESIA） |
 | `hints[]` | | 内蔵問題の3段階ヒント | — |
 | `methods[]` | ○ | 解法ID（今は内蔵問題だけ。空でよい） | — |
 | `tags[]` | ○ | タグ（「非表示」は除く） | R |

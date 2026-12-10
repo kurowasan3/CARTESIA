@@ -17,8 +17,14 @@
 //     (10) ω：sqrt(g/l) ; E：hbar omega/2 … 添字 m_1・ω_0・k_B、ギリシャ文字（omega, ω）、ħ（hbar）が使える
 //     (11) 3.2e-19 または 3.2×10^(-19)   … 指数表記
 //   単位はラベルの [ ] に書く（入力欄に単位を付けて答えても、その単位は無視される）
+//   化学用の追加（js/chem.js）：
+//     (12) 化学式 Fe2(SO4)3              … 元素ごとの数と電荷で照合（SO4^2-、NH4+、CuSO4·5H2O）
+//     (13) 反応式 2H2 + O2 -> 2H2O        … 物質と係数で照合（順不同。係数が定数倍だけちがうときはそう知らせる）
+//     (14) 構造式 CC(=O)O                 … SMILES。原子のつながりと H の数で照合（ケクレ構造・芳香族表記・立体は問わない）
+//          構造式 CC=O | C=CO             … 「 | 」で区切ると、どれか1つが合えば正解
 
 import { parse, compile, freeVars, toTeX, toPlain } from './parser.js';
+import { parseFormula, sameFormula, formulaTeX, parseReaction, sameReaction, reactionTeX, parseSmiles, sameStructure, smilesFormulaTeX } from './chem.js';
 
 export const FILE_VERSION = '0.34.0';
 
@@ -75,6 +81,15 @@ function parseField(src) {
   if (SELF_WORDS.test(body)) {
     const sm = body.match(/^(証明|図示|記述|略|解答参照)\s*[:：]?\s*(.*)$/);
     return { ...f, kind: 'self', sub: sm[1], text: sm[2] || '' };
+  }
+  const km = body.match(/^(化学式|組成式|分子式|イオン式|反応式|化学反応式|イオン反応式|構造式|SMILES)\s*[:：]?\s+(.+)$/);
+  if (km) {
+    const kind = /反応式/.test(km[1]) ? 'reaction' : /構造式|SMILES/.test(km[1]) ? 'smiles' : 'formula';
+    const src = km[2].trim();
+    if (kind === 'formula') return { ...f, kind, src, formula: parseFormula(src) };
+    if (kind === 'reaction') return { ...f, kind, src, reaction: parseReaction(src) };
+    const alts = src.split(/\s+\|\s+/).map(x => x.trim());
+    return { ...f, kind, src, alts, mols: alts.map(parseSmiles) };
   }
   const cm = body.match(/^場合分け\s*\{([\s\S]*)\}$/);
   if (cm) {
@@ -235,6 +250,9 @@ function sameValue(u, e) {
   return { ok: false, error: '値を確かめられませんでした' };
 }
 
+function chemClean(text) {
+  return String(text || '').replace(/　/g, ' ').trim().replace(/^(化学式|組成式|分子式|イオン式|反応式|化学反応式|イオン反応式|構造式|SMILES)\s*[:：]?\s*/, '');
+}
 function cleanUser(text, label) {
   let t = String(text || '').trim().replace(/^(≈|~|約)\s*/, '').replace(/[，、]/g, ',').replace(/[　]/g, ' ').replace(/°/g, '');
   // 「a = 3」「y=…」の左辺を外す（ラベルと同じ、または1文字の変数のとき）
@@ -366,6 +384,20 @@ function checkField0(field, input) {
     const text = input.text || '';
     if (!text.trim()) return { ok: false, error: '答えが空です', syntax: true };
     switch (field.kind) {
+      case 'formula': {
+        const u = parseFormula(chemClean(text));
+        if (sameFormula(u, field.formula)) return { ok: true };
+        const ks = new Set([...Object.keys(u.counts), ...Object.keys(field.formula.counts)]);
+        if ([...ks].every(k => (u.counts[k] || 0) === (field.formula.counts[k] || 0))) return { ok: false, error: '元素の数は合っています。電荷を見直してください' };
+        return { ok: false };
+      }
+      case 'reaction': return sameReaction(parseReaction(chemClean(text)), field.reaction);
+      case 'smiles': {
+        const u = parseSmiles(chemClean(text));
+        if (field.mols.some(m => sameStructure(u, m))) return { ok: true };
+        if (field.mols.some(m => sameFormula(u.formula, m.formula))) return { ok: false, error: '分子式は合っています（異性体のちがい）' };
+        return { ok: false };
+      }
       case 'expr': return sameValue(parseUserValue(text, field.label), field.value);
       case 'cases': return checkCases([{ cond: ALL, val: parseUserValue(text, field.label) }], field.cases);
       case 'range': return checkRange(cleanRange(text), field.cond);
@@ -410,6 +442,9 @@ export function fieldHint(f) {
     case 'tuple': return `(${f.items.map((_, i) => 'abcde'[i]).join(', ')}) の形で`;
     case 'ratio': return `${f.items.map((_, i) => 'abcde'[i]).join(':')} の形で`;
     case 'range': return '例：a<-3 または 3<a、-1<=x<2、なし';
+    case 'formula': return '化学式　例：Fe2(SO4)3、SO4^2-、Fe^3+';
+    case 'reaction': return '反応式　例：2H2 + O2 -> 2H2O';
+    case 'smiles': return 'SMILES　例：CCO、CC(=O)O、c1ccccc1';
     default: return '';
   }
 }
@@ -423,6 +458,9 @@ export function exprTeX(src) {
 export function fieldTeX(f) {
   const t = (s) => exprTeX(s) ?? s;
   switch (f.kind) {
+    case 'formula': return formulaTeX(f.src);
+    case 'reaction': return reactionTeX(f.src) ?? f.src;
+    case 'smiles': return f.alts.map(a => `\\texttt{${a.replace(/[\\{}#%$&_^~]/g, c => c === '\\' ? '\\backslash ' : '\\' + (c === '^' || c === '~' ? c + '{}' : c))}}\\ (${smilesFormulaTeX(a)})`).join('\\text{ または }');
     case 'expr': return (f.tol ? '\\approx ' : '') + t(f.value.src) + (f.value.unit ? `\\text{${f.value.unit}}` : '');
     case 'set': return f.items.map(i => t(i.src)).join(',\\ ');
     case 'tuple': return `\\left(${f.items.map(i => toTeX(i.ast)).join(',\\ ')}\\right)`;
@@ -456,6 +494,9 @@ export function fieldToText(f) {
   const lab = f.label ? `${f.label}：` : '';
   switch (f.kind) {
     case 'self': return lab + f.sub + (f.text ? `：${f.text}` : '');
+    case 'formula': return lab + '化学式 ' + f.src;
+    case 'reaction': return lab + '反応式 ' + f.src;
+    case 'smiles': return lab + '構造式 ' + f.src;
     case 'expr': return lab + valText(f.value);
     case 'set': return lab + `{${f.items.map(valText).join(', ')}}`;
     case 'tuple': return lab + `(${f.items.map(i => toPlain(i.ast)).join(', ')})`;

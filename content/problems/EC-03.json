@@ -48,6 +48,60 @@
   }
  },
  {
+  "id": "EC-03-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-03",
+  "level": 0,
+  "minutes": 10,
+  "theme": "ダニエル電池",
+  "topic": "ダニエル電池",
+  "statement": {
+   "tex": "図のダニエル電池について答えよ．標準電極電位は $E^\\circ(\\mathrm{Zn^{2+}/Zn})=-0.76\\,\\mathrm V$，$E^\\circ(\\mathrm{Cu^{2+}/Cu})=+0.34\\,\\mathrm V$ とし，水溶液の濃度はどちらも $1\\,\\mathrm{mol/L}$ とする．\n\\begin{enumerate}\n\\item 負極で起こる反応を，電子 $\\mathrm{e^-}$ を含む式で書け．\n\\item 正極で起こる反応を，電子 $\\mathrm{e^-}$ を含む式で書け．\n\\item 電池全体の反応をイオン反応式で書け．\n\\item 起電力（V）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{Zn\\longrightarrow Zn^{2+}+2e^-}$ \\quad (2) $\\mathrm{Cu^{2+}+2e^-\\longrightarrow Cu}$ \\quad (3) $\\mathrm{Zn+Cu^{2+}\\longrightarrow Zn^{2+}+Cu}$ \\quad (4) $1.10\\,\\mathrm{V}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "標準電極電位が低い Zn のほうが電子を出しやすい（酸化されやすい）．\n\n(1) 負極（酸化が起こる電極，アノード）：$\\boldsymbol{\\mathrm{Zn\\longrightarrow Zn^{2+}+2e^-}}$\n\n(2) 正極（還元が起こる電極，カソード）：$\\boldsymbol{\\mathrm{Cu^{2+}+2e^-\\longrightarrow Cu}}$\n\n(3) 足して $\\boldsymbol{\\mathrm{Zn+Cu^{2+}\\longrightarrow Zn^{2+}+Cu}}$．\n\n(4) $E^\\circ_{\\text{cell}}=E^\\circ_{\\text{正極}}-E^\\circ_{\\text{負極}}=0.34-(-0.76)=\\boldsymbol{1.10\\,\\mathrm V}$．\n\n塩橋は2つの溶液を混ぜずにイオンを通し，電荷のかたよりを打ち消す（負極側へ $\\mathrm{NO_3^-}$，正極側へ $\\mathrm{K^+}$ が移る）．"
+   }
+  ],
+  "idea": {
+   "tex": "電位の低い電極が負極．起電力は（正極の電位）−（負極の電位）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 反応式 Zn -> Zn^2+ + 2e^-\n(2) 反応式 Cu^2+ + 2e^- -> Cu\n(3) 反応式 Zn + Cu^2+ -> Zn^2+ + Cu\n(4) 起電力 [V]：1.10"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "ec-daniell"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "ダニエル電池",
+   "標準電極電位",
+   "半反応式"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "EC-03-002",
   "schema": "lemma.problem/1",
   "kind": "written",

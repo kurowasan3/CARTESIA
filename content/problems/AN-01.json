@@ -98,6 +98,60 @@
   }
  },
  {
+  "id": "AN-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-01",
+  "level": 1,
+  "minutes": 12,
+  "theme": "滴定曲線から pKa を読む",
+  "topic": "滴定曲線から pKa を読む",
+  "statement": {
+   "tex": "濃度のわからない一価の弱酸 HA の水溶液 $20.0\\,\\mathrm{mL}$ を $0.100\\,\\mathrm{mol/L}$ の NaOH 水溶液で滴定したところ，図の滴定曲線を得た．\n\\begin{enumerate}\n\\item HA の濃度（mol/L）を求めよ．\n\\item HA の $\\mathrm pK_a$ を図から読み取れ．\n\\item 当量点の pH を計算で求めよ（有効数字3桁．$K_w=1.0\\times10^{-14}$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.0800\\,\\mathrm{mol/L}$ \\quad (2) $4.20$ \\quad (3) $8.42$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 当量点（pH が急に上がる中点）は $16.0\\,\\mathrm{mL}$．$c\\times20.0=0.100\\times16.0$ より $c=\\boldsymbol{0.0800\\,\\mathrm{mol/L}}$．\n\n(2) 半当量点（$8.0\\,\\mathrm{mL}$）では $[\\mathrm{HA}]=[\\mathrm{A^-}]$ なので，ヘンダーソン＝ハッセルバルヒの式 $\\mathrm{pH}=\\mathrm pK_a+\\log\\dfrac{[\\mathrm{A^-}]}{[\\mathrm{HA}]}$ から $\\mathrm pK_a=\\mathrm{pH}=\\boldsymbol{4.20}$．\n\n(3) 当量点では $\\mathrm{A^-}$ だけの溶液：$[\\mathrm{A^-}]=\\dfrac{0.0800\\times20.0}{36.0}=0.0444\\,\\mathrm{mol/L}$．$K_b=K_w/K_a=10^{-14}/10^{-4.20}=1.58\\times10^{-10}$ で\n\\[[\\mathrm{OH^-}]=\\sqrt{K_bc}=\\sqrt{1.58\\times10^{-10}\\times0.0444}=2.65\\times10^{-6}\\]\n$\\mathrm{pOH}=5.58$，$\\mathrm{pH}=\\boldsymbol{8.42}$．当量点が塩基性側にあるので，指示薬はフェノールフタレインを使う．"
+   }
+  ],
+  "idea": {
+   "tex": "半当量点の pH が $\\mathrm pK_a$．当量点は弱塩基 $\\mathrm{A^-}$ の水溶液として計算する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) c [mol/L]：0.0800\n(2) pK_a：≈4.20\n(3) pH：≈8.42 (1%)"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "an-titration-curve"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "滴定曲線",
+   "pKa",
+   "ヘンダーソン＝ハッセルバルヒの式"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AN-01-003",
   "schema": "lemma.problem/1",
   "kind": "written",

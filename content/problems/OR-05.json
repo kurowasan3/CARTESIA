@@ -98,6 +98,64 @@
   }
  },
  {
+  "id": "OR-05-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-05",
+  "level": 1,
+  "minutes": 10,
+  "theme": "プロペンへの付加の位置選択性",
+  "topic": "プロペンへの付加の位置選択性",
+  "statement": {
+   "tex": "プロペンを図の3つの条件で反応させた．主生成物 A，B，C の構造式を答えよ．構造式は SMILES で入力する（例：エタノール \\texttt{CCO}，酢酸 \\texttt{CC(=O)O}，ベンゼン \\texttt{c1ccccc1}，枝分かれは \\texttt{( )}，二重結合は \\texttt{=}）．\n\\begin{enumerate}\n\\item A（HBr）\n\\item B（過酸化物の存在下で HBr）\n\\item C（ヒドロホウ素化のあと酸化）\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 2-ブロモプロパン $\\mathrm{CH_3CHBrCH_3}$ \\quad (2) 1-ブロモプロパン $\\mathrm{CH_3CH_2CH_2Br}$ \\quad (3) 1-プロパノール $\\mathrm{CH_3CH_2CH_2OH}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{H^+}$ が付加してより安定な第二級カルボカチオン $\\mathrm{CH_3\\overset{+}{C}HCH_3}$ ができ，そこに $\\mathrm{Br^-}$ がつく（マルコフニコフ則）：A は 2-ブロモプロパン（\\texttt{CC(Br)C}）．\n\n(2) 過酸化物があると Br・ラジカルの連鎖反応になる．Br・が端の炭素に付いて，より安定な第二級ラジカルができるので，Br は端の炭素に入る（逆マルコフニコフ）：B は 1-ブロモプロパン（\\texttt{BrCCC}）．HCl・HI では起こらない（ラジカル連鎖が続かない）．\n\n(3) $\\mathrm{BH_3}$ の B が立体的に空いた端の炭素につき（H と B は同じ側から同時に付く），酸化で B が OH に置き換わる：C は 1-プロパノール（\\texttt{OCCC}）．"
+   }
+  ],
+  "idea": {
+   "tex": "カルボカチオン（イオン的な付加）とラジカル（過酸化物）で，Br の入る位置が逆になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) A：構造式 CC(Br)C\n(2) B：構造式 BrCCC\n(3) C：構造式 OCCC"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "or-propene"
+   },
+   {
+    "at": "s",
+    "id": "or-propene-ans"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "マルコフニコフ則",
+   "ヒドロホウ素化",
+   "ラジカル付加"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "OR-05-003",
   "schema": "lemma.problem/1",
   "kind": "written",

@@ -20,6 +20,49 @@ from sympy.parsing.sympy_parser import (parse_expr, standard_transformations,
 
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from make_input_answers import split_answer, split_top  # noqa: E402
+import chem as CH  # noqa: E402
+
+
+def chem_check(kind, src, ptext):
+    """化学式・反応式・構造式の答えを「答え」列と照合する。照合できたら True、合わないものがあれば False"""
+    segs = [CH.tex_to_plain(m) for m in re.findall(r'\$([^$]+)\$', ptext)]
+    if kind == 'reaction':
+        want = CH.parse_reaction(src)
+        for sg in segs:
+            if '->' in sg or '<=>' in sg:
+                try:
+                    if CH.same_reaction(CH.parse_reaction(sg), want):
+                        return True
+                except ValueError:
+                    pass
+        return False
+    if kind == 'formula':
+        want = CH.parse_formula(src)
+        for sg in segs:
+            try:
+                if CH.parse_formula(sg) == want:
+                    return True
+            except ValueError:
+                pass
+        return False
+    # 構造式：RDKit で読めること。「答え」列に分子式・示性式があれば、SMILES の分子式と一致すること
+    from rdkit import Chem
+    from rdkit.Chem.rdMolDescriptors import CalcMolFormula
+    ok_any = False
+    for alt in re.split(r'\s+\|\s+', src):
+        m = Chem.MolFromSmiles(alt)
+        if m is None:
+            return False
+        mf = CH.parse_formula(CalcMolFormula(m))
+        found = []
+        for sg in segs:
+            try:
+                found.append(CH.parse_formula(sg))
+            except ValueError:
+                pass
+        if not found or mf in found:
+            ok_any = True
+    return ok_any
 
 GREEK_NAME = {'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'θ': 'theta', 'φ': 'phi', 'ω': 'omega',
               'λ': 'lambda_', 'μ': 'mu', 'ρ': 'rho', 'σ': 'sigma', 'τ': 'tau', 'ψ': 'psi', 'ξ': 'xi', 'η': 'eta',
@@ -309,6 +352,20 @@ def main():
             ptext = parts[k][1] if k < len(parts) else rows[pid][8]
             cands = None
             for f in split_top(body, [' ; ']):
+                cm = CH.KEYWORD.match(f.split('：', 1)[1].strip() if '：' in f else f.strip())
+                if cm:
+                    checked += 1
+                    kind = 'reaction' if '反応式' in cm.group(1) else 'smiles' if cm.group(1) in ('構造式', 'SMILES') else 'formula'
+                    try:
+                        good = chem_check(kind, cm.group(2).strip(), ptext)
+                    except Exception as e:  # noqa: BLE001
+                        good = False
+                        ptext = f'{ptext[:80]}（{e}）'
+                    if not good:
+                        bad.setdefault(pid, []).append(k)
+                        detail[f'{pid}#{k + 1}'] = f'{cm.group(2)}  ｜ 元：{ptext[:120]}'
+                        break
+                    continue
                 atoms = atoms_of_field(f)
                 if not atoms:
                     continue

@@ -96,6 +96,64 @@
   }
  },
  {
+  "id": "OR-08-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-08",
+  "level": 1,
+  "minutes": 8,
+  "theme": "ディールス＝アルダー反応",
+  "topic": "ディールス＝アルダー反応",
+  "statement": {
+   "tex": "1,3-ブタジエンと無水マレイン酸を加熱すると，図のように付加物 A ができた．構造式は SMILES で入力する（例：エタノール \\texttt{CCO}，酢酸 \\texttt{CC(=O)O}，ベンゼン \\texttt{c1ccccc1}，枝分かれは \\texttt{( )}，二重結合は \\texttt{=}）．\n\\begin{enumerate}\n\\item A の構造式を答えよ．\n\\item A の分子式を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) シクロヘキセン環に酸無水物の環が縮合した化合物（解説の図） \\quad (2) $\\mathrm{C_8H_8O_3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ジエンの両端（C1 と C4）がジエノフィルの二重結合の2つの炭素と新しい σ 結合をつくり，6員環ができる．ジエンの中央（C2=C3）に新しい二重結合が残る：A は \\texttt{O=C1OC(=O)C2CC=CCC12}（4-シクロヘキセン-1,2-ジカルボン酸無水物）．\n\n6個の π 電子が環状に動く協奏的な $[4+2]$ 付加環化で，ジエンは s-cis 配座で反応する．無水マレイン酸のように電子求引基をもつジエノフィルは反応が速い．\n\n(2) 原料の分子式を足すだけ（何も抜けない）：$\\mathrm{C_4H_6}+\\mathrm{C_4H_2O_3}=\\boldsymbol{\\mathrm{C_8H_8O_3}}$．"
+   }
+  ],
+  "idea": {
+   "tex": "ジエンの両端が新しい結合をつくり，中央に二重結合が移る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) A：構造式 O=C1OC(=O)C2CC=CCC12\n(2) A の分子式：化学式 C8H8O3"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "or-da"
+   },
+   {
+    "at": "s",
+    "id": "or-da-ans"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "ディールス＝アルダー反応",
+   "付加環化",
+   "ペリ環状反応"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "OR-08-003",
   "schema": "lemma.problem/1",
   "kind": "written",

@@ -48,6 +48,61 @@
   }
  },
  {
+  "id": "CO-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CO-01",
+  "level": 0,
+  "minutes": 10,
+  "theme": "錯体の化学式と幾何異性",
+  "topic": "錯体の化学式と幾何異性",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item ヘキサアンミンコバルト(III) 塩化物の化学式を書け．\n\\item テトラシアニドニッケル(II) 酸イオンの化学式を書け（電荷も書く）．\n\\item ジアンミンジクロリド白金(II)（平面四角形）の化学式を書け．\n\\item 八面体形の錯イオン $\\mathrm{[CoCl_2(NH_3)_4]^+}$ には幾何異性体がいくつあるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{[Co(NH_3)_6]Cl_3}$ \\quad (2) $\\mathrm{[Ni(CN)_4]^{2-}}$ \\quad (3) $\\mathrm{[PtCl_2(NH_3)_2]}$ \\quad (4) $2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) Co(III) に $\\mathrm{NH_3}$（中性）が6つで錯イオンは $\\mathrm{[Co(NH_3)_6]^{3+}}$．電荷を $\\mathrm{Cl^-}$ 3つで打ち消して $\\boldsymbol{\\mathrm{[Co(NH_3)_6]Cl_3}}$．\n\n(2) Ni(II) に $\\mathrm{CN^-}$ が4つで電荷は $+2-4=-2$：$\\boldsymbol{\\mathrm{[Ni(CN)_4]^{2-}}}$（平面四角形）．名前の「酸」は錯イオンが陰イオンであることを表す．\n\n(3) Pt(II) に $\\mathrm{Cl^-}$ 2つと $\\mathrm{NH_3}$ 2つで中性：$\\boldsymbol{\\mathrm{[PtCl_2(NH_3)_2]}}$．cis 形は抗がん剤シスプラチン．\n\n(4) 八面体では，2つの Cl が「向かい合う」（trans）か「となり合う」（cis）かの $\\boldsymbol2$ 通り（図）．となり合う位置はどれも回転で重なるので1通りに数える．"
+   }
+  ],
+  "idea": {
+   "tex": "配位子の書く順番は陰イオン性の配位子が先（記号のアルファベット順）．幾何異性は「向かい合うか，となり合うか」で数える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 化学式 [Co(NH3)6]Cl3\n(2) 化学式 [Ni(CN)4]^2-\n(3) 化学式 [PtCl2(NH3)2]\n(4) 幾何異性体の数：2"
+  },
+  "images": [
+   {
+    "at": "s",
+    "id": "co-cis-trans",
+    "caption": "$\\mathrm{[CoCl_2(NH_3)_4]^+}$ の2つの幾何異性体"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "錯体の命名",
+   "幾何異性",
+   "シスプラチン"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "CO-01-002",
   "schema": "lemma.problem/1",
   "kind": "written",

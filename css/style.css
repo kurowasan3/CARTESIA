@@ -373,6 +373,10 @@ textarea.explain:focus { border-color: var(--accent); }
 .qhtml .hfill { display: inline-block; width: 1em; }
 .qhtml br.p { display: block; content: ''; margin-top: 8px; }
 .written .question { font-size: 16.5px; }
+.qfig { margin: -6px 0 18px; text-align: center; }
+.qfig img { display: block; max-width: 100%; height: auto; margin: 0 auto; background: #fff; border-radius: 12px; padding: 8px; box-sizing: border-box; border: 1px solid var(--line); }
+.qfig figcaption { font-size: 13.5px; color: var(--text-2); margin-top: 6px; }
+.solution .qfig { margin: 4px 0 14px; }
 .pen { margin: 4px 2px 0; }
 .timer { font-variant-numeric: tabular-nums; }
 .timer.over { color: var(--warn-ink); border-color: var(--warn); }

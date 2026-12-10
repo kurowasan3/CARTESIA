@@ -97,6 +97,60 @@
   }
  },
  {
+  "id": "BC-02-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-02",
+  "level": 1,
+  "minutes": 10,
+  "theme": "ラインウィーバー＝バークプロット",
+  "topic": "ラインウィーバー＝バークプロット",
+  "statement": {
+   "tex": "ある酵素反応の初速度 $v$ を基質濃度 $[\\mathrm S]$ を変えて測り，$1/v$ を $1/[\\mathrm S]$ に対してプロットしたところ図の直線を得た（縦軸の切片 $0.020\\,\\mathrm{s\\,\\mu M^{-1}}$，横軸の切片 $-0.040\\,\\mathrm{\\mu M^{-1}}$）．\n\\begin{enumerate}\n\\item 最大速度 $V_{\\max}$（$\\mathrm{\\mu M/s}$）を求めよ．\n\\item ミカエリス定数 $K_m$（$\\mathrm{\\mu M}$）を求めよ．\n\\item $[\\mathrm S]=25\\,\\mathrm{\\mu M}$ のときの $v$（$\\mathrm{\\mu M/s}$）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $50\\,\\mathrm{\\mu M/s}$ \\quad (2) $25\\,\\mathrm{\\mu M}$ \\quad (3) $25\\,\\mathrm{\\mu M/s}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ミカエリス＝メンテンの式 $v=\\dfrac{V_{\\max}[\\mathrm S]}{K_m+[\\mathrm S]}$ の逆数をとると\n\\[\\frac1v=\\frac{K_m}{V_{\\max}}\\cdot\\frac1{[\\mathrm S]}+\\frac1{V_{\\max}}\\]\n\n(1) 縦軸の切片が $1/V_{\\max}=0.020$ なので $V_{\\max}=\\boldsymbol{50\\,\\mathrm{\\mu M/s}}$．\n\n(2) 横軸の切片（$1/v=0$）は $1/[\\mathrm S]=-1/K_m=-0.040$ なので $K_m=\\boldsymbol{25\\,\\mathrm{\\mu M}}$．\n\n(3) $[\\mathrm S]=K_m$ のとき $v=V_{\\max}/2=\\boldsymbol{25\\,\\mathrm{\\mu M/s}}$．\n\n傾きは $K_m/V_{\\max}=0.50\\,\\mathrm s$ で，図とも合う．競合阻害剤を加えると縦軸の切片は変わらず傾きだけが大きくなる．"
+   }
+  ],
+  "idea": {
+   "tex": "縦軸の切片 $1/V_{\\max}$，横軸の切片 $-1/K_m$．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) V_max [μM/s]：50\n(2) K_m [μM]：25\n(3) v [μM/s]：25"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "bc-lineweaver"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "ミカエリス＝メンテンの式",
+   "ラインウィーバー＝バークプロット",
+   "酵素反応"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BC-02-003",
   "schema": "lemma.problem/1",
   "kind": "written",

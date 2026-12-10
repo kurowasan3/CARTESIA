@@ -96,6 +96,60 @@
   }
  },
  {
+  "id": "AN-03-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-03",
+  "level": 1,
+  "minutes": 12,
+  "theme": "二クロム酸カリウムによる鉄(II)の定量",
+  "topic": "二クロム酸カリウムによる鉄(II)の定量",
+  "statement": {
+   "tex": "図のように，$\\mathrm{Fe^{2+}}$ を含む硫酸酸性の水溶液 $25.0\\,\\mathrm{mL}$ を $0.0200\\,\\mathrm{mol/L}$ の二クロム酸カリウム水溶液で滴定したところ，終点までに $15.0\\,\\mathrm{mL}$ を要した．\n\\begin{enumerate}\n\\item この滴定のイオン反応式を書け．\n\\item もとの水溶液の $\\mathrm{Fe^{2+}}$ のモル濃度（mol/L）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{Cr_2O_7^{2-}+6Fe^{2+}+14H^+\\longrightarrow2Cr^{3+}+6Fe^{3+}+7H_2O}$ \\quad (2) $0.0720\\,\\mathrm{mol/L}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 半反応式は $\\mathrm{Cr_2O_7^{2-}+14H^++6e^-\\to2Cr^{3+}+7H_2O}$ と $\\mathrm{Fe^{2+}\\to Fe^{3+}+e^-}$．電子6個をそろえて\n\\[\\boldsymbol{\\mathrm{Cr_2O_7^{2-}+6Fe^{2+}+14H^+\\longrightarrow2Cr^{3+}+6Fe^{3+}+7H_2O}}\\]\n\n(2) $\\mathrm{Cr_2O_7^{2-}}$ $1\\,\\mathrm{mol}$ が $\\mathrm{Fe^{2+}}$ $6\\,\\mathrm{mol}$ と反応する．\n\\[c\\times25.0=6\\times0.0200\\times15.0\\quad\\Longrightarrow\\quad c=\\boldsymbol{0.0720\\,\\mathrm{mol/L}}\\]\n\n二クロム酸の滴定は $\\mathrm{KMnO_4}$ とちがい塩酸があっても使え（$\\mathrm{Cl^-}$ を酸化しにくい），標準液が安定している．終点はジフェニルアミンスルホン酸などの酸化還元指示薬で見る．"
+   }
+  ],
+  "idea": {
+   "tex": "酸化剤が受け取る電子の物質量＝還元剤が出す電子の物質量．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 反応式 Cr2O7^2- + 6Fe^2+ + 14H^+ -> 2Cr^3+ + 6Fe^3+ + 7H2O\n(2) [Fe^{2+}] [mol/L]：≈0.0720"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "an-redox-titration"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "酸化還元滴定",
+   "二クロム酸カリウム",
+   "半反応式"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AN-03-003",
   "schema": "lemma.problem/1",
   "kind": "written",

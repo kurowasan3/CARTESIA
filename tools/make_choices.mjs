@@ -134,7 +134,7 @@ function reparse(f, text) {
 function same(a, b) { const r = checkField(a, asInput(b)); return r.ok === true; }
 
 function choicesFor(f, seed) {
-  if (f.kind === 'self') return null;
+  if (f.kind === 'self' || f.kind === 'formula' || f.kind === 'reaction' || f.kind === 'smiles') return null;   // 化学式・反応式・構造式は数を変えた誤答が化学的に意味をなさないので，選択式にしない（入力で答える）
   const base = fieldToText({ ...f, label: null });
   const correctTeX = fieldTeX(f);
   let cands = [];

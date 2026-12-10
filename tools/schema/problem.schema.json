@@ -371,6 +371,35 @@
           }
         }
       }
+    },
+    "images": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "description": "問題文・解説に入れる絵の図（管理表の「図」列）。figs/<id>.svg（tools/figsrc.py で描く）",
+      "items": {
+        "type": "object",
+        "required": [
+          "at",
+          "id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "enum": [
+              "q",
+              "s"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,60}$"
+          },
+          "caption": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }

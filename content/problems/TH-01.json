@@ -98,6 +98,60 @@
   }
  },
  {
+  "id": "TH-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-01",
+  "level": 1,
+  "minutes": 12,
+  "theme": "ボルン＝ハーバーサイクル",
+  "topic": "ボルン＝ハーバーサイクル",
+  "statement": {
+   "tex": "図は塩化ナトリウムのボルン＝ハーバーサイクルである（数値は kJ/mol）．\n\\begin{enumerate}\n\\item 格子エンタルピー $U$（$\\mathrm{NaCl(s)\\to Na^+(g)+Cl^-(g)}$ のエンタルピー変化，kJ/mol）を求めよ．\n\\item $\\mathrm{Cl_2(g)}$ の結合解離エンタルピー（kJ/mol）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $787\\,\\mathrm{kJ/mol}$ \\quad (2) $244\\,\\mathrm{kJ/mol}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ヘスの法則：$\\mathrm{Na(s)+\\frac12Cl_2(g)}$ から $\\mathrm{NaCl(s)}$ への2つの道すじでエンタルピー変化は等しい．\n\\[-411=107+122+496+(-349)+(-U)\\]\n\\[U=107+122+496-349+411=\\boldsymbol{787\\,\\mathrm{kJ/mol}}\\]\n\n(2) 図の $122$ は $\\frac12\\mathrm{Cl_2}$ の解離なので，$\\mathrm{Cl_2}$ 1 mol では $2\\times122=\\boldsymbol{244\\,\\mathrm{kJ/mol}}$．\n\n格子エンタルピーは直接はかれないので，このサイクルで求める．イオン結晶のモデル（ボルン＝ランデの式）で計算した値（約 $770\\,\\mathrm{kJ/mol}$）とよく合うことが，NaCl のイオン結合性の裏づけになる．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ始点と終点を結ぶ道すじは，どれもエンタルピー変化が等しい（ヘスの法則）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) U [kJ/mol]：787\n(2) 結合解離エンタルピー [kJ/mol]：244"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "th-born-haber"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "ボルン＝ハーバーサイクル",
+   "格子エンタルピー",
+   "ヘスの法則"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "TH-01-003",
   "schema": "lemma.problem/1",
   "kind": "written",

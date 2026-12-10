@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 110" width="416" height="110"><text x="22.0" y="46.0" font-size="18" text-anchor="middle" fill="#1d2b2a" font-weight="bold" font-style="italic" font-family="'Helvetica Neue', Arial, 'Hiragino Sans', 'Noto Sans JP', sans-serif" dominant-baseline="middle">2</text><svg x="34.0" y="4.0" version='1.1' baseProfile='full'
+              xml:space='preserve'
+width='80px' height='84px' viewBox='0 0 80 84'>
+
+<path class='bond-0 atom-0 atom-1' d='M 64.4,38.7 L 41.9,51.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-1 atom-1 atom-2' d='M 41.9,51.7 L 28.2,43.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-1 atom-1 atom-2' d='M 41.9,47.2 L 30.1,40.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 43.0,51.1 L 41.9,51.7 L 41.2,51.3' style='fill:none;stroke:#000000;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path class='atom-2' d='M 15.4 37.1
+Q 15.4 34.5, 16.7 33.1
+Q 18.0 31.7, 20.3 31.7
+Q 22.7 31.7, 23.9 33.1
+Q 25.2 34.5, 25.2 37.1
+Q 25.2 39.7, 23.9 41.1
+Q 22.6 42.6, 20.3 42.6
+Q 18.0 42.6, 16.7 41.1
+Q 15.4 39.7, 15.4 37.1
+M 20.3 41.4
+Q 21.9 41.4, 22.8 40.3
+Q 23.7 39.2, 23.7 37.1
+Q 23.7 35.0, 22.8 34.0
+Q 21.9 32.9, 20.3 32.9
+Q 18.7 32.9, 17.8 33.9
+Q 16.9 35.0, 16.9 37.1
+Q 16.9 39.2, 17.8 40.3
+Q 18.7 41.4, 20.3 41.4
+' fill='#000000'/>
+</svg>
+<text x="74.0" y="98.0" font-size="13" text-anchor="middle" fill="#1d2b2a" font-weight="normal" font-family="'Helvetica Neue', Arial, 'Hiragino Sans', 'Noto Sans JP', sans-serif" dominant-baseline="middle">アセトアルデヒド</text><line x1="118.0" y1="46.0" x2="213.6" y2="46.0" stroke="#1d2b2a" stroke-width="1.6" stroke-linecap="round"/><path d="M220.0,46.0 L212.6,49.1 L212.6,42.9 Z" fill="#1d2b2a"/><text x="169.0" y="33.0" font-size="12" text-anchor="middle" fill="#1d2b2a" font-weight="normal" font-family="'Helvetica Neue', Arial, 'Hiragino Sans', 'Noto Sans JP', sans-serif" dominant-baseline="middle">NaOH aq</text><text x="169.0" y="61.0" font-size="12" text-anchor="middle" fill="#1d2b2a" font-weight="normal" font-family="'Helvetica Neue', Arial, 'Hiragino Sans', 'Noto Sans JP', sans-serif" dominant-baseline="middle">低温</text><text x="242.0" y="46.0" font-size="20" text-anchor="middle" fill="#1d2b2a" font-weight="bold" font-style="italic" font-family="'Helvetica Neue', Arial, 'Hiragino Sans', 'Noto Sans JP', sans-serif" dominant-baseline="middle">A</text><line x1="264.0" y1="46.0" x2="359.6" y2="46.0" stroke="#1d2b2a" stroke-width="1.6" stroke-linecap="round"/><path d="M366.0,46.0 L358.6,49.1 L358.6,42.9 Z" fill="#1d2b2a"/><text x="315.0" y="33.0" font-size="12" text-anchor="middle" fill="#1d2b2a" font-weight="normal" font-family="'Helvetica Neue', Arial, 'Hiragino Sans', 'Noto Sans JP', sans-serif" dominant-baseline="middle">加熱</text><text x="315.0" y="61.0" font-size="12" text-anchor="middle" fill="#1d2b2a" font-weight="normal" font-family="'Helvetica Neue', Arial, 'Hiragino Sans', 'Noto Sans JP', sans-serif" dominant-baseline="middle">−H<tspan dy="0.32em" font-size="72%">2</tspan><tspan dy="-0.32em">&#8203;</tspan>O</text><text x="388.0" y="46.0" font-size="20" text-anchor="middle" fill="#1d2b2a" font-weight="bold" font-style="italic" font-family="'Helvetica Neue', Arial, 'Hiragino Sans', 'Noto Sans JP', sans-serif" dominant-baseline="middle">B</text></svg>

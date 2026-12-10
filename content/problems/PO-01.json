@@ -97,6 +97,60 @@
   }
  },
  {
+  "id": "PO-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PO-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "繰り返し単位から単量体を決める",
+  "topic": "繰り返し単位から単量体を決める",
+  "statement": {
+   "tex": "図の (a)，(b) は高分子 P，Q の繰り返し単位である（\\texttt{*} は隣の単位へのつながり）．構造式は SMILES で入力する（例：エタノール \\texttt{CCO}，酢酸 \\texttt{CC(=O)O}，ベンゼン \\texttt{c1ccccc1}，枝分かれは \\texttt{( )}，二重結合は \\texttt{=}）．\n\\begin{enumerate}\n\\item P（付加重合でできる）の単量体の構造式を答えよ．\n\\item Q（縮合重合でできる）の原料となる2つの単量体のうち，ジアミンの構造式を答えよ．\n\\item Q のもう一方の単量体（ジカルボン酸）の構造式を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) メタクリル酸メチル \\quad (2) ヘキサメチレンジアミン \\quad (3) アジピン酸"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 付加重合では単量体の C=C が開いて主鎖になる．主鎖の2つの炭素の間を二重結合に戻すと，メタクリル酸メチル（\\texttt{C=C(C)C(=O)OC}）．P はポリメタクリル酸メチル（PMMA，アクリル樹脂）．\n\n(2)(3) アミド結合 $\\mathrm{-NH{-}CO-}$ を加水分解の向きに切る（N に H，C に OH を戻す）．ヘキサメチレンジアミン（\\texttt{NCCCCCCN}）とアジピン酸（\\texttt{OC(=O)CCCCC(=O)O}）．Q はナイロン 6,6 で，結合が1つできるごとに水が1分子とれる．"
+   }
+  ],
+  "idea": {
+   "tex": "付加重合は C=C に戻す．縮合重合は結合を切って取れた小分子（水）を戻す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) P の単量体：構造式 C=C(C)C(=O)OC\n(2) ジアミン：構造式 NCCCCCCN\n(3) ジカルボン酸：構造式 OC(=O)CCCCC(=O)O"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "po-polymers"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "付加重合",
+   "縮合重合",
+   "ナイロン"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PO-01-003",
   "schema": "lemma.problem/1",
   "kind": "written",

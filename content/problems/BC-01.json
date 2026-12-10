@@ -48,6 +48,60 @@
   }
  },
  {
+  "id": "BC-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 0,
+  "minutes": 8,
+  "theme": "ジペプチドの加水分解",
+  "topic": "ジペプチドの加水分解",
+  "statement": {
+   "tex": "図はあるジペプチドの構造式である．構造式は SMILES で入力する（例：エタノール \\texttt{CCO}，酢酸 \\texttt{CC(=O)O}，ベンゼン \\texttt{c1ccccc1}，枝分かれは \\texttt{( )}，二重結合は \\texttt{=}）．\n\\begin{enumerate}\n\\item 加水分解して得られるアミノ酸のうち，N 末端側のアミノ酸の構造式を答えよ（立体は問わない）．\n\\item C 末端側のアミノ酸の構造式を答えよ．\n\\item このジペプチドの分子式を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) アラニン \\quad (2) グリシン \\quad (3) $\\mathrm{C_5H_{10}N_2O_3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ペプチド結合 $\\mathrm{-CO{-}NH-}$ を切り，CO 側に OH，NH 側に H を戻す．\n\n(1) 遊離の $\\mathrm{NH_2}$ をもつ側が N 末端：アラニン（\\texttt{CC(N)C(=O)O}）．図のくさびは天然の L 体（$S$ 配置）．\n\n(2) 遊離の COOH をもつ側が C 末端：グリシン（\\texttt{NCC(=O)O}）．\n\n(3) アラニン $\\mathrm{C_3H_7NO_2}$ とグリシン $\\mathrm{C_2H_5NO_2}$ の和から水を引いて $\\boldsymbol{\\mathrm{C_5H_{10}N_2O_3}}$．このジペプチドは Ala-Gly と書く（N 末端から書く）．"
+   }
+  ],
+  "idea": {
+   "tex": "ペプチド結合は脱水縮合でできるので，加水分解は H と OH を戻す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) N 末端：構造式 CC(N)C(=O)O\n(2) C 末端：構造式 NCC(=O)O\n(3) 分子式：化学式 C5H10N2O3"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "bc-dipeptide"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "ペプチド結合",
+   "アミノ酸",
+   "加水分解"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BC-01-002",
   "schema": "lemma.problem/1",
   "kind": "written",

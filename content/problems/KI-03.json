@@ -97,6 +97,60 @@
   }
  },
  {
+  "id": "KI-03-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-03",
+  "level": 1,
+  "minutes": 10,
+  "theme": "アレニウスプロット",
+  "topic": "アレニウスプロット",
+  "statement": {
+   "tex": "ある一次反応の速度定数 $k$ をいくつかの温度で測り，$\\ln k$ を $1/T$ に対してプロットしたところ図の直線を得た．\n\\begin{enumerate}\n\\item 活性化エネルギー $E_a$（kJ/mol）を求めよ．$R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$．\n\\item 頻度因子 $A$ について，$\\ln(A/\\mathrm{s^{-1}})$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $83.1\\,\\mathrm{kJ/mol}$ \\quad (2) $28.0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "アレニウスの式 $k=A\\,e^{-E_a/RT}$ の対数をとると $\\ln k=\\ln A-\\dfrac{E_a}{R}\\cdot\\dfrac1T$．直線の傾きが $-E_a/R$，切片が $\\ln A$．\n\n(1) 傾き：$\\dfrac{-6.0-(-2.0)}{(3.40-3.00)\\times10^{-3}}=-1.00\\times10^4\\,\\mathrm K$．\n\\[E_a=1.00\\times10^4\\times8.314=8.31\\times10^4\\,\\mathrm{J/mol}=\\boldsymbol{83.1\\,\\mathrm{kJ/mol}}\\]\n\n(2) $\\ln A=\\ln k+\\dfrac{E_a}{RT}=-2.0+1.00\\times10^4\\times3.00\\times10^{-3}=\\boldsymbol{28.0}$（$A\\approx1.4\\times10^{12}\\,\\mathrm{s^{-1}}$）．\n\n切片は $1/T=0$（無限に高い温度）の値なので，図の範囲からずっと外挿することになる．$A$ は $E_a$ よりずっと誤差が大きくなりやすい．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\ln k$ と $1/T$ のグラフの傾きが $-E_a/R$．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) E_a [kJ/mol]：≈83.1\n(2) ln A：≈28.0"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "ki-arrhenius"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "アレニウスの式",
+   "活性化エネルギー",
+   "頻度因子"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "KI-03-003",
   "schema": "lemma.problem/1",
   "kind": "written",

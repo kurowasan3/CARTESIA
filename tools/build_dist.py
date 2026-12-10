@@ -7,7 +7,7 @@
 リポジトリを非公開にしたあとは、GitHub Pages（リポジトリ全体が配信される）ではなく、
 この dist/ だけを Cloudflare Pages などに置く。content/（正規データ）・tools/・tests/・docs/・supabase/ は配信しない。
 
-入れるもの：index.html・privacy.html・terms.html・manifest.webmanifest・sw.js・css/・js/・vendor/・icons/・data/*.json・data/b/*.json
+入れるもの：index.html・privacy.html・terms.html・manifest.webmanifest・sw.js・css/・js/・vendor/・icons/・figs/・data/*.json・data/b/*.json
 足すもの　：_headers（セキュリティヘッダー。Cloudflare Pages・Netlify の書式）・robots.txt（検索・収集ツールに読ませない）
 確かめること：sw.js の FILES がすべて揃っている、data/index.json の全問の本文がちょうど1つずつある（塊のハッシュも一致・前の形のファイルが残っていない）、配信してはいけないものが無い。
 """
@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_app_data as BA  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ['index.html', 'privacy.html', 'terms.html', 'manifest.webmanifest', 'sw.js']
-DIRS = ['css', 'js', 'vendor', 'icons']
+DIRS = ['css', 'js', 'vendor', 'icons', 'figs']   # figs/：問題の絵の図（tools/figsrc.py）
 FORBIDDEN = ['content', 'tools', 'tests', 'docs', 'supabase', '.github', 'README.md']
 
 
@@ -80,6 +80,8 @@ def build(out):
     for f in PAGES:
         shutil.copy2(ROOT / f, out / f)
     for d in DIRS:
+        if not (ROOT / d).is_dir():
+            continue
         shutil.copytree(ROOT / d, out / d, ignore=shutil.ignore_patterns('.*', '__pycache__'))
     (out / 'data').mkdir()
     for f in sorted((ROOT / 'data').glob('*.json')):

@@ -50,6 +50,54 @@
   }
  },
  {
+  "id": "GC-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GC-01",
+  "level": 0,
+  "minutes": 8,
+  "theme": "化学反応式の係数",
+  "topic": "化学反応式の係数",
+  "statement": {
+   "tex": "次の化学反応式を，係数が最も簡単な整数になるように完成させよ（反応式をまるごと答える）．\n\\begin{enumerate}\n\\item プロパン $\\mathrm{C_3H_8}$ の完全燃焼\n\\item アンモニアの酸化（オストワルト法の第1段階．白金触媒で一酸化窒素と水ができる）\n\\item 塩素を冷たい水酸化ナトリウム水溶液に通じる（塩化ナトリウムと次亜塩素酸ナトリウムと水ができる）\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{C_3H_8+5O_2\\longrightarrow3CO_2+4H_2O}$ \\quad (2) $\\mathrm{4NH_3+5O_2\\longrightarrow4NO+6H_2O}$ \\quad (3) $\\mathrm{Cl_2+2NaOH\\longrightarrow NaCl+NaClO+H_2O}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) C と H を先に合わせる：$\\mathrm{C_3H_8\\to3CO_2+4H_2O}$．右辺の O は $6+4=10$ 個なので $\\mathrm{O_2}$ は $5$．\n\\[\\boldsymbol{\\mathrm{C_3H_8+5O_2\\longrightarrow3CO_2+4H_2O}}\\]\n\n(2) N と H を合わせると $\\mathrm{2NH_3\\to2NO+3H_2O}$．O は右辺 $5$ 個で $\\mathrm{O_2}$ は $5/2$．全体を2倍して\n\\[\\boldsymbol{\\mathrm{4NH_3+5O_2\\longrightarrow4NO+6H_2O}}\\]\nN の酸化数は $-3\\to+2$（5増える），O は $0\\to-2$．電子の数でも $4\\times5=5\\times2\\times2$ と確かめられる．\n\n(3) 塩素の不均化：Cl の酸化数が $0$ から $-1$（NaCl）と $+1$（NaClO）に分かれる．\n\\[\\boldsymbol{\\mathrm{Cl_2+2NaOH\\longrightarrow NaCl+NaClO+H_2O}}\\]"
+   }
+  ],
+  "idea": {
+   "tex": "複雑な原子から合わせ，O・H は最後に．分数になったら全体を整数倍する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 反応式 C3H8 + 5O2 -> 3CO2 + 4H2O\n(2) 反応式 4NH3 + 5O2 -> 4NO + 6H2O\n(3) 反応式 Cl2 + 2NaOH -> NaCl + NaClO + H2O"
+  },
+  "methods": [],
+  "tags": [
+   "化学反応式",
+   "係数",
+   "酸化数"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "GC-01-002",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -87,6 +135,60 @@
   ],
   "provenance": {
    "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GC-01-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GC-01",
+  "level": 1,
+  "minutes": 12,
+  "theme": "元素分析と分子式",
+  "topic": "元素分析と分子式",
+  "statement": {
+   "tex": "炭素・水素・酸素だけからなる有機化合物 $4.40\\,\\mathrm{mg}$ を，図の装置で完全に燃焼させた．吸収管 A の質量は $3.60\\,\\mathrm{mg}$，吸収管 B の質量は $8.80\\,\\mathrm{mg}$ 増えた．また，この化合物の分子量は $88$ である（原子量 H $1.0$，C $12$，O $16$）．\n\\begin{enumerate}\n\\item この化合物の組成式を答えよ．\n\\item 分子式を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{C_2H_4O}$ \\quad (2) $\\mathrm{C_4H_8O_2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "A（塩化カルシウム）は $\\mathrm{H_2O}$ だけを，B（ソーダ石灰）は $\\mathrm{CO_2}$ を吸収する．順番を逆にすると，ソーダ石灰が $\\mathrm{H_2O}$ も $\\mathrm{CO_2}$ も吸ってしまい分けられない．\n\nC：$8.80\\times\\dfrac{12}{44}=2.40\\,\\mathrm{mg}$，H：$3.60\\times\\dfrac{2.0}{18}=0.40\\,\\mathrm{mg}$，O：$4.40-2.40-0.40=1.60\\,\\mathrm{mg}$．\n\n物質量の比は $\\mathrm C:\\mathrm H:\\mathrm O=\\dfrac{2.40}{12}:\\dfrac{0.40}{1.0}:\\dfrac{1.60}{16}=0.20:0.40:0.10=2:4:1$．\n\n(1) 組成式は $\\boldsymbol{\\mathrm{C_2H_4O}}$（式量 $44$）．\n\n(2) $88/44=2$ なので分子式は $\\boldsymbol{\\mathrm{C_4H_8O_2}}$．酢酸エチルや酪酸などがこの分子式をもつ（構造は NMR などで決める）．"
+   }
+  ],
+  "idea": {
+   "tex": "O は直接はかれないので，試料の質量から C と H の分を引いて求める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 組成式：化学式 C2H4O\n(2) 分子式：化学式 C4H8O2"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "gc-combustion"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "元素分析",
+   "組成式",
+   "分子式"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
   },
   "quality": {
    "status": "published",

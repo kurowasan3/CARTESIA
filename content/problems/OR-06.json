@@ -96,6 +96,64 @@
   }
  },
  {
+  "id": "OR-06-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-06",
+  "level": 1,
+  "minutes": 10,
+  "theme": "フリーデル＝クラフツアシル化と還元",
+  "topic": "フリーデル＝クラフツアシル化と還元",
+  "statement": {
+   "tex": "図の反応で得られる A，B の構造式を答えよ．構造式は SMILES で入力する（例：エタノール \\texttt{CCO}，酢酸 \\texttt{CC(=O)O}，ベンゼン \\texttt{c1ccccc1}，枝分かれは \\texttt{( )}，二重結合は \\texttt{=}）．\n\\begin{enumerate}\n\\item A\n\\item B\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) アセトフェノン $\\mathrm{C_6H_5COCH_3}$ \\quad (2) エチルベンゼン $\\mathrm{C_6H_5CH_2CH_3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{AlCl_3}$ が塩化アセチルから $\\mathrm{Cl^-}$ を引き抜いてアシリウムイオン $\\mathrm{CH_3C{\\equiv}O^+}$ をつくり，これがベンゼンを攻撃する（芳香族求電子置換）：A はアセトフェノン（\\texttt{CC(=O)c1ccccc1}）．\n\n(2) クレメンゼン還元でカルボニル基が $\\mathrm{CH_2}$ になる：B はエチルベンゼン（\\texttt{CCc1ccccc1}）．\n\nエチルベンゼンを直接つくろうとクロロエタンでアルキル化すると，生成物のほうが反応しやすく多置換体が混ざる．アシル化はアシル基が環を不活性化するので1置換で止まり，そのあと還元すればきれいにアルキルベンゼンが得られる．"
+   }
+  ],
+  "idea": {
+   "tex": "アシル化 → 還元は，アルキル化の多置換・転位を避けるための定番の2段階．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) A：構造式 CC(=O)c1ccccc1\n(2) B：構造式 CCc1ccccc1"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "or-fc"
+   },
+   {
+    "at": "s",
+    "id": "or-fc-ans"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "フリーデル＝クラフツ反応",
+   "芳香族求電子置換",
+   "クレメンゼン還元"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "OR-06-003",
   "schema": "lemma.problem/1",
   "kind": "written",

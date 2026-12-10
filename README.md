@@ -1,6 +1,6 @@
 # CARTESIA（大学化学）
 
-CARTESIA は、答えを見せるのではなく、自力で考えて解ける頭をつくる大学化学の演習アプリです（v0.1）。
+CARTESIA は、答えを見せるのではなく、自力で考えて解ける頭をつくる大学化学の演習アプリです（v0.2）。
 大学物理の [SPINOZA（ぶつりば）](https://github.com/kurowasan3/SPINOZA)（v0.8）と同じエンジン（受験数学アプリ [Lemma](https://github.com/kurowasan3/lemma) v0.34 と共通）・同じ仕組み・同じデザインで動き、問題と画面の一部だけが化学用です。
 iPhone・iPad のブラウザで動き、ホーム画面に追加するとアプリとして使えます（PWA）。
 
@@ -48,6 +48,8 @@ iPhone・iPad のブラウザで動き、ホーム画面に追加するとアプ
 - **グラフの例（化学）**：マクスウェル＝ボルツマン分布・1次／2次反応・逐次反応・アレニウスプロット・モース／レナード＝ジョーンズポテンシャル・ファンデルワールス等温線・ミカエリス＝メンテン・ヒルの式・滴定曲線・水素原子の動径分布・ショットキー熱容量・マーカスの放物線・ラングミュア等温式、3D ではポテンシャルエネルギー面・2p 軌道
 - **用語の説明**：解説に出てくる化学の用語（化学ポテンシャル・定常状態近似・点群・結晶場 など）に短い説明を添える
 - 答えの入力は物理版と同じ記法（添字 `k_1`・`K_a`、ギリシャ文字、`≈` の近似値、`[単位]`）。`log` は自然対数なので、pH など常用対数の値は数値で答える
+- **化学式・反応式・構造式で答える**：`Fe2(SO4)3`・`SO4^2-` は元素の数と電荷で、`2H2 + O2 -> 2H2O` は物質と係数で、構造式は SMILES（`CC(=O)O`）で原子のつながりを比べて採点する（`js/chem.js`）。入力中に読み取った形（構造式なら分子式）を表示し、異性体や係数の定数倍のちがいは知らせる
+- **問題の図**：構造式（RDKit で描く）・反応の流れ・実験装置・単位格子・滴定曲線・アレニウスプロット・相図・NMR／IR スペクトル・エネルギー図などを問題文や解説に入れる（`figs/*.svg`、`tools/figsrc.py`）
 - マスコットはサンショウウオの **ケクレ**（ベンゼン環をウロボロスの夢から思いついたというケクレから）
 - テーマ色は青緑、アイコンはベンゼン環
 
@@ -55,14 +57,14 @@ iPhone・iPad のブラウザで動き、ホーム画面に追加するとアプ
 
 - **解法カード**（Lemma の「解法から選ぶ」と、解法ごとの習熟度による推薦）：仕組みは入っているが、化学のカードはまだ 0 枚。
   作るときは `content/techniques.json` に Lemma と同じ形式で書き、`python3 tools/build_app_data.py`（`docs/techniques.md`）
-- **問題の図・構造式**：図が要る問題は言葉で説明している。図を付けるときは管理表の「図の式」列に書く
+- **図の付いた問題はまだ一部**（27問）。図を足すときは `tools/PROBLEM_GUIDE.md` の「図」を参照
 
 ## 問題管理表から問題を取り込む
 
 問題の元データは `new/*.json`（科目ごと、検査済み）。これを `CARTESIA問題管理表.xlsx` にまとめ、「正規データ `content/`」と「アプリ用データ `data/`」に変換します（形式は [docs/data-spec.md](docs/data-spec.md)）。
 
 ```sh
-pip3 install openpyxl jsonschema sympy antlr4-python3-runtime==4.11
+pip3 install openpyxl jsonschema sympy antlr4-python3-runtime==4.11 rdkit   # rdkit は図を描く・構造式を検査するときだけ
 python3 tools/validate_new.py new/TH.json /tmp/v-TH   # 新しい問題の検査（すべて OK になるまで直す）
 python3 tools/make_xlsx.py                            # new/*.json → CARTESIA問題管理表.xlsx（既存の問題の ID は変わらない）
 python3 tools/import_xlsx.py CARTESIA問題管理表.xlsx   # content/ と data/ を作り直す（選択式の選択肢も）
@@ -115,6 +117,11 @@ content/collections/      問題セット
 js/drill.js               計算トレーニング（化学）
 js/ui.js                  サンショウウオのケクレ・声かけ・化学者のことば
 js/app.js                 グラフの例・用語の説明・科目の略称
+js/chem.js                化学式・反応式・構造式（SMILES）の読み取りと照合
+tools/chem.py             同じものの Python 版（「答え」列との照合）
+tools/chemfig.py          図を描く道具（構造式は RDKit）
+tools/figsrc.py           問題の図の定義 → figs/*.svg
+figs/                     問題の図（管理表の「図」列から名前で参照）
 ```
 
 `docs/` は Lemma の設計書で、CARTESIA のエンジンと共通です（例は受験数学のもの）。

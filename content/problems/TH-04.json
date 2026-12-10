@@ -99,6 +99,60 @@
   }
  },
  {
+  "id": "TH-04-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-04",
+  "level": 1,
+  "minutes": 12,
+  "theme": "二酸化炭素の相図",
+  "topic": "二酸化炭素の相図",
+  "statement": {
+   "tex": "図は二酸化炭素の相図（模式図）である．破線は $1.013\\,\\mathrm{bar}$ を表す．\n\\begin{enumerate}\n\\item $1.013\\,\\mathrm{bar}$ のもとでドライアイスを温めると，液体にならずに気体になる．その理由を図を使って説明せよ．\n\\item $1.013\\,\\mathrm{bar}$ での昇華点は $194.7\\,\\mathrm K$ である．三重点のデータと合わせて，クラウジウス＝クラペイロンの式から昇華エンタルピー（kJ/mol）を有効数字3桁で求めよ．$R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 三重点の圧力 $5.18\\,\\mathrm{bar}$ が $1.013\\,\\mathrm{bar}$ より高いので，$1.013\\,\\mathrm{bar}$ の線は液体の領域を通らない（解説参照） \\quad (2) $26.1\\,\\mathrm{kJ/mol}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 液体が安定に存在できるのは三重点の圧力（$5.18\\,\\mathrm{bar}$）より上だけ．$1.013\\,\\mathrm{bar}$ の破線は固体の領域から昇華曲線を横切って直接気体の領域に入るので，液体を経ない．水は三重点が $0.006\\,\\mathrm{bar}$ と低いので，1 気圧で融解・沸騰が見られる．\n\n(2) $\\ln\\dfrac{p_2}{p_1}=-\\dfrac{\\Delta_{\\text{sub}}H}{R}\\left(\\dfrac1{T_2}-\\dfrac1{T_1}\\right)$ に $(T_1,p_1)=(194.7,1.013)$，$(T_2,p_2)=(216.6,5.18)$ を入れる．\n\\[\\ln\\frac{5.18}{1.013}=1.632,\\qquad \\frac1{194.7}-\\frac1{216.6}=5.193\\times10^{-4}\\,\\mathrm{K^{-1}}\\]\n\\[\\Delta_{\\text{sub}}H=\\frac{8.314\\times1.632}{5.193\\times10^{-4}}=2.61\\times10^4\\,\\mathrm{J/mol}=\\boldsymbol{26.1\\,\\mathrm{kJ/mol}}\\]"
+   }
+  ],
+  "idea": {
+   "tex": "三重点より低い圧力では液体の領域がない．相境界の傾きはクラペイロンの式で潜熱と結びつく．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：三重点の圧力（5.18 bar）より低い 1.013 bar では液体の領域がない\n(2) Δ_{sub}H [kJ/mol]：≈26.1"
+  },
+  "images": [
+   {
+    "at": "q",
+    "id": "th-co2-phase"
+   }
+  ],
+  "methods": [],
+  "tags": [
+   "相図",
+   "三重点",
+   "クラウジウス＝クラペイロンの式"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "TH-04-003",
   "schema": "lemma.problem/1",
   "kind": "written",

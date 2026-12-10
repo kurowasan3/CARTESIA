@@ -176,7 +176,7 @@ TEXT_CMDS = {
     'allowbreak': '', 'centering': '', 'ast': '∗', 'textasteriskcentered': '∗',
 }
 CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳'
-WRAP_CMDS = {'textbf': 'b', 'bf': 'b', 'emph': 'em', 'textit': 'em', 'underline': 'u', 'textrm': None, 'mbox': None,
+WRAP_CMDS = {'textbf': 'b', 'bf': 'b', 'texttt': 'code', 'emph': 'em', 'textit': 'em', 'underline': 'u', 'textrm': None, 'mbox': None,
              'text': None, 'textgt': 'b', 'textsf': None, 'paragraph': 'b'}   # \paragraph{見出し} は太字の見出しとして
 
 
