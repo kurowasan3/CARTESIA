@@ -206,6 +206,54 @@
   }
  },
  {
+  "id": "OR-04-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-04",
+  "level": 2,
+  "minutes": 10,
+  "theme": "スウェイン＝スコットの式で求核性を比べる",
+  "topic": "スウェイン＝スコットの式で求核性を比べる",
+  "statement": {
+   "tex": "求核置換の速度定数は $\\log_{10}(k/k_0)=sn$ で表される（$k_0$：水による反応の速度定数，$n$：求核剤の求核性の値，$s$：基質の感受性）．求核性の値は $\\mathrm{H_2O}$ $0$，$\\mathrm{Cl^-}$ $3.0$，$\\mathrm{I^-}$ $5.0$ とする．\n\\begin{enumerate}\n\\item $s=1.00$ の基質（臭化メチル）で，$\\mathrm{I^-}$ の速度定数は $\\mathrm{Cl^-}$ の何倍か．\n\\item $s=0.66$ の基質で，同じ比は何倍か（有効数字2桁）．\n\\item 臭化メチルの $k_0=1.0\\times10^{-6}$（単位をそろえた値）のとき，$\\mathrm{I^-}$ による速度定数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $100$ \\quad (2) $21$ \\quad (3) $0.10$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\log_{10}(k_{\\mathrm I}/k_{\\mathrm{Cl}})=1.00\\times(5.0-3.0)=2.0$，$\\boldsymbol{100}$ 倍．\n\n(2) $10^{0.66\\times2.0}=10^{1.32}=\\boldsymbol{21}$ 倍．$s$ が小さい基質は求核剤を選ばない．\n\n(3) $k=1.0\\times10^{-6}\\times10^{5.0}=\\boldsymbol{0.10}$．\n\nハメット則と同じ形の直線自由エネルギー関係で，求核剤の性質（$n$）と基質の性質（$s$）を分けて表す．プロトン性溶媒中では，大きくて分極しやすい $\\mathrm{I^-}$ のほうが，溶媒和の強い $\\mathrm{Cl^-}$ より求核性が高い．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\log k$ は（基質の感受性）×（求核性）の積．直線自由エネルギー関係．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 100\n(2) ≈20.9 (5%)\n(3) 0.10"
+  },
+  "methods": [],
+  "tags": [
+   "求核性",
+   "スウェイン＝スコットの式",
+   "直線自由エネルギー関係"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "OR-04-004",
   "schema": "lemma.problem/1",
   "kind": "written",

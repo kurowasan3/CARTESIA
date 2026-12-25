@@ -1,6 +1,7 @@
 [
  {
   "tid": "ZGC01-1",
+  "id": "GC-01-007",
   "subject": "基礎化学",
   "field": "物質量と化学量論",
   "level": 1,
@@ -16,6 +17,7 @@
  },
  {
   "tid": "ZGC01-2",
+  "id": "GC-01-006",
   "subject": "基礎化学",
   "field": "物質量と化学量論",
   "level": 0,
@@ -30,6 +32,7 @@
  },
  {
   "tid": "ZIN04-1",
+  "id": "IN-04-006",
   "subject": "無機化学",
   "field": "酸塩基と酸化還元の無機化学",
   "level": 1,
@@ -44,6 +47,7 @@
  },
  {
   "tid": "ZAN03-1",
+  "id": "AN-03-006",
   "subject": "分析化学",
   "field": "酸化還元滴定",
   "level": 1,
@@ -59,6 +63,7 @@
  },
  {
   "tid": "ZEC03-1",
+  "id": "EC-03-006",
   "subject": "電気化学",
   "field": "電池と電気分解",
   "level": 0,
@@ -74,6 +79,7 @@
  },
  {
   "tid": "ZCO01-1",
+  "id": "CO-01-006",
   "subject": "錯体化学",
   "field": "錯体の構造と異性",
   "level": 0,
@@ -89,6 +95,7 @@
  },
  {
   "tid": "ZIN03-1",
+  "id": "IN-03-006",
   "subject": "無機化学",
   "field": "固体の構造と格子エネルギー",
   "level": 1,
@@ -104,6 +111,7 @@
  },
  {
   "tid": "ZIN03-2",
+  "id": "IN-03-007",
   "subject": "無機化学",
   "field": "固体の構造と格子エネルギー",
   "level": 1,
@@ -119,6 +127,7 @@
  },
  {
   "tid": "ZAN01-1",
+  "id": "AN-01-006",
   "subject": "分析化学",
   "field": "酸塩基平衡と滴定",
   "level": 1,
@@ -129,7 +138,7 @@
   "solution": "(1) 当量点（pH が急に上がる中点）は $16.0\\,\\mathrm{mL}$．$c\\times20.0=0.100\\times16.0$ より $c=\\boldsymbol{0.0800\\,\\mathrm{mol/L}}$．\n\n(2) 半当量点（$8.0\\,\\mathrm{mL}$）では $[\\mathrm{HA}]=[\\mathrm{A^-}]$ なので，ヘンダーソン＝ハッセルバルヒの式 $\\mathrm{pH}=\\mathrm pK_a+\\log\\dfrac{[\\mathrm{A^-}]}{[\\mathrm{HA}]}$ から $\\mathrm pK_a=\\mathrm{pH}=\\boldsymbol{4.20}$．\n\n(3) 当量点では $\\mathrm{A^-}$ だけの溶液：$[\\mathrm{A^-}]=\\dfrac{0.0800\\times20.0}{36.0}=0.0444\\,\\mathrm{mol/L}$．$K_b=K_w/K_a=10^{-14}/10^{-4.20}=1.58\\times10^{-10}$ で\n\\[[\\mathrm{OH^-}]=\\sqrt{K_bc}=\\sqrt{1.58\\times10^{-10}\\times0.0444}=2.65\\times10^{-6}\\]\n$\\mathrm{pOH}=5.58$，$\\mathrm{pH}=\\boldsymbol{8.42}$．当量点が塩基性側にあるので，指示薬はフェノールフタレインを使う．",
   "idea": "半当量点の pH が $\\mathrm pK_a$．当量点は弱塩基 $\\mathrm{A^-}$ の水溶液として計算する．",
   "tags": "滴定曲線,pKa,ヘンダーソン＝ハッセルバルヒの式",
-  "input": "(1) c [mol/L]：0.0800\n(2) pK_a：≈4.20\n(3) pH：≈8.42 (1%)",
+  "input": "(1) c [mol/L]：0.0800\n(2) pK_a：≈4.20 ±0.03abs\n(3) pH：≈8.42 ±0.03abs",
   "figs": "問題：an-titration-curve",
   "atlas": [
    "law.henderson-hasselbalch",
@@ -138,6 +147,7 @@
  },
  {
   "tid": "ZKI03-1",
+  "id": "KI-03-006",
   "subject": "反応速度論",
   "field": "温度依存性と遷移状態理論",
   "level": 1,
@@ -148,7 +158,7 @@
   "solution": "アレニウスの式 $k=A\\,e^{-E_a/RT}$ の対数をとると $\\ln k=\\ln A-\\dfrac{E_a}{R}\\cdot\\dfrac1T$．直線の傾きが $-E_a/R$，切片が $\\ln A$．\n\n(1) 傾き：$\\dfrac{-6.0-(-2.0)}{(3.40-3.00)\\times10^{-3}}=-1.00\\times10^4\\,\\mathrm K$．\n\\[E_a=1.00\\times10^4\\times8.314=8.31\\times10^4\\,\\mathrm{J/mol}=\\boldsymbol{83.1\\,\\mathrm{kJ/mol}}\\]\n\n(2) $\\ln A=\\ln k+\\dfrac{E_a}{RT}=-2.0+1.00\\times10^4\\times3.00\\times10^{-3}=\\boldsymbol{28.0}$（$A\\approx1.4\\times10^{12}\\,\\mathrm{s^{-1}}$）．\n\n切片は $1/T=0$（無限に高い温度）の値なので，図の範囲からずっと外挿することになる．$A$ は $E_a$ よりずっと誤差が大きくなりやすい．",
   "idea": "$\\ln k$ と $1/T$ のグラフの傾きが $-E_a/R$．",
   "tags": "アレニウスの式,活性化エネルギー,頻度因子",
-  "input": "(1) E_a [kJ/mol]：≈83.1\n(2) ln A：≈28.0",
+  "input": "(1) E_a [kJ/mol]：≈83.1\n(2) ln A：≈28.0 ±0.1abs",
   "figs": "問題：ki-arrhenius",
   "atlas": [
    "law.arrhenius"
@@ -156,6 +166,7 @@
  },
  {
   "tid": "ZKI02-1",
+  "id": "KI-02-006",
   "subject": "反応速度論",
   "field": "複合反応と反応機構",
   "level": 1,
@@ -171,6 +182,7 @@
  },
  {
   "tid": "ZBC02-1",
+  "id": "BC-02-006",
   "subject": "生化学",
   "field": "酵素と代謝",
   "level": 1,
@@ -186,6 +198,7 @@
  },
  {
   "tid": "ZTH01-1",
+  "id": "TH-01-006",
   "subject": "化学熱力学",
   "field": "第1法則とエンタルピー",
   "level": 1,
@@ -201,6 +214,7 @@
  },
  {
   "tid": "ZTH04-1",
+  "id": "TH-04-006",
   "subject": "化学熱力学",
   "field": "相平衡と相図",
   "level": 1,
@@ -216,6 +230,7 @@
  },
  {
   "tid": "ZQC04-1",
+  "id": "QC-04-006",
   "subject": "量子化学",
   "field": "分子軌道法と化学結合",
   "level": 1,
@@ -231,6 +246,7 @@
  },
  {
   "tid": "ZOR05-1",
+  "id": "OR-05-006",
   "subject": "有機化学",
   "field": "付加反応",
   "level": 1,
@@ -246,6 +262,7 @@
  },
  {
   "tid": "ZOR04-1",
+  "id": "OR-04-006",
   "subject": "有機化学",
   "field": "求核置換と脱離",
   "level": 1,
@@ -261,6 +278,7 @@
  },
  {
   "tid": "ZOR08-1",
+  "id": "OR-08-006",
   "subject": "有機化学",
   "field": "ペリ環状反応と転位",
   "level": 1,
@@ -276,6 +294,7 @@
  },
  {
   "tid": "ZOR06-1",
+  "id": "OR-06-006",
   "subject": "有機化学",
   "field": "芳香族化合物の反応",
   "level": 1,
@@ -291,6 +310,7 @@
  },
  {
   "tid": "ZOR07-1",
+  "id": "OR-07-006",
   "subject": "有機化学",
   "field": "カルボニル化合物の反応",
   "level": 1,
@@ -306,6 +326,7 @@
  },
  {
   "tid": "ZOR07-2",
+  "id": "OR-07-007",
   "subject": "有機化学",
   "field": "カルボニル化合物の反応",
   "level": 1,
@@ -321,6 +342,7 @@
  },
  {
   "tid": "ZOR07-3",
+  "id": "OR-07-008",
   "subject": "有機化学",
   "field": "カルボニル化合物の反応",
   "level": 1,
@@ -335,6 +357,7 @@
  },
  {
   "tid": "ZOR10-1",
+  "id": "OR-10-007",
   "subject": "有機化学",
   "field": "スペクトルによる構造決定",
   "level": 2,
@@ -350,6 +373,7 @@
  },
  {
   "tid": "ZOR10-2",
+  "id": "OR-10-006",
   "subject": "有機化学",
   "field": "スペクトルによる構造決定",
   "level": 1,
@@ -365,6 +389,7 @@
  },
  {
   "tid": "ZOR02-1",
+  "id": "OR-02-006",
   "subject": "有機化学",
   "field": "立体化学",
   "level": 1,
@@ -380,6 +405,7 @@
  },
  {
   "tid": "ZPO01-1",
+  "id": "PO-01-006",
   "subject": "高分子化学",
   "field": "重合反応",
   "level": 1,
@@ -395,6 +421,7 @@
  },
  {
   "tid": "ZBC01-1",
+  "id": "BC-01-006",
   "subject": "生化学",
   "field": "生体分子の構造",
   "level": 0,

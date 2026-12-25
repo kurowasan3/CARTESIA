@@ -96,6 +96,152 @@
   }
  },
  {
+  "id": "AN-04-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 1,
+  "minutes": 8,
+  "theme": "信号の積算／S/N と積算回数・測定時間",
+  "unit": "信号の積算",
+  "topic": "S/N と積算回数・測定時間",
+  "statement": {
+   "tex": "1回の走査で得たスペクトルの信号対雑音比（S/N）は $4.0$ だった．雑音は走査ごとに無相関で，積算（平均）すると S/N は積算回数 $n$ の平方根に比例して良くなる．1回の走査に $2.0\\,\\mathrm s$ かかる．\n\\begin{enumerate}\n\\item S/N を $50$ 以上にするのに必要な最小の積算回数を求めよ．\n\\item そのときの測定時間（s）を求めよ．\n\\item S/N をさらに10倍にするには，測定時間は何倍必要か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $157$ \\quad (2) $314\\,\\mathrm{s}$ \\quad (3) $100$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $4.0\\sqrt n\\ge50$ より $n\\ge156.25$．最小の整数は $\\boldsymbol{157}$．\n\n(2) $157\\times2.0=\\boldsymbol{314\\,\\mathrm s}$．\n\n(3) S/N は $\\sqrt n$ に比例するので，10倍には $n$ を $\\boldsymbol{100}$ 倍（約 $8.7$ 時間）．\n\n積算は「時間を S/N に換える」方法で，効率は平方根でしか効かない．長時間では装置のドリフト（低周波の雑音）が積算で減らないので，さらに改善するには光源の強度・検出器の感度など信号そのものを上げるほうが効く．"
+   }
+  ],
+  "idea": {
+   "tex": "無相関の雑音は $\\sqrt n$ でしか減らない．S/N を10倍にするには100倍の時間．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 157\n(2) [s]：314\n(3) 100"
+  },
+  "methods": [],
+  "tags": [
+   "S/N",
+   "信号の積算",
+   "雑音"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-04-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 1,
+  "minutes": 10,
+  "theme": "サンプリング定理と AD 変換の分解能",
+  "topic": "サンプリング定理と AD 変換の分解能",
+  "statement": {
+   "tex": "ある装置は，アナログの信号を一定の間隔で読み取り（サンプリング），$0$〜$10\\,\\mathrm V$ の範囲を $n$ ビットの AD 変換器で整数に直して記録する．\n\\begin{enumerate}\n\\item $1000\\,\\mathrm{Hz}$ でサンプリングすると，$1200\\,\\mathrm{Hz}$ の正弦波は何 Hz の波として記録されるか（折り返し）．\n\\item $1.5\\,\\mathrm{kHz}$ までの成分を正しく記録するのに必要な最小のサンプリング周波数（Hz）を求めよ．\n\\item 12 ビットの変換器の最小の電圧の刻み（mV）を有効数字3桁で求めよ．\n\\item $1.0\\,\\mathrm{mV}$ 以下の刻みにするには最低何ビットが必要か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $200\\,\\mathrm{Hz}$ \\quad (2) $3000\\,\\mathrm{Hz}$ \\quad (3) $2.44\\,\\mathrm{mV}$ \\quad (4) $14$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) サンプリング周波数 $f_s$ の半分（ナイキスト周波数 $500\\,\\mathrm{Hz}$）より高い成分は，$|f-kf_s|$ に折り返される．$|1200-1000|=\\boldsymbol{200\\,\\mathrm{Hz}}$．実在しない低い周波数の波に化けるので，記録だけでは見分けられない．\n\n(2) 最高の周波数の2倍：$\\boldsymbol{3000\\,\\mathrm{Hz}}$．実際には，その前に高い周波数を切るフィルター（アンチエイリアシングフィルター）を入れる．\n\n(3) $10\\,\\mathrm V/2^{12}=10/4096=\\boldsymbol{2.44\\,\\mathrm{mV}}$．\n\n(4) $10/2^n\\le0.0010$ より $2^n\\ge10^4$，$\\boldsymbol{14}$ ビット（$2^{13}=8192$ では足りない）．\n\n小さな信号（例えば $0$〜$50\\,\\mathrm{mV}$）をそのまま 12 ビットで記録すると約20段階にしかならない．変換の前に増幅して範囲いっぱいに使う．"
+   }
+  ],
+  "idea": {
+   "tex": "サンプリングは最高周波数の2倍以上，分解能は範囲/$2^n$．どちらも記録の前に決まり，後から取り戻せない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [Hz]：200\n(2) [Hz]：3000\n(3) [mV]：≈2.44\n(4) 14"
+  },
+  "methods": [],
+  "tags": [
+   "サンプリング定理",
+   "AD変換",
+   "ナイキスト周波数"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-04-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 1,
+  "minutes": 8,
+  "theme": "フィックの法則／拡散距離と時間の2乗則",
+  "unit": "フィックの法則",
+  "topic": "拡散距離と時間の2乗則",
+  "statement": {
+   "tex": "1次元の拡散で，分子が時間 $t$ の間に動く距離の目安は $\\sqrt{2Dt}$ である．小さな分子の水中の拡散係数を $D=1.0\\times10^{-5}\\,\\mathrm{cm^2/s}$ とする．\n\\begin{enumerate}\n\\item $1.0\\,\\mathrm s$ で動く距離（$\\mu\\mathrm m$）を有効数字2桁で求めよ．\n\\item $1.0\\,\\mathrm{mm}$ 動くのにかかる時間（s）を求めよ．\n\\item 幅 $10\\,\\mu\\mathrm m$ の流路の端から端まで拡散するのにかかる時間（s）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $45\\,\\mathrm{\\mu m}$ \\quad (2) $500\\,\\mathrm{s}$ \\quad (3) $0.050\\,\\mathrm{s}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sqrt{2\\times1.0\\times10^{-5}\\times1.0}=4.5\\times10^{-3}\\,\\mathrm{cm}=\\boldsymbol{45\\,\\mu\\mathrm m}$．\n\n(2) $t=x^2/2D=(0.10)^2/(2.0\\times10^{-5})=\\boldsymbol{500\\,\\mathrm s}$．$1\\,\\mathrm{mm}$ に約8分かかる．\n\n(3) $t=(1.0\\times10^{-3})^2/(2.0\\times10^{-5})=\\boldsymbol{0.050\\,\\mathrm s}$．\n\n拡散の時間は距離の2乗に比例するので，距離が $1/100$ になると時間は $1/10^4$ になる．マイクロ流路では撹拌しなくても拡散だけで速く混ざる．逆に，ビーカーの溶液は拡散ではほとんど混ざらないので撹拌が要る．"
+   }
+  ],
+  "idea": {
+   "tex": "拡散の時間は距離の2乗．スケールを小さくすると混合が劇的に速くなる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [μm]：≈45\n(2) t [s]：500\n(3) t [s]：0.050"
+  },
+  "methods": [],
+  "tags": [
+   "フィックの法則",
+   "拡散",
+   "マイクロ流路"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AN-04-003",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -135,6 +281,640 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-04-009",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 2,
+  "minutes": 15,
+  "theme": "間接重量分析／NaCl と KCl の混合物と誤差の拡大",
+  "unit": "間接重量分析",
+  "topic": "NaCl と KCl の混合物と誤差の拡大",
+  "statement": {
+   "tex": "NaCl と KCl だけからなる試料 $0.5000\\,\\mathrm g$ を水に溶かし，過剰の $\\mathrm{AgNO_3}$ で塩化物イオンをすべて $\\mathrm{AgCl}$ として沈殿させたところ，乾燥した沈殿は $1.1202\\,\\mathrm g$ だった．モル質量は NaCl $58.44$，KCl $74.55$，AgCl $143.32\\,\\mathrm{g/mol}$．\n\\begin{enumerate}\n\\item 試料中の NaCl の質量（g）を有効数字3桁で求めよ．\n\\item NaCl の質量パーセントを有効数字3桁で求めよ．\n\\item 沈殿の秤量が $1.0\\,\\mathrm{mg}$ 違うと，求める NaCl の質量は何 mg 変わるか（有効数字2桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.300\\,\\mathrm{g}$ \\quad (2) $60.0\\,\\%$ \\quad (3) $1.9\\,\\mathrm{mg}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) NaCl を $x$，KCl を $y$ とすると $x+y=0.5000$，$143.32\\left(\\dfrac{x}{58.44}+\\dfrac{y}{74.55}\\right)=1.1202$．$y$ を消去して\n\\[ x=\\frac{1.1202/143.32-0.5000/74.55}{1/58.44-1/74.55}=\\boldsymbol{0.300\\,\\mathrm g}. \\]\n\n(2) $0.300/0.5000=\\boldsymbol{60.0\\,\\%}$．\n\n(3) $\\dfrac{dx}{dm_{\\mathrm{AgCl}}}=\\dfrac{1/143.32}{1/58.44-1/74.55}=1.89$．沈殿の $1.0\\,\\mathrm{mg}$ の誤差が NaCl では $\\boldsymbol{1.9\\,\\mathrm{mg}}$ に拡大する．\n\n2成分を1つの測定値から差で求める「間接分析」は，2成分の重量因子（$1/58.44$ と $1/74.55$）が近いほど分母が小さくなり，誤差が拡大する．"
+   }
+  ],
+  "idea": {
+   "tex": "2つの未知数を質量の和と沈殿の質量で決める．差をとる計算は誤差を拡大する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) NaCl [g]：≈0.300\n(2) [%]：≈60.0\n(3) [mg]：≈1.89 (5%)"
+  },
+  "methods": [],
+  "tags": [
+   "重量分析",
+   "連立方程式",
+   "誤差の伝播"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-04-010",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "内部標準法／応答係数と希釈の補正",
+  "unit": "内部標準法",
+  "topic": "応答係数と希釈の補正",
+  "statement": {
+   "tex": "クロマトグラフィーで内部標準法を用いる．\n標準溶液（分析対象 X $0.0837\\,\\mathrm M$，内部標準 S $0.0666\\,\\mathrm M$）のピーク面積は X が $423$，S が $347$ だった．\n次に，濃度未知の試料 $10.0\\,\\mathrm{mL}$ に S を加えて $25.0\\,\\mathrm{mL}$ に薄め，S の濃度を $0.0500\\,\\mathrm M$ にした溶液を測ったところ，X の面積 $553$，S の面積 $582$ だった．\n\\begin{enumerate}\n\\item 応答係数 $F=\\dfrac{A_X/[\\mathrm X]}{A_S/[\\mathrm S]}$ を有効数字3桁で求めよ．\n\\item 薄めた溶液中の X の濃度（M）を有効数字3桁で求めよ．\n\\item 元の試料中の X の濃度（M）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.970$ \\quad (2) $0.0490\\,\\mathrm{M}$ \\quad (3) $0.122\\,\\mathrm{M}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $F=\\dfrac{423/0.0837}{347/0.0666}=\\boldsymbol{0.970}$．\n\n(2) $[\\mathrm X]=\\dfrac{A_X}{A_S}\\cdot\\dfrac{[\\mathrm S]}{F}=\\dfrac{553}{582}\\times\\dfrac{0.0500}{0.970}=\\boldsymbol{0.0490\\,\\mathrm M}$．\n\n(3) $0.0490\\times25.0/10.0=\\boldsymbol{0.122\\,\\mathrm M}$．\n\n内部標準法では面積の比を使うので，注入量のばらつきや検出器の感度の揺らぎが打ち消される．加える内部標準は試料に含まれず，分析対象と近い時間に分離して溶出する物質を選ぶ．"
+   }
+  ],
+  "idea": {
+   "tex": "面積の比を使えば注入量の誤差が消える．応答係数を標準で決め，希釈を最後に戻す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) F：≈0.970\n(2) [M]：≈0.0490\n(3) [M]：≈0.122"
+  },
+  "methods": [],
+  "tags": [
+   "内部標準法",
+   "クロマトグラフィー",
+   "定量"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-04-011",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "ファン・ディームター式／最適流速と理論段高",
+  "unit": "ファン・ディームター式",
+  "topic": "最適流速と理論段高",
+  "statement": {
+   "tex": "カラムの理論段高 $H$ と移動相の線速度 $u$ の関係が $H=A+\\dfrac{B}{u}+Cu$ で表され，$A=0.10\\,\\mathrm{mm}$，$B=0.20\\,\\mathrm{mm^2/s}$，$C=0.0050\\,\\mathrm s$ だった．\n\\begin{enumerate}\n\\item $H$ を最小にする線速度 $u_{\\mathrm{opt}}$（mm/s）を有効数字3桁で求めよ．\n\\item そのときの $H_{\\min}$（mm）を有効数字3桁で求めよ．\n\\item 長さ $25\\,\\mathrm{cm}$ のカラムの理論段数を有効数字3桁で求めよ．\n\\item 分析を速くするため線速度を $2u_{\\mathrm{opt}}$ にすると，理論段数はいくつになるか（有効数字3桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $6.32\\,\\mathrm{mm/s}$ \\quad (2) $0.163\\,\\mathrm{mm}$ \\quad (3) $1.53\\times10^{3}$ \\quad (4) $1.40\\times10^{3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dH/du=-B/u^2+C=0$ より $u_{\\mathrm{opt}}=\\sqrt{B/C}=\\sqrt{40}=\\boldsymbol{6.32\\,\\mathrm{mm/s}}$．\n\n(2) $H_{\\min}=A+2\\sqrt{BC}=0.10+0.063=\\boldsymbol{0.163\\,\\mathrm{mm}}$．\n\n(3) $N=250/0.163=\\boldsymbol{1.53\\times10^3}$．\n\n(4) $H=A+\\sqrt{BC}\\left(\\tfrac12+2\\right)=0.10+0.079=0.179\\,\\mathrm{mm}$，$N=\\boldsymbol{1.40\\times10^3}$．時間は半分になるが，段数は約 $9\\,\\%$ しか減らない．\n\n$B$ 項（縦方向の拡散）は遅いほど，$C$ 項（物質移動の遅れ）は速いほど広がりを大きくする．最小の付近は浅いので，実際には $u_{\\mathrm{opt}}$ より少し速い流速で使うことが多い．"
+   }
+  ],
+  "idea": {
+   "tex": "拡散（$1/u$）と物質移動（$u$）の釣り合いで最適流速が決まる．最小は平らなので速めても損は小さい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [mm/s]：≈6.32\n(2) [mm]：≈0.163\n(3) N：≈1531\n(4) N：≈1396"
+  },
+  "methods": [],
+  "tags": [
+   "クロマトグラフィー",
+   "ファン・ディームター式",
+   "理論段数"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-04-012",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 2,
+  "minutes": 15,
+  "theme": "キャピラリー電気泳動／電気浸透流と見かけの移動度",
+  "unit": "キャピラリー電気泳動",
+  "topic": "電気浸透流と見かけの移動度",
+  "statement": {
+   "tex": "全長 $60\\,\\mathrm{cm}$，注入口から検出器までの長さ $50\\,\\mathrm{cm}$ のキャピラリーに $30\\,\\mathrm{kV}$ をかけ，陽極側から注入する．電気浸透流の移動度は $6.0\\times10^{-4}\\,\\mathrm{cm^2\\,V^{-1}s^{-1}}$（陰極向き）である．成分の見かけの移動度は電気泳動の移動度と電気浸透流の移動度の和で，移動時間は $t=\\dfrac{L_dL_t}{\\mu_{\\mathrm{app}}V}$ である．\n\\begin{enumerate}\n\\item 電気泳動の移動度 $+2.0\\times10^{-4}$（陽イオン）の成分の移動時間（s）を求めよ．\n\\item 電気泳動の移動度 $-2.5\\times10^{-4}$（陰イオン）の成分の移動時間（s）を有効数字3桁で求めよ．\n\\item $10$ 分以内に検出器に届く陰イオンの電気泳動の移動度の下限（最も負の値，$\\mathrm{cm^2\\,V^{-1}s^{-1}}$）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $125\\,\\mathrm{s}$ \\quad (2) $286\\,\\mathrm{s}$ \\quad (3) $-4.3\\times10^{-4}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mu_{\\mathrm{app}}=8.0\\times10^{-4}$，$t=\\dfrac{50\\times60}{8.0\\times10^{-4}\\times30000}=\\boldsymbol{125\\,\\mathrm s}$．\n\n(2) $\\mu_{\\mathrm{app}}=3.5\\times10^{-4}$，$t=\\boldsymbol{286\\,\\mathrm s}$．陰イオンは電場では陽極へ向かうが，電気浸透流に押し流されて陰極側の検出器に届く．中性分子は $167\\,\\mathrm s$ で，陽イオン→中性→陰イオンの順に出る．\n\n(3) $t\\le600\\,\\mathrm s$ には $\\mu_{\\mathrm{app}}\\ge\\dfrac{50\\times60}{600\\times30000}=1.67\\times10^{-4}$．$\\mu_{\\mathrm{ep}}\\ge1.67\\times10^{-4}-6.0\\times10^{-4}=\\boldsymbol{-4.3\\times10^{-4}}$．\n\n電気浸透流より速く陽極へ向かう陰イオン（$\\mu_{\\mathrm{ep}}<-6.0\\times10^{-4}$）は永遠に届かない．そのような場合は電気浸透流の向きを逆にする（壁の電荷を変える）か，検出器側を陽極にする．"
+   }
+  ],
+  "idea": {
+   "tex": "見かけの移動度は電気泳動と電気浸透流の和．電気浸透流がすべての成分を一方向に運ぶ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) t [s]：≈125\n(2) t [s]：≈286\n(3) ≈-4.33e-4 (3%)"
+  },
+  "methods": [],
+  "tags": [
+   "キャピラリー電気泳動",
+   "電気浸透流",
+   "移動度"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-04-013",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "2成分の同時定量／2波長の吸光度と連立方程式",
+  "unit": "2成分の同時定量",
+  "topic": "2波長の吸光度と連立方程式",
+  "statement": {
+   "tex": "物質 X と Y の混合溶液を光路長 $1.00\\,\\mathrm{cm}$ のセルで測る．モル吸光係数（$\\mathrm{L\\,mol^{-1}cm^{-1}}$）は，波長 $\\lambda_1$ で X $15000$，Y $2000$；波長 $\\lambda_2$ で X $3000$，Y $12000$ である．吸光度は加成性が成り立ち，$\\lambda_1$ で $0.540$，$\\lambda_2$ で $0.630$ だった．\n\\begin{enumerate}\n\\item X の濃度（M）を有効数字2桁で求めよ．\n\\item Y の濃度（M）を有効数字2桁で求めよ．\n\\item X と Y のモル吸光係数がともに $6000$ になる波長 $\\lambda_3$（等吸収点）での吸光度を予測せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3.0\\times10^{-5}\\,\\mathrm{M}$ \\quad (2) $4.5\\times10^{-5}\\,\\mathrm{M}$ \\quad (3) $0.45$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$15000x+2000y=0.540$，$3000x+12000y=0.630$ を解く．\n\n(1)(2) 第1式を6倍して第2式を引くと $87000x=2.61$，$x=\\boldsymbol{3.0\\times10^{-5}\\,\\mathrm M}$．代入して $y=\\boldsymbol{4.5\\times10^{-5}\\,\\mathrm M}$．\n\n(3) $6000(x+y)=6000\\times7.5\\times10^{-5}=\\boldsymbol{0.45}$．等吸収点の吸光度は X と Y の比によらず全濃度だけで決まる．X が Y に変わる反応を追うとき，スペクトルが等吸収点を通り続けることは，その2成分だけが関わる証拠になる．\n\n2波長の選び方は，各成分の吸収の比が大きく違う（連立方程式の行列式が大きい）ほど誤差に強い．"
+   }
+  ],
+  "idea": {
+   "tex": "吸光度の加成性から連立1次方程式．係数の行列がよく条件づけられた波長を選ぶ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [M]：≈3.0e-5\n(2) [M]：≈4.5e-5\n(3) A：≈0.45"
+  },
+  "methods": [],
+  "tags": [
+   "吸光光度法",
+   "連立方程式",
+   "等吸収点"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-04-014",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 2,
+  "minutes": 10,
+  "theme": "蛍光の内部フィルター効果の補正",
+  "topic": "蛍光の内部フィルター効果の補正",
+  "statement": {
+   "tex": "蛍光測定で，試料の吸光度が励起波長で $A_{\\mathrm{ex}}$，蛍光の波長で $A_{\\mathrm{em}}$ あると，セルの中央から出る蛍光は弱められる．観測された蛍光強度 $F_{\\mathrm{obs}}$ は，近似的に\n\\[ F_{\\mathrm{corr}}=F_{\\mathrm{obs}}\\times10^{(A_{\\mathrm{ex}}+A_{\\mathrm{em}})/2} \\]\nで補正できる．\n\\begin{enumerate}\n\\item $A_{\\mathrm{ex}}=0.30$，$A_{\\mathrm{em}}=0.10$ のときの補正係数を有効数字3桁で求めよ．\n\\item その試料の $F_{\\mathrm{obs}}=412$ を補正した値を有効数字3桁で求めよ．\n\\item $A_{\\mathrm{em}}=0$ として，補正係数が $1.10$（$10\\,\\%$ の誤差）になる $A_{\\mathrm{ex}}$ を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.58$ \\quad (2) $653$ \\quad (3) $0.083$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $10^{0.20}=\\boldsymbol{1.58}$．\n\n(2) $412\\times1.585=\\boldsymbol{653}$．\n\n(3) $10^{A/2}=1.10$ より $A=2\\log_{10}1.10=\\boldsymbol{0.083}$．\n\n吸光度が $0.08$ を超えると，蛍光強度と濃度の比例が $10\\,\\%$ 以上崩れる．蛍光定量で検量線が高濃度で頭打ちになる主な原因で，試料を薄めて吸光度を $0.05$ 程度以下にして測るのが基本である．"
+   }
+  ],
+  "idea": {
+   "tex": "吸収された分だけ蛍光は弱くなる．濃い試料ほど検量線が曲がる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈1.58\n(2) ≈653\n(3) A：≈0.083 (3%)"
+  },
+  "methods": [],
+  "tags": [
+   "蛍光",
+   "内部フィルター効果",
+   "定量"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-04-015",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "サイズ排除クロマトグラフィー／検量線と排除限界",
+  "unit": "サイズ排除クロマトグラフィー",
+  "topic": "検量線と排除限界",
+  "statement": {
+   "tex": "サイズ排除クロマトグラフィーで，分子量 $1.0\\times10^5$ の標準が溶出体積 $10.0\\,\\mathrm{mL}$，$1.0\\times10^4$ の標準が $14.0\\,\\mathrm{mL}$ に溶出した．検量線は $\\log_{10}M$ と溶出体積 $V_e$ の直線とする．カラムの空隙体積（どの細孔にも入れない大きな分子が出る体積）は $9.0\\,\\mathrm{mL}$ である．\n\\begin{enumerate}\n\\item $V_e=12.5\\,\\mathrm{mL}$ に溶出した試料の分子量を有効数字2桁で求めよ．\n\\item $V_e=9.0\\,\\mathrm{mL}$ に溶出したピークについて，検量線から言える分子量の下限を有効数字2桁で求めよ．\n\\item 大きい分子ほど早く出る理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.4\\times10^{4}$ \\quad (2) $1.8\\times10^{5}$ \\quad (3) 大きい分子は細孔に入れず，通る体積が小さい"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "検量線は $\\log_{10}M=5-0.25(V_e-10.0)$．\n\n(1) $\\log_{10}M=5-0.625=4.375$，$M=\\boldsymbol{2.4\\times10^4}$．\n\n(2) 空隙体積に出たピークは，細孔に全く入れない分子（排除限界より大きい分子）である．検量線を $9.0\\,\\mathrm{mL}$ に延ばすと $\\log_{10}M=5.25$，$M=1.8\\times10^5$．それより大きい分子はすべて同じ体積に出るので，言えるのは「$\\boldsymbol{1.8\\times10^5}$ 以上」だけである（実際の分子量はもっと大きいかもしれない）．\n\n(3) 小さい分子は細孔の中まで入り込み，通る体積（とる経路）が大きいので遅れて出る．大きい分子は細孔に入れず，粒子の間だけを通って早く出る．保持の原因が吸着ではなく大きさなので，他のクロマトグラフィーと溶出の順が逆になる．"
+   }
+  ],
+  "idea": {
+   "tex": "溶出体積は分子が入れる細孔の体積で決まり，範囲の外（排除・全浸透）では分子量を区別できない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) M：≈2.37e4 (3%)\n(2) M：≈1.78e5 (3%)\n(3) 記述：大きい分子は細孔に入れず早く出る"
+  },
+  "methods": [],
+  "tags": [
+   "サイズ排除クロマトグラフィー",
+   "分子量",
+   "検量線"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-04-016",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "ガスクロマトグラフィー／保持係数の温度依存",
+  "unit": "ガスクロマトグラフィー",
+  "topic": "保持係数の温度依存",
+  "statement": {
+   "tex": "ある成分の保持係数 $k$ は，カラム温度 $100^\\circ\\mathrm C$ で $4.0$，$120^\\circ\\mathrm C$ で $2.0$ だった．$\\ln k$ は $1/T$ に対して直線的で，傾きは $-\\Delta H/R$（$\\Delta H$：固定相に溶け込むときのエンタルピー変化）である．$R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$．\n\\begin{enumerate}\n\\item $\\Delta H$（kJ/mol）を有効数字3桁で求めよ．\n\\item $140^\\circ\\mathrm C$ での $k$ を有効数字3桁で求めよ．\n\\item $140^\\circ\\mathrm C$ で保持されない成分の溶出時間が $1.00\\,\\mathrm{min}$ のとき，この成分の保持時間（min）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-42.3\\,\\mathrm{kJ/mol}$ \\quad (2) $1.07$ \\quad (3) $2.07\\,\\mathrm{min}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\ln(2.0/4.0)=-\\dfrac{\\Delta H}{R}\\left(\\dfrac{1}{393.15}-\\dfrac{1}{373.15}\\right)$ より $\\Delta H=\\boldsymbol{-42.3\\,\\mathrm{kJ/mol}}$．固定相への溶解は発熱的なので，温度を上げると保持が弱くなる．\n\n(2) $\\ln\\dfrac{k}{4.0}=\\dfrac{42271}{8.314}\\left(\\dfrac{1}{413.15}-\\dfrac{1}{373.15}\\right)=-1.319$，$k=\\boldsymbol{1.07}$．\n\n(3) $t_R=t_M(1+k)=\\boldsymbol{2.07\\,\\mathrm{min}}$．\n\n20 K 上げるごとに $k$ はおよそ半分になる．沸点の広い混合物には，温度を時間とともに上げる昇温分析を使い，早く出る成分の分離と遅く出る成分の時間短縮を両立する．"
+   }
+  ],
+  "idea": {
+   "tex": "保持係数はファントホッフ型の温度依存を示す．$\\ln k$ と $1/T$ の直線から外挿する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ΔH [kJ/mol]：≈-42.3\n(2) k：≈1.07\n(3) t_R [min]：≈2.07"
+  },
+  "methods": [],
+  "tags": [
+   "ガスクロマトグラフィー",
+   "保持係数",
+   "温度依存"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-04-017",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "回折格子の分解能／普通の格子とエシェル",
+  "unit": "回折格子の分解能",
+  "topic": "普通の格子とエシェル",
+  "statement": {
+   "tex": "回折格子の分解能（$\\lambda/\\Delta\\lambda$）は，回折の次数 $n$ と，光が当たっている溝の数 $N$ の積 $nN$ である．\n\\begin{enumerate}\n\\item $1200$ 本/mm の格子に幅 $50\\,\\mathrm{mm}$ の光を当て，1次で使う．分解能を求めよ．\n\\item この格子で $500\\,\\mathrm{nm}$ 付近で分けられる最小の波長差（nm）を有効数字2桁で求めよ．\n\\item Na の D 線（$589.0$ と $589.6\\,\\mathrm{nm}$）を1次で分けるには，最低何 mm の幅に光を当てればよいか（有効数字2桁）．\n\\item $79$ 本/mm のエシェル格子に幅 $50\\,\\mathrm{mm}$ の光を当て，50次で使うときの分解能を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $6.0\\times10^{4}$ \\quad (2) $0.0083\\,\\mathrm{nm}$ \\quad (3) $0.82\\,\\mathrm{mm}$ \\quad (4) $1.98\\times10^{5}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $N=1200\\times50=6.0\\times10^4$，分解能 $\\boldsymbol{6.0\\times10^4}$．\n\n(2) $\\Delta\\lambda=500/6.0\\times10^4=\\boldsymbol{0.0083\\,\\mathrm{nm}}$．\n\n(3) 必要な分解能は $589.3/0.6=982$．$N=982$ 本なので $982/1200=\\boldsymbol{0.82\\,\\mathrm{mm}}$．\n\n(4) $N=79\\times50=3950$，分解能 $50\\times3950=\\boldsymbol{1.98\\times10^5}$．溝が粗くても高い次数で使えば分解能が上がる．高い次数では次数どうしが重なるので，プリズムなどで直交する向きに次数を分け，2次元の検出器で受ける（エシェル分光器，ICP 発光分析で使う）．"
+   }
+  ],
+  "idea": {
+   "tex": "分解能は次数×照らされた溝の数．溝を細かくするか，高い次数を使うか．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 6.0e4\n(2) Δλ [nm]：≈0.0083 (3%)\n(3) [mm]：≈0.82\n(4) ≈1.98e5"
+  },
+  "methods": [],
+  "tags": [
+   "回折格子",
+   "分解能",
+   "エシェル"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-04-018",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "サンプリングの誤差／不均一な試料の必要量",
+  "unit": "サンプリングの誤差",
+  "topic": "不均一な試料の必要量",
+  "statement": {
+   "tex": "粒子の数で $1.0\\,\\%$ だけが金を含む鉱石の粉末から試料をとる．試料に含まれる粒子数を $n$，金を含む粒子の割合を $p$ とすると，金の粒子数の相対標準偏差は二項分布から $\\sigma_r=\\sqrt{\\dfrac{1-p}{np}}$ である．\n\\begin{enumerate}\n\\item $\\sigma_r=1.0\\,\\%$ にするのに必要な粒子数 $n$ を有効数字2桁で求めよ．\n\\item 粒子を直径 $0.10\\,\\mathrm{mm}$ の球，密度を $3.0\\,\\mathrm{g/cm^3}$ とすると，(1) の試料の質量（g）を有効数字2桁で求めよ．\n\\item 粉砕して直径を $0.050\\,\\mathrm{mm}$ にすると，必要な試料の質量（g）は何 g になるか（有効数字2桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $9.9\\times10^{5}$ \\quad (2) $1.6\\,\\mathrm{g}$ \\quad (3) $0.19\\,\\mathrm{g}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n=\\dfrac{1-p}{p\\sigma_r^2}=\\dfrac{0.99}{0.010\\times(0.010)^2}=\\boldsymbol{9.9\\times10^5}$．\n\n(2) 1粒の体積 $\\dfrac{\\pi}{6}(0.010\\,\\mathrm{cm})^3=5.24\\times10^{-7}\\,\\mathrm{cm^3}$，質量 $1.57\\times10^{-6}\\,\\mathrm g$．$n$ 個で $\\boldsymbol{1.6\\,\\mathrm g}$．\n\n(3) 必要な粒子数は同じで，1粒の質量が $1/8$ になるので $\\boldsymbol{0.19\\,\\mathrm g}$．\n\n試料のとり方の誤差は，その後のどんなに精密な分析でも取り戻せない．不均一な試料ほど，また目的成分がまれなほど多くの粒子が要る．粉砕して粒子を小さくすれば，同じ精度を少ない質量で得られる．"
+   }
+  ],
+  "idea": {
+   "tex": "不均一な試料のサンプリング誤差は粒子数で決まる（二項分布）．粉砕すれば必要な質量が減る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) n：≈9.9e5\n(2) [g]：≈1.56 (3%)\n(3) [g]：≈0.194 (3%)"
+  },
+  "methods": [],
+  "tags": [
+   "サンプリング",
+   "二項分布",
+   "不均一試料"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-04-019",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "熱重量分析／シュウ酸カルシウム一水和物の段階的分解",
+  "unit": "熱重量分析",
+  "topic": "シュウ酸カルシウム一水和物の段階的分解",
+  "statement": {
+   "tex": "シュウ酸カルシウム一水和物 $\\mathrm{CaC_2O_4\\cdot H_2O}$（$146.11$）は加熱すると，$\\mathrm{CaC_2O_4}$（$128.10$），$\\mathrm{CaCO_3}$（$100.09$），$\\mathrm{CaO}$（$56.08$）の順に3段階で質量が減る．\n\\begin{enumerate}\n\\item $\\mathrm{CaO}$ になったときの残りの質量は，はじめの何 \\% か（有効数字3桁）．\n\\item $\\mathrm{CaC_2O_4\\cdot H_2O}$ と，加熱で変化しない $\\mathrm{SiO_2}$ の混合物 $20.00\\,\\mathrm{mg}$ を $1000^\\circ\\mathrm C$ まで加熱すると，全部で $9.00\\,\\mathrm{mg}$ 減った．$\\mathrm{CaC_2O_4\\cdot H_2O}$ の質量パーセントを有効数字3桁で求めよ．\n\\item (2) の試料で，2段目（$\\mathrm{CO}$ が抜ける段）の質量の減少（mg）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $38.4\\,\\%$ \\quad (2) $73.0\\,\\%$ \\quad (3) $2.80\\,\\mathrm{mg}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $56.08/146.11=\\boldsymbol{38.4\\,\\%}$．途中は $87.7\\,\\%$（水が抜ける），$68.5\\,\\%$（$\\mathrm{CO}$ が抜ける）．\n\n(2) 水和物 $1\\,\\mathrm{mg}$ あたりの減少は $1-0.384=0.616\\,\\mathrm{mg}$．水和物の質量は $9.00/0.616=14.61\\,\\mathrm{mg}$，$14.61/20.00=\\boldsymbol{73.0\\,\\%}$．\n\n(3) $14.61\\times\\dfrac{128.10-100.09}{146.11}=\\boldsymbol{2.80\\,\\mathrm{mg}}$．\n\n各段の減少の大きさは，抜ける分子（$\\mathrm{H_2O},\\ \\mathrm{CO},\\ \\mathrm{CO_2}$）で決まる．段ごとの比を確かめれば，減った質量が本当にその化合物によるものかを検証できる．"
+   }
+  ],
+  "idea": {
+   "tex": "各段の質量の減少は化学量論で決まる．混合物では減少量から目的物の量を逆算する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [%]：≈38.4\n(2) [%]：≈73.0\n(3) [mg]：≈2.80"
+  },
+  "methods": [],
+  "tags": [
+   "熱重量分析",
+   "化学量論",
+   "熱分解"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-04-020",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "炎光分析と原子吸光分析の温度への敏感さ",
+  "topic": "炎光分析と原子吸光分析の温度への敏感さ",
+  "statement": {
+   "tex": "Na の $3\\mathrm p$ 準位（縮重度 6）は $3\\mathrm s$ 準位（縮重度 2）より $2.104\\,\\mathrm{eV}$ 高い．炎の中の Na 原子の励起状態と基底状態の数の比は $\\dfrac{N^*}{N_0}=\\dfrac{g^*}{g_0}e^{-\\Delta E/k_BT}$ である（$k_B=8.617\\times10^{-5}\\,\\mathrm{eV/K}$）．\n\\begin{enumerate}\n\\item $2500\\,\\mathrm K$ での $N^*/N_0$ を有効数字3桁で求めよ．\n\\item $2600\\,\\mathrm K$ での $N^*/N_0$ を有効数字3桁で求めよ．\n\\item 炎の温度が $2500$ から $2600\\,\\mathrm K$ に上がると，発光の強さ（$N^*$ に比例）は何 \\% 増えるか（有効数字2桁）．\n\\item 吸収の強さ（$N_0$ に比例）は何 \\% 変わるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.72\\times10^{-4}$ \\quad (2) $2.50\\times10^{-4}$ \\quad (3) $46\\,\\%$ \\quad (4) $0.008\\,\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $3\\,e^{-2.104/(8.617\\times10^{-5}\\times2500)}=3\\times5.73\\times10^{-5}=\\boldsymbol{1.72\\times10^{-4}}$．\n\n(2) $\\boldsymbol{2.50\\times10^{-4}}$．\n\n(3) $2.50/1.72-1=\\boldsymbol{46\\,\\%}$．わずか $4\\,\\%$ の温度変化で，発光は半分近く変わる．\n\n(4) 原子のほとんどは基底状態にあり，$N_0$ の変化は $N^*$ の変化分（$7.8\\times10^{-5}$ の割合）だけ：$\\boldsymbol{0.008\\,\\%}$．\n\n発光分析は励起状態のわずかな原子を数えるので温度に非常に敏感で，炎の安定が精度を決める．原子吸光は基底状態の大多数を数えるので温度の影響を受けにくい．一方，ICP（約 $7000\\,\\mathrm K$）では励起の割合が大きく，発光でも高感度になる．"
+   }
+  ],
+  "idea": {
+   "tex": "励起状態の割合は指数関数的に温度に敏感，基底状態はほぼ一定．発光と吸収の違い．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈1.72e-4\n(2) ≈2.50e-4\n(3) [%]：≈46\n(4) [%]：≈0.0078 (10%)"
+  },
+  "methods": [],
+  "tags": [
+   "原子吸光",
+   "炎光分析",
+   "ボルツマン分布"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-04-024",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "迷光による吸光度の頭打ち",
+  "topic": "迷光による吸光度の頭打ち",
+  "statement": {
+   "tex": "分光光度計の迷光（試料を通らずに検出器に届く光）が入射光の割合 $s$ だけあると，観測される吸光度は $A_{\\mathrm{obs}}=-\\log_{10}\\dfrac{T+s}{1+s}$（$T$：試料の本当の透過率）になる．$s=0.0050$ とする．\n\\begin{enumerate}\n\\item 本当の吸光度が $1.00$ のときの観測値を有効数字3桁で求めよ．\n\\item 本当の吸光度が $2.00$ のときの観測値を有効数字3桁で求めよ．\n\\item どんなに濃くしても観測される吸光度の上限を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.981$ \\quad (2) $1.83$ \\quad (3) $2.30$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $T=0.100$：$-\\log_{10}(0.105/1.005)=\\boldsymbol{0.981}$．\n\n(2) $T=0.0100$：$-\\log_{10}(0.0150/1.005)=\\boldsymbol{1.83}$．\n\n(3) $T\\to0$：$-\\log_{10}(0.0050/1.005)=\\boldsymbol{2.30}$．\n\n迷光があると検量線は高い吸光度で曲がり，上限に頭打ちになる．わずか $0.5\\,\\%$ の迷光でも吸光度 2 付近の測定は大きく狂う．高い吸光度は迷光の影響を受けやすく，低い吸光度は透過率の読みの誤差が効くので，吸光度 $0.2$〜$0.8$ 付近で測るのが精度の点で有利である．"
+   }
+  ],
+  "idea": {
+   "tex": "迷光は常に一定の光を足すので，透過率が小さいほど相対的に効き，吸光度が頭打ちになる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) A：≈0.981\n(2) A：≈1.83\n(3) A：≈2.30"
+  },
+  "methods": [],
+  "tags": [
+   "迷光",
+   "吸光光度法",
+   "ランベルト＝ベールの法則"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,
@@ -184,6 +964,200 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-04-021",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 3,
+  "minutes": 15,
+  "theme": "溶媒抽出／分配比の pH 依存と分割抽出",
+  "unit": "溶媒抽出",
+  "topic": "分配比の pH 依存と分割抽出",
+  "statement": {
+   "tex": "弱酸 HA（$K_a=1.0\\times10^{-5}$）の水と有機溶媒の間の分配を考える．中性の HA だけが有機相に移り，その分配係数は $K_D=[\\mathrm{HA}]_{\\mathrm{org}}/[\\mathrm{HA}]_{\\mathrm{aq}}=8.0$ である．水相の HA と $\\mathrm A^-$ を合わせた分配比は $D=\\dfrac{K_D[\\mathrm H^+]}{[\\mathrm H^+]+K_a}$ となる．\n\\begin{enumerate}\n\\item pH 3.00 での $D$ を有効数字3桁で求めよ．\n\\item pH 5.00 で，水相 $30\\,\\mathrm{mL}$ を同体積の有機溶媒で1回抽出したとき，抽出される割合（\\%）を求めよ．\n\\item 同じ pH 5.00 で，同じ合計 $30\\,\\mathrm{mL}$ の有機溶媒を $10\\,\\mathrm{mL}$ ずつ3回に分けて抽出すると，抽出される割合（\\%）はいくらか（有効数字3桁）．\n\\item $D=1$ になる pH を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $7.92$ \\quad (2) $80\\,\\%$ \\quad (3) $92.1\\,\\%$ \\quad (4) $5.85$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $D=\\dfrac{8.0\\times10^{-3}}{10^{-3}+10^{-5}}=\\boldsymbol{7.92}$．pH が $\\mathrm pK_a$ より十分低いと $D\\approx K_D$．\n\n(2) pH 5.00 では $D=8.0/2=4.0$．水相に残る割合は $\\dfrac{1}{1+DV_o/V_w}=\\dfrac15$，抽出は $\\boldsymbol{80\\,\\%}$．\n\n(3) 1回ごとに残る割合は $\\dfrac{1}{1+4.0\\times10/30}=\\dfrac37$．3回で $(3/7)^3=0.0787$，抽出は $\\boldsymbol{92.1\\,\\%}$．同じ量の溶媒でも分けたほうが効率がよい．\n\n(4) $8.0[\\mathrm H^+]=[\\mathrm H^+]+1.0\\times10^{-5}$ より $[\\mathrm H^+]=1.43\\times10^{-6}$，$\\mathrm{pH}=\\boldsymbol{5.85}$．\n\npH を変えて分配比を切り替えれば，酸性・中性・塩基性の物質を順に分けられる（逆抽出）．"
+   }
+  ],
+  "idea": {
+   "tex": "分配比は中性分子の割合 × $K_D$．抽出は回数を分けるほど効率が上がる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) D：≈7.92\n(2) [%]：≈80\n(3) [%]：≈92.1\n(4) pH：≈5.85 (0.5%)"
+  },
+  "methods": [],
+  "tags": [
+   "溶媒抽出",
+   "分配比",
+   "酸塩基"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-04-022",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 3,
+  "minutes": 15,
+  "theme": "分離度の基本式／分離係数と保持係数のどちらを改善するか",
+  "unit": "分離度の基本式",
+  "topic": "分離係数と保持係数のどちらを改善するか",
+  "statement": {
+   "tex": "2成分の分離度は\n\\[ R_s=\\frac{\\sqrt N}{4}\\cdot\\frac{\\alpha-1}{\\alpha}\\cdot\\frac{k}{1+k} \\]\nで表される（$N$：理論段数，$\\alpha$：分離係数，$k$：後の成分の保持係数）．基線分離の目安 $R_s=1.5$ を得るのに必要な $N$ を，次の各場合について有効数字3桁で求めよ．\n\\begin{enumerate}\n\\item $\\alpha=1.05$，$k=5.0$\n\\item $\\alpha=1.05$，$k=10$\n\\item $\\alpha=1.10$，$k=5.0$\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.29\\times10^{4}$ \\quad (2) $1.92\\times10^{4}$ \\quad (3) $6.27\\times10^{3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\sqrt N=4R_s\\cdot\\dfrac{\\alpha}{\\alpha-1}\\cdot\\dfrac{1+k}{k}$．\n\n(1) $\\sqrt N=6\\times21\\times1.2=151.2$，$N=\\boldsymbol{2.29\\times10^4}$．\n\n(2) $\\sqrt N=6\\times21\\times1.1=138.6$，$N=\\boldsymbol{1.92\\times10^4}$．$k$ を2倍にしても必要な段数は $16\\,\\%$ しか減らない（$k/(1+k)$ は1に飽和する）．\n\n(3) $\\sqrt N=6\\times11\\times1.2=79.2$，$N=\\boldsymbol{6.27\\times10^3}$．$\\alpha$ をわずか $0.05$ 上げただけで，必要な段数は $1/3.6$ に減る．\n\n$N$ は平方根でしか効かず，$k$ は飽和する．分離の改善には，固定相や移動相を替えて選択性 $\\alpha$ を上げるのが最も効く．"
+   }
+  ],
+  "idea": {
+   "tex": "$R_s$ は $\\sqrt N$・選択性・保持の積．$\\alpha$ に近い1の付近では $\\alpha-1$ が最も効く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) N：≈2.29e4\n(2) N：≈1.92e4\n(3) N：≈6.27e3"
+  },
+  "methods": [],
+  "tags": [
+   "クロマトグラフィー",
+   "分離度",
+   "分離係数"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-04-023",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 3,
+  "minutes": 15,
+  "theme": "イオン選択性電極と妨害イオン（ニコルスキーの式）",
+  "topic": "イオン選択性電極と妨害イオン（ニコルスキーの式）",
+  "statement": {
+   "tex": "$\\mathrm K^+$ 選択性電極の電位は，妨害イオン $\\mathrm{Na^+}$ があると\n\\[ E=\\text{定数}+0.05916\\log_{10}\\left(a_{\\mathrm K}+K_{\\mathrm{K,Na}}\\,a_{\\mathrm{Na}}\\right)\\quad(\\mathrm V,\\ 25^\\circ\\mathrm C) \\]\nとなる．選択係数は $K_{\\mathrm{K,Na}}=5.0\\times10^{-3}$ である．\n\\begin{enumerate}\n\\item $a_{\\mathrm K}=1.0\\times10^{-4}$，$a_{\\mathrm{Na}}=0.10$ の試料で，電極が示す見かけの $\\mathrm K^+$ の活量を求めよ．\n\\item その試料の電位は，$\\mathrm{Na^+}$ が無い場合より何 mV 高いか（有効数字3桁）．\n\\item $a_{\\mathrm K}=1.0\\times10^{-3}$ の測定で誤差を $1\\,\\%$ 以内にするには，$a_{\\mathrm{Na}}$ を何以下にすればよいか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $6.0\\times10^{-4}$ \\quad (2) $46.0\\,\\mathrm{mV}$ \\quad (3) $2.0\\times10^{-3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $1.0\\times10^{-4}+5.0\\times10^{-3}\\times0.10=\\boldsymbol{6.0\\times10^{-4}}$．本当の値の6倍で，誤差 $500\\,\\%$．選択係数は小さくても，妨害イオンが1000倍多ければ支配的になる．\n\n(2) $59.16\\log_{10}6.0=\\boldsymbol{46.0\\,\\mathrm{mV}}$．\n\n(3) $K_{\\mathrm{K,Na}}a_{\\mathrm{Na}}\\le0.01\\times1.0\\times10^{-3}$ より $a_{\\mathrm{Na}}\\le\\boldsymbol{2.0\\times10^{-3}}$．\n\n血液（$\\mathrm{Na^+}$ 約 $0.14\\,\\mathrm M$，$\\mathrm{K^+}$ 約 $4\\,\\mathrm{mM}$）の $\\mathrm K^+$ を測るには，選択係数が $10^{-4}$ 程度の電極（バリノマイシン膜など）が必要になる．"
+   }
+  ],
+  "idea": {
+   "tex": "妨害の寄与は選択係数×妨害イオンの活量．濃度比が大きいと小さな選択係数でも効く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈6.0e-4\n(2) [mV]：≈46.0\n(3) a_Na：≈2.0e-3"
+  },
+  "methods": [],
+  "tags": [
+   "イオン選択性電極",
+   "選択係数",
+   "ニコルスキーの式"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-04-025",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-04",
+  "level": 3,
+  "minutes": 15,
+  "theme": "同位体希釈法で元素の量を求める",
+  "topic": "同位体希釈法で元素の量を求める",
+  "statement": {
+   "tex": "試料中の Cu の量を同位体希釈質量分析で求める．天然の Cu の存在比は $^{63}\\mathrm{Cu}$ $0.6917$，$^{65}\\mathrm{Cu}$ $0.3083$ である．$^{65}\\mathrm{Cu}$ を濃縮したスパイク（$^{63}\\mathrm{Cu}$ $0.0050$，$^{65}\\mathrm{Cu}$ $0.9950$）を $1.00\\times10^{-7}\\,\\mathrm{mol}$ 加えてよく混ぜ，$^{63}\\mathrm{Cu}/^{65}\\mathrm{Cu}$ の比 $R$ を測った．試料の Cu の量は\n\\[ n_x=n_s\\frac{A_s-RB_s}{RB_x-A_x} \\]\n（$A$：$^{63}$ の存在比，$B$：$^{65}$ の存在比，$s$：スパイク，$x$：試料）で求まる．\n\\begin{enumerate}\n\\item $R=1.000$ のときの $n_x$（mol）を有効数字3桁で求めよ．\n\\item その Cu の質量（$\\mu$g）を有効数字3桁で求めよ（Cu $63.55$）．\n\\item 混ぜたあとで溶液の一部をこぼした．結果は変わるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.58\\times10^{-7}\\,\\mathrm{mol}$ \\quad (2) $16.4\\,\\mathrm{\\mu g}$ \\quad (3) 変わらない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n_x=1.00\\times10^{-7}\\times\\dfrac{0.0050-0.9950}{0.3083-0.6917}=1.00\\times10^{-7}\\times\\dfrac{-0.990}{-0.3834}=\\boldsymbol{2.58\\times10^{-7}\\,\\mathrm{mol}}$．\n\n(2) $2.58\\times10^{-7}\\times63.55=1.64\\times10^{-5}\\,\\mathrm g=\\boldsymbol{16.4\\,\\mu\\mathrm g}$．\n\n(3) $\\boldsymbol{変わらない}$．測るのは同位体の比なので，スパイクと試料が完全に混ざったあとなら，一部を失っても比は変わらない．\n\n同位体希釈法は，分離や前処理で回収率が100％でなくても正確に定量できる．このため，基準となる値を決める方法（一次標準法）として使われる．"
+   }
+  ],
+  "idea": {
+   "tex": "比を測るので，混合後の損失は結果に影響しない．物質収支から未知量を解く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) n [mol]：≈2.58e-7\n(2) [μg]：≈16.4\n(3) 記述：変わらない"
+  },
+  "methods": [],
+  "tags": [
+   "同位体希釈法",
+   "質量分析",
+   "定量"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,

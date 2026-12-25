@@ -97,6 +97,55 @@
   }
  },
  {
+  "id": "SF-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SF-01",
+  "level": 2,
+  "minutes": 10,
+  "theme": "ベガード則／固溶体の格子定数から組成を求める",
+  "unit": "ベガード則",
+  "topic": "固溶体の格子定数から組成を求める",
+  "statement": {
+   "tex": "NaCl と KCl はともに岩塩型で，高温で固溶体 $\\mathrm{Na_{1-x}K_xCl}$ をつくる．格子定数は NaCl $5.640\\,\\mathrm{\\AA}$，KCl $6.293\\,\\mathrm{\\AA}$ で，固溶体の格子定数は組成に対して直線的に変わる（ベガード則）とする．\n\\begin{enumerate}\n\\item 格子定数 $5.900\\,\\mathrm{\\AA}$ の固溶体の $x$ を有効数字3桁で求めよ．\n\\item $x=0.25$ の固溶体の格子定数（Å）を有効数字4桁で求めよ．\n\\item $x=0.25$ の固溶体の (200) 面の面間隔（Å）を有効数字4桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.398$ \\quad (2) $5.803\\,\\mathrm{\\AA}$ \\quad (3) $2.902\\,\\mathrm{\\AA}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x=\\dfrac{5.900-5.640}{6.293-5.640}=\\boldsymbol{0.398}$．\n\n(2) $5.640+0.25\\times0.653=\\boldsymbol{5.803\\,\\mathrm{\\AA}}$．\n\n(3) 立方晶の面間隔 $d=a/\\sqrt{h^2+k^2+l^2}=5.803/2=\\boldsymbol{2.902\\,\\mathrm{\\AA}}$．\n\nX 線回折のピークの位置から格子定数を求めれば，固溶体の組成が分かる．組成が場所によって違う（不均一な）試料では，ピークが太く，あるいは割れて現れる．ベガード則は近似で，大きさの違いが大きいイオンの組合せではずれが生じる．"
+   }
+  ],
+  "idea": {
+   "tex": "固溶体の格子定数は組成の1次式．回折の位置から組成を逆算する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) x：≈0.398\n(2) a [Å]：≈5.803 (0.1%)\n(3) d [Å]：≈2.902 (0.1%)"
+  },
+  "methods": [],
+  "tags": [
+   "ベガード則",
+   "固溶体",
+   "X線回折"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SF-01-003",
   "schema": "lemma.problem/1",
   "kind": "written",

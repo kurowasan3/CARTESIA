@@ -200,6 +200,151 @@
   }
  },
  {
+  "id": "BC-02-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "脂肪酸の β 酸化で得られる ATP の数",
+  "topic": "脂肪酸の β 酸化で得られる ATP の数",
+  "statement": {
+   "tex": "脂肪酸は活性化（ATP 2つ分を消費）されたのち，$\\beta$ 酸化の1回ごとに炭素2個がアセチル CoA として外れ，FADH₂ と NADH が1つずつできる．アセチル CoA 1つはクエン酸回路と酸化的リン酸化で ATP 10，NADH 1つは $2.5$，FADH₂ 1つは $1.5$ の ATP になるとする．\n\\begin{enumerate}\n\\item パルミチン酸（$\\mathrm C_{16}$）の $\\beta$ 酸化の回数と，生じるアセチル CoA の数を答えよ．\n\\item パルミチン酸 1分子から得られる正味の ATP の数を求めよ．\n\\item ステアリン酸（$\\mathrm C_{18}$）から得られる正味の ATP の数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $7$，$8$ \\quad (2) $106$ \\quad (3) $120$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 最後の1回で $\\mathrm C_4$ が2つのアセチル CoA になるので，回数は $16/2-1=\\boldsymbol7$ 回，アセチル CoA は $\\boldsymbol8$．\n\n(2) $8\\times10+7\\times2.5+7\\times1.5-2=80+17.5+10.5-2=\\boldsymbol{106}$．\n\n(3) 回数8，アセチル CoA 9：$90+20+12-2=\\boldsymbol{120}$．\n\n脂肪酸はグルコース（約30 ATP，$\\mathrm C_6$）より炭素あたり多くの ATP を生む．炭素が還元された状態（$\\mathrm{CH_2}$）にあり，酸化で取り出せる電子が多いためである．二重結合を1つもつオレイン酸（$\\mathrm C_{18:1}$）では FADH₂ が1つ減り $118.5$ になる．"
+   }
+  ],
+  "idea": {
+   "tex": "回数は（炭素数/2 − 1），アセチル CoA は（炭素数/2）．活性化の2を引く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 7 ; 8\n(2) 106\n(3) 120"
+  },
+  "methods": [],
+  "tags": [
+   "β酸化",
+   "脂肪酸",
+   "ATP"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-02-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "同位体標識で解糖系の炭素の行方を追う",
+  "topic": "同位体標識で解糖系の炭素の行方を追う",
+  "statement": {
+   "tex": "解糖系では，グルコース（C1〜C6）はフルクトース 1,6-ビスリン酸を経てアルドラーゼで C1–C3 と C4–C6 の2つの三炭糖に分かれ，最終的に2分子のピルビン酸（C1：カルボキシ基，C2：カルボニル，C3：メチル）になる．グルコースの C1 と C6 はピルビン酸の同じ位置に，C3 と C4 は同じ位置になる．\n\\begin{enumerate}\n\\item グルコースの C1 を ${}^{14}\\mathrm C$ で標識すると，標識はピルビン酸の C 何番に入るか．\n\\item グルコースの C4 の標識は，ピルビン酸の C 何番に入るか．\n\\item ピルビン酸デヒドロゲナーゼはピルビン酸の C1 を $\\mathrm{CO_2}$ として放す．グルコースの C3 を標識したとき，この段階で標識の何 \\% が $\\mathrm{CO_2}$ になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3$ \\quad (2) $1$ \\quad (3) $100\\,\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "アルドラーゼで C1–C3 はジヒドロキシアセトンリン酸，C4–C6 はグリセルアルデヒド 3-リン酸になり，前者は異性化してグリセルアルデヒド 3-リン酸になる．対応は C1・C6 → メチル，C2・C5 → カルボニル，C3・C4 → カルボキシ基．\n\n(1) ピルビン酸の $\\boldsymbol3$ 番（メチル）．\n\n(2) ピルビン酸の $\\boldsymbol1$ 番（カルボキシ基）．\n\n(3) C3 の標識はピルビン酸の C1 に入り，すべて $\\mathrm{CO_2}$ になる：$\\boldsymbol{100\\,\\%}$．\n\n標識した基質から出る $^{14}\\mathrm{CO_2}$ の速さを位置ごとに比べると，どの経路（解糖系かペントースリン酸経路か）が使われているかが分かる．ペントースリン酸経路では C1 が最初に $\\mathrm{CO_2}$ になる．"
+   }
+  ],
+  "idea": {
+   "tex": "アルドラーゼの切断と異性化で，グルコースの炭素がピルビン酸の位置に1対2で対応する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 3\n(2) 1\n(3) [%]：100"
+  },
+  "methods": [],
+  "tags": [
+   "解糖系",
+   "同位体標識",
+   "代謝"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-02-009",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "特異性定数／2つの基質が競い合うときの反応の比",
+  "unit": "特異性定数",
+  "topic": "2つの基質が競い合うときの反応の比",
+  "statement": {
+   "tex": "1つの酵素が2つの基質 A と B を同時に変換するとき，両方が同じ活性部位を奪い合うので，それぞれの速度の比は\n\\[ \\frac{v_A}{v_B}=\\frac{(k_{\\mathrm{cat}}/K_m)_A[\\mathrm A]}{(k_{\\mathrm{cat}}/K_m)_B[\\mathrm B]} \\]\nとなり，$K_m$ の大小や $[\\mathrm S]$ と $K_m$ の大小関係によらない．A の $k_{\\mathrm{cat}}/K_m=1.0\\times10^6$，B は $4.0\\times10^4\\,\\mathrm{M^{-1}s^{-1}}$ とする．\n\\begin{enumerate}\n\\item $[\\mathrm A]=0.10\\,\\mathrm{mM}$，$[\\mathrm B]=1.0\\,\\mathrm{mM}$ のときの $v_A/v_B$ を求めよ．\n\\item B の反応を A と同じ速さにするには，B の濃度を A の何倍にすればよいか．\n\\item B の $k_{\\mathrm{cat}}$ は A の10倍だが $K_m$ が250倍大きいとする．単独の基質として飽和させたとき，速く変換されるのはどちらか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.5$ \\quad (2) $25$ \\quad (3) B"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{1.0\\times10^6\\times0.10}{4.0\\times10^4\\times1.0}=\\boldsymbol{2.5}$．\n\n(2) $v_A=v_B$ には $[\\mathrm B]/[\\mathrm A]=1.0\\times10^6/4.0\\times10^4=\\boldsymbol{25}$ 倍．\n\n(3) 飽和すれば速度は $k_{\\mathrm{cat}}[\\mathrm E]_0$ なので $\\boldsymbol{\\mathrm B}$（10倍速い）．ところが両方が混じっているときは，(1) のように特異性定数の大きい A が優先される．「単独で測った最大速度」と「競合のもとでの選択」は別の量である．\n\n$k_{\\mathrm{cat}}/K_m$ は「特異性定数」と呼ばれ，酵素がどの基質を選ぶかを決める．細胞の中では多くの基質が同時にあるので，この比が代謝の流れを決める．上限は基質が拡散で酵素に出会う速さ（約 $10^8$〜$10^9\\,\\mathrm{M^{-1}s^{-1}}$）．"
+   }
+  ],
+  "idea": {
+   "tex": "競合する基質の速度の比は特異性定数 × 濃度の比．$K_m$ や飽和の度合いによらない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2.5\n(2) 25\n(3) 記述：B"
+  },
+  "methods": [],
+  "tags": [
+   "特異性定数",
+   "ミカエリス＝メンテン",
+   "基質特異性"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BC-02-004",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -241,6 +386,104 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-02-010",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-02",
+  "level": 3,
+  "minutes": 15,
+  "theme": "不競合阻害／基質が多いほど効く阻害",
+  "unit": "不競合阻害",
+  "topic": "基質が多いほど効く阻害",
+  "statement": {
+   "tex": "不競合阻害剤は酵素–基質複合体だけに結合し，見かけの最大速度と見かけのミカエリス定数をどちらも $1/\\alpha'$ 倍にする（$\\alpha'=1+[\\mathrm I]/K_I'$）．$V_{\\max}=100$（任意単位），$K_m=2.0\\,\\mathrm{mM}$，$K_I'=0.50\\,\\mathrm{mM}$，$[\\mathrm I]=1.0\\,\\mathrm{mM}$ とする．\n\\begin{enumerate}\n\\item 見かけの $V_{\\max}$ と $K_m$ を求めよ（有効数字3桁）．\n\\item $[\\mathrm S]=0.50\\,\\mathrm{mM}$ で，阻害剤によって速度は何 \\% 下がるか（有効数字3桁）．\n\\item $[\\mathrm S]=20\\,\\mathrm{mM}$ で，速度は何 \\% 下がるか（有効数字3桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $33.3$，$0.667\\,\\mathrm{mM}$ \\quad (2) $28.6\\,\\%$ \\quad (3) $64.5\\,\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\alpha'=3$．$V_{\\max}'=\\boldsymbol{33.3}$，$K_m'=\\boldsymbol{0.667\\,\\mathrm{mM}}$．$V_{\\max}/K_m$ は変わらない（ラインウィーバー＝バークプロットで平行な直線）．\n\n(2) 阻害なし $100\\times0.5/2.5=20.0$，あり $33.3\\times0.5/1.167=14.3$．低下は $\\boldsymbol{28.6\\,\\%}$．\n\n(3) 阻害なし $100\\times20/22=90.9$，あり $33.3\\times20/20.67=32.3$．低下は $\\boldsymbol{64.5\\,\\%}$．\n\n競合阻害とは逆に，不競合阻害は基質が多いほど強く効く（阻害剤が結合する相手の ES 複合体が増えるため）．代謝経路で基質が蓄積しても阻害が解けないので，強い制御になる．"
+   }
+  ],
+  "idea": {
+   "tex": "不競合阻害剤は ES に結合する．基質が多いほど相手が増え，阻害が強まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) V_max：≈33.3 ; K_m [mM]：≈0.667\n(2) [%]：≈28.6\n(3) [%]：≈64.5"
+  },
+  "methods": [],
+  "tags": [
+   "酵素阻害",
+   "不競合阻害",
+   "ミカエリス＝メンテン"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-02-011",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-02",
+  "level": 3,
+  "minutes": 15,
+  "theme": "強い結合の滴定／受容体の濃度が解離定数よりずっと大きいとき",
+  "unit": "強い結合の滴定",
+  "topic": "受容体の濃度が解離定数よりずっと大きいとき",
+  "statement": {
+   "tex": "受容体 P と配位子 L（解離定数 $K_d=1.0\\,\\mathrm{nM}$）を，全濃度 $[\\mathrm P]_T=1.0\\,\\mu\\mathrm M$，$[\\mathrm L]_T=0.50\\,\\mu\\mathrm M$ で混ぜる．複合体の濃度は\n\\[ [\\mathrm{PL}]=\\frac{([\\mathrm P]_T+[\\mathrm L]_T+K_d)-\\sqrt{([\\mathrm P]_T+[\\mathrm L]_T+K_d)^2-4[\\mathrm P]_T[\\mathrm L]_T}}{2} \\]\nである．\n\\begin{enumerate}\n\\item $[\\mathrm{PL}]$（$\\mu$M）を有効数字3桁で求めよ．\n\\item 遊離の配位子の濃度（nM）を有効数字2桁で求めよ．\n\\item $[\\mathrm L]_T$ を全濃度とみなして $\\theta=[\\mathrm L]_T/(K_d+[\\mathrm L]_T)$ と計算すると，受容体の何割が結合していると誤って見積もるか（有効数字3桁）．実際は何割か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.499\\,\\mathrm{\\mu M}$ \\quad (2) $1.0\\,\\mathrm{nM}$ \\quad (3) $0.998$（実際は $0.499$）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[\\mathrm{PL}]=\\boldsymbol{0.499\\,\\mu\\mathrm M}$．加えた配位子のほぼすべてが結合する．\n\n(2) $0.50-0.499=0.0010\\,\\mu\\mathrm M=\\boldsymbol{1.0\\,\\mathrm{nM}}$．\n\n(3) 誤った見積もりは $0.5/(0.001+0.5)=\\boldsymbol{0.998}$．実際は $0.499/1.0=0.499$．遊離の配位子はほとんど無いので，全濃度を遊離の濃度の代わりに使えない．\n\n$[\\mathrm P]_T\\gg K_d$ では，結合の曲線は「当量点で折れる滴定曲線」になり，半分が結合する点は $[\\mathrm L]_T\\approx[\\mathrm P]_T/2$ で，$K_d$ ではなく受容体の濃度を示す．$K_d$ を測るには，受容体の濃度を $K_d$ 程度まで下げる必要がある（測定の感度との兼ね合い）．"
+   }
+  ],
+  "idea": {
+   "tex": "受容体が過剰で強く結合すると配位子が枯渇し，全濃度と遊離の濃度が大きく違う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [μM]：≈0.499\n(2) [nM]：≈1.0\n(3) ≈0.998 ; 実際：≈0.499"
+  },
+  "methods": [],
+  "tags": [
+   "結合平衡",
+   "解離定数",
+   "配位子の枯渇"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,

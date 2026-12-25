@@ -49,6 +49,54 @@
   }
  },
  {
+  "id": "TH-04-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-04",
+  "level": 1,
+  "minutes": 10,
+  "theme": "ギブズの相律で自由度を数える",
+  "topic": "ギブズの相律で自由度を数える",
+  "statement": {
+   "tex": "ギブズの相律は $F=C-P+2$（$F$：自由度，$C$：成分の数，$P$：相の数）である．成分の数は「化学種の数 − 独立な化学反応の数 − その他の制約の数」で数える．\n\\begin{enumerate}\n\\item 純水の三重点の自由度を求めよ．\n\\item NaCl 水溶液が氷・水蒸気と共存しているときの自由度を求めよ．\n\\item 密閉容器で $\\mathrm{CaCO_3(s)}\\rightleftharpoons\\mathrm{CaO(s)}+\\mathrm{CO_2(g)}$ が平衡にあるとき，成分の数と自由度を求めよ．\n\\item 圧力を一定にした2成分系の共晶点（液体と2つの固体が共存）の自由度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0$ \\quad (2) $1$ \\quad (3) $C=2$，$F=1$ \\quad (4) $0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $C=1$，$P=3$ で $F=\\boldsymbol0$．温度も圧力も決まっている（$273.16\\,\\mathrm K$，$611\\,\\mathrm{Pa}$）．\n\n(2) $C=2$（水と NaCl），$P=3$（溶液・氷・蒸気）で $F=\\boldsymbol1$．温度を決めると，凍り始める濃度と蒸気圧が決まる．\n\n(3) 化学種3つ，反応1つで $C=\\boldsymbol2$．相は2つの固体と気体で $P=3$，$F=\\boldsymbol1$．温度を決めると $\\mathrm{CO_2}$ の圧力（分解圧）が決まり，固体の量によらない．\n\n(4) 圧力一定では $F=C-P+1=2-3+1=\\boldsymbol0$．共晶点は温度も組成も1点に決まる．\n\n成分の数は「独立に変えられる物質の数」で，化学種の数そのものではない．反応で結ばれた種は独立ではない．"
+   }
+  ],
+  "idea": {
+   "tex": "成分の数は化学種から反応・制約を引いて数える．自由度は決めてよい示強変数の数．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 0\n(2) 1\n(3) C：2 ; F：1\n(4) 0"
+  },
+  "methods": [],
+  "tags": [
+   "ギブズの相律",
+   "相平衡",
+   "自由度"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "TH-04-002",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -144,6 +192,54 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TH-04-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "トルートンの規則で蒸気圧を見積もる",
+  "topic": "トルートンの規則で蒸気圧を見積もる",
+  "statement": {
+   "tex": "多くの液体の標準沸点での蒸発エントロピーはほぼ $88\\,\\mathrm{J\\,K^{-1}mol^{-1}}$ である（トルートンの規則）．ベンゼンの標準沸点は $353.2\\,\\mathrm K$．$R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$．\n\\begin{enumerate}\n\\item ベンゼンの蒸発エンタルピー（kJ/mol）を見積もれ（有効数字3桁）．\n\\item その値とクラウジウス＝クラペイロンの式を使い，$298.15\\,\\mathrm K$ の蒸気圧（kPa）を有効数字2桁で見積もれ（$101.325\\,\\mathrm{kPa}$ で沸騰）．\n\\item 水（標準沸点 $373.15\\,\\mathrm K$）の実際の蒸発エントロピー $109\\,\\mathrm{J\\,K^{-1}mol^{-1}}$ が規則より大きい理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $31.1\\,\\mathrm{kJ/mol}$ \\quad (2) $14\\,\\mathrm{kPa}$ \\quad (3) 液体の水は水素結合で秩序があり，蒸発でのエントロピーの増加が大きい"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Delta H=T_b\\Delta S=353.2\\times88=\\boldsymbol{31.1\\,\\mathrm{kJ/mol}}$（実測 $30.7$）．\n\n(2) $\\ln\\dfrac{p}{101.325}=-\\dfrac{31100}{8.314}\\left(\\dfrac1{298.15}-\\dfrac1{353.2}\\right)=-1.955$，$p=\\boldsymbol{14\\,\\mathrm{kPa}}$（実測 $12.7$）．\n\n(3) 液体の水は水素結合の網目で分子の配置に秩序があるので，蒸発で得られる乱雑さ（エントロピーの増加）が普通の液体より大きい．逆に，気相で会合する酢酸などは規則より小さくなる．\n\nトルートンの規則は，沸点だけから蒸発エンタルピーや蒸気圧の見当をつける道具である．「どの液体も沸点では同じくらい乱雑さが増える」という経験則で，例外にはそれぞれ分子の相互作用の理由がある．"
+   }
+  ],
+  "idea": {
+   "tex": "沸点 × 共通のエントロピーで蒸発エンタルピー，あとはクラウジウス＝クラペイロン．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [kJ/mol]：≈31.1\n(2) [kPa]：≈14.4 (5%)\n(3) 記述：水素結合による液体の秩序"
+  },
+  "methods": [],
+  "tags": [
+   "トルートンの規則",
+   "蒸発エンタルピー",
+   "蒸気圧"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cartesia:schema:quality:2",
+  "title": "CARTESIA 品質の記録（共通の定義。docs/improvement/quality-standards.md 第2.4版）",
+  "description": "公開状態・確認の記録（AI・専門家）・旧記録の定義。検証状態（AI確認済みなど）や L0・L1 の結果を書く欄は持たない（build が記録から計算する）。1-B の移行の後は content/ の問題（problem.schema.json の quality）と図鑑の項目（atlas.schema.json の review）に適用する。",
+  "$defs": {
+    "status": {
+      "description": "公開状態（人が決める。3.1節）。確認の結果の名前（rejected など）や検証状態（ai_checked など）は入れない",
+      "enum": ["draft", "published", "hidden", "withdrawn"]
+    },
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "rev": {"description": "内容の版（4.2節）：正規化した内容の SHA-1 の先頭 12 文字", "type": "string", "pattern": "^[0-9a-f]{12}$"},
+    "result": {"enum": ["ok", "needs_revision", "rejected", "inconclusive"]},
+    "recordBase": {
+      "type": "object",
+      "required": ["id", "date", "rev", "scope", "result", "notes"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "date": {"$ref": "#/$defs/date"},
+        "rev": {"$ref": "#/$defs/rev"},
+        "scope": {"description": "確認した範囲（2.3節。D2）。1つ以上、重複なし", "type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["correctness", "explanation", "difficulty", "pedagogy"]}},
+        "result": {"$ref": "#/$defs/result"},
+        "notes": {"type": "string"},
+        "follows": {"$ref": "#/$defs/id"},
+        "corrects": {"$ref": "#/$defs/id"},
+        "corrected_on": {"$ref": "#/$defs/date"},
+        "correction_note": {"type": "string", "minLength": 1}
+      },
+      "dependentRequired": {
+        "corrects": ["corrected_on", "correction_note"],
+        "corrected_on": ["corrects"],
+        "correction_note": ["corrects"]
+      }
+    },
+    "aiRecord": {
+      "allOf": [{"$ref": "#/$defs/recordBase"}],
+      "required": ["model"],
+      "properties": {
+        "id": true, "date": true, "rev": true, "scope": true, "result": true, "notes": true,
+        "follows": true, "corrects": true, "corrected_on": true, "correction_note": true,
+        "model": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "expertRecord": {
+      "allOf": [{"$ref": "#/$defs/recordBase"}],
+      "required": ["reviewer"],
+      "properties": {
+        "id": true, "date": true, "rev": true, "scope": true, "result": true, "notes": true,
+        "follows": true, "corrects": true, "corrected_on": true, "correction_note": true,
+        "reviewer": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "legacy": {
+      "description": "旧形式の記録（5節）。表示・判定には使わない。中身は移行前の値をそのまま残すので形を決めない",
+      "type": "object"
+    },
+    "transition": {
+      "description": "経過措置の印（5.1.2節 (b)）。1-B の移行の道具だけが付ける。検証状態の計算には使わない",
+      "type": "object", "required": ["migration", "rev"], "additionalProperties": false,
+      "properties": {"migration": {"type": "string", "pattern": "^phase1b-[0-9]{4}-[0-9]{2}-[0-9]{2}$"}, "rev": {"$ref": "#/$defs/rev"}}
+    },
+    "tracks": {
+      "description": "確認の記録の2つの系列（AI・専門家）と旧記録。検証状態の欄は持たない",
+      "type": "object",
+      "required": ["ai", "expert"],
+      "properties": {
+        "ai": {"type": "array", "items": {"$ref": "#/$defs/aiRecord"}},
+        "expert": {"type": "array", "items": {"$ref": "#/$defs/expertRecord"}},
+        "legacy": {"$ref": "#/$defs/legacy"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

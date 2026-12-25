@@ -195,6 +195,103 @@
   }
  },
  {
+  "id": "BC-03-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-03",
+  "level": 3,
+  "minutes": 15,
+  "theme": "静止膜電位／ゴールドマンの式と陰イオン・陽イオンの平衡電位",
+  "unit": "静止膜電位",
+  "topic": "ゴールドマンの式と陰イオン・陽イオンの平衡電位",
+  "statement": {
+   "tex": "神経細胞の膜電位（内側を基準とした外側に対する内側の電位）は，ゴールドマンの式\n\\[ V=61.5\\log_{10}\\frac{P_K[\\mathrm K^+]_o+P_{Na}[\\mathrm{Na^+}]_o+P_{Cl}[\\mathrm{Cl^-}]_i}{P_K[\\mathrm K^+]_i+P_{Na}[\\mathrm{Na^+}]_i+P_{Cl}[\\mathrm{Cl^-}]_o}\\ \\mathrm{mV}\\quad(37^\\circ\\mathrm C) \\]\nで与えられる．濃度（mM）は $\\mathrm K^+$：内 $140$，外 $5$；$\\mathrm{Na^+}$：内 $15$，外 $145$；$\\mathrm{Cl^-}$：内 $10$，外 $110$．透過性の比は $P_K:P_{Na}:P_{Cl}=1:0.04:0.45$．\n\\begin{enumerate}\n\\item $\\mathrm{Cl^-}$ の平衡電位（mV）を有効数字2桁で求めよ（陰イオンなので，ネルンストの式の外と内が入れ替わる）．\n\\item $\\mathrm{Na^+}$ の平衡電位（mV）を有効数字2桁で求めよ．\n\\item 静止膜電位（mV）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-64\\,\\mathrm{mV}$ \\quad (2) $61\\,\\mathrm{mV}$ \\quad (3) $-67\\,\\mathrm{mV}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $61.5\\log_{10}([\\mathrm{Cl^-}]_i/[\\mathrm{Cl^-}]_o)=61.5\\log_{10}(10/110)=\\boldsymbol{-64\\,\\mathrm{mV}}$．\n\n(2) $61.5\\log_{10}(145/15)=\\boldsymbol{61\\,\\mathrm{mV}}$．\n\n(3) 分子 $5+0.04\\times145+0.45\\times10=15.3$，分母 $140+0.04\\times15+0.45\\times110=190.1$．$V=61.5\\log_{10}(15.3/190.1)=\\boldsymbol{-67\\,\\mathrm{mV}}$．\n\n静止膜電位は，最も透過しやすい $\\mathrm K^+$ の平衡電位（$61.5\\log_{10}(5/140)=-89\\,\\mathrm{mV}$）に近いが，わずかな $\\mathrm{Na^+}$ の漏れで正の側に引っ張られる．活動電位では $\\mathrm{Na^+}$ の透過性が一時的に数十倍になり，膜電位が $\\mathrm{Na^+}$ の平衡電位に向かって正に振れる．$\\mathrm{Cl^-}$ は陰イオンなので，内と外の濃度を入れ替えた位置に入る．"
+   }
+  ],
+  "idea": {
+   "tex": "膜電位は各イオンの平衡電位の，透過性で重みを付けた「綱引き」の結果．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [mV]：≈-64\n(2) [mV]：≈61\n(3) [mV]：≈-67"
+  },
+  "methods": [],
+  "tags": [
+   "膜電位",
+   "ゴールドマンの式",
+   "ネルンストの式"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-03-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-03",
+  "level": 3,
+  "minutes": 15,
+  "theme": "ATP 合成酵素の c リングと P/O 比",
+  "topic": "ATP 合成酵素の c リングと P/O 比",
+  "statement": {
+   "tex": "ATP 合成酵素は，膜の中の c サブユニットのリングが1回転すると ATP を3個作る．リングの c サブユニット1つにつき $\\mathrm H^+$ が1個通る．さらに ATP 1個あたり，リン酸とADP の取り込みに $\\mathrm H^+$ がもう1個使われる．電子伝達系で NADH 1個は $\\mathrm H^+$ を10個，コハク酸（$\\mathrm{FADH_2}$）1個は6個汲み出す．\n\\begin{enumerate}\n\\item c リングが10個のとき，ATP 1個あたりに要る $\\mathrm H^+$ の数を有効数字3桁で求めよ．\n\\item そのときの NADH の P/O 比（NADH 1個あたりの ATP）を有効数字3桁で求めよ．\n\\item ウシのミトコンドリアのように c リングが8個のとき，NADH の P/O 比を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4.33$ \\quad (2) $2.31$ \\quad (3) $2.73$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $10/3+1=\\boldsymbol{4.33}$．\n\n(2) $10/4.33=\\boldsymbol{2.31}$．教科書の値 $2.5$ はこれを丸めたもの．コハク酸なら $6/4.33=1.38$（$1.5$）．\n\n(3) $8/3+1=3.67$，$10/3.67=\\boldsymbol{2.73}$．\n\nP/O 比が整数にならないのは，電子の流れと ATP の合成が直接つながっておらず，$\\mathrm H^+$ の濃度勾配という「共通の通貨」を介しているためである（化学浸透説）．c リングの大きさは生物によって 8〜17 と違い，それに応じて ATP 1個のコスト（$\\mathrm H^+$ の数）も変わる．"
+   }
+  ],
+  "idea": {
+   "tex": "ATP 1個のコスト = c の数/3 + 1．汲み出した H⁺ をこれで割れば P/O 比．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈4.33\n(2) ≈2.31\n(3) ≈2.73"
+  },
+  "methods": [],
+  "tags": [
+   "ATP合成酵素",
+   "P/O比",
+   "化学浸透説"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BC-03-005",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -221,7 +318,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) Δp [mV]：≈196\n(2) [kJ/mol]：≈18.9\n(3) 3"
+   "spec": "(1) Δp [mV]：≈196 ±2abs\n(2) [kJ/mol]：≈18.9\n(3) 3"
   },
   "methods": [],
   "tags": [

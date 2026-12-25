@@ -100,6 +100,55 @@
   }
  },
  {
+  "id": "MA-02-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MA-02",
+  "level": 1,
+  "minutes": 10,
+  "theme": "ベクトルの内積／正四面体角とマジック角",
+  "unit": "ベクトルの内積",
+  "topic": "正四面体角とマジック角",
+  "statement": {
+   "tex": "立方体の中心を原点とし，メタンの C を原点，4つの H を立方体の頂点のうち互いに隣り合わない4つ $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$ に置く．\n\\begin{enumerate}\n\\item H–C–H の結合角を内積から求めよ（度，有効数字4桁）．\n\\item C–H 結合と $z$ 軸（立方体の面の法線）のなす角を求めよ（度，有効数字4桁）．\n\\item (2) の角 $\\theta$ について $3\\cos^2\\theta-1$ の値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $109.5^\\circ$ \\quad (2) $54.74^\\circ$ \\quad (3) $0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\cos\\theta=\\dfrac{(1,1,1)\\cdot(1,-1,-1)}{\\sqrt3\\sqrt3}=-\\dfrac13$，$\\theta=\\boldsymbol{109.5^\\circ}$．\n\n(2) $\\cos\\theta=\\dfrac{(1,1,1)\\cdot(0,0,1)}{\\sqrt3}=\\dfrac{1}{\\sqrt3}$，$\\theta=\\boldsymbol{54.74^\\circ}$．\n\n(3) $3\\cdot\\dfrac13-1=\\boldsymbol{0}$．この角は「マジック角」と呼ばれる．双極子相互作用は $3\\cos^2\\theta-1$ に比例するので，固体 NMR で試料をこの角に傾けて高速回転させると（マジック角回転），双極子による線の広がりが平均して消える．\n\n正四面体の結合と，立方体の面の法線（$S_4$ 軸）とのなす角がちょうどマジック角になるのは，$(1,1,1)$ 方向と座標軸のなす角だからである．"
+   }
+  ],
+  "idea": {
+   "tex": "座標を立方体の頂点に置けば，角度は内積だけで出る．$(1,1,1)$ と軸の角がマジック角．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [°]：≈109.47\n(2) [°]：≈54.74\n(3) 0"
+  },
+  "methods": [],
+  "tags": [
+   "ベクトル",
+   "内積",
+   "マジック角"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "MA-02-003",
   "schema": "lemma.problem/1",
   "kind": "written",

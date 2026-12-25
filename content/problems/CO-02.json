@@ -148,6 +148,54 @@
   }
  },
  {
+  "id": "CO-02-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CO-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "四面体型錯体が高スピンになりやすい理由",
+  "topic": "四面体型錯体が高スピンになりやすい理由",
+  "statement": {
+   "tex": "同じ金属と配位子では，四面体型の結晶場分裂は八面体型のおよそ $\\Delta_t=\\dfrac49\\Delta_o$ である．ある $\\mathrm{Co^{2+}}$ の系で $\\Delta_o=20000\\,\\mathrm{cm^{-1}}$，スピン対形成エネルギー $P=15000\\,\\mathrm{cm^{-1}}$ とする．\n\\begin{enumerate}\n\\item $\\Delta_t$（$\\mathrm{cm^{-1}}$）を有効数字3桁で求めよ．\n\\item 四面体型で $\\mathrm{d^7}$ の配置を高スピン・低スピンのどちらが有利か答えよ．\n\\item 八面体型の結晶場分裂がスピン対形成エネルギーを超えるとき，四面体型でも低スピンになるには $\\Delta_o$ が少なくとも何 $\\mathrm{cm^{-1}}$ 必要か（有効数字3桁，$\\Delta_t>P$ の条件）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $8.89\\times10^{3}\\,\\mathrm{cm^{-1}}$ \\quad (2) 高スピン \\quad (3) $3.38\\times10^{4}\\,\\mathrm{cm^{-1}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac49\\times20000=\\boldsymbol{8.89\\times10^3\\,\\mathrm{cm^{-1}}}$．\n\n(2) $\\Delta_t<P$ なので，電子を対にするより上の準位に入れたほうが安定：$\\boldsymbol{高スピン}$．\n\n(3) $\\dfrac49\\Delta_o>15000$ より $\\Delta_o>\\boldsymbol{3.38\\times10^4\\,\\mathrm{cm^{-1}}}$．これは第一遷移系列の通常の配位子ではまず達しない大きさで，四面体型錯体はほとんど常に高スピンになる．\n\n四面体型では配位子が4つしかなく，しかも d 軌道の方向に配位子が向かないので，分裂が小さい．大きな分裂が得られる第二・第三遷移系列の金属は，四面体型より平面四角形型を取りやすい．"
+   }
+  ],
+  "idea": {
+   "tex": "四面体の分裂は八面体の 4/9．対形成エネルギーを超えにくく，ほぼ常に高スピン．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) Δ_t [cm^-1]：≈8889\n(2) 記述：高スピン\n(3) Δ_o [cm^-1]：≈3.375e4"
+  },
+  "methods": [],
+  "tags": [
+   "結晶場理論",
+   "四面体錯体",
+   "スピン状態"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "CO-02-004",
   "schema": "lemma.problem/1",
   "kind": "written",

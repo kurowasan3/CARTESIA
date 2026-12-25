@@ -6,6 +6,10 @@
 #     Secrets  ：CLOUDFLARE_API_TOKEN（Pages の編集権限だけを付けたトークン）、CLOUDFLARE_ACCOUNT_ID
 #   登録していない間は、GitHub Pages に dist/ を配置する（Settings → Pages の Source を「GitHub Actions」にしておく）。
 #   GitHub Pages の配置も止めたいときは、Variables に PAGES_OFF=1 を登録する。
+# 経過措置の検査（docs/improvement/quality-standards.md 第2.4版 5.1.4節）
+#   ③（基準点のタグ transition-anchor からの全履歴）のため、全履歴とタグを取得する（fetch-depth: 0）。
+#   ②の比べる元：プルリクエストでは元のブランチ（マージした後の状態の第一親）、main への push では push の前のコミット。
+#   違反の記録の resolution（R6）のため、プルリクエストとそのレビューを読む権限（pull-requests: read）を与える。
 name: ci
 
 on:
@@ -16,6 +20,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
   pages: write
   id-token: write
 
@@ -25,6 +30,9 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -36,6 +44,14 @@ jobs:
           pip install openpyxl jsonschema sympy antlr4-python3-runtime==4.11
           npm install --no-save --no-package-lock playwright @electric-sql/pglite
           npx playwright install --with-deps chromium
+      - name: 経過措置の検査（①今の状態・②変更の前後・③基準点からの全履歴。③の not_run も失敗）
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          git fetch --tags --force origin
+          if [ -z "$BASE_SHA" ] || ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then BASE_SHA=$(git rev-parse HEAD^1); fi
+          python3 tools/transition.py --ci --base "$BASE_SHA"
       - name: 検査（node tests/run.mjs --e2e）
         run: node tests/run.mjs --e2e
       - name: 配信用 dist/ を作る

@@ -48,6 +48,102 @@
   }
  },
  {
+  "id": "X-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "X-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "放射強制力と気温の上昇",
+  "topic": "放射強制力と気温の上昇",
+  "statement": {
+   "tex": "大気の $\\mathrm{CO_2}$ の濃度を $C_0$ から $C$ に変えたときの放射強制力（地表と大気が受け取るエネルギーの増加）は，経験式 $\\Delta F=5.35\\ln(C/C_0)\\ \\mathrm{W/m^2}$ で表される．気温の変化は $\\Delta T=\\lambda\\Delta F$ とし，$\\lambda=0.80\\,\\mathrm{K\\,m^2/W}$ とする．\n\\begin{enumerate}\n\\item 産業革命前の $280\\,\\mathrm{ppm}$ から $420\\,\\mathrm{ppm}$ への増加の $\\Delta F$ を有効数字3桁で求めよ．\n\\item そのときの $\\Delta T$（K）を有効数字2桁で求めよ．\n\\item $\\mathrm{CO_2}$ が2倍になったときの $\\Delta T$（K）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.17\\,\\mathrm{W/m^2}$ \\quad (2) $1.7\\,\\mathrm{K}$ \\quad (3) $3.0\\,\\mathrm{K}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $5.35\\ln(1.5)=\\boldsymbol{2.17\\,\\mathrm{W/m^2}}$．\n\n(2) $0.80\\times2.17=\\boldsymbol{1.7\\,\\mathrm K}$（平衡に達したときの値）．\n\n(3) $5.35\\ln2=3.71\\,\\mathrm{W/m^2}$，$\\Delta T=\\boldsymbol{3.0\\,\\mathrm K}$．\n\n強制力が濃度の対数に比例するのは，$\\mathrm{CO_2}$ の吸収帯の中心がすでに飽和していて，濃度を増やしても吸収が増えるのは帯の裾だけだからである．そのため「何 ppm 増えたか」ではなく「何倍になったか」が効く．"
+   }
+  ],
+  "idea": {
+   "tex": "吸収が飽和しているため，強制力は濃度の対数で増える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [W/m^2]：≈2.17\n(2) [K]：≈1.7 (5%)\n(3) [K]：≈3.0 (5%)"
+  },
+  "methods": [],
+  "tags": [
+   "放射強制力",
+   "温室効果",
+   "気候"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "X-01-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "X-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "雨水の pH と大気の CO₂",
+  "topic": "雨水の pH と大気の CO₂",
+  "statement": {
+   "tex": "雨水は大気の $\\mathrm{CO_2}$ と平衡にある．$25^\\circ\\mathrm C$ のヘンリー定数 $K_H=0.034\\,\\mathrm{M/atm}$，炭酸の第1酸解離定数 $K_{a1}=4.45\\times10^{-7}$ とし，第2解離と水の電離は無視する（$[\\mathrm H^+]=\\sqrt{K_{a1}[\\mathrm{CO_2}]}$）．\n\\begin{enumerate}\n\\item $\\mathrm{CO_2}$ が $420\\,\\mathrm{ppm}$（分圧 $4.2\\times10^{-4}\\,\\mathrm{atm}$）のときの雨水の pH を有効数字3桁で求めよ．\n\\item $280\\,\\mathrm{ppm}$ のときの pH を有効数字3桁で求めよ．\n\\item $\\mathrm{CO_2}$ が2倍になると pH はいくら下がるか（有効数字2桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $5.60$ \\quad (2) $5.69$ \\quad (3) $0.15$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[\\mathrm{CO_2}]=0.034\\times4.2\\times10^{-4}=1.43\\times10^{-5}\\,\\mathrm M$．$[\\mathrm H^+]=\\sqrt{4.45\\times10^{-7}\\times1.43\\times10^{-5}}=2.52\\times10^{-6}$，$\\mathrm{pH}=\\boldsymbol{5.60}$．\n\n(2) $\\boldsymbol{5.69}$．\n\n(3) $[\\mathrm H^+]\\propto\\sqrt{p}$ なので，2倍で $\\Delta\\mathrm{pH}=-\\tfrac12\\log_{10}2=\\boldsymbol{-0.15}$（$0.15$ 下がる）．\n\n汚れていない雨も pH 約 5.6 の弱酸性である．「酸性雨」はこれより低い pH（硫酸・硝酸による）を指す．海洋は炭酸塩の緩衝で pH 約 8.1 に保たれているが，$\\mathrm{CO_2}$ の吸収で少しずつ下がっている（海洋酸性化）．"
+   }
+  ],
+  "idea": {
+   "tex": "気体の溶解（ヘンリー）と弱酸の解離をつなぐ．$[\\mathrm{H}^+]$ は分圧の平方根に比例．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) pH：≈5.60 (0.5%)\n(2) pH：≈5.69 (0.5%)\n(3) ≈0.15"
+  },
+  "methods": [],
+  "tags": [
+   "酸性雨",
+   "ヘンリーの法則",
+   "炭酸"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "X-01-002",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -96,6 +192,103 @@
   }
  },
  {
+  "id": "X-01-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "X-01",
+  "level": 2,
+  "minutes": 15,
+  "theme": "黒体放射／太陽の表面温度と地球の放射平衡温度",
+  "unit": "黒体放射",
+  "topic": "太陽の表面温度と地球の放射平衡温度",
+  "statement": {
+   "tex": "太陽の放射のピーク波長は $502\\,\\mathrm{nm}$ である．ウィーンの変位則 $\\lambda_{\\max}T=2.898\\times10^{-3}\\,\\mathrm{m\\,K}$，シュテファン＝ボルツマン定数 $\\sigma=5.670\\times10^{-8}\\,\\mathrm{W\\,m^{-2}K^{-4}}$ を用いる．太陽の半径は $6.96\\times10^8\\,\\mathrm{m}$，太陽と地球の距離は $1.496\\times10^{11}\\,\\mathrm{m}$．\n\\begin{enumerate}\n\\item 太陽の表面温度（K）を有効数字3桁で求めよ．\n\\item 太陽の表面から単位面積あたり放射される電力（$\\mathrm{W/m^2}$）を有効数字2桁で求めよ．\n\\item 地球が太陽の光の $30\\,\\%$ を反射し（アルベド $0.30$），残りを吸収して黒体として全表面から放射するとき，地球の放射平衡温度 $T_E=T_S\\sqrt{\\dfrac{R_S}{2d}}(1-0.30)^{1/4}$ を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $5.77\\times10^{3}\\,\\mathrm{K}$ \\quad (2) $6.3\\times10^{7}\\,\\mathrm{W/m^2}$ \\quad (3) $255\\,\\mathrm{K}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $T_S=2.898\\times10^{-3}/502\\times10^{-9}=\\boldsymbol{5.77\\times10^3\\,\\mathrm{K}}$．\n\n(2) $\\sigma T_S^4=5.670\\times10^{-8}\\times(5773)^4=\\boldsymbol{6.3\\times10^7\\,\\mathrm{W/m^2}}$．\n\n(3) 地球が受け取る量 $\\pi R_E^2(1-a)\\sigma T_S^4(R_S/d)^2$ と，放射する量 $4\\pi R_E^2\\sigma T_E^4$ を等しくおくと与式になる．$T_E=5773\\times\\sqrt{\\dfrac{6.96\\times10^8}{2\\times1.496\\times10^{11}}}\\times0.70^{1/4}=\\boldsymbol{255\\,\\mathrm{K}}$．\n\n実際の地表の平均気温は約 $288\\,\\mathrm{K}$．差の約 $33\\,\\mathrm{K}$ は，大気中の水蒸気や $\\mathrm{CO_2}$ が地表からの赤外線を吸収・再放射する温室効果による．"
+   }
+  ],
+  "idea": {
+   "tex": "受け取る放射（断面積）と出す放射（全表面）の釣り合い．面積比 1:4 と距離の2乗が効く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) T [K]：≈5773\n(2) [W/m^2]：≈6.3e7 (3%)\n(3) T [K]：≈255"
+  },
+  "methods": [],
+  "tags": [
+   "黒体放射",
+   "ウィーンの変位則",
+   "温室効果"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "X-01-009",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "X-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "大気中のメタンの寿命と定常濃度",
+  "topic": "大気中のメタンの寿命と定常濃度",
+  "statement": {
+   "tex": "大気中のメタンは主に OH ラジカルとの反応 $\\mathrm{CH_4}+\\mathrm{OH}\\to\\mathrm{CH_3}+\\mathrm{H_2O}$（速度定数 $6.3\\times10^{-15}\\,\\mathrm{cm^3\\,s^{-1}}$）で除かれる．OH の平均の数密度を $1.0\\times10^6\\,\\mathrm{cm^{-3}}$，1年 $=3.156\\times10^7\\,\\mathrm s$ とする．\n\\begin{enumerate}\n\\item メタンの寿命（擬1次の速度定数の逆数，年）を有効数字2桁で求めよ．\n\\item 毎年 $500\\,\\mathrm{Tg}$（$5.0\\times10^{14}\\,\\mathrm g$）のメタンが放出され，除去と釣り合っている（定常状態）とき，大気中のメタンの総量（Tg）を有効数字2桁で求めよ．\n\\item 大気の総量を $1.8\\times10^{20}\\,\\mathrm{mol}$ として，その混合比（ppm）を有効数字2桁で求めよ（メタンは $16.0\\,\\mathrm{g/mol}$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $5.0$ \\quad (2) $2.5\\times10^{3}\\,\\mathrm{Tg}$ \\quad (3) $0.87\\,\\mathrm{ppm}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $k'=6.3\\times10^{-15}\\times1.0\\times10^6=6.3\\times10^{-9}\\,\\mathrm{s^{-1}}$，$\\tau=1/k'=1.59\\times10^8\\,\\mathrm s=\\boldsymbol{5.0}$ 年．\n\n(2) 定常では 放出 $=$ 量 $/\\tau$ なので，量 $=500\\times5.0=\\boldsymbol{2.5\\times10^3\\,\\mathrm{Tg}}$．\n\n(3) $2.5\\times10^{15}\\,\\mathrm g/16.0=1.57\\times10^{14}\\,\\mathrm{mol}$，$1.57\\times10^{14}/1.8\\times10^{20}=\\boldsymbol{0.87\\,\\mathrm{ppm}}$．\n\n実際の濃度（約 $1.9\\,\\mathrm{ppm}$）は放出が約2倍あることを示す．寿命が10年程度と $\\mathrm{CO_2}$ より短いので，放出を減らすと数十年で濃度が下がる．定常状態の量は「流入 × 寿命」で決まり，反応速度論の定常状態近似と同じ考え方である．"
+   }
+  ],
+  "idea": {
+   "tex": "定常状態では 量 = 流入 × 寿命．寿命は擬1次の速度定数の逆数．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) τ [年]：≈5.0\n(2) [Tg]：≈2.5e3 (3%)\n(3) [ppm]：≈0.87"
+  },
+  "methods": [],
+  "tags": [
+   "大気化学",
+   "寿命",
+   "定常状態"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "X-01-003",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -122,7 +315,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) K_w：≈9.9e-15 (3%)\n(2) K_w：≈2.36e-14 (5%)\n(3) pH：≈6.81 (0.5%)"
+   "spec": "(1) K_w：≈9.9e-15 (3%)\n(2) K_w：≈2.36e-14 (5%)\n(3) pH：≈6.81 ±0.03abs"
   },
   "methods": [],
   "tags": [

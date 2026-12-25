@@ -198,6 +198,55 @@
   }
  },
  {
+  "id": "GT-02-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GT-02",
+  "level": 3,
+  "minutes": 15,
+  "theme": "群論で混成軌道を決める／$\\mathrm{BF_3}$ と $\\mathrm{CH_4}$",
+  "unit": "群論で混成軌道を決める",
+  "topic": "$\\mathrm{BF_3}$ と $\\mathrm{CH_4}$",
+  "statement": {
+   "tex": "中心原子から配位原子へ向かう $\\sigma$ 結合のベクトルの組を基底にとると，各対称操作の指標は「動かないベクトルの数」になる．$\\mathrm{BF_3}$（$D_{3h}$）の操作 $E,\\ 2C_3,\\ 3C_2,\\ \\sigma_h,\\ 2S_3,\\ 3\\sigma_v$ に対する指標は $3,0,1,3,0,1$ である．$D_{3h}$ の既約表現のうち関係するものの指標は\n\\[ A_1':\\ 1,1,1,1,1,1\\qquad E':\\ 2,-1,0,2,-1,0 \\]\nで，$s$ と $d_{z^2}$ は $A_1'$，$(p_x,p_y)$ と $(d_{x^2-y^2},d_{xy})$ は $E'$ に属する．\n\\begin{enumerate}\n\\item 簡約公式で，この表現に含まれる $A_1'$ の数を求めよ（群の位数は 12）．\n\\item $E'$ の数を求めよ．\n\\item s・p 軌道だけを使うとき，B の混成は何か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1$ \\quad (2) $1$ \\quad (3) $\\mathrm{sp^2}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "簡約公式 $n_i=\\dfrac1h\\sum_R(\\text{類の大きさ})\\,\\chi(R)\\chi_i(R)$．\n\n(1) $n(A_1')=\\dfrac1{12}(3+0+3\\cdot1+3+0+3\\cdot1)=\\boldsymbol1$．\n\n(2) $n(E')=\\dfrac1{12}(3\\cdot2+0+0+3\\cdot2+0+0)=\\boldsymbol1$．\n\n(3) $\\Gamma_\\sigma=A_1'+E'$．s・p だけなら $A_1'$ に s，$E'$ に $(p_x,p_y)$ を使うので $\\boldsymbol{\\mathrm{sp^2}}$．$p_z$（$A_2''$）は $\\sigma$ 結合に加わらず，$\\pi$ 結合に使える．\n\n同じ方法で $\\mathrm{CH_4}$（$T_d$）では $\\Gamma_\\sigma=A_1+T_2$ になり，$\\mathrm{sp^3}$（または $\\mathrm{sd^3}$）が出る．混成は「仮定」ではなく，結合の方向の対称性から決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "結合ベクトルの表現を簡約すると，結合に使える原子軌道の対称性（混成）が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1\n(2) 1\n(3) 記述：sp2"
+  },
+  "methods": [],
+  "tags": [
+   "群論",
+   "混成軌道",
+   "簡約公式"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "GT-02-005",
   "schema": "lemma.problem/1",
   "kind": "written",

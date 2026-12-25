@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cartesia:schema:review-field:2",
+  "title": "図鑑の項目・解法カードの status と review（新しい形。第2.3版 3.3節）",
+  "description": "項目の直下の status（公開状態）と review（確認の記録・旧記録）だけを取り出した形を検査する。項目のほかの欄は図鑑・解法カードのそれぞれのスキーマが検査する。Phase 1-A では content/ に適用しない。",
+  "type": "object",
+  "required": ["status", "review"],
+  "properties": {
+    "status": {"$ref": "urn:cartesia:schema:quality:2#/$defs/status"},
+    "review": {"$ref": "urn:cartesia:schema:quality:2#/$defs/tracks"}
+  },
+  "additionalProperties": false
+}

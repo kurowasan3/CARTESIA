@@ -146,6 +146,54 @@
   }
  },
  {
+  "id": "PO-03-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PO-03",
+  "level": 2,
+  "minutes": 10,
+  "theme": "共重合体のガラス転移温度（フォックスの式）",
+  "topic": "共重合体のガラス転移温度（フォックスの式）",
+  "statement": {
+   "tex": "ランダム共重合体のガラス転移温度は，フォックスの式 $\\dfrac{1}{T_g}=\\dfrac{w_1}{T_{g1}}+\\dfrac{w_2}{T_{g2}}$（$w$：質量分率）で見積もれる．単独重合体のガラス転移温度は，ポリスチレン $373\\,\\mathrm K$，ポリブタジエン $213\\,\\mathrm K$ とする．\n\\begin{enumerate}\n\\item スチレン単位が質量で $40\\,\\%$ の共重合体の $T_g$（K）を有効数字3桁で求めよ．\n\\item $T_g$ をちょうど $273\\,\\mathrm K$ にするスチレン単位の質量分率を有効数字2桁で求めよ．\n\\item 単純な質量の重み付き平均で計算した (1) の値（K）と比べ，フォックスの式の値は高いか低いか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $257\\,\\mathrm{K}$ \\quad (2) $0.51$ \\quad (3) 低い"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac1{T_g}=\\dfrac{0.40}{373}+\\dfrac{0.60}{213}=3.889\\times10^{-3}$，$T_g=\\boldsymbol{257\\,\\mathrm K}$．\n\n(2) $\\dfrac{1}{273}=\\dfrac{w}{373}+\\dfrac{1-w}{213}$ を解いて $w=\\boldsymbol{0.51}$．\n\n(3) 単純平均は $0.40\\times373+0.60\\times213=277\\,\\mathrm K$．フォックスの式の値は $\\boldsymbol{低い}$（調和平均は算術平均より小さい）．\n\nガラス転移温度の低い成分（ゴム成分）が，混ぜた割合以上に全体を柔らかくする．スチレン–ブタジエンゴムの性質は，この組成と $T_g$ の関係で設計する．相分離するブロック共重合体では2つの $T_g$ が別々に現れ，この式は使えない．"
+   }
+  ],
+  "idea": {
+   "tex": "ランダム共重合体の $T_g$ は逆数の加重平均（調和平均）で，低い側に引っ張られる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) T_g [K]：≈257\n(2) w：≈0.51\n(3) 記述：低い"
+  },
+  "methods": [],
+  "tags": [
+   "ガラス転移温度",
+   "共重合体",
+   "フォックスの式"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PO-03-004",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -172,7 +220,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) ≈-4.87\n(2) a_T：≈1.3e-5 (5%)\n(3) t [s]：≈1.16 (5%)"
+   "spec": "(1) ≈-4.87 ±0.03abs\n(2) a_T：≈1.3e-5 (5%)\n(3) t [s]：≈1.16 (5%)"
   },
   "methods": [],
   "tags": [

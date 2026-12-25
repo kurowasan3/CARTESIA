@@ -1,0 +1,17 @@
+{
+  "_note": "品質基準 第2.3版 4.1節の例。版 A→B→C で、今の版は C。rev の 'A'・'B'・'C' はテストが実際の版に置き換える（C は対象の内容から計算した今の版）",
+  "records": [
+    {"id": "R1", "date": "2026-12-01", "rev": "A", "scope": ["correctness", "explanation", "difficulty", "pedagogy"], "result": "needs_revision", "notes": "係数の誤り"},
+    {"id": "R2", "date": "2026-12-02", "rev": "B", "scope": ["correctness", "explanation", "difficulty", "pedagogy"], "result": "ok", "notes": "版 B で合格", "follows": "R1"},
+    {"id": "R3", "date": "2026-12-03", "rev": "B", "scope": ["correctness", "explanation", "difficulty", "pedagogy"], "result": "needs_revision", "notes": "版 B にも別の誤り", "follows": "R1"},
+    {"id": "R4", "date": "2026-12-04", "rev": "C", "scope": ["correctness", "explanation", "difficulty", "pedagogy"], "result": "ok", "notes": "版 C で合格", "follows": "R3"},
+    {"id": "R5", "date": "2026-12-04", "rev": "C", "scope": ["correctness", "explanation", "difficulty", "pedagogy"], "result": "rejected", "notes": "R1 から分かれた別の指摘", "follows": "R1"}
+  ],
+  "expected": {
+    "R1": {"finding": true,  "resolved": true,  "by": "R4", "valid_ok": false},
+    "R2": {"finding": false, "valid_ok": false},
+    "R3": {"finding": true,  "resolved": true,  "by": "R4", "valid_ok": false},
+    "R4": {"finding": false, "valid_ok": true},
+    "R5": {"finding": true,  "resolved": false, "by": null, "valid_ok": false}
+  }
+}

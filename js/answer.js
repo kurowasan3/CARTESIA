@@ -14,6 +14,7 @@
 //   数の後ろの単位（18個、120° など）は表示用で、採点では無視する。
 //   物理用の追加：
 //     (9) 周期 [s]：≈2.01                … 「≈」を付けた数値は相対誤差 2% まで正解（有効数字3桁程度の計算向け）
+//         pH：≈8.72 ±0.03abs             … 絶対誤差：|入力−正答| ≦ 0.03 なら正解（境界を含む。pH・pKa・電位など。CARTESIA v0.3.1）
 //     (10) ω：sqrt(g/l) ; E：hbar omega/2 … 添字 m_1・ω_0・k_B、ギリシャ文字（omega, ω）、ħ（hbar）が使える
 //     (11) 3.2e-19 または 3.2×10^(-19)   … 指数表記
 //   単位はラベルの [ ] に書く（入力欄に単位を付けて答えても、その単位は無視される）
@@ -69,15 +70,25 @@ function parseField(src) {
   const lm = body.match(/^([^：]{1,80})：\s*/);
   if (lm && !/^場合分け/.test(body) && !SELF_WORDS.test(lm[1].trim())) { label = lm[1].trim(); body = body.slice(lm[0].length).trim(); }
   // ≈ で始まる数値：近似値として許容誤差を広げる（既定 2%、「≈2.01 (5%)」で指定も可）
-  let tol = null;
+  let tol = null, tolAbs = null;
+  // 絶対誤差（CARTESIA v0.3.1）：「≈8.72 ±0.03abs」は |入力−正答| ≦ 0.03 なら正解（境界を含む）（pH・pKa・電位など、相対誤差が意味をもたない量に使う）
+  const ABS_RE = /\s*±\s*(\d+(?:\.\d+)?(?:e-?\d+)?)\s*abs$/i;
+  if (/±[^±]*ab\w*\s*$/i.test(body)) {   // 「±…abs」らしい末尾（綴りの誤りも含む）は、読めなければ止める
+    const xm = body.match(ABS_RE);
+    if (!xm || !(+xm[1] > 0)) throw new Error(`絶対誤差の書式が読めません（例：≈8.72 ±0.03abs）：${body}`);
+    if (!/^(≈|~|約)/.test(body)) throw new Error(`絶対誤差（±…abs）は ≈ を付けた近似値にだけ使えます：${body}`);
+    if (/\(\d+(?:\.\d+)?%\)/.test(body)) throw new Error(`相対誤差（%）と絶対誤差（abs）は同時に指定できません：${body}`);
+    tolAbs = +xm[1];
+    body = body.slice(0, -xm[0].length).trim();
+  }
   const am = body.match(/^(≈|~|約)\s*/);
   if (am) {
     body = body.slice(am[0].length).trim();
     const pm = body.match(/\s*\((\d+(?:\.\d+)?)%\)$/);
-    tol = pm ? +pm[1] / 100 : 0.02;
+    tol = pm ? +pm[1] / 100 : 0.02;   // tolAbs があるときも ≈ の印として残す（正解の表示・選択肢の ≈）。採点では tolAbs が優先
     if (pm) body = body.slice(0, -pm[0].length).trim();
   }
-  const f = { label, src: body, ...(tol ? { tol } : {}) };
+  const f = { label, src: body, ...(tol ? { tol } : {}), ...(tolAbs ? { tolAbs } : {}) };
   if (SELF_WORDS.test(body)) {
     const sm = body.match(/^(証明|図示|記述|略|解答参照)\s*[:：]?\s*(.*)$/);
     return { ...f, kind: 'self', sub: sm[1], text: sm[2] || '' };
@@ -179,8 +190,12 @@ function cmp(l, r, op) {
 // ---------------------------------------------------------------- 採点
 function rng(seed) { let x = seed >>> 0; return () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }; }
 // 許容誤差：ふつうは厳密（1e-7）、≈ の答えのときは相対誤差（checkField の間だけ変える）
-let TOL = null;
-const close = (a, b) => TOL
+let TOL = null, TOL_ABS = null;
+// 絶対誤差（±…abs）：|a−b| ≦ 許容値 なら正解（境界を含む。v0.3.1.1 で「以内」に統一）。
+// 8.75−8.72 は浮動小数点では 0.030000000000001 になるので、値の大きさに比べてごく小さな幅（相対 1e-9）を足して、
+// ちょうど境界の入力が計算の丸めで不正解にならないようにする（8.69・8.75 は正解、8.68・8.76 は不正解）
+const closeAbs = (a, b) => Math.abs(a - b) <= TOL_ABS + 1e-9 * Math.max(TOL_ABS, Math.abs(a), Math.abs(b));
+const close = (a, b) => TOL_ABS !== null ? closeAbs(a, b) : TOL
   ? Math.abs(a - b) <= TOL * Math.max(Math.abs(a), Math.abs(b), 1e-300)
   : Math.abs(a - b) <= 1e-7 * Math.max(1, Math.abs(a), Math.abs(b));
 
@@ -368,7 +383,8 @@ const ALL = { kind: 'all', vars: new Set(), atoms: [], test: () => true };
 // input: { mode: 'plain', text } | { mode: 'cases', rows: [{ cond, val }] }
 export function checkField(field, input) {
   TOL = field.tol || null;
-  try { return checkField0(field, input); } finally { TOL = null; }
+  TOL_ABS = field.tolAbs > 0 ? field.tolAbs : null;   // 絶対誤差の指定があれば相対誤差より優先（v0.3.1）
+  try { return checkField0(field, input); } finally { TOL = null; TOL_ABS = null; }
 }
 function checkField0(field, input) {
   try {

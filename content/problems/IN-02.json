@@ -147,6 +147,55 @@
   }
  },
  {
+  "id": "IN-02-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-02",
+  "level": 2,
+  "minutes": 15,
+  "theme": "イオン結合の形成／電子移動が有利になる距離",
+  "unit": "イオン結合の形成",
+  "topic": "電子移動が有利になる距離",
+  "statement": {
+   "tex": "気体の Na 原子と Cl 原子から $\\mathrm{Na^+}$ と $\\mathrm{Cl^-}$ を作るには，Na のイオン化エネルギー $495.8\\,\\mathrm{kJ/mol}$ と Cl の電子親和力 $348.6\\,\\mathrm{kJ/mol}$ の差だけエネルギーが要る．2つのイオンが距離 $r$ にあるときのクーロンエネルギーは $-\\dfrac{e^2}{4\\pi\\varepsilon_0r}$（$\\dfrac{e^2}{4\\pi\\varepsilon_0}=2.307\\times10^{-28}\\,\\mathrm{J\\,m}$，$N_A=6.022\\times10^{23}\\,\\mathrm{mol^{-1}}$）である．\n\\begin{enumerate}\n\\item 電子が Na から Cl に移ったほうがエネルギーが低くなる最大の距離（nm）を有効数字3桁で求めよ．\n\\item 気体の NaCl 分子の核間距離 $0.236\\,\\mathrm{nm}$ でのクーロンエネルギー（kJ/mol）を有効数字3桁で求めよ．\n\\item 反発を考えず，中性の原子から見た (2) の距離のイオン対のエネルギー（kJ/mol）を有効数字3桁で求めよ．\n\\item 反発でクーロンエネルギーが $1-1/n$ 倍（$n=8$）に減るとすると，(3) はいくらになるか（有効数字3桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.944\\,\\mathrm{nm}$ \\quad (2) $-589\\,\\mathrm{kJ/mol}$ \\quad (3) $-442\\,\\mathrm{kJ/mol}$ \\quad (4) $-368\\,\\mathrm{kJ/mol}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 1組あたり $\\Delta E=147.2\\times10^3/N_A=2.444\\times10^{-19}\\,\\mathrm J$．$\\dfrac{e^2}{4\\pi\\varepsilon_0r}=\\Delta E$ より $r=\\boldsymbol{0.944\\,\\mathrm{nm}}$．これより近づくと電子移動が有利になる（電子の「銛打ち」）．\n\n(2) $-\\dfrac{2.307\\times10^{-28}}{0.236\\times10^{-9}}\\times N_A=\\boldsymbol{-589\\,\\mathrm{kJ/mol}}$．\n\n(3) $-589+147=\\boldsymbol{-442\\,\\mathrm{kJ/mol}}$．\n\n(4) $-589\\times\\dfrac78+147=\\boldsymbol{-368\\,\\mathrm{kJ/mol}}$．実測の結合解離エネルギー（約 $410\\,\\mathrm{kJ/mol}$）と同じ程度になる．\n\nイオン化には常にエネルギーが要る（電子親和力の最大の Cl でも，イオン化エネルギーの最小のアルカリ金属に及ばない）．イオン結合を安定にしているのは，その差を上回るクーロン引力である．"
+   }
+  ],
+  "idea": {
+   "tex": "イオンの生成のエネルギーの損を，近距離のクーロン引力が取り戻す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) r [nm]：≈0.944\n(2) [kJ/mol]：≈-589\n(3) [kJ/mol]：≈-442\n(4) [kJ/mol]：≈-368"
+  },
+  "methods": [],
+  "tags": [
+   "イオン結合",
+   "クーロンエネルギー",
+   "イオン化エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "IN-02-004",
   "schema": "lemma.problem/1",
   "kind": "written",

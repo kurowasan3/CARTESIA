@@ -47,6 +47,54 @@
   }
  },
  {
+  "id": "SP-04-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SP-04",
+  "level": 1,
+  "minutes": 10,
+  "theme": "自由誘導減衰と線幅・ディジタル分解能",
+  "topic": "自由誘導減衰と線幅・ディジタル分解能",
+  "statement": {
+   "tex": "NMR の自由誘導減衰（FID）が時定数 $T_2^*$ の指数関数 $e^{-t/T_2^*}$ で減衰すると，フーリエ変換したスペクトルの線はローレンツ型になり，その半値全幅は $\\Delta\\nu_{1/2}=\\dfrac{1}{\\pi T_2^*}$ である．\n\\begin{enumerate}\n\\item $T_2^*=0.50\\,\\mathrm{s}$ のときの線幅（Hz）を有効数字2桁で求めよ．\n\\item FID が $50\\,\\mathrm{ms}$ で $1/e$ に減衰するときの線幅（Hz）を有効数字2桁で求めよ．\n\\item FID を取り込む時間 $t_{\\mathrm{acq}}$ のスペクトルのディジタル分解能（点の間隔）は $1/t_{\\mathrm{acq}}$ である．$0.10\\,\\mathrm{Hz}$ の分解能に必要な取り込み時間（s）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.64\\,\\mathrm{Hz}$ \\quad (2) $6.4\\,\\mathrm{Hz}$ \\quad (3) $10\\,\\mathrm{s}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $1/(\\pi\\times0.50)=\\boldsymbol{0.64\\,\\mathrm{Hz}}$．\n\n(2) $T_2^*=0.050\\,\\mathrm{s}$ なので $1/(0.050\\pi)=\\boldsymbol{6.4\\,\\mathrm{Hz}}$．減衰が速い（緩和が速い，磁場が不均一）ほど線は太い．\n\n(3) $t_{\\mathrm{acq}}=1/0.10=\\boldsymbol{10\\,\\mathrm{s}}$．ただし (1) の線幅 $0.64\\,\\mathrm{Hz}$ より細かい分解能をとっても，線そのものは細くならない．取り込み時間は $T_2^*$ の数倍で十分で，それより長くとっても雑音を加えるだけになる．\n\n時間領域の減衰の速さと周波数領域の幅は，フーリエ変換で互いに逆数の関係にある．"
+   }
+  ],
+  "idea": {
+   "tex": "時間の減衰の時定数と周波数の幅はフーリエ変換で逆数の関係．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [Hz]：≈0.64\n(2) [Hz]：≈6.4\n(3) [s]：10"
+  },
+  "methods": [],
+  "tags": [
+   "NMR",
+   "フーリエ変換",
+   "線幅"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SP-04-002",
   "schema": "lemma.problem/1",
   "kind": "written",

@@ -200,6 +200,102 @@
   }
  },
  {
+  "id": "PO-01-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PO-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "連鎖移動剤で分子量を調節する（メイヨーの式）",
+  "topic": "連鎖移動剤で分子量を調節する（メイヨーの式）",
+  "statement": {
+   "tex": "ラジカル重合で連鎖移動剤 S を加えると，数平均重合度は $\\dfrac1{X_n}=\\dfrac1{X_{n,0}}+C_S\\dfrac{[\\mathrm S]}{[\\mathrm M]}$（メイヨーの式）に従って下がる．$X_{n,0}=2000$（連鎖移動剤なし），連鎖移動定数 $C_S=1.0\\times10^{-4}$ とする．\n\\begin{enumerate}\n\\item $[\\mathrm S]/[\\mathrm M]=5.0$ のときの $X_n$ を求めよ．\n\\item $X_n=500$ にするのに必要な $[\\mathrm S]/[\\mathrm M]$ を求めよ．\n\\item 連鎖移動定数が $1.0$ の強い連鎖移動剤（チオールなど）で $X_n=500$ にするには，$[\\mathrm S]/[\\mathrm M]$ はいくら必要か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1000$ \\quad (2) $15$ \\quad (3) $1.5\\times10^{-3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac1{X_n}=\\dfrac1{2000}+5.0\\times10^{-4}=1.0\\times10^{-3}$，$X_n=\\boldsymbol{1000}$．\n\n(2) $\\dfrac1{500}-\\dfrac1{2000}=1.5\\times10^{-3}=1.0\\times10^{-4}\\times\\dfrac{[\\mathrm S]}{[\\mathrm M]}$ より $\\boldsymbol{15}$．溶媒並みの量が要る．\n\n(3) $1.5\\times10^{-3}/1.0=\\boldsymbol{1.5\\times10^{-3}}$．単量体の $0.15\\,\\%$ で済む．\n\n連鎖移動は，成長中のラジカルが S から原子を引き抜いて成長を止め，S のラジカルが新しい鎖を始める反応．重合の速さは変えずに分子量だけを下げる．連鎖移動定数の大きいものを少量加えるのが，分子量を調節する実用的な方法である．"
+   }
+  ],
+  "idea": {
+   "tex": "連鎖移動は 1/X_n に加算的に効く．連鎖移動定数が大きいほど少量で分子量を下げられる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) X_n：1000\n(2) 15\n(3) 1.5e-3"
+  },
+  "methods": [],
+  "tags": [
+   "ラジカル重合",
+   "連鎖移動",
+   "メイヨーの式"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PO-01-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PO-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "立体規則性（タクティシティー）と三連子の確率",
+  "topic": "立体規則性（タクティシティー）と三連子の確率",
+  "statement": {
+   "tex": "ビニル重合体で，隣り合う2つの単位がメソ（m）になる確率を $P_m$，ラセモ（r）になる確率を $1-P_m$ とし，各結合が独立に決まる（ベルヌーイ統計）とすると，三連子の割合は $mm=P_m^2$，$mr=2P_m(1-P_m)$，$rr=(1-P_m)^2$ になる．\n\\begin{enumerate}\n\\item $P_m=0.70$ のときの $mm$，$mr$，$rr$ を求めよ．\n\\item NMR で $mm=0.25$，$mr=0.50$，$rr=0.25$ だった．$P_m$ を求めよ．\n\\item 別の試料で $mm=0.60$，$mr=0.20$，$rr=0.20$ だった．ベルヌーイ統計なら $\\dfrac{4\\,(mm)(rr)}{(mr)^2}=1$ になる．この値を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.49$，$0.42$，$0.09$ \\quad (2) $0.50$ \\quad (3) $12$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0.70^2=\\boldsymbol{0.49}$，$2(0.70)(0.30)=\\boldsymbol{0.42}$，$0.30^2=\\boldsymbol{0.09}$．\n\n(2) $P_m=mm+\\tfrac12mr=0.25+0.25=\\boldsymbol{0.50}$（アタクチック）．\n\n(3) $4\\times0.60\\times0.20/0.20^2=\\boldsymbol{12}$．1から大きくずれるので，各結合は独立でなく，同じ立体が続きやすい部分と逆が続きやすい部分が混じっている（ステレオブロックや，2種類の活性点をもつ触媒）．\n\n立体規則性は結晶性・融点を大きく変える．アタクチックのポリプロピレンはべたついた非晶性だが，アイソタクチック（$mm\\approx1$，チーグラー＝ナッタ触媒）は融点約 $165^\\circ\\mathrm C$ の結晶性の樹脂になる．"
+   }
+  ],
+  "idea": {
+   "tex": "独立な確率の積で三連子を予測し，実測とのずれから重合の機構を推す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) mm：≈0.49 ; mr：≈0.42 ; rr：≈0.09\n(2) P_m：0.50\n(3) 12"
+  },
+  "methods": [],
+  "tags": [
+   "タクティシティー",
+   "ベルヌーイ統計",
+   "NMR"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PO-01-004",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -240,6 +336,54 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PO-01-009",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PO-01",
+  "level": 3,
+  "minutes": 15,
+  "theme": "三官能性の単量体とゲル化点（カロザースとフローリー＝ストックマイヤー）",
+  "topic": "三官能性の単量体とゲル化点（カロザースとフローリー＝ストックマイヤー）",
+  "statement": {
+   "tex": "グリセリン（OH 3つ）$2\\,\\mathrm{mol}$ と無水フタル酸（反応する基 2つ）$3\\,\\mathrm{mol}$ を反応させる．官能基は等量である．\n\\begin{enumerate}\n\\item 平均の官能基数 $f_{\\mathrm{av}}$（官能基の総数／分子の総数）を求めよ．\n\\item カロザースの式 $p_c=2/f_{\\mathrm{av}}$ によるゲル化点の反応率を有効数字3桁で求めよ．\n\\item 統計的な扱い（フローリー＝ストックマイヤー）では，等量の系で分岐単位の官能基数 $f=3$ のとき $p_c=1/\\sqrt{f-1}$ になる．この値を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.4$ \\quad (2) $0.833$ \\quad (3) $0.707$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{2\\times3+3\\times2}{2+3}=\\boldsymbol{2.4}$．\n\n(2) $2/2.4=\\boldsymbol{0.833}$．カロザースの式は「数平均重合度が無限大になる」反応率で，系全体がつながるまでゲル化しないとみなす．\n\n(3) $1/\\sqrt2=\\boldsymbol{0.707}$．分子量の分布を考えると，重量平均分子量は数平均よりずっと早く発散するので，ゲル化はもっと早く起きる．\n\n実測のゲル化点（約 $0.765$）は2つの値の間になる．統計的な扱いは環ができる反応（分子内の反応で官能基が無駄になる）を無視しているので早めに，カロザースは分布を無視しているので遅めに予測する．"
+   }
+  ],
+  "idea": {
+   "tex": "ゲル化は「数平均」ではなく「重量平均」の発散で起きる．2つの理論は実測を挟む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2.4\n(2) p_c：≈0.833\n(3) p_c：≈0.707"
+  },
+  "methods": [],
+  "tags": [
+   "ゲル化点",
+   "カロザースの式",
+   "網目高分子"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,

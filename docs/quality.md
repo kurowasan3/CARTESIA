@@ -1,5 +1,10 @@
 # 問題の品質管理
 
+> **この文書は Lemma（受験数学）のものです（CARTESIA v0.3.1 で注記）。** 品質管理の考え方と道具（`tools/audit_problems.py`・`tools/verify_math.py`）は CARTESIA でも同じですが、
+> 問題数・検証の状況・「全問が検証:SymPy等＝済」などの記述は Lemma の数学の問題についてのものです。
+> **CARTESIA の問題は、いまは人の確認も自動検証もされていません**（全問の `quality.checks` が false。`tools/verify_math.py` は数学用で、化学の問題は「対象外」）。
+> CARTESIA の品質基準は `docs/improvement/quality-standards.md`（設計中）を見てください。
+
 問題は消さない・自動で書きかえない。自動で確かめられることは道具で一覧にし、数学的な正しさの判断は人が行う。
 **自動検証に合格したことを、人による数学的確認と同じには扱わない。** 品質の点数は作らない。
 

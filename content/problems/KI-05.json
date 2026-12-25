@@ -145,6 +145,54 @@
   }
  },
  {
+  "id": "KI-05-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-05",
+  "level": 2,
+  "minutes": 12,
+  "theme": "イオンどうしの反応の塩効果（ブレンステッド＝ビエルム）",
+  "topic": "イオンどうしの反応の塩効果（ブレンステッド＝ビエルム）",
+  "statement": {
+   "tex": "薄い水溶液中のイオンどうしの反応の速度定数は，イオン強度 $I$ によって $\\log_{10}\\dfrac{k}{k_0}=1.02\\,z_Az_B\\sqrt I$（$25^\\circ\\mathrm C$，$k_0$：$I\\to0$ の値）のように変わる．$I=0.010$ とする．\n\\begin{enumerate}\n\\item $[\\mathrm{Co(NH_3)_5Br}]^{2+}+\\mathrm{OH^-}$（$z_Az_B=-2$）の $k/k_0$ を有効数字3桁で求めよ．\n\\item $\\mathrm{S_2O_8^{2-}}+\\mathrm I^-$（$z_Az_B=+2$）の $k/k_0$ を有効数字3桁で求めよ．\n\\item 一方が中性分子の反応の $k/k_0$ を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.625$ \\quad (2) $1.60$ \\quad (3) $1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\log_{10}(k/k_0)=1.02\\times(-2)\\times0.10=-0.204$，$k/k_0=\\boldsymbol{0.625}$．\n\n(2) $+0.204$ で $\\boldsymbol{1.60}$．\n\n(3) $z_Az_B=0$ なので $\\boldsymbol1$．\n\n同符号のイオンどうしの反応は，周りのイオン雰囲気が反発を和らげるので塩を加えると速くなり，異符号どうしは引力が弱められて遅くなる．遷移状態（電荷 $z_A+z_B$）と反応物の活量係数の比が，デバイ＝ヒュッケルの極限法則で速度定数に入る．$\\log k$ を $\\sqrt I$ に対してプロットした傾きから，律速段階の反応物の電荷の積が分かる．"
+   }
+  ],
+  "idea": {
+   "tex": "活量係数の比が速度定数に入る．傾きは電荷の積に比例する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈0.625\n(2) ≈1.60\n(3) 1"
+  },
+  "methods": [],
+  "tags": [
+   "塩効果",
+   "イオン強度",
+   "遷移状態理論"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "KI-05-004",
   "schema": "lemma.problem/1",
   "kind": "written",

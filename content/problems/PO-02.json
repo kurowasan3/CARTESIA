@@ -96,6 +96,54 @@
   }
  },
  {
+  "id": "PO-02-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PO-02",
+  "level": 1,
+  "minutes": 10,
+  "theme": "末端基の定量で数平均分子量を求める",
+  "topic": "末端基の定量で数平均分子量を求める",
+  "statement": {
+   "tex": "ポリエステル $1.00\\,\\mathrm g$ を溶かし，カルボキシ基の末端を $0.0100\\,\\mathrm M$ KOH で滴定すると $2.50\\,\\mathrm{mL}$ を要した．\n\\begin{enumerate}\n\\item カルボキシ基の物質量（mol）を求めよ．\n\\item 1本の鎖に COOH が1つ（片方の末端は OH）なら，数平均分子量はいくらか．\n\\item 1本の鎖の両端が COOH なら，数平均分子量はいくらか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.50\\times10^{-5}\\,\\mathrm{mol}$ \\quad (2) $4.0\\times10^{4}$ \\quad (3) $8.0\\times10^{4}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0.0100\\times2.50\\times10^{-3}=\\boldsymbol{2.50\\times10^{-5}\\,\\mathrm{mol}}$．\n\n(2) 鎖の数 $=$ COOH の数なので $M_n=1.00/2.50\\times10^{-5}=\\boldsymbol{4.0\\times10^4}$．\n\n(3) 鎖の数は COOH の半分：$\\boldsymbol{8.0\\times10^4}$．\n\n末端基の定量は「分子の数」を数えるので，直接に数平均分子量を与える．ただし，末端の構造（1本あたりの末端基の数）を知っていなければならず，分子量が大きいほど末端基が少なくなり滴定の精度が落ちる（数万程度までの方法）．"
+   }
+  ],
+  "idea": {
+   "tex": "末端基の数 = 鎖の数 ×（1本あたりの末端基の数）．質量を鎖の数で割れば M_n．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [mol]：2.50e-5\n(2) M_n：4.0e4\n(3) M_n：8.0e4"
+  },
+  "methods": [],
+  "tags": [
+   "末端基定量",
+   "数平均分子量",
+   "滴定"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PO-02-003",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -135,6 +183,54 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PO-02-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PO-02",
+  "level": 2,
+  "minutes": 10,
+  "theme": "高分子の主鎖の切断の数を数平均分子量の変化から求める",
+  "topic": "高分子の主鎖の切断の数を数平均分子量の変化から求める",
+  "statement": {
+   "tex": "数平均分子量 $1.0\\times10^5$ の高分子 $1.0\\,\\mathrm g$ を光で分解したところ，数平均分子量が $2.5\\times10^4$ になった．主鎖がランダムに切れ，分子の総質量は変わらないとする．$N_A=6.022\\times10^{23}\\,\\mathrm{mol^{-1}}$．\n\\begin{enumerate}\n\\item はじめの1本の鎖あたり，平均で何回切れたか．\n\\item 試料全体で切れた結合の数を有効数字2桁で求めよ．\n\\item 1回の切断で数平均分子量はどうなるかに着目し，重量平均分子量より数平均分子量のほうが切断の数え方に向く理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3$ \\quad (2) $1.8\\times10^{19}$ \\quad (3) 数平均分子量は分子の数だけで決まる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 質量が一定なので，分子の数は $M_n$ に反比例する．分子の数は $10^5/2.5\\times10^4=4$ 倍になり，1本あたり $4-1=\\boldsymbol3$ 回切れた．\n\n(2) はじめの鎖の数は $1.0/1.0\\times10^5\\times6.022\\times10^{23}=6.0\\times10^{18}$．切断は $3\\times6.0\\times10^{18}=\\boldsymbol{1.8\\times10^{19}}$．\n\n(3) 1回切れるごとに分子が1つ増える．数平均分子量は「総質量／分子の数」なので，分子の数を通して切断の数と直接結びつく．重量平均分子量は，どの位置で切れたか（中央か端か）で変わり方が違うので，切断の数を一意に与えない．\n\n光や放射線による劣化，酵素による分解の速さを，$1/M_n$ の時間変化（切断の数に比例）で追うことができる．"
+   }
+  ],
+  "idea": {
+   "tex": "質量一定なら分子の数は $1/M_n$．1回の切断で分子が1つ増える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 3\n(2) ≈1.8e19\n(3) 記述：数平均分子量は分子の数で決まる"
+  },
+  "methods": [],
+  "tags": [
+   "数平均分子量",
+   "高分子の分解",
+   "主鎖切断"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,

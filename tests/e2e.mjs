@@ -610,6 +610,39 @@ try {
     await page.goto(U + '#drill'); await page.waitForTimeout(800);
     ok(page.url().endsWith('#tools=drill') && await page.locator('.drill-card').count() > 0, '旧 URL #drill は「ツール」の計算トレーニングへ');
     ok(await page.locator('.tabbar a.on').getAttribute('data-tab') === 'tools', '旧 URL #drill で開くと「ツール」のタブが選ばれる');
+    // v0.3.1：計算トレーニングは化学の7種目＋ミックス（微分・積分は出さない。drill.js は共通のまま）
+    const dk = await page.locator('.drill-card').evaluateAll(xs => xs.map(x => x.dataset.t));
+    ok(dk.join() === 'mol,ph,gas,kin,thermo,spec,mat,mix', `計算トレーニング：化学の7種目とミックスだけ（${dk}）`);
+    ok(!(await page.locator('.drill-grid').innerText()).includes('微分') && !(await page.locator('.drill-grid').innerText()).includes('積分'), '計算トレーニング：微分・積分が表示されない');
+    // v0.3.1：pH の欄は絶対誤差（AN-01-003 (3) pH 8.72 に 8.55 は不正解、8.74 は正解）
+    await page.goto(U + '#ids=AN-01-003'); await page.waitForTimeout(1500);
+    await page.locator('#conf button').nth(1).click();
+    {
+      const inp = page.locator('#inputs input');
+      ok(await inp.count() === 3, `AN-01-003 の入力欄が3つ（${await inp.count()}）`);
+      await inp.nth(0).fill('2.87'); await inp.nth(1).fill('4.74'); await inp.nth(2).fill('8.55');
+      await page.click('#judge'); await page.waitForTimeout(400);
+      ok((await page.locator('#feedback').innerText()).includes('3つのうち2つ正解'), 'pH 8.72 の欄に 8.55 は不正解（絶対誤差 ±0.03）');
+      await page.locator('#inputs input').nth(2).fill('8.74');
+      await page.click('#judge'); await page.waitForTimeout(500);
+      ok((await page.locator('#feedback').innerText()).includes('正解（2回目以降）'), 'pH 8.72 の欄に 8.74 は正解（(4) は自己採点）');
+    }
+    // v0.3.1：SP-02-004 (3) は「最大の v」と「準位の数」の2つの欄
+    await page.goto(U + '#ids=SP-02-004'); await page.waitForTimeout(1500);
+    await page.locator('#conf button').nth(1).click();
+    {
+      const inp = page.locator('#inputs input');
+      ok(await inp.count() === 4, `SP-02-004 の入力欄が4つ（(3) が2つ）（${await inp.count()}）`);
+      const txt = await page.locator('#inputs').innerText();
+      ok(txt.includes('最大の v') && txt.includes('準位の数'), 'SP-02-004 (3) の欄の名前');
+      await inp.nth(0).fill('39920'); await inp.nth(1).fill('4.68'); await inp.nth(2).fill('18'); await inp.nth(3).fill('18');
+      await page.click('#judge'); await page.waitForTimeout(400);
+      ok((await page.locator('#feedback').innerText()).includes('4つのうち3つ正解'), 'SP-02-004 (3) 最大の v に 18 は不正解');
+      await page.locator('#inputs input').nth(2).fill('17');
+      await page.click('#judge'); await page.waitForTimeout(500);
+      ok((await page.locator('#feedback').innerText()).includes('正解（2回目以降）'), 'SP-02-004 を 17・18 で正解');
+    }
+    await page.goto(U + '#tools=drill'); await page.waitForTimeout(800);
     // 図鑑：一覧・検索・項目（式・導出を1段ずつ）・関連パネル
     await page.goto(U + '#atlas'); await page.waitForTimeout(1200);
     ok(await page.locator('.atlas-sec').count() === 6, '図鑑：6部門が並ぶ（準備中の部門も見える）');

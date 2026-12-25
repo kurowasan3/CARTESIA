@@ -49,6 +49,54 @@
   }
  },
  {
+  "id": "TH-05-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-05",
+  "level": 1,
+  "minutes": 10,
+  "theme": "溶解のエンタルピーを格子エンタルピーと水和エンタルピーから求める",
+  "topic": "溶解のエンタルピーを格子エンタルピーと水和エンタルピーから求める",
+  "statement": {
+   "tex": "イオン結晶の溶解は，「結晶を気体のイオンにばらす（格子エンタルピー，吸熱）」と「気体のイオンを水和させる（水和エンタルピー，発熱）」の和と考えられる．値（kJ/mol）は，格子エンタルピー NaCl $787$，$\\mathrm{CaCl_2}$ $2258$；水和エンタルピー $\\mathrm{Na^+}$ $-406$，$\\mathrm{Ca^{2+}}$ $-1650$，$\\mathrm{Cl^-}$ $-377$ とする．\n\\begin{enumerate}\n\\item NaCl の溶解エンタルピーを求めよ．\n\\item $\\mathrm{CaCl_2}$ の溶解エンタルピーを求めよ．\n\\item NaCl は溶解が吸熱なのに水によく溶ける．その理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $+4\\,\\mathrm{kJ/mol}$ \\quad (2) $-146\\,\\mathrm{kJ/mol}$ \\quad (3) 溶解でエントロピーが増え，$\\Delta G<0$ になる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $787-406-377=\\boldsymbol{+4\\,\\mathrm{kJ/mol}}$．大きな2つの値の差なので小さく，符号も誤差に敏感．\n\n(2) $2258-1650-2\\times377=\\boldsymbol{-146\\,\\mathrm{kJ/mol}}$．発熱が大きいので，融雪剤として氷に撒くと氷を溶かしやすく，発熱型のカイロにも使われる．\n\n(3) イオンが結晶の規則正しい配列から溶液中に散らばるエントロピーの増加が，わずかな吸熱を上回るので $\\Delta G=\\Delta H-T\\Delta S<0$ になる．\n\n溶解のエンタルピーは「格子をこわすコスト」と「水和の利得」の綱引きで，どちらも数百〜数千 kJ/mol と大きいのに差は小さい．電荷の大きいイオンは両方が大きくなる．"
+   }
+  ],
+  "idea": {
+   "tex": "溶解エンタルピー = 格子エンタルピー + 水和エンタルピーの和．大きな量の差は小さい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [kJ/mol]：4\n(2) [kJ/mol]：-146\n(3) 記述：エントロピーの増加が吸熱を上回る"
+  },
+  "methods": [],
+  "tags": [
+   "溶解エンタルピー",
+   "格子エンタルピー",
+   "水和エンタルピー"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "TH-05-002",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -89,6 +137,54 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TH-05-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-05",
+  "level": 2,
+  "minutes": 12,
+  "theme": "海水の淡水化に必要な最小の仕事",
+  "topic": "海水の淡水化に必要な最小の仕事",
+  "statement": {
+   "tex": "海水を，$0.55\\,\\mathrm M$ の NaCl 水溶液（完全に電離，$i=2$）とみなす．浸透圧は $\\Pi=iCRT$ で，逆浸透で淡水を取り出すには少なくとも浸透圧を超える圧力が要る．$R=0.08206\\,\\mathrm{L\\,atm\\,K^{-1}mol^{-1}}$，$T=298\\,\\mathrm K$，$1\\,\\mathrm{atm}=101325\\,\\mathrm{Pa}$，$1\\,\\mathrm{kWh}=3.6\\times10^6\\,\\mathrm J$．\n\\begin{enumerate}\n\\item 海水の浸透圧（atm）を有効数字3桁で求めよ．\n\\item 淡水 $1\\,\\mathrm{m^3}$ を取り出すのに必要な最小の仕事（取り出す量が海水に比べてわずかなとき，$\\Pi V$）を kJ で求めよ（有効数字3桁）．\n\\item それは何 kWh か（有効数字2桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $26.9\\,\\mathrm{atm}$ \\quad (2) $2.73\\times10^{3}\\,\\mathrm{kJ}$ \\quad (3) $0.76\\,\\mathrm{kWh}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Pi=2\\times0.55\\times0.08206\\times298=\\boldsymbol{26.9\\,\\mathrm{atm}}$．\n\n(2) $\\Pi V=26.9\\times101325\\,\\mathrm{Pa}\\times1\\,\\mathrm{m^3}=2.73\\times10^6\\,\\mathrm J=\\boldsymbol{2.73\\times10^3\\,\\mathrm{kJ}}$．\n\n(3) $\\boldsymbol{0.76\\,\\mathrm{kWh}}$．\n\nこれは混合のギブズエネルギーを逆戻りさせる熱力学的な下限で，どんな方法でもこれより少ない仕事では淡水化できない．実際の逆浸透の装置は $3$〜$4\\,\\mathrm{kWh/m^3}$ 程度を使う．淡水をたくさん取り出すほど残りの海水が濃くなり，必要な圧力が上がる．"
+   }
+  ],
+  "idea": {
+   "tex": "淡水化の最小の仕事は混合のギブズエネルギー = 浸透圧 × 体積．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) Π [atm]：≈26.9\n(2) [kJ]：≈2726\n(3) [kWh]：≈0.76"
+  },
+  "methods": [],
+  "tags": [
+   "浸透圧",
+   "逆浸透",
+   "ギブズエネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,

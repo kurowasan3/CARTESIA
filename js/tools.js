@@ -6,6 +6,13 @@
 //   #tools=sim/<ID>     シミュレーター（v0.3 はグラフの化学の例を開き、下に「関連」パネル）
 // ID は content/tools.json（calc. と sim.）。開き先の検査は tools/atlas.py
 import { loadAtlas, atlasData, relatedSlot, mountRelated } from './atlas.js';
+import { TOPICS as DRILL_TOPICS } from './drill.js';
+
+// 計算トレーニング（js/drill.js、Lemma 系と共通）の種目のうち、CARTESIA では出さないもの（v0.3.1）。
+// drill.js は変えず、読み込み時に一覧（TOPICS）から外す。「ミックス」にも出ない。過去の記録（state.drill.best）は消さない。
+// （js/config.js は接続先だけを書く差し替え用のファイルなので、ここに置く）
+export const DRILL_HIDDEN = ['diff', 'int'];
+for (let i = DRILL_TOPICS.length - 1; i >= 0; i--) if (DRILL_HIDDEN.includes(DRILL_TOPICS[i].id)) DRILL_TOPICS.splice(i, 1);
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 

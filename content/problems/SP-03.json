@@ -97,6 +97,150 @@
   }
  },
  {
+  "id": "SP-03-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SP-03",
+  "level": 2,
+  "minutes": 12,
+  "theme": "原子スペクトル線のドップラー幅",
+  "topic": "原子スペクトル線のドップラー幅",
+  "statement": {
+   "tex": "温度 $T$ の気体中の原子（質量 $m$）が出す波長 $\\lambda$ の線のドップラー幅（半値全幅）は\n\\[ \\Delta\\lambda=\\lambda\\sqrt{\\frac{8k_BT\\ln2}{mc^2}} \\]\nである．$k_B=1.381\\times10^{-23}\\,\\mathrm{J/K}$，$c=2.998\\times10^8\\,\\mathrm{m/s}$，$1\\,\\mathrm{u}=1.661\\times10^{-27}\\,\\mathrm{kg}$．\n\\begin{enumerate}\n\\item $2500\\,\\mathrm{K}$ の炎の中の $\\mathrm{Na}$（$23.0\\,\\mathrm{u}$）の $589.0\\,\\mathrm{nm}$ の線のドップラー幅（$\\mathrm{pm}$）を有効数字2桁で求めよ．\n\\item 同じ温度で，波長も同じだとすると，H 原子（$1.008\\,\\mathrm{u}$）の線の幅は Na の何倍か（有効数字3桁）．\n\\item 同じ温度で，Na の $589.0\\,\\mathrm{nm}$ の線の幅は，Hg（$200.6\\,\\mathrm{u}$）の $253.7\\,\\mathrm{nm}$ の線の幅の何倍か（有効数字3桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4.4\\,\\mathrm{pm}$ \\quad (2) $4.78$ \\quad (3) $6.86$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sqrt{8k_BT\\ln2/(mc^2)}=\\sqrt{\\dfrac{8(1.381\\times10^{-23})(2500)(0.693)}{(23.0\\times1.661\\times10^{-27})(2.998\\times10^8)^2}}=7.47\\times10^{-6}$．$589.0\\,\\mathrm{nm}\\times7.47\\times10^{-6}=\\boldsymbol{4.4\\,\\mathrm{pm}}$．\n\n(2) 幅は $1/\\sqrt m$ に比例するので $\\sqrt{23.0/1.008}=\\boldsymbol{4.78}$ 倍．\n\n(3) 幅は $\\lambda/\\sqrt m$ に比例：$\\dfrac{589.0}{253.7}\\sqrt{\\dfrac{200.6}{23.0}}=2.322\\times2.953=\\boldsymbol{6.86}$ 倍．\n\n原子吸光分析の光源（中空陰極ランプ）の線幅が試料の吸収線より狭いことが，ランベルト＝ベールの法則が成り立つ条件になる．重い原子・低温・短波長ほど線は細い．"
+   }
+  ],
+  "idea": {
+   "tex": "ドップラー幅は $\\lambda\\sqrt{T/m}$ に比例．質量と波長の効果を比で比べる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [pm]：≈4.4 (5%)\n(2) ≈4.78\n(3) ≈6.86"
+  },
+  "methods": [],
+  "tags": [
+   "ドップラー幅",
+   "原子スペクトル",
+   "線幅"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SP-03-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SP-03",
+  "level": 2,
+  "minutes": 12,
+  "theme": "短い光パルスの時間幅とスペクトル幅",
+  "topic": "短い光パルスの時間幅とスペクトル幅",
+  "statement": {
+   "tex": "ガウス型の光パルスの時間幅（半値全幅）$\\Delta t$ とスペクトル幅（振動数の半値全幅）$\\Delta\\nu$ の積は最小で $\\Delta t\\,\\Delta\\nu=0.441$ である．$c=2.998\\times10^8\\,\\mathrm{m/s}$．\n\\begin{enumerate}\n\\item 中心波長 $800\\,\\mathrm{nm}$，$\\Delta t=10\\,\\mathrm{fs}$ のパルスの波長の幅 $\\Delta\\lambda=\\lambda^2\\Delta\\nu/c$（nm）を有効数字2桁で求めよ．\n\\item 同じ中心波長で $\\Delta t=1.0\\,\\mathrm{ps}$ のときの波長の幅（nm）を有効数字2桁で求めよ．\n\\item 波数の幅を $10\\,\\mathrm{cm^{-1}}$ 以下にしたい（振動準位を分けて励起したい）．必要なパルスの最小の時間幅（ps）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $94\\,\\mathrm{nm}$ \\quad (2) $0.94\\,\\mathrm{nm}$ \\quad (3) $1.5\\,\\mathrm{ps}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Delta\\nu=0.441/10^{-14}=4.41\\times10^{13}\\,\\mathrm{Hz}$．$\\Delta\\lambda=\\dfrac{(800\\times10^{-9})^2\\times4.41\\times10^{13}}{2.998\\times10^8}=\\boldsymbol{94\\,\\mathrm{nm}}$．中心波長の1割を超える幅になる．\n\n(2) $\\Delta t$ が100倍なので幅は $1/100$：$\\boldsymbol{0.94\\,\\mathrm{nm}}$．\n\n(3) 波数の幅 $\\Delta\\tilde\\nu=\\Delta\\nu/c$ なので $\\Delta\\nu=10\\times100\\times2.998\\times10^8=3.0\\times10^{11}\\,\\mathrm{Hz}$．$\\Delta t=0.441/\\Delta\\nu=\\boldsymbol{1.5\\,\\mathrm{ps}}$．\n\n速い現象を時間で追うほどエネルギーの分解能が落ちる．フェムト秒分光では，複数の振動準位を同時に励起した重ね合わせ（波束）の運動を観測できる．"
+   }
+  ],
+  "idea": {
+   "tex": "時間幅とスペクトル幅は逆比例（時間–エネルギーの不確定性）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [nm]：≈94\n(2) [nm]：≈0.94\n(3) [ps]：≈1.47"
+  },
+  "methods": [],
+  "tags": [
+   "超短パルス",
+   "不確定性関係",
+   "フーリエ変換"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SP-03-010",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SP-03",
+  "level": 2,
+  "minutes": 12,
+  "theme": "レーザーパルスの光子の数と1分子あたりの励起",
+  "topic": "レーザーパルスの光子の数と1分子あたりの励起",
+  "statement": {
+   "tex": "波長 $532\\,\\mathrm{nm}$，エネルギー $1.0\\,\\mathrm{mJ}$ のレーザーパルスを，$1.0\\times10^{-5}\\,\\mathrm M$ の色素溶液 $1.0\\,\\mathrm{mL}$（吸光度 $0.30$）に当てる．光はすべて溶液を通るとする．$h=6.626\\times10^{-34}\\,\\mathrm{J\\,s}$，$c=2.998\\times10^8\\,\\mathrm{m/s}$，$N_A=6.022\\times10^{23}\\,\\mathrm{mol^{-1}}$．\n\\begin{enumerate}\n\\item パルスに含まれる光子の数を有効数字3桁で求めよ．\n\\item 吸収される光子の割合を有効数字3桁で求めよ．\n\\item 溶液中の色素分子の数を有効数字2桁で求めよ．\n\\item 1分子あたり平均いくつの光子を吸収するか（有効数字2桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.68\\times10^{15}$ \\quad (2) $0.499$ \\quad (3) $6.0\\times10^{15}$ \\quad (4) $0.22$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 光子1個のエネルギー $hc/\\lambda=3.73\\times10^{-19}\\,\\mathrm J$．$1.0\\times10^{-3}/3.73\\times10^{-19}=\\boldsymbol{2.68\\times10^{15}}$．\n\n(2) $1-10^{-0.30}=\\boldsymbol{0.499}$．\n\n(3) $1.0\\times10^{-5}\\times1.0\\times10^{-3}\\times6.022\\times10^{23}=\\boldsymbol{6.0\\times10^{15}}$．\n\n(4) $2.68\\times10^{15}\\times0.499/6.0\\times10^{15}=\\boldsymbol{0.22}$．\n\nふつうの光源では1分子が光子を吸う頻度はわずかだが，パルスレーザーでは一度に分子の2割が励起される．励起状態の分子が無視できない割合になると，基底状態が減って吸収が弱まる（光退色・飽和）し，2光子目を吸う過程も起こりうる．過渡吸収の実験では，この「1分子あたりの光子の数」を見積もってから条件を決める．"
+   }
+  ],
+  "idea": {
+   "tex": "光子の数・吸収される割合・分子の数をそれぞれ出して比べる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈2.68e15\n(2) ≈0.499\n(3) ≈6.0e15\n(4) ≈0.22"
+  },
+  "methods": [],
+  "tags": [
+   "レーザー",
+   "光子",
+   "吸収"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SP-03-003",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -137,6 +281,103 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SP-03-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SP-03",
+  "level": 3,
+  "minutes": 12,
+  "theme": "自然放出と誘導放出／アインシュタイン係数の比",
+  "unit": "自然放出と誘導放出",
+  "topic": "アインシュタイン係数の比",
+  "statement": {
+   "tex": "温度 $T$ の黒体放射の中にある2準位系（遷移の振動数 $\\nu$）で，自然放出の速さと誘導放出の速さの比は\n\\[ \\frac{\\text{自然放出}}{\\text{誘導放出}}=e^{h\\nu/k_BT}-1 \\]\nになる．$h=6.626\\times10^{-34}\\,\\mathrm{J\\,s}$，$k_B=1.381\\times10^{-23}\\,\\mathrm{J/K}$，$c=2.998\\times10^8\\,\\mathrm{m/s}$．\n\\begin{enumerate}\n\\item $\\lambda=500\\,\\mathrm{nm}$，$T=6000\\,\\mathrm{K}$ のときの比を有効数字2桁で求めよ．\n\\item $\\nu=10\\,\\mathrm{GHz}$（マイクロ波），$T=300\\,\\mathrm{K}$ のときの比を有効数字2桁で求めよ．\n\\item $\\lambda=500\\,\\mathrm{nm}$ で2つの速さが等しくなる温度を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.2\\times10^{2}$ \\quad (2) $1.6\\times10^{-3}$ \\quad (3) $4.2\\times10^{4}\\,\\mathrm{K}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $h\\nu/k_BT=\\dfrac{hc}{\\lambda k_BT}=4.80$，$e^{4.80}-1=\\boldsymbol{1.2\\times10^2}$．可視光では太陽の表面温度でも自然放出が圧倒的．\n\n(2) $h\\nu/k_BT=1.60\\times10^{-3}$，$e^x-1\\approx x=\\boldsymbol{1.6\\times10^{-3}}$．マイクロ波では誘導放出（と吸収）が支配的で，自然放出はほとんど起きない．\n\n(3) $e^{x}-1=1$ より $x=\\ln2$，$T=\\dfrac{hc}{\\lambda k_B\\ln2}=\\boldsymbol{4.2\\times10^4\\,\\mathrm{K}}$．\n\n自然放出の係数は $A/B=8\\pi h\\nu^3/c^3$ で $\\nu^3$ に比例する．このため，短波長ほど自然放出で反転分布がすぐ失われ，X線レーザーは難しく，メーザー（マイクロ波）が最初に実現した．"
+   }
+  ],
+  "idea": {
+   "tex": "自然放出／誘導放出の比は $h\\nu/k_BT$ だけで決まる．高周波ほど自然放出が勝つ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈120 (5%)\n(2) ≈1.6e-3\n(3) T [K]：≈4.15e4"
+  },
+  "methods": [],
+  "tags": [
+   "アインシュタイン係数",
+   "誘導放出",
+   "レーザー"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SP-03-009",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SP-03",
+  "level": 3,
+  "minutes": 15,
+  "theme": "蛍光の異方性と回転相関時間（ペランの式）",
+  "topic": "蛍光の異方性と回転相関時間（ペランの式）",
+  "statement": {
+   "tex": "偏光で励起した分子の蛍光の異方性は，分子が回転すると小さくなる．球形の分子では $r=\\dfrac{r_0}{1+\\tau/\\theta}$（ペランの式；$r_0$：回転しないときの異方性，$\\tau$：蛍光寿命，$\\theta$：回転相関時間）である．$r_0=0.40$，$\\tau=4.0\\,\\mathrm{ns}$ とする．回転相関時間は $\\theta=\\dfrac{\\eta V}{k_BT}$（$\\eta$：粘度，$V$：分子の体積）である．\n\\begin{enumerate}\n\\item $\\theta=8.0\\,\\mathrm{ns}$ のタンパク質の異方性を有効数字3桁で求めよ．\n\\item 異方性が $0.10$ だったときの $\\theta$（ns）を有効数字3桁で求めよ．\n\\item $\\theta=8.0\\,\\mathrm{ns}$，$\\eta=1.0\\times10^{-3}\\,\\mathrm{Pa\\,s}$，$T=298\\,\\mathrm K$ のときの分子の体積（$\\mathrm{nm^3}$）を有効数字2桁で求めよ（$k_B=1.381\\times10^{-23}\\,\\mathrm{J/K}$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.267$ \\quad (2) $1.33\\,\\mathrm{ns}$ \\quad (3) $33\\,\\mathrm{nm^3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $r=\\dfrac{0.40}{1+4.0/8.0}=\\boldsymbol{0.267}$．\n\n(2) $1+\\tau/\\theta=0.40/0.10=4$ より $\\theta=\\tau/3=\\boldsymbol{1.33\\,\\mathrm{ns}}$．\n\n(3) $V=\\dfrac{\\theta k_BT}{\\eta}=\\dfrac{8.0\\times10^{-9}\\times1.381\\times10^{-23}\\times298}{1.0\\times10^{-3}}=3.3\\times10^{-26}\\,\\mathrm{m^3}=\\boldsymbol{33\\,\\mathrm{nm^3}}$．\n\n小さな蛍光色素（$\\theta\\sim0.1\\,\\mathrm{ns}$）は寿命のあいだに何度も回転して異方性をほとんど失うが，タンパク質に結合すると回転が遅くなり異方性が大きくなる．この変化で結合を測る方法（蛍光偏光法）が，薬の結合試験などに広く使われる．"
+   }
+  ],
+  "idea": {
+   "tex": "異方性は寿命と回転の速さの比で決まる．回転が遅い（大きい）ほど偏光が残る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) r：≈0.267\n(2) θ [ns]：≈1.33\n(3) V [nm^3]：≈33 (3%)"
+  },
+  "methods": [],
+  "tags": [
+   "蛍光異方性",
+   "回転相関時間",
+   "ペランの式"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,

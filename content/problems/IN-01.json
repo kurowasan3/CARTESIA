@@ -96,6 +96,54 @@
   }
  },
  {
+  "id": "IN-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "ポーリングの電気陰性度を結合エネルギーから求める",
+  "topic": "ポーリングの電気陰性度を結合エネルギーから求める",
+  "statement": {
+   "tex": "ポーリングは，異核の結合 A–B の結合エネルギーが，A–A と B–B の平均より大きい分 $\\Delta$（kJ/mol）をイオン性の寄与と考え，電気陰性度の差を $|\\chi_A-\\chi_B|=\\sqrt{\\Delta/96.5}$ と定義した．結合エネルギーは H–H $436$，Cl–Cl $242$，H–Cl $431\\,\\mathrm{kJ/mol}$ である．\n\\begin{enumerate}\n\\item $\\Delta$ を求めよ．\n\\item H と Cl の電気陰性度の差を有効数字2桁で求めよ．\n\\item H の電気陰性度を $2.20$ とすると，Cl の電気陰性度はいくらか（有効数字3桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $92\\,\\mathrm{kJ/mol}$ \\quad (2) $0.98$ \\quad (3) $3.18$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $431-(436+242)/2=\\boldsymbol{92\\,\\mathrm{kJ/mol}}$．\n\n(2) $\\sqrt{92/96.5}=\\boldsymbol{0.98}$．\n\n(3) Cl のほうが電気陰性なので $2.20+0.98=\\boldsymbol{3.18}$（表の値 $3.16$）．\n\n結合エネルギーの「平均からの余り」は，電子の偏りによる安定化（イオン結合性の共鳴）と解釈された．差しか決まらないので，基準（H $=2.20$）を一つ決めて値を並べる．マリケン（イオン化エネルギーと電子親和力）やオールレッド＝ロコウ（有効核電荷）の定義とは出発点が違うが，ほぼ比例する値になる．"
+   }
+  ],
+  "idea": {
+   "tex": "異核結合の余分な安定化を電気陰性度の差の2乗とみる．差しか決まらないので基準を置く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) Δ [kJ/mol]：92\n(2) ≈0.98\n(3) χ：≈3.18"
+  },
+  "methods": [],
+  "tags": [
+   "電気陰性度",
+   "ポーリング",
+   "結合エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "IN-01-003",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -137,6 +185,54 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-01-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "原子核の結合エネルギーと核融合のエネルギー",
+  "topic": "原子核の結合エネルギーと核融合のエネルギー",
+  "statement": {
+   "tex": "原子の質量（u）は $^1\\mathrm H$ $1.007825$，中性子 $1.008665$，$^4\\mathrm{He}$ $4.002603$，$^{56}\\mathrm{Fe}$ $55.934936$ である．$1\\,\\mathrm u$ は $931.49\\,\\mathrm{MeV}$ に相当する．\n\\begin{enumerate}\n\\item $^{56}\\mathrm{Fe}$（陽子26，中性子30）の結合エネルギー（MeV）を有効数字3桁で求めよ．\n\\item 核子1個あたりの結合エネルギー（MeV）を有効数字3桁で求めよ．\n\\item 4個の $^1\\mathrm H$ から $^4\\mathrm{He}$ ができる核融合（太陽の反応の正味）で放出されるエネルギー（MeV）を有効数字3桁で求めよ（原子の質量で計算してよい）．\n\\item そのとき質量の何 \\% がエネルギーに変わるか（有効数字2桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $492\\,\\mathrm{MeV}$ \\quad (2) $8.79\\,\\mathrm{MeV}$ \\quad (3) $26.7\\,\\mathrm{MeV}$ \\quad (4) $0.71\\,\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 質量欠損 $26(1.007825)+30(1.008665)-55.934936=0.528464\\,\\mathrm u$．$\\times931.49=\\boldsymbol{492\\,\\mathrm{MeV}}$．（$^1\\mathrm H$ の原子の質量を使えば電子の質量が打ち消される．）\n\n(2) $492/56=\\boldsymbol{8.79\\,\\mathrm{MeV}}$．鉄の付近が最大で，これより軽い核は融合で，重い核は分裂でエネルギーを出す．\n\n(3) $4(1.007825)-4.002603=0.028697\\,\\mathrm u$，$\\boldsymbol{26.7\\,\\mathrm{MeV}}$．\n\n(4) $0.028697/4.0313=\\boldsymbol{0.71\\,\\%}$．化学反応（燃焼）で質量がエネルギーに変わる割合は $10^{-10}$ 程度で，核反応は約 $10^7$ 倍のエネルギーを出す．"
+   }
+  ],
+  "idea": {
+   "tex": "質量欠損 × $c^2$ が結合エネルギー．核子あたりの値の曲線が，融合と分裂のどちらで得をするかを決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [MeV]：≈492\n(2) [MeV]：≈8.79\n(3) [MeV]：≈26.7\n(4) [%]：≈0.71"
+  },
+  "methods": [],
+  "tags": [
+   "原子核",
+   "結合エネルギー",
+   "核融合"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,

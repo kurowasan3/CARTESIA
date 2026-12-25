@@ -99,6 +99,55 @@
   }
  },
  {
+  "id": "SP-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SP-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "回転ラマンスペクトル／双極子をもたない N₂ と核スピン統計",
+  "unit": "回転ラマンスペクトル",
+  "topic": "双極子をもたない N₂ と核スピン統計",
+  "statement": {
+   "tex": "双極子モーメントをもたない $\\mathrm{N_2}$ はマイクロ波を吸収しないが，回転ラマンスペクトル（$\\Delta J=\\pm2$）は観測できる．ストークス側の線は励起光から $\\Delta\\tilde\\nu=6B+4BJ$（$J=0,1,2,\\dots$）だけずれる．隣り合う線の間隔は $7.99\\,\\mathrm{cm^{-1}}$ だった．\n\\begin{enumerate}\n\\item 回転定数 $B$（$\\mathrm{cm^{-1}}$）を有効数字3桁で求めよ．\n\\item 最初のストークス線のずれ（$\\mathrm{cm^{-1}}$）を有効数字3桁で求めよ．\n\\item $^{14}\\mathrm N$ の核スピンは1で，核スピン統計により偶数の $J$ から始まる線と奇数の $J$ から始まる線の強度は $2:1$ になる．最初のストークス線（$J=0$ から）と2本目（$J=1$ から）の強度の比を，回転準位の占有数の違いを無視して答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.00\\,\\mathrm{cm^{-1}}$ \\quad (2) $12.0\\,\\mathrm{cm^{-1}}$ \\quad (3) $2:1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 間隔は $4B$ なので $B=7.99/4=\\boldsymbol{2.00\\,\\mathrm{cm^{-1}}}$．\n\n(2) $6B=\\boldsymbol{12.0\\,\\mathrm{cm^{-1}}}$（間隔の 1.5 倍）．\n\n(3) 1本目は $J=0\\to2$（偶数），2本目は $J=1\\to3$（奇数）なので $\\boldsymbol{2:1}$．実際のスペクトルで強弱が交互に並ぶことが，原子核の統計（ボース粒子かフェルミ粒子か）の直接の証拠になる．$B$ から結合長（$110\\,\\mathrm{pm}$）も求まる．\n\nラマン散乱は分極率の変化で起き，等核2原子分子も分極率は回転とともに向きが変わるので活性になる．分極率は「向き」を2回で一周するので $\\Delta J=\\pm2$ になる．"
+   }
+  ],
+  "idea": {
+   "tex": "ラマンは ΔJ=±2 で間隔が 4B．双極子が無くても分極率の異方性で回転が見える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) B [cm^-1]：≈2.00\n(2) [cm^-1]：≈11.99\n(3) 2:1"
+  },
+  "methods": [],
+  "tags": [
+   "回転ラマン",
+   "回転定数",
+   "結合長"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SP-01-003",
   "schema": "lemma.problem/1",
   "kind": "written",

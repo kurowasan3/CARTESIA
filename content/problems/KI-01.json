@@ -96,6 +96,55 @@
   }
  },
  {
+  "id": "KI-01-010",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "0次反応／血中アルコールの消失",
+  "unit": "0次反応",
+  "topic": "血中アルコールの消失",
+  "statement": {
+   "tex": "血中のエタノールは，肝臓の酵素がほぼ飽和しているため，一定の速さで減る（0次反応）．減る速さを $0.15\\,\\mathrm{g\\,L^{-1}h^{-1}}$ とする．\n\\begin{enumerate}\n\\item 濃度 $0.80\\,\\mathrm{g/L}$ からすべて消えるまでの時間（h）を有効数字2桁で求めよ．\n\\item $0.80$ から $0.20\\,\\mathrm{g/L}$ に下がるまでの時間（h）を有効数字2桁で求めよ．\n\\item 1次反応と違い，0次反応の「半減期」は初濃度にどう依存するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $5.3$ \\quad (2) $4.0$ \\quad (3) 初濃度に比例する"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0.80/0.15=\\boldsymbol{5.3}$ 時間．\n\n(2) $0.60/0.15=\\boldsymbol{4.0}$ 時間．\n\n(3) $[\\mathrm A]=[\\mathrm A]_0-kt$ より $t_{1/2}=[\\mathrm A]_0/2k$ で，$\\boldsymbol{初濃度に比例する}$．多く飲むほど，半分になるまでの時間も長くなる．\n\n酵素反応はミカエリス＝メンテンの式に従い，基質の濃度が $K_m$ よりずっと大きいと速さが $V_{\\max}$ で一定になる（0次）．エタノールを分解する酵素の $K_m$ は血中濃度よりずっと小さいので，0次になる．濃度が $K_m$ 程度まで下がると1次に移る．"
+   }
+  ],
+  "idea": {
+   "tex": "0次反応は一定の速さで減る．基質が酵素を飽和させているとき現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [h]：≈5.33\n(2) [h]：4.0\n(3) 記述：初濃度に比例する"
+  },
+  "methods": [],
+  "tags": [
+   "0次反応",
+   "ミカエリス＝メンテン",
+   "半減期"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "KI-01-003",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -135,6 +184,103 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "KI-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-01",
+  "level": 2,
+  "minutes": 15,
+  "theme": "時計反応で初速度を測る（ペルオキソ二硫酸とヨウ化物）",
+  "topic": "時計反応で初速度を測る（ペルオキソ二硫酸とヨウ化物）",
+  "statement": {
+   "tex": "$\\mathrm{S_2O_8^{2-}}+2\\mathrm I^-\\longrightarrow2\\mathrm{SO_4^{2-}}+\\mathrm I_2$ の速さを，少量のチオ硫酸イオン（$\\mathrm I_2$ を直ちに $\\mathrm I^-$ に戻す）とデンプンを加えて測る．チオ硫酸イオンを使い切った瞬間に青色が現れる．チオ硫酸イオンの初濃度はどの実験でも $2.0\\times10^{-3}\\,\\mathrm M$ で，青くなるまでの時間 $t$ のあいだの平均の速さは $\\dfrac{[\\mathrm{S_2O_3^{2-}}]_0}{2t}$ である．\n\\begin{center}\n\\begin{tabular}{cccc}\n実験 & $[\\mathrm{S_2O_8^{2-}}]_0$ (M) & $[\\mathrm I^-]_0$ (M) & $t$ (s)\\\\\n1 & 0.040 & 0.080 & 72\\\\\n2 & 0.080 & 0.080 & 36\\\\\n3 & 0.040 & 0.160 & 36\n\\end{tabular}\n\\end{center}\n\\begin{enumerate}\n\\item 実験1の速さ（$\\mathrm{M/s}$）を有効数字3桁で求めよ．\n\\item $\\mathrm{S_2O_8^{2-}}$ と $\\mathrm I^-$ についての次数をそれぞれ答えよ．\n\\item 速度定数（$\\mathrm{M^{-1}s^{-1}}$）を有効数字3桁で求めよ．\n\\item 両方の濃度を実験1の半分にすると，青くなるまで何秒かかるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.39\\times10^{-5}\\,\\mathrm{M/s}$ \\quad (2) $1$，$1$ \\quad (3) $4.34\\times10^{-3}\\,\\mathrm{M^{-1}s^{-1}}$ \\quad (4) $288\\,\\mathrm{s}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{2.0\\times10^{-3}}{2\\times72}=\\boldsymbol{1.39\\times10^{-5}\\,\\mathrm{M/s}}$（チオ硫酸イオン2個が $\\mathrm I_2$ 1個を戻す）．\n\n(2) 速さは $1/t$ に比例する．$\\mathrm{S_2O_8^{2-}}$ を2倍にすると時間が半分（速さ2倍）で $\\boldsymbol1$ 次，$\\mathrm I^-$ を2倍にしても半分で $\\boldsymbol1$ 次．\n\n(3) $k=\\dfrac{1.39\\times10^{-5}}{0.040\\times0.080}=\\boldsymbol{4.34\\times10^{-3}\\,\\mathrm{M^{-1}s^{-1}}}$．\n\n(4) 速さは $1/4$ になるので，時間は4倍の $\\boldsymbol{288\\,\\mathrm s}$．\n\n青くなるまでに消費される $\\mathrm{S_2O_8^{2-}}$ は $1.0\\times10^{-3}\\,\\mathrm M$ で，初濃度の数 \\% にすぎない．そのため，この平均の速さは初速度とみなせる．「一定量が反応するまでの時間」を測れば，濃度を追わずに初速度法が使える．"
+   }
+  ],
+  "idea": {
+   "tex": "一定量が反応するまでの時間は速さに反比例する．時間の比から次数が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [M/s]：≈1.39e-5\n(2) 1 ; 1\n(3) k [M^-1 s^-1]：≈4.34e-3\n(4) t [s]：288"
+  },
+  "methods": [],
+  "tags": [
+   "時計反応",
+   "初速度法",
+   "反応次数"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "KI-01-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "擬1次反応／食用色素の漂白と次亜塩素酸の次数",
+  "unit": "擬1次反応",
+  "topic": "食用色素の漂白と次亜塩素酸の次数",
+  "statement": {
+   "tex": "食用色素（初濃度 $10^{-5}\\,\\mathrm M$ 程度）を，大過剰の次亜塩素酸イオン $\\mathrm{OCl^-}$ で漂白し，吸光度で追跡した．どちらの実験でも，色素の吸光度は一定の時間ごとに半分になった．$[\\mathrm{OCl^-}]=0.10\\,\\mathrm M$ では吸光度が $0.80$ から $0.40$ になるのに $289\\,\\mathrm s$，$0.20\\,\\mathrm M$ では $144\\,\\mathrm s$ かかった．\n\\begin{enumerate}\n\\item 色素についての次数を答えよ．\n\\item $[\\mathrm{OCl^-}]=0.10\\,\\mathrm M$ での見かけの1次速度定数 $k'$（$\\mathrm{s^{-1}}$）を有効数字2桁で求めよ．\n\\item $\\mathrm{OCl^-}$ についての次数を答え，2次の速度定数 $k$（$\\mathrm{M^{-1}s^{-1}}$）を有効数字2桁で求めよ．\n\\item $[\\mathrm{OCl^-}]=0.050\\,\\mathrm M$ での色素の半減期（s）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1$ \\quad (2) $2.4\\times10^{-3}\\,\\mathrm{s^{-1}}$ \\quad (3) $1$，$0.024\\,\\mathrm{M^{-1}s^{-1}}$ \\quad (4) $578\\,\\mathrm{s}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 半減期が濃度によらないので色素について $\\boldsymbol1$ 次．\n\n(2) $k'=\\ln2/289=\\boldsymbol{2.4\\times10^{-3}\\,\\mathrm{s^{-1}}}$．\n\n(3) $\\mathrm{OCl^-}$ を2倍にすると $k'$ も2倍（半減期が半分）なので $\\boldsymbol1$ 次．$k=k'/[\\mathrm{OCl^-}]=\\boldsymbol{0.024\\,\\mathrm{M^{-1}s^{-1}}}$．\n\n(4) $k'=0.024\\times0.050=1.2\\times10^{-3}\\,\\mathrm{s^{-1}}$，$t_{1/2}=\\boldsymbol{578\\,\\mathrm s}$．\n\n$\\mathrm{OCl^-}$ は色素の1万倍あるので，反応してもほとんど減らず一定とみなせる（擬1次の条件）．2次の反応を，一方を大過剰にして1次の反応として扱い，過剰な側の濃度を変えて次数を決める方法を「孤立法」という．"
+   }
+  ],
+  "idea": {
+   "tex": "一方を大過剰にすると2次反応が1次に見える．過剰側の濃度を変えると見かけの定数の比から次数が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1\n(2) k' [s^-1]：≈2.40e-3\n(3) 1 ; k [M^-1 s^-1]：≈0.024\n(4) t [s]：≈578"
+  },
+  "methods": [],
+  "tags": [
+   "擬1次反応",
+   "孤立法",
+   "反応次数"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,
@@ -184,6 +330,103 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "KI-01-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-01",
+  "level": 3,
+  "minutes": 15,
+  "theme": "放射年代測定／分岐のある壊変（K–Ar 法）",
+  "unit": "放射年代測定",
+  "topic": "分岐のある壊変（K–Ar 法）",
+  "statement": {
+   "tex": "$^{40}\\mathrm K$ の半減期は $1.25\\times10^9$ 年で，壊変のうち $10.7\\,\\%$ だけが $^{40}\\mathrm{Ar}$ になる（残りは $^{40}\\mathrm{Ca}$）．岩石ができたとき Ar は含まれず，その後 Ar は逃げなかったとする．\n\\begin{enumerate}\n\\item 時間 $t$ の後の $^{40}\\mathrm{Ar}/^{40}\\mathrm K$ の比は $0.107\\,(e^{\\lambda t}-1)$ であることを用い，比が $0.0500$ の岩石の年代（年）を有効数字3桁で求めよ．\n\\item 分岐を忘れて（壊変がすべて Ar になるとして）計算すると，年代はいくらになるか（有効数字3桁）．\n\\item 半減期の1倍の時間がたった岩石の $^{40}\\mathrm{Ar}/^{40}\\mathrm K$ の比を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $6.91\\times10^{8}$ \\quad (2) $8.80\\times10^{7}$ \\quad (3) $0.107$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $e^{\\lambda t}=1+0.0500/0.107=1.467$．$t=\\dfrac{1.25\\times10^9}{\\ln2}\\ln1.467=\\boldsymbol{6.91\\times10^8}$ 年．\n\n(2) $e^{\\lambda t}=1.05$，$t=\\boldsymbol{8.80\\times10^7}$ 年．約8分の1に過小評価する．Ar になるのは壊変の一部なので，見えている Ar の背後には約9倍の壊変がある．\n\n(3) $e^{\\lambda t}=2$ で，比は $0.107\\times1=\\boldsymbol{0.107}$．\n\nAr は気体なので，岩石が加熱されると逃げて年代が若く出る．逃げたかどうかを確かめるため，Ar–Ar 法（段階的に加熱して各段の年代を比べる）が使われる．"
+   }
+  ],
+  "idea": {
+   "tex": "娘核の量 = 親核の残り ×（$e^{\\lambda t}-1$）× 分岐比．分岐を忘れると年代が大きくずれる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) t [年]：≈6.91e8\n(2) t [年]：≈8.80e7\n(3) ≈0.107"
+  },
+  "methods": [],
+  "tags": [
+   "放射年代測定",
+   "半減期",
+   "分岐比"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "KI-01-009",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-01",
+  "level": 3,
+  "minutes": 12,
+  "theme": "$t_{3/4}/t_{1/2}$ の比で反応次数を見分ける",
+  "topic": "$t_{3/4}/t_{1/2}$ の比で反応次数を見分ける",
+  "statement": {
+   "tex": "反応物 A だけが関わる $n$ 次の反応 $d[\\mathrm A]/dt=-k[\\mathrm A]^n$ で，濃度がはじめの半分になる時間を $t_{1/2}$，$1/4$ になる時間を $t_{3/4}$ とする．\n\\begin{enumerate}\n\\item 1次反応の $t_{3/4}/t_{1/2}$ を求めよ．\n\\item 2次反応の $t_{3/4}/t_{1/2}$ を求めよ．\n\\item $n\\ne1$ のとき $t_{3/4}/t_{1/2}=2^{n-1}+1$ となる．この比が $2.41$ だった反応の次数を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2$ \\quad (2) $3$ \\quad (3) $1.5$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 1次反応の半減期は一定なので，$1/4$ になるには半減期2回分：$\\boldsymbol2$．\n\n(2) 2次反応では $1/[\\mathrm A]-1/[\\mathrm A]_0=kt$．半分：$kt_{1/2}=1/[\\mathrm A]_0$，$1/4$：$kt_{3/4}=3/[\\mathrm A]_0$．比は $\\boldsymbol3$．濃度が減るほど遅くなる．\n\n(3) $n\\ne1$ では $t_{3/4}/t_{1/2}=\\dfrac{4^{n-1}-1}{2^{n-1}-1}=2^{n-1}+1$．$2^{n-1}=1.41$ より $n-1=0.50$，$n=\\boldsymbol{1.5}$（例：$\\mathrm{H_2}+\\mathrm{Br_2}$ の初期段階の臭素についての次数）．\n\nこの比は初濃度にも速度定数にもよらないので，1回の実験の濃度–時間曲線から次数を見分けられる．"
+   }
+  ],
+  "idea": {
+   "tex": "1本の減衰曲線の2つの時刻の比は次数だけで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2\n(2) 3\n(3) n：≈1.5"
+  },
+  "methods": [],
+  "tags": [
+   "反応次数",
+   "半減期",
+   "積分速度式"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,

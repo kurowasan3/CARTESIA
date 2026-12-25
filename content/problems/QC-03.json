@@ -148,6 +148,55 @@
   }
  },
  {
+  "id": "QC-03-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QC-03",
+  "level": 2,
+  "minutes": 12,
+  "theme": "正常ゼーマン効果／磁場による線の分裂",
+  "unit": "正常ゼーマン効果",
+  "topic": "磁場による線の分裂",
+  "statement": {
+   "tex": "一重項の原子の遷移では，磁場 $B$ の中で準位が $\\Delta E=\\mu_BBm_l$ ずつ分かれ，スペクトル線は3本に分かれる（正常ゼーマン効果）．隣り合う線の間隔は $\\mu_BB$ である．$\\mu_B=9.274\\times10^{-24}\\,\\mathrm{J/T}$，$h=6.626\\times10^{-34}\\,\\mathrm{J\\,s}$，$c=2.998\\times10^{10}\\,\\mathrm{cm/s}$．\n\\begin{enumerate}\n\\item $B=1.0\\,\\mathrm T$ での線の間隔（$\\mathrm{cm^{-1}}$）を有効数字3桁で求めよ．\n\\item 波長 $600\\,\\mathrm{nm}$ の線では，その間隔は何 nm か（$\\Delta\\lambda=\\lambda^2\\Delta\\tilde\\nu$，有効数字3桁）．\n\\item 間隔を $0.10\\,\\mathrm{nm}$ にするには何 T の磁場が要るか（有効数字2桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.467\\,\\mathrm{cm^{-1}}$ \\quad (2) $0.0168\\,\\mathrm{nm}$ \\quad (3) $5.9\\,\\mathrm{T}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Delta\\tilde\\nu=\\dfrac{\\mu_BB}{hc}=\\dfrac{9.274\\times10^{-24}}{6.626\\times10^{-34}\\times2.998\\times10^{10}}=\\boldsymbol{0.467\\,\\mathrm{cm^{-1}}}$．\n\n(2) $\\Delta\\lambda=(600\\times10^{-7}\\,\\mathrm{cm})^2\\times0.467=1.68\\times10^{-9}\\,\\mathrm{cm}=\\boldsymbol{0.0168\\,\\mathrm{nm}}$．\n\n(3) $0.10/0.0168=\\boldsymbol{5.9\\,\\mathrm T}$．\n\n分裂は小さいので，高い分解能の分光器が要る．選択則 $\\Delta m_l=0,\\pm1$ で3本になる．電子スピンが関わる多重項の遷移では，上下の準位の $g$ 因子が違うので3本より多くに分かれる（異常ゼーマン効果）．太陽の黒点の磁場は，この分裂から測られた．"
+   }
+  ],
+  "idea": {
+   "tex": "分裂の大きさは μ_B B．波数を波長の幅に直すと λ² がかかる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [cm^-1]：≈0.467\n(2) [nm]：≈0.0168\n(3) B [T]：≈5.9"
+  },
+  "methods": [],
+  "tags": [
+   "ゼーマン効果",
+   "磁場",
+   "原子スペクトル"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "QC-03-004",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -188,6 +237,55 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QC-03-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QC-03",
+  "level": 3,
+  "minutes": 15,
+  "theme": "項記号／非等価な2つの p 電子（np n'p）",
+  "unit": "項記号",
+  "topic": "非等価な2つの p 電子（np n'p）",
+  "statement": {
+   "tex": "励起配置 $\\mathrm{1s^2 2s^2 2p^1 3p^1}$ のように，主量子数の違う2つの p 電子（非等価な電子）を考える．\n\\begin{enumerate}\n\\item この2電子がとりうる微視状態の数を求めよ．\n\\item この配置から生じる項（${}^{2S+1}L$）の数を求めよ．\n\\item スピン–軌道相互作用で分かれる準位（${}^{2S+1}L_J$）の数を求めよ．\n\\end{enumerate}\n（等価な電子 $\\mathrm{p^2}$ の場合と比べて，パウリの原理の制約がどう変わるかを考えよ．）"
+  },
+  "answer": {
+   "tex": "(1) $36$ \\quad (2) $6$ \\quad (3) $10$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 2つの電子は主量子数で区別できるので，パウリの原理による制約は無い．各電子が $3\\times2=6$ 通りなので $6\\times6=\\boldsymbol{36}$．\n\n(2) $l_1=l_2=1$ から $L=0,1,2$，$s_1=s_2=1/2$ から $S=0,1$．すべての組が許されるので ${}^1\\mathrm S,{}^1\\mathrm P,{}^1\\mathrm D,{}^3\\mathrm S,{}^3\\mathrm P,{}^3\\mathrm D$ の $\\boldsymbol{6}$ 個．縮重度の和 $1+3+5+3+9+15=36$ が (1) と一致する．\n\n(3) ${}^3\\mathrm S_1$；${}^3\\mathrm P_{0,1,2}$；${}^3\\mathrm D_{1,2,3}$；${}^1\\mathrm S_0$；${}^1\\mathrm P_1$；${}^1\\mathrm D_2$ の $\\boldsymbol{10}$ 個．\n\n等価な $\\mathrm{p^2}$ では微視状態が ${}_6\\mathrm C_2=15$ に減り，項は ${}^1\\mathrm S,{}^3\\mathrm P,{}^1\\mathrm D$ の3つだけになる（${}^3\\mathrm S,{}^1\\mathrm P,{}^3\\mathrm D$ はパウリの原理で消える）．等価か非等価かで項の数が倍になる．"
+   }
+  ],
+  "idea": {
+   "tex": "非等価な電子ではパウリの原理の制約が無く，$L$ と $S$ のすべての組合せが現れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 36\n(2) 6\n(3) 10"
+  },
+  "methods": [],
+  "tags": [
+   "項記号",
+   "微視状態",
+   "パウリの原理"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,

@@ -258,6 +258,7 @@ def plain_to_sympy(s):
     s = s.strip()
     s = re.sub(r'^(≈|~|約)\s*', '', s)
     s = re.sub(r'\s*\(\d+(\.\d+)?%\)$', '', s)
+    s = re.sub(r'\s*±\s*\d+(\.\d+)?(e-?\d+)?\s*abs$', '', s, flags=re.I)   # 絶対誤差の指定（v0.3.1）
     s = protect_subscripts(s)
     s = re.sub(r'(個|通り|桁|本|人|回|枚|組|点|色|日|番目|倍|種類|°)$', '', s)
     for g, name in GREEK_NAME.items():

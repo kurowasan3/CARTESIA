@@ -95,6 +95,54 @@
   }
  },
  {
+  "id": "EC-01-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "伝導率セルのセル定数を標準液で決める",
+  "topic": "伝導率セルのセル定数を標準液で決める",
+  "statement": {
+   "tex": "電気伝導率 $\\kappa$ は，セルの抵抗 $R$ とセル定数 $K_{\\mathrm{cell}}$（電極の間隔/面積）から $\\kappa=K_{\\mathrm{cell}}/R$ で求まる．$25^\\circ\\mathrm C$ の $0.0100\\,\\mathrm M$ KCl 水溶液の伝導率は $0.1413\\,\\mathrm{S/m}$ である．\n\\begin{enumerate}\n\\item この KCl 溶液を入れたセルの抵抗が $1000\\,\\Omega$ だった．セル定数（$\\mathrm{m^{-1}}$）を求めよ．\n\\item 同じセルで，ある電解質の $0.0050\\,\\mathrm M$ 溶液の抵抗が $2500\\,\\Omega$ だった．伝導率（S/m）を有効数字3桁で求めよ．\n\\item そのモル伝導率（$\\mathrm{S\\,cm^2\\,mol^{-1}}$）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $141.3\\,\\mathrm{m^{-1}}$ \\quad (2) $0.0565\\,\\mathrm{S/m}$ \\quad (3) $113\\,\\mathrm{S\\,cm^2\\,mol^{-1}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $K_{\\mathrm{cell}}=\\kappa R=0.1413\\times1000=\\boldsymbol{141.3\\,\\mathrm{m^{-1}}}$．\n\n(2) $141.3/2500=\\boldsymbol{0.0565\\,\\mathrm{S/m}}$．\n\n(3) $c=0.0050\\,\\mathrm M=5.0\\,\\mathrm{mol/m^3}$．$\\Lambda_m=\\kappa/c=0.0113\\,\\mathrm{S\\,m^2\\,mol^{-1}}=\\boldsymbol{113\\,\\mathrm{S\\,cm^2\\,mol^{-1}}}$．\n\n電極の形や間隔を正確に測るのは難しいので，伝導率の分かった標準液でセル定数を決める（校正）．測定には，電極で電気分解が起きないよう交流を使う．単位の換算（$\\mathrm{mol/L}$ と $\\mathrm{mol/m^3}$，$\\mathrm{m^2}$ と $\\mathrm{cm^2}$）で桁を誤りやすい．"
+   }
+  ],
+  "idea": {
+   "tex": "標準液でセル定数を決め，抵抗を伝導率に直し，濃度で割ってモル伝導率．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) K [m^-1]：141.3\n(2) κ [S/m]：≈0.0565\n(3) Λ [S cm^2/mol]：≈113"
+  },
+  "methods": [],
+  "tags": [
+   "電気伝導率",
+   "セル定数",
+   "モル伝導率"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "EC-01-003",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -136,6 +184,104 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "伝導度滴定／当量点の前後の傾き",
+  "unit": "伝導度滴定",
+  "topic": "当量点の前後の傾き",
+  "statement": {
+   "tex": "$0.0100\\,\\mathrm M$ の塩酸 $100\\,\\mathrm{mL}$ を $0.100\\,\\mathrm M$ の NaOH で滴定し，電気伝導率を測る．イオンのモル伝導率（$\\mathrm{S\\,cm^2\\,mol^{-1}}$）は $\\mathrm{H^+}$ $349.8$，$\\mathrm{Na^+}$ $50.1$，$\\mathrm{OH^-}$ $198.6$，$\\mathrm{Cl^-}$ $76.3$ とし，薄まりと濃度による変化は無視する．電気伝導率は $\\kappa=\\sum\\lambda_ic_i$（$c_i$ は $\\mathrm{mol/cm^3}$）である．\n\\begin{enumerate}\n\\item 滴定前の電気伝導率（S/m）を有効数字3桁で求めよ．\n\\item 当量点の電気伝導率（S/m）を有効数字3桁で求めよ．\n\\item 当量点の後の傾きと前の傾きの比（後/前）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.426\\,\\mathrm{S/m}$ \\quad (2) $0.126\\,\\mathrm{S/m}$ \\quad (3) $-0.83$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $c=1.00\\times10^{-5}\\,\\mathrm{mol/cm^3}$．$\\kappa=(349.8+76.3)\\times10^{-5}=4.26\\times10^{-3}\\,\\mathrm{S/cm}=\\boldsymbol{0.426\\,\\mathrm{S/m}}$．\n\n(2) $\\mathrm{H^+}$ がすべて $\\mathrm{Na^+}$ に置き換わる：$(50.1+76.3)\\times10^{-5}\\,\\mathrm{S/cm}=\\boldsymbol{0.126\\,\\mathrm{S/m}}$．\n\n(3) 当量点の前は，加えた NaOH $1\\,\\mathrm{mol}$ ごとに $\\mathrm{H^+}$ $1\\,\\mathrm{mol}$ が $\\mathrm{Na^+}$ に置き換わる：$50.1-349.8=-299.7$．後は $\\mathrm{Na^+}$ と $\\mathrm{OH^-}$ が増える：$50.1+198.6=248.7$．比は $248.7/(-299.7)=\\boldsymbol{-0.83}$．\n\nV 字の2本の直線の交点が当量点になる．指示薬が使えない着色した溶液や，弱酸と強酸の混合物（折れ点が2つ）の滴定に使える．$\\mathrm{H^+}$ と $\\mathrm{OH^-}$ のモル伝導率が特に大きいのは，水素結合を伝わってプロトンが受け渡されるため（グロッタス機構）．"
+   }
+  ],
+  "idea": {
+   "tex": "滴定でイオンが別のイオンに置き換わるときの伝導率の増減を，モル伝導率の差で読む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) κ [S/m]：≈0.426\n(2) κ [S/m]：≈0.126 (3%)\n(3) ≈-0.83"
+  },
+  "methods": [],
+  "tags": [
+   "伝導度滴定",
+   "モル伝導率",
+   "電解質"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-01-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "液間電位／陽イオンと陰イオンの移動の速さの違い",
+  "unit": "液間電位",
+  "topic": "陽イオンと陰イオンの移動の速さの違い",
+  "statement": {
+   "tex": "濃度の違う2つの塩酸（$0.10\\,\\mathrm M$ と $0.010\\,\\mathrm M$）を多孔質の仕切りで接すると，イオンの拡散の速さの違いから液間電位が生じる．1:1 電解質で，活量を濃度で近似すると\n\\[ E_j=(t_+-t_-)\\frac{RT}{F}\\ln\\frac{c_1}{c_2} \\]\nである（$t_+,t_-$：輸率）．$25^\\circ\\mathrm C$ で $RT\\ln10/F=59.16\\,\\mathrm{mV}$．\n\\begin{enumerate}\n\\item HCl（$t_+=0.83$）の液間電位（mV）を有効数字2桁で求めよ．\n\\item KCl（$t_+=0.49$）では何 mV か（有効数字2桁）．\n\\item 参照電極の塩橋に濃い KCl を使う理由を，(1)(2) の結果から説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $39\\,\\mathrm{mV}$ \\quad (2) $-1.2\\,\\mathrm{mV}$ \\quad (3) 陽イオンと陰イオンの輸率がほぼ等しく，液間電位が小さい"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(0.83-0.17)\\times59.16\\times\\log_{10}10=\\boldsymbol{39\\,\\mathrm{mV}}$．速い $\\mathrm H^+$ が先に薄い側へ進み，薄い側が正になる．\n\n(2) $(0.49-0.51)\\times59.16=\\boldsymbol{-1.2\\,\\mathrm{mV}}$．\n\n(3) $\\mathrm K^+$ と $\\mathrm{Cl^-}$ は移動度がほぼ等しく，どちらか一方が先に進むことがないので液間電位がほとんど生じない．濃い KCl を塩橋にすると，境界での電流を主に KCl が運ぶので，試料溶液の組成によらず液間電位が小さく保たれる．\n\npH の測定では，試料と参照電極の内部液の間の液間電位が未知の誤差として残る．$\\mathrm H^+$ のように移動度の特に大きいイオンが多い強酸性の試料で誤差が大きくなる．"
+   }
+  ],
+  "idea": {
+   "tex": "陽イオンと陰イオンの拡散の速さの差が電位を生む．輸率が等しい塩なら電位はほぼ消える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) E_j [mV]：≈39\n(2) E_j [mV]：≈-1.2 (10%)\n(3) 記述：K+ と Cl- の輸率がほぼ等しい"
+  },
+  "methods": [],
+  "tags": [
+   "液間電位",
+   "輸率",
+   "塩橋"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,

@@ -123,7 +123,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) E_a [kJ/mol]：≈83.1\n(2) ln A：≈28.0"
+   "spec": "(1) E_a [kJ/mol]：≈83.1\n(2) ln A：≈28.0 ±0.1abs"
   },
   "images": [
    {
@@ -195,6 +195,55 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "KI-03-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-03",
+  "level": 2,
+  "minutes": 10,
+  "theme": "ベル＝エバンス＝ポラニーの関係／反応熱から活性化エネルギーを見積もる",
+  "unit": "ベル＝エバンス＝ポラニーの関係",
+  "topic": "反応熱から活性化エネルギーを見積もる",
+  "statement": {
+   "tex": "似た反応の系列では，活性化エネルギーと反応エンタルピーの間に $E_a=E_0+\\alpha\\Delta H$（ベル＝エバンス＝ポラニーの関係）がしばしば成り立つ．ある系列のラジカルの水素引き抜き反応で $E_0=40\\,\\mathrm{kJ/mol}$，$\\alpha=0.50$ とする．\n\\begin{enumerate}\n\\item $\\Delta H=-20\\,\\mathrm{kJ/mol}$ の反応の $E_a$ を求めよ．\n\\item $\\Delta H=+30\\,\\mathrm{kJ/mol}$ の反応の $E_a$ を求めよ．\n\\item 同じ頻度因子で，$300\\,\\mathrm K$ での (1) と (2) の速度定数の比を有効数字2桁で求めよ（$R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $30\\,\\mathrm{kJ/mol}$ \\quad (2) $55\\,\\mathrm{kJ/mol}$ \\quad (3) $2.3\\times10^{4}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $40+0.50\\times(-20)=\\boldsymbol{30\\,\\mathrm{kJ/mol}}$．\n\n(2) $40+0.50\\times30=\\boldsymbol{55\\,\\mathrm{kJ/mol}}$．\n\n(3) $\\exp\\left(\\dfrac{25000}{8.314\\times300}\\right)=e^{10.0}=\\boldsymbol{2.3\\times10^4}$．\n\n発熱的な反応ほど速いという経験則を定量化したもので，$\\alpha$ は遷移状態がどれだけ生成物に似ているかを表す（$\\alpha\\approx0$：反応物に似る，$\\alpha\\approx1$：生成物に似る）．塩素と臭素によるラジカルハロゲン化の選択性の違いも，この関係とハモンドの仮説で説明される．"
+   }
+  ],
+  "idea": {
+   "tex": "似た反応の系列では，反応熱の一部が活性化エネルギーに反映される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) E_a [kJ/mol]：30\n(2) E_a [kJ/mol]：55\n(3) ≈2.27e4 (5%)"
+  },
+  "methods": [],
+  "tags": [
+   "ベル＝エバンス＝ポラニー",
+   "活性化エネルギー",
+   "ハモンドの仮説"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,

@@ -99,6 +99,54 @@
   }
  },
  {
+  "id": "SP-02-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SP-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "フーリエ変換赤外分光の分解能とサンプリング",
+  "topic": "フーリエ変換赤外分光の分解能とサンプリング",
+  "statement": {
+   "tex": "FT-IR では，干渉計の可動鏡を動かして光路差 $\\delta$ を変えながら干渉信号（インターフェログラム）を記録し，フーリエ変換でスペクトルにする．波数の分解能は最大の光路差の逆数 $1/\\delta_{\\max}$ である．光路差は鏡の移動距離の2倍．\n\\begin{enumerate}\n\\item $2.0\\,\\mathrm{cm^{-1}}$ の分解能に必要な最大の光路差（cm）と鏡の移動距離（cm）を求めよ．\n\\item 信号を He-Ne レーザー（$632.8\\,\\mathrm{nm}$）の干渉縞の1周期ごと（光路差 $632.8\\,\\mathrm{nm}$ ごと）に読み取る．正しく記録できる最大の波数（$\\mathrm{cm^{-1}}$）を有効数字3桁で求めよ．\n\\item (1) の光路差を (2) の間隔で読むと，何点のデータになるか（有効数字3桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.50\\,\\mathrm{cm}$，$0.25\\,\\mathrm{cm}$ \\quad (2) $7.90\\times10^{3}\\,\\mathrm{cm^{-1}}$ \\quad (3) $7.90\\times10^{3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\delta_{\\max}=1/2.0=\\boldsymbol{0.50\\,\\mathrm{cm}}$，鏡の移動は半分の $\\boldsymbol{0.25\\,\\mathrm{cm}}$．\n\n(2) 読み取りの間隔 $\\Delta\\delta$ で記録できるのは，ナイキストの条件から波数 $1/(2\\Delta\\delta)$ まで：$\\dfrac{1}{2\\times632.8\\times10^{-7}\\,\\mathrm{cm}}=\\boldsymbol{7.90\\times10^3\\,\\mathrm{cm^{-1}}}$．中赤外（$4000\\,\\mathrm{cm^{-1}}$ 以下）には十分．\n\n(3) $0.50/632.8\\times10^{-7}=\\boldsymbol{7.90\\times10^3}$ 点．\n\n分解能は「どれだけ長く（遠く）測るか」，記録できる範囲は「どれだけ細かく読むか」で決まる．時間と周波数のフーリエ変換（NMR の FID）と同じ関係が，光路差と波数の間に成り立つ．"
+   }
+  ],
+  "idea": {
+   "tex": "分解能 = 1/最大光路差，最大波数 = 1/(2×読み取り間隔)．フーリエ変換の2つの基本関係．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) δ [cm]：0.50 ; 鏡 [cm]：0.25\n(2) [cm^-1]：≈7901\n(3) ≈7901"
+  },
+  "methods": [],
+  "tags": [
+   "FT-IR",
+   "フーリエ変換",
+   "分解能"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SP-02-003",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -149,6 +197,55 @@
   }
  },
  {
+  "id": "SP-02-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SP-02",
+  "level": 3,
+  "minutes": 15,
+  "theme": "回転振動スペクトル／組合せ差で回転定数を分ける",
+  "unit": "回転振動スペクトル",
+  "topic": "組合せ差で回転定数を分ける",
+  "statement": {
+   "tex": "ある2原子分子の振動基本音のバンドに，次の吸収線（$\\mathrm{cm^{-1}}$）が観測された：$R(0)=2906.25$，$R(1)=2925.92$，$P(1)=2865.10$，$P(2)=2843.61$．振動の基底状態と第1励起状態の回転定数をそれぞれ $B_0,\\ B_1$，バンドの原点を $\\tilde\\nu_0$ とすると，\n\\[ R(J)=\\tilde\\nu_0+B_1(J+1)(J+2)-B_0J(J+1),\\qquad P(J)=\\tilde\\nu_0+B_1(J-1)J-B_0J(J+1) \\]\nである（遠心力ひずみは無視する）．\n\\begin{enumerate}\n\\item 上の準位が同じ2本の線の差 $R(0)-P(2)$ から $B_0$ を求めよ（有効数字4桁，$\\mathrm{cm^{-1}}$）．\n\\item 下の準位が同じ2本の線の差 $R(1)-P(1)$ から $B_1$ を求めよ（有効数字4桁）．\n\\item 回転定数の振動依存 $B_0-B_1$ を求めよ（有効数字2桁）．\n\\item バンドの原点 $\\tilde\\nu_0$ を求めよ（有効数字5桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $10.44\\,\\mathrm{cm^{-1}}$ \\quad (2) $10.14\\,\\mathrm{cm^{-1}}$ \\quad (3) $0.30\\,\\mathrm{cm^{-1}}$ \\quad (4) $2886.0\\,\\mathrm{cm^{-1}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $R(0)$ と $P(2)$ はどちらも上の準位が $v=1,J=1$．差は下の準位 $J=0$ と $J=2$ の差だけを含み，$R(0)-P(2)=6B_0$．$62.64/6=\\boldsymbol{10.44\\,\\mathrm{cm^{-1}}}$．\n\n(2) $R(1)$ と $P(1)$ はどちらも下の準位が $v=0,J=1$．差は上の準位 $J=2$ と $J=0$ の差で $6B_1$．$60.82/6=\\boldsymbol{10.14\\,\\mathrm{cm^{-1}}}$（$10.137$）．\n\n(3) $10.440-10.137=\\boldsymbol{0.30\\,\\mathrm{cm^{-1}}}$．振動が励起すると平均の核間距離が伸び，$B$ が小さくなる．\n\n(4) $R(0)=\\tilde\\nu_0+2B_1$，$P(1)=\\tilde\\nu_0-2B_0$ の和から $\\tilde\\nu_0=\\dfrac{R(0)+P(1)}{2}+(B_0-B_1)=2885.68+0.30=\\boldsymbol{2886.0\\,\\mathrm{cm^{-1}}}$．\n\n共通の準位を持つ線の差（組合せ差）をとると，一方の準位の定数だけを取り出せる．$B_0\\ne B_1$ のため，$R$ 枝の間隔は高い $J$ で狭まり，$P$ 枝の間隔は広がる．"
+   }
+  ],
+  "idea": {
+   "tex": "共通の準位を持つ2本の線の差は，もう一方の準位の回転定数だけで決まる（組合せ差）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) B_0 [cm^-1]：≈10.44 (0.5%)\n(2) B_1 [cm^-1]：≈10.14 (0.5%)\n(3) [cm^-1]：≈0.30 (10%)\n(4) [cm^-1]：≈2886.0 (0.01%)"
+  },
+  "methods": [],
+  "tags": [
+   "回転振動スペクトル",
+   "回転定数",
+   "組合せ差"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SP-02-004",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -162,7 +259,7 @@
    "tex": "$\\mathrm{H_2}$ の振動定数は $\\tilde\\omega_e=4401\\,\\mathrm{cm^{-1}}$，$\\tilde\\omega_ex_e=121.3\\,\\mathrm{cm^{-1}}$ である．準位は $G(v)=\\tilde\\omega_e(v+\\frac12)-\\tilde\\omega_ex_e(v+\\frac12)^2$ とする．$1\\,\\mathrm{eV}=8065.5\\,\\mathrm{cm^{-1}}$．\n\\begin{enumerate}\n\\item $D_e=\\dfrac{\\tilde\\omega_e^2}{4\\tilde\\omega_ex_e}$（$\\mathrm{cm^{-1}}$）を有効数字3桁で求めよ．\n\\item 零点準位から測った解離エネルギー $D_0=D_e-G(0)$ を eV で有効数字3桁で求めよ．\n\\item $G(v+1)-G(v)>0$ を満たす最大の $v$ を求め，束縛された振動準位の数を答えよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $3.99\\times10^4\\,\\mathrm{cm^{-1}}$ \\quad (2) $4.68\\,\\mathrm{eV}$ \\quad (3) $18$"
+   "tex": "(1) $3.99\\times10^4\\,\\mathrm{cm^{-1}}$ \\quad (2) $4.68\\,\\mathrm{eV}$ \\quad (3) 最大の $v=17$，準位の数 $18$"
   },
   "solutions": [
    {
@@ -176,7 +273,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) D_e [cm^-1]：≈39920\n(2) D_0 [eV]：≈4.68\n(3) 18"
+   "spec": "(1) D_e [cm^-1]：≈39920\n(2) D_0 [eV]：≈4.68\n(3) 最大の v：17 ; 準位の数：18"
   },
   "methods": [],
   "tags": [
