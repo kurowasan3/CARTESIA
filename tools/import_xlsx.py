@@ -159,7 +159,7 @@ def legacy(argv):
             print('  ', w)
 
 
-def run(src, content, data, new_fields=False):
+def run(src, content, data, new_fields=False, transition_check=True):
     import xlsx_to_content as XC
     import build_app_data as BA
     n, notes = XC.convert(src, content, new_fields)
@@ -178,7 +178,7 @@ def run(src, content, data, new_fields=False):
     _, added = TG.update(content)
     if added:
         notes.append(f'タグ辞書に新しいタグを {added}語 足しました（content/tags.json）')
-    r = BA.build(content, data)
+    r = BA.build(content, data, transition_check)
     return n, notes, r
 
 
@@ -258,6 +258,10 @@ def main():
                 print('data/：', end='')
                 ok = CD.report(CD.compare(data, td))
             sys.exit(0 if (ok and same_content) else 1)
+        if (content / 'quality' / 'transition-ledger.json').exists():
+            # 第2.4版 10節：1-B（移行）から 1-C（取り込みでの記録の引き継ぎ）までは管理表から取り込まない
+            sys.exit('取り込みを中止しました：品質の移行（1-B）の後で、1-C が終わるまで管理表からの取り込みはしません'
+                     '（docs/improvement/quality-standards.md 10節）。--check（別の場所に取り込んで比べるだけ）は使えます')
         guard(src, content, '--new-fields' in sys.argv, '--allow-loss' in sys.argv)
         n, notes, r = run(src, content, data, '--new-fields' in sys.argv)
     except XC.ImportFailure as e:

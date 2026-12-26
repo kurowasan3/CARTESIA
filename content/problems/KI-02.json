@@ -199,6 +199,55 @@
   }
  },
  {
+  "id": "KI-02-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "KI-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "永続平衡／ラジウムとラドンの逐次壊変",
+  "unit": "永続平衡",
+  "topic": "ラジウムとラドンの逐次壊変",
+  "statement": {
+   "tex": "$^{226}\\mathrm{Ra}$（半減期 $1600$ 年）は壊変して $^{222}\\mathrm{Rn}$（半減期 $3.82$ 日）になる．密閉した容器では，十分時間がたつと2つの核種の放射能（単位時間あたりの壊変数）が等しくなる（永続平衡）．$N_A=6.022\\times10^{23}\\,\\mathrm{mol^{-1}}$，1年 $=365.25$ 日．\n\\begin{enumerate}\n\\item 永続平衡での原子の数の比 $N_{\\mathrm{Rn}}/N_{\\mathrm{Ra}}$ を有効数字3桁で求めよ．\n\\item Rn を除いた Ra を密閉してから，Rn の放射能が平衡の値の $90\\,\\%$ になるまでの日数を有効数字3桁で求めよ．\n\\item Ra $1.00\\,\\mathrm g$ の放射能（Bq）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $6.54\\times10^{-6}$ \\quad (2) $12.7$ \\quad (3) $3.66\\times10^{10}\\,\\mathrm{Bq}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\lambda_{\\mathrm{Ra}}N_{\\mathrm{Ra}}=\\lambda_{\\mathrm{Rn}}N_{\\mathrm{Rn}}$ より $\\dfrac{N_{\\mathrm{Rn}}}{N_{\\mathrm{Ra}}}=\\dfrac{t_{1/2,\\mathrm{Rn}}}{t_{1/2,\\mathrm{Ra}}}=\\dfrac{3.82}{1600\\times365.25}=\\boldsymbol{6.54\\times10^{-6}}$．\n\n(2) Ra の量は実質一定なので，Rn の放射能は $A_{\\mathrm{eq}}(1-e^{-\\lambda_{\\mathrm{Rn}}t})$ で増える．$e^{-\\lambda t}=0.1$ より $t=\\dfrac{\\ln10}{\\ln2}\\times3.82=\\boldsymbol{12.7}$ 日（半減期の約3.3倍）．\n\n(3) $\\lambda=\\dfrac{\\ln2}{1600\\times3.156\\times10^7\\,\\mathrm s}=1.373\\times10^{-11}\\,\\mathrm{s^{-1}}$，$N=6.022\\times10^{23}/226=2.665\\times10^{21}$．$A=\\boldsymbol{3.66\\times10^{10}\\,\\mathrm{Bq}}$．これが放射能の旧単位キュリー（$3.7\\times10^{10}\\,\\mathrm{Bq}$）の由来である．\n\n逐次反応で後の段がずっと速いとき，中間体はすぐに定常になり，その量は寿命の比で決まる（定常状態近似と同じ考え）．"
+   }
+  ],
+  "idea": {
+   "tex": "親核の寿命が十分長いと，娘核は定常になり放射能が等しくなる．数の比は寿命の比．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈6.54e-6\n(2) [日]：≈12.7\n(3) A [Bq]：≈3.66e10"
+  },
+  "methods": [],
+  "tags": [
+   "放射壊変",
+   "永続平衡",
+   "逐次反応"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "KI-02-004",
   "schema": "lemma.problem/1",
   "kind": "written",

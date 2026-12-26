@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 try:
-    from jsonschema import Draft202012Validator
+    import jsonschema  # noqa: F401  品質の共通の定義への参照の解決（quality.schema_validator）に要る
 except ImportError:
     sys.exit('jsonschema が必要です： pip3 install jsonschema')
 
@@ -17,7 +17,9 @@ C = ROOT / 'content'
 
 
 def validator(name):
-    return Draft202012Validator(json.loads((S / f'{name}.schema.json').read_text(encoding='utf-8')))
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import quality as Q   # 品質の共通の定義（tools/schema/quality*.schema.json）への参照を解決する
+    return Q.schema_validator(name, ROOT)
 
 
 def check(v, obj, where, errs):

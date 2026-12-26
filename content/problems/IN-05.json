@@ -98,6 +98,54 @@
   }
  },
  {
+  "id": "IN-05-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-05",
+  "level": 1,
+  "minutes": 8,
+  "theme": "水素吸蔵材料の水素の質量パーセント",
+  "topic": "水素吸蔵材料の水素の質量パーセント",
+  "statement": {
+   "tex": "水素を化学的に蓄える材料の性能は，放出できる水素の質量パーセントで比べる．原子量は H $1.008$，Li $6.94$，B $10.81$，Mg $24.31$．\n\\begin{enumerate}\n\\item $\\mathrm{MgH_2}$ がすべての H を $\\mathrm{H_2}$ として放出するときの質量パーセントを有効数字3桁で求めよ．\n\\item $\\mathrm{LiBH_4}$ がすべての H を放出するときの質量パーセントを有効数字3桁で求めよ．\n\\item 燃料電池車が使う $5.0\\,\\mathrm{kg}$ の $\\mathrm{H_2}$ を $\\mathrm{MgH_2}$ で蓄えるのに要る質量（kg）を有効数字2桁で求めよ（容器の質量は除く）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $7.66\\,\\%$ \\quad (2) $18.5\\,\\%$ \\quad (3) $65\\,\\mathrm{kg}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{2.016}{26.33}=\\boldsymbol{7.66\\,\\%}$．\n\n(2) $\\dfrac{4.032}{21.78}=\\boldsymbol{18.5\\,\\%}$．\n\n(3) $5.0/0.0766=\\boldsymbol{65\\,\\mathrm{kg}}$．\n\n軽い元素の水素化物ほど質量パーセントは高いが，$\\mathrm{MgH_2}$ は $300^\\circ\\mathrm C$ 近く，$\\mathrm{LiBH_4}$ はさらに高温にしないと水素を出さず，可逆に戻すのも難しい．「多く蓄える」ことと「穏やかな条件で出し入れできる」ことの両立が課題で，結合の強さ（放出のエンタルピー）が鍵になる．"
+   }
+  ],
+  "idea": {
+   "tex": "放出できる H₂ の質量 ÷ 材料の質量．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [%]：≈7.66\n(2) [%]：≈18.5\n(3) [kg]：≈65"
+  },
+  "methods": [],
+  "tags": [
+   "水素吸蔵",
+   "水素化物",
+   "化学量論"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "IN-05-003",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -137,6 +185,54 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-05-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-05",
+  "level": 2,
+  "minutes": 12,
+  "theme": "ゼオライトの Si/Al 比と陽イオン交換容量",
+  "topic": "ゼオライトの Si/Al 比と陽イオン交換容量",
+  "statement": {
+   "tex": "ゼオライトの骨格は $\\mathrm{SiO_4}$ と $\\mathrm{AlO_4}$ の四面体が頂点を共有してできる．Al が1つ入るごとに骨格は $-1$ の電荷をもち，それを陽イオン（$\\mathrm{Na^+}$ など）が打ち消す．Si/Al $=2.5$ の Na 形ゼオライトの組成は $\\mathrm{NaAlSi_{2.5}O_7}$（水を除く）である．原子量は Na $22.99$，Al $26.98$，Si $28.09$，O $16.00$．\n\\begin{enumerate}\n\\item この組成式の式量を有効数字4桁で求めよ．\n\\item 陽イオン交換容量（meq/g）を有効数字3桁で求めよ．\n\\item Al の四面体どうしは隣り合わない（レーベンシュタインの規則）ので Si/Al は1以上になる．Si/Al $=1$ の $\\mathrm{NaAlSiO_4}$ の交換容量（meq/g）を有効数字3桁で求めよ．これが Na 形ゼオライトの交換容量の上限になる．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $232.2$ \\quad (2) $4.31\\,\\mathrm{meq/g}$ \\quad (3) $7.04\\,\\mathrm{meq/g}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $22.99+26.98+2.5\\times28.09+7\\times16.00=\\boldsymbol{232.2}$．\n\n(2) 1式量あたり $\\mathrm{Na^+}$ が1つ：$1000/232.2=\\boldsymbol{4.31\\,\\mathrm{meq/g}}$．\n\n(3) 式量 $22.99+26.98+28.09+4\\times16.00=142.1$，$1000/142.1=\\boldsymbol{7.04\\,\\mathrm{meq/g}}$．\n\nAl が多い（Si/Al が小さい）ほど交換容量は大きいが，Al–O–Al の結合は不安定で避けられるので，Si/Al $=1$（Si と Al が交互）が限界になる．洗剤のビルダーとして使われるゼオライト A（Si/Al $=1$）は，硬水の $\\mathrm{Ca^{2+}}$ を取り込んでせっけんの働きを守る．"
+   }
+  ],
+  "idea": {
+   "tex": "Al 1つにつき骨格の負電荷1つ，それを陽イオン1当量が打ち消す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈232.2 (0.1%)\n(2) [meq/g]：≈4.31\n(3) [meq/g]：≈7.04"
+  },
+  "methods": [],
+  "tags": [
+   "ゼオライト",
+   "陽イオン交換",
+   "アルミノケイ酸塩"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,

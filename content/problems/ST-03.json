@@ -97,6 +97,55 @@
   }
  },
  {
+  "id": "ST-03-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "ST-03",
+  "level": 2,
+  "minutes": 12,
+  "theme": "デバイの $T^3$ 則／低温の固体の熱容量とエントロピー",
+  "unit": "デバイの $T^3$ 則",
+  "topic": "低温の固体の熱容量とエントロピー",
+  "statement": {
+   "tex": "デバイ模型では，デバイ温度 $\\Theta_D$ より十分低い温度の固体1モルの定容熱容量は $C_V=\\dfrac{12\\pi^4}{5}R\\left(\\dfrac{T}{\\Theta_D}\\right)^3$ である．$\\Theta_D=300\\,\\mathrm K$，$R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$ とする．\n\\begin{enumerate}\n\\item $10\\,\\mathrm K$ の $C_V$（$\\mathrm{J\\,K^{-1}mol^{-1}}$）を有効数字3桁で求めよ．\n\\item $10\\,\\mathrm K$ のエントロピーは $C_V/3$ になることを示し，値を有効数字3桁で求めよ．\n\\item $20\\,\\mathrm K$ の $C_V$ は $10\\,\\mathrm K$ の何倍か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.0720$ \\quad (2) $0.0240$ \\quad (3) $8$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{12\\pi^4}{5}\\times8.314\\times\\left(\\dfrac{10}{300}\\right)^3=1944\\times3.70\\times10^{-5}=\\boldsymbol{0.0720}$．\n\n(2) $S(T)=\\displaystyle\\int_0^T\\dfrac{C_V}{T'}dT'=\\int_0^T aT'^2dT'=\\dfrac{aT^3}{3}=\\dfrac{C_V}{3}$．$\\boldsymbol{0.0240\\,\\mathrm{J\\,K^{-1}mol^{-1}}}$．\n\n(3) $T^3$ に比例するので $\\boldsymbol8$ 倍．\n\n熱量測定で第3法則のエントロピーを求めるとき，最低の測定温度（数 K）から $0\\,\\mathrm K$ までの部分は，この $T^3$ 則で外挿する（デバイの外挿）．アインシュタイン模型では低温で熱容量が指数関数的に減り，実測の $T^3$ に合わない．低い振動数の音響モードを含めたデバイ模型がこれを説明した．"
+   }
+  ],
+  "idea": {
+   "tex": "低温の熱容量は $T^3$．エントロピーはその積分で $C_V/3$．第3法則の外挿に使う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) C_V：≈0.0720\n(2) S：≈0.0240\n(3) 8"
+  },
+  "methods": [],
+  "tags": [
+   "デバイ模型",
+   "熱容量",
+   "第3法則"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "ST-03-003",
   "schema": "lemma.problem/1",
   "kind": "written",

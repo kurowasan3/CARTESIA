@@ -74,7 +74,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) b [V]：≈0.118\n(2) η [V]：≈0.355\n(3) 記述：0（i = i_0．ただし小さい η ではターフェル近似が使えずバトラー＝ボルマーの式で扱う）"
+   "spec": "(1) b [V]：≈0.118\n(2) η [V]：≈0.355 ±0.003abs\n(3) 記述：0（i = i_0．ただし小さい η ではターフェル近似が使えずバトラー＝ボルマーの式で扱う）"
   },
   "methods": [],
   "tags": [
@@ -136,6 +136,54 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-04-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "電気二重層の容量とスーパーキャパシター",
+  "topic": "電気二重層の容量とスーパーキャパシター",
+  "statement": {
+   "tex": "電極と溶液の境界の電気二重層を，厚さ $d$ の平行板コンデンサー（比誘電率 $\\varepsilon_r$）とみなすと，面積あたりの容量は $C=\\varepsilon_r\\varepsilon_0/d$ である．$\\varepsilon_r=6$（電極の近くで配向した水），$d=0.30\\,\\mathrm{nm}$，$\\varepsilon_0=8.854\\times10^{-12}\\,\\mathrm{F/m}$ とする．\n\\begin{enumerate}\n\\item 面積あたりの容量（$\\mu\\mathrm F/\\mathrm{cm^2}$）を有効数字3桁で求めよ．\n\\item 比表面積 $1000\\,\\mathrm{m^2/g}$ の活性炭電極 $1\\,\\mathrm g$ の容量（F）を有効数字3桁で求めよ．\n\\item それを $1.0\\,\\mathrm V$ まで充電したときに蓄えるエネルギー $\\frac12CV^2$（J/g）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $17.7\\,\\mathrm{\\mu F/cm^2}$ \\quad (2) $177\\,\\mathrm{F}$ \\quad (3) $88.5\\,\\mathrm{J/g}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{6\\times8.854\\times10^{-12}}{0.30\\times10^{-9}}=0.177\\,\\mathrm{F/m^2}=\\boldsymbol{17.7\\,\\mu\\mathrm F/\\mathrm{cm^2}}$．実測の典型値（$10$〜$40$）と合う．\n\n(2) $0.177\\times1000=\\boldsymbol{177\\,\\mathrm F}$．\n\n(3) $\\tfrac12\\times177\\times1.0^2=\\boldsymbol{88.5\\,\\mathrm{J/g}}$（約 $25\\,\\mathrm{Wh/kg}$）．\n\n電気二重層は分子1層の厚さしかないので，面積あたりの容量が普通のコンデンサーより桁違いに大きい．スーパーキャパシターは電子移動の反応を伴わないので，電池より速く充放電でき，寿命も長いが，エネルギーは電池（約 $150\\,\\mathrm{Wh/kg}$）より小さい．実際のセルは2つの電極が直列なので，容量はこの半分になる．"
+   }
+  ],
+  "idea": {
+   "tex": "分子の厚さのコンデンサーと巨大な表面積の積が大きな容量を生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [μF/cm^2]：≈17.7\n(2) C [F]：≈177\n(3) [J/g]：≈88.5"
+  },
+  "methods": [],
+  "tags": [
+   "電気二重層",
+   "容量",
+   "スーパーキャパシター"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,
@@ -207,21 +255,21 @@
    "tex": "可逆な1電子酸化還元系のサイクリックボルタモグラムのピーク電流は $i_p=0.4463\\,nFAc\\sqrt{\\dfrac{nFvD}{RT}}$ で与えられる．$A=7.07\\times10^{-6}\\,\\mathrm{m^2}$（直径 3 mm），$c=1.0\\,\\mathrm{mol/m^3}$，$D=7.6\\times10^{-10}\\,\\mathrm{m^2/s}$，$v=0.10\\,\\mathrm{V/s}$，$T=298\\,\\mathrm K$，$R=8.314$，$F=96485$．\n\\begin{enumerate}\n\\item $i_p$（$\\mu\\mathrm A$）を有効数字3桁で求めよ．\n\\item 掃引速度を4倍にすると $i_p$ は何倍になるか．\n\\item 可逆系での酸化と還元のピーク電位の差（mV）を $n=1$ について答えよ．\n\\item ピーク電位差が掃引速度とともに広がる場合，何がわかるか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $16.6\\,\\mathrm{\\mu A}$ \\quad (2) $2$ 倍 \\quad (3) $59\\,\\mathrm{mV}$ \\quad (4) 解説参照"
+   "tex": "(1) $16.6\\,\\mathrm{\\mu A}$ \\quad (2) $2$ 倍 \\quad (3) $57\\,\\mathrm{mV}$（慣用値の $59\\,\\mathrm{mV}$ も可） \\quad (4) 解説参照"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\sqrt{\\dfrac{96485\\times0.10\\times7.6\\times10^{-10}}{8.314\\times298}}=5.44\\times10^{-5}$．$i_p=0.4463\\times96485\\times7.07\\times10^{-6}\\times1.0\\times5.44\\times10^{-5}=1.66\\times10^{-5}\\,\\mathrm A=\\boldsymbol{16.6\\,\\mu\\mathrm A}$．\n\n(2) $i_p\\propto\\sqrt v$ で $\\boldsymbol2$ 倍．$i_p$ が $\\sqrt v$ に比例すれば，電流は溶液中の拡散で決まっている（吸着種なら $v$ に比例）．\n\n(3) $\\boldsymbol{59\\,\\mathrm{mV}}$（$2.22RT/nF$）で，掃引速度によらない．\n\n(4) 電極反応の速さ（$k^\\circ$）が掃引に追いつかない準可逆系で，ピーク電位差の広がりから標準速度定数 $k^\\circ$ を求められる（ニコルソン法）．"
+    "tex": "(1) $\\sqrt{\\dfrac{96485\\times0.10\\times7.6\\times10^{-10}}{8.314\\times298}}=5.44\\times10^{-5}$．$i_p=0.4463\\times96485\\times7.07\\times10^{-6}\\times1.0\\times5.44\\times10^{-5}=1.66\\times10^{-5}\\,\\mathrm A=\\boldsymbol{16.6\\,\\mu\\mathrm A}$．\n\n(2) $i_p\\propto\\sqrt v$ で $\\boldsymbol2$ 倍．$i_p$ が $\\sqrt v$ に比例すれば，電流は溶液中の拡散で決まっている（吸着種なら $v$ に比例）．\n\n(3) $\\Delta E_p=2.22\\dfrac{RT}{nF}=2.22\\times\\dfrac{8.314\\times298}{96485}\\,\\mathrm V=\\boldsymbol{57\\,\\mathrm{mV}}$（$n=1$）で，掃引速度によらない．これは反転電位をピークから十分遠くにとった極限の値で，実際の測定では反転電位によって 57〜60 mV になる．教科書では $2.303RT/nF\\approx59\\,\\mathrm{mV}$ と書くことも多い．\n\n(4) 電極反応の速さ（$k^\\circ$）が掃引に追いつかない準可逆系で，ピーク電位差の広がりから標準速度定数 $k^\\circ$ を求められる（ニコルソン法）．"
    }
   ],
   "idea": {
-   "tex": "ピーク電流は $\\sqrt v$ に比例（拡散律速），ピーク電位差は可逆なら 59/n mV で一定．"
+   "tex": "ピーク電流は $\\sqrt v$ に比例（拡散律速），ピーク電位差は可逆なら約 57/n mV（$2.22RT/nF$。慣用的に 59/n mV とも）で一定．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) i_p [μA]：≈16.6\n(2) 2\n(3) ΔE [mV]：≈59 (3%)\n(4) 記述：電極反応が遅い準可逆系で，広がりから標準速度定数が求まる"
+   "spec": "(1) i_p [μA]：≈16.6\n(2) 2\n(3) ΔE [mV]：≈57 ±2.5abs\n(4) 記述：電極反応が遅い準可逆系で，広がりから標準速度定数が求まる"
   },
   "methods": [],
   "tags": [

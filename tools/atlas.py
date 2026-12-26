@@ -73,7 +73,8 @@ def schema_errors(A):
         return []
     S = ROOT / 'tools' / 'schema'
     errs = []
-    av = Draft202012Validator(json.loads((S / 'atlas.schema.json').read_text(encoding='utf-8')))
+    import quality as Q   # 品質の共通の定義への参照（status・review）を解決する
+    av = Q.schema_validator('atlas', ROOT)
     for s in A['sections']:
         for e in av.iter_errors(s['_doc']):
             errs.append(f'atlas/{s["_file"]} {"/".join(map(str, e.path))}: {e.message[:160]}')
@@ -255,7 +256,20 @@ def links(A, problems, techniques=None, version='', cmap=None):
     # 空の配列は書かない（ファイルを小さく）
     nodes = {i: {k: v for k, v in n.items() if v} for i, n in nodes.items()}
     L = {'dataVersion': version, 'format': 'cartesia.links/1', 'nodes': nodes, 'problems': by_problem, 'techniques': by_tech}
-    strip = lambda it: {k: v for k, v in it.items() if not k.startswith('_')}  # noqa: E731
+    import quality as Q
+
+    def strip(it):
+        # 品質の記録（status・review・旧記録 reviewed）は配信しない。表示用の reviewed は記録から計算する（第2.4版 5節）
+        out = {}
+        for k, v in it.items():
+            if k.startswith('_') or k in ('status', 'review'):
+                continue
+            out[k] = Q.expert_reviewed(it, 'atlas') if k == 'reviewed' else v
+        if 'review' in it and 'reviewed' not in it:
+            keys = list(out)
+            pos = keys.index('sources') if 'sources' in keys else len(keys)
+            out = {**{k: out[k] for k in keys[:pos]}, 'reviewed': Q.expert_reviewed(it, 'atlas'), **{k: out[k] for k in keys[pos:]}}
+        return out
     AT = {'dataVersion': version, 'format': 'cartesia.atlas-data/1',
           'sections': [{'section': s['section'], 'name': s['name'], 'desc': s['desc'], 'ids': s['ids']} for s in A['sections']],
           'items': {i: strip(it) for i, it in items.items()},

@@ -98,6 +98,55 @@
   }
  },
  {
+  "id": "TH-06-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-06",
+  "level": 2,
+  "minutes": 12,
+  "theme": "水和物の風解と潮解／平衡水蒸気圧と湿度",
+  "unit": "水和物の風解と潮解",
+  "topic": "平衡水蒸気圧と湿度",
+  "statement": {
+   "tex": "$25^\\circ\\mathrm C$ で $\\mathrm{CuSO_4\\cdot5H_2O(s)}\\rightleftharpoons\\mathrm{CuSO_4\\cdot3H_2O(s)}+2\\mathrm{H_2O(g)}$ の圧平衡定数は $K_p=p_{\\mathrm{H_2O}}^2=1.0\\times10^{-4}\\,\\mathrm{atm^2}$ である．$25^\\circ\\mathrm C$ の水の飽和蒸気圧は $0.0313\\,\\mathrm{atm}$．\n\\begin{enumerate}\n\\item 2つの固体が共存する平衡の水蒸気圧（atm）を求めよ．\n\\item 相対湿度が何 \\% より低いと，五水和物は水を失う（風解する）か（有効数字2桁）．\n\\item 相対湿度 $50\\,\\%$ の空気中に三水和物を置くとどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.010\\,\\mathrm{atm}$ \\quad (2) $32\\,\\%$ \\quad (3) 水を吸って五水和物になる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p=\\sqrt{1.0\\times10^{-4}}=\\boldsymbol{0.010\\,\\mathrm{atm}}$．固体の量によらず，温度だけで決まる．\n\n(2) $0.010/0.0313=\\boldsymbol{32\\,\\%}$．空気中の水蒸気圧がこれより低いと，平衡が右に動き五水和物は水を失う．\n\n(3) 湿度 $50\\,\\%$ の水蒸気圧は $0.0157\\,\\mathrm{atm}>0.010$ なので，平衡は左に動き，三水和物は水を吸って五水和物になる．\n\n水和物は，周りの湿度が平衡の水蒸気圧より低ければ風解し，高ければ水和する．さらに水を吸って溶液になる（潮解）のは，飽和溶液の水蒸気圧が空気中の水蒸気圧より低い物質（$\\mathrm{CaCl_2}$ など）で，乾燥剤に使われる．"
+   }
+  ],
+  "idea": {
+   "tex": "固体だけの平衡では気体の分圧だけが平衡定数に入る．湿度との大小で反応の向きが決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [atm]：0.010\n(2) [%]：≈32\n(3) 記述：水を吸って五水和物になる"
+  },
+  "methods": [],
+  "tags": [
+   "化学平衡",
+   "水和物",
+   "蒸気圧"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "TH-06-003",
   "schema": "lemma.problem/1",
   "kind": "written",

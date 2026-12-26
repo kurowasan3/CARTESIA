@@ -147,6 +147,151 @@
   }
  },
  {
+  "id": "GC-02-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GC-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "気圧の高度変化と高地での沸点",
+  "topic": "気圧の高度変化と高地での沸点",
+  "statement": {
+   "tex": "等温の大気（$288\\,\\mathrm K$）の圧力は $p=p_0e^{-h/H}$，スケールハイト $H=\\dfrac{RT}{Mg}$（$M=0.02896\\,\\mathrm{kg/mol}$，$g=9.81\\,\\mathrm{m/s^2}$，$R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$）で変わるとする．$p_0=101.3\\,\\mathrm{kPa}$．\n\\begin{enumerate}\n\\item スケールハイト（m）を有効数字3桁で求めよ．\n\\item 標高 $8848\\,\\mathrm m$ の圧力（kPa）を有効数字3桁で求めよ．\n\\item そこでの水の沸点（$^\\circ\\mathrm C$）を，蒸発エンタルピー $40.7\\,\\mathrm{kJ/mol}$ のクラウジウス＝クラペイロンの式で求めよ（有効数字2桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $8.43\\times10^{3}\\,\\mathrm{m}$ \\quad (2) $35.5\\,\\mathrm{kPa}$ \\quad (3) $72$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $H=\\dfrac{8.314\\times288}{0.02896\\times9.81}=\\boldsymbol{8.43\\times10^3\\,\\mathrm m}$．\n\n(2) $p=101.3\\,e^{-8848/8428}=\\boldsymbol{35.5\\,\\mathrm{kPa}}$（実際は気温が高さとともに下がるので約 $33\\,\\mathrm{kPa}$）．\n\n(3) $\\dfrac1T=\\dfrac{1}{373.15}-\\dfrac{R}{\\Delta H}\\ln\\dfrac{35.5}{101.3}$ より $T=345.5\\,\\mathrm K$，$\\boldsymbol{72^\\circ\\mathrm C}$．\n\n大気の圧力の式は，重力の位置エネルギー $Mgh$ についてのボルツマン分布である．高地では沸点が下がり，100℃で煮るつもりの調理が進まない（圧力鍋はその逆）．"
+   }
+  ],
+  "idea": {
+   "tex": "重力場のボルツマン分布が気圧の式．圧力が分かれば沸点はクラウジウス＝クラペイロン．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) H [m]：≈8428\n(2) p [kPa]：≈35.5\n(3) [°C]：≈72 (3%)"
+  },
+  "methods": [],
+  "tags": [
+   "気圧",
+   "ボルツマン分布",
+   "沸点"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GC-02-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GC-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "グレアムの法則／ウランの濃縮に必要な段数",
+  "unit": "グレアムの法則",
+  "topic": "ウランの濃縮に必要な段数",
+  "statement": {
+   "tex": "同じ温度で，気体の流出（小さな穴から漏れ出す）速さはモル質量の平方根に反比例する（グレアムの法則）．$^{235}\\mathrm{UF_6}$ のモル質量は $349.03$，$^{238}\\mathrm{UF_6}$ は $352.04\\,\\mathrm{g/mol}$ である．\n\\begin{enumerate}\n\\item 1回の流出で得られる分離係数（$^{235}\\mathrm U/^{238}\\mathrm U$ の比が何倍になるか）を有効数字5桁で求めよ．\n\\item 天然の存在比 $0.72\\,\\%$ から $3.0\\,\\%$ まで濃縮するのに必要な段数を求めよ（比 $x/(1-x)$ が1段ごとに (1) の倍率で増えるとする）．\n\\item 同じ温度・同じ条件で，$\\mathrm H_2$（$2.016$）は $\\mathrm O_2$（$32.00$）の何倍速く流出するか（有効数字3桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.0043$ \\quad (2) $338$ \\quad (3) $3.98$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sqrt{352.04/349.03}=\\boldsymbol{1.0043}$．\n\n(2) 比は $0.0072/0.9928=0.007252$ から $0.030/0.970=0.03093$ へ，$4.265$ 倍．段数 $n=\\dfrac{\\ln4.265}{\\ln1.00430}=337.8$，切り上げて $\\boldsymbol{338}$ 段．\n\n(3) $\\sqrt{32.00/2.016}=\\boldsymbol{3.98}$ 倍．\n\n質量の差がわずかなので1段の効果は $0.4\\,\\%$ しかなく，数百段をつなぐ必要がある．このため気体拡散法は膨大な電力を使い，今は遠心分離法に置き換わっている．"
+   }
+  ],
+  "idea": {
+   "tex": "1段の分離係数は質量比の平方根．目標の比までは対数で段数を数える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈1.0043 (0.01%)\n(2) 338\n(3) ≈3.98"
+  },
+  "methods": [],
+  "tags": [
+   "グレアムの法則",
+   "同位体分離",
+   "気体分子運動論"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GC-02-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GC-02",
+  "level": 2,
+  "minutes": 15,
+  "theme": "蒸気密度から気体の会合度を求める（酢酸の二量体）",
+  "topic": "蒸気密度から気体の会合度を求める（酢酸の二量体）",
+  "statement": {
+   "tex": "ある温度で，$1.00\\,\\mathrm{atm}$ の酢酸の蒸気の密度から求めた見かけのモル質量は $98.0\\,\\mathrm{g/mol}$ だった．酢酸（$60.05\\,\\mathrm{g/mol}$）は気相で水素結合の二量体 $\\mathrm{(CH_3COOH)_2}$ をつくり，単量体と平衡にある．単量体の単位で数えて，割合 $\\alpha$ が二量体になっているとする．\n\\begin{enumerate}\n\\item 見かけのモル質量が $60.05/(1-\\alpha/2)$ であることを用いて $\\alpha$ を有効数字3桁で求めよ．\n\\item 単量体と二量体のモル分率を有効数字3桁で求めよ．\n\\item 二量化の圧平衡定数 $K_p=p_{\\mathrm D}/p_{\\mathrm M}^2$（$\\mathrm{atm^{-1}}$）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.774$ \\quad (2) 単量体 $0.368$，二量体 $0.632$ \\quad (3) $4.67\\,\\mathrm{atm^{-1}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "単量体 $n_0$ のうち $\\alpha n_0$ が二量体になると，分子の総数は $n_0(1-\\alpha/2)$．質量は変わらないので見かけのモル質量は $60.05/(1-\\alpha/2)$．\n\n(1) $1-\\alpha/2=60.05/98.0=0.6128$，$\\alpha=\\boldsymbol{0.774}$．\n\n(2) 単量体 $\\dfrac{1-\\alpha}{1-\\alpha/2}=\\boldsymbol{0.368}$，二量体 $\\dfrac{\\alpha/2}{1-\\alpha/2}=\\boldsymbol{0.632}$．\n\n(3) $K_p=\\dfrac{0.632}{0.368^2}=\\boldsymbol{4.67\\,\\mathrm{atm^{-1}}}$．\n\n気体の密度から求める分子量（デュマ法）は，会合や解離があると「平均」の値になる．圧力を下げるか温度を上げると二量体が減り，見かけのモル質量は $60$ に近づく．このずれから，水素結合の強さ（二量化のエンタルピー）も決められる．"
+   }
+  ],
+  "idea": {
+   "tex": "見かけのモル質量は質量 / 分子の総数．会合で分子が減ると重く見える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) α：≈0.774\n(2) 単量体：≈0.368 ; 二量体：≈0.632\n(3) K_p：≈4.67"
+  },
+  "methods": [],
+  "tags": [
+   "蒸気密度",
+   "会合",
+   "化学平衡"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "GC-02-004",
   "schema": "lemma.problem/1",
   "kind": "written",

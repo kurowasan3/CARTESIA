@@ -229,39 +229,48 @@
       }
     },
     "quality": {
-      "type": "object",
-      "required": [
-        "status",
-        "checks",
-        "verified"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "status": {
-          "enum": [
-            "draft",
-            "submitted",
-            "published",
-            "hidden",
-            "rejected"
-          ]
-        },
-        "checks": {
+      "description": "品質の欄。1-B の移行の前は旧形式、移行の後は新しい形（第2.4版 3.3節・5.1.2節。tools/schema/quality-v2.schema.json）",
+      "oneOf": [
+        {
           "type": "object",
-          "additionalProperties": {
-            "type": "boolean"
-          }
+          "required": [
+            "status",
+            "checks",
+            "verified"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "draft",
+                "submitted",
+                "published",
+                "hidden",
+                "rejected"
+              ]
+            },
+            "checks": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "boolean"
+              }
+            },
+            "verified": {
+              "type": "boolean"
+            },
+            "issues": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "旧形式（1-B の移行の前）。checks・verified は検証状態として使わない（第2.4版 5節）"
         },
-        "verified": {
-          "type": "boolean"
-        },
-        "issues": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
+        {
+          "$ref": "urn:cartesia:schema:quality-field:2"
         }
-      }
+      ]
     },
     "figure": {
       "type": "object",

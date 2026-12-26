@@ -28,6 +28,8 @@ from latex_html import WARN, render  # noqa: E402
 import tags as TG  # noqa: E402
 import atlas as AT  # noqa: E402  図鑑（content/atlas/）と計算・シミュレーターの台帳（content/tools.json）
 import re  # noqa: E402
+import quality as Q  # noqa: E402  品質の判定（第2.4版）
+import transition as TR  # noqa: E402  経過措置の検査（5.1節）
 
 FORMAT = 'lemma.data/1'
 CHUNK = 20          # 本文の塊：問題番号20番ごと
@@ -152,7 +154,7 @@ def entry_and_body(p, unknown):
         e['th'] = render(p['theme'], ctx)
     if p.get('tags'):
         e['tg'] = p['tags']   # build() で正規名に置き換える
-    if p['quality'].get('verified'):
+    if Q.verification(p, 'problem')['label'] != '未検証':   # 記録から計算する。旧記録 verified・legacy は使わない（第2.4版 5節）
         e['ok'] = 1
     sol = p['solutions'][0]['tex'] if p.get('solutions') else ''
     b = {'q': render(p['statement']['tex'], ctx), 'a': render(p['answer']['tex'], ctx),
@@ -234,9 +236,14 @@ def spec_errors(p, tname):
     return errs
 
 
-def build(content=ROOT / 'content', out=ROOT / 'data'):
+def build(content=ROOT / 'content', out=ROOT / 'data', transition_check=True):
     content, out = Path(content), Path(out)
     tax, meta, problems, files = load_content(content)
+    # L0：経過措置の検査の①（今の状態。第2.4版 5.1.6節）。台帳・印のどちらも無ければ（移行の前）何もしない
+    terrs = TR.check_state(TR.State(TR.FsTree(content.parent))) if transition_check and content.name == 'content' else []
+    if terrs:
+        raise SystemExit('経過措置の検査（L0。python3 tools/transition.py で詳しく）：\n  ' +
+                         '\n  '.join(f"{x['code']} {x['subject']}：{x['msg']}" for x in terrs[:40]))
     version = data_version(files, content / 'taxonomy.json')
     unknown = set()
     tagdict = TG.load(content)
@@ -378,7 +385,8 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
                 if a != b:
                     co[a][b] = co[a].get(b, 0) + 1
     srt = lambda ids: sorted(ids, key=lambda i: (lv[i], i))
-    tout = [{**{k: v for k, v in t.items() if k not in ('tags', 'weak')}, 'ids': srt(tech_ids[t['id']]), 'main': srt(tech_main[t['id']]),
+    tout = [{**{k: v for k, v in Q.strip_quality(t).items() if k not in ('tags', 'weak')},
+             **({'reviewed': Q.expert_reviewed(t, 'technique')} if 'reviewed' in t or 'review' in t else {}), 'ids': srt(tech_ids[t['id']]), 'main': srt(tech_main[t['id']]),
              'with': [[b, n] for b, n in sorted(co[t['id']].items(), key=lambda x: -x[1]) if n >= 5][:3]} for t in techs]
     (out / 'techniques.json').write_text(json.dumps({'dataVersion': version, 'groups': tdoc['groups'], 'kinds': tdoc.get('kinds', []),
                                                      'manual': sorted(manual), 'nomain': sorted(nomain), 'techniques': tout},

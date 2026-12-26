@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cartesia:schema:quality-field:2",
+  "title": "問題・シミュレーターの quality（新しい形。第2.4版 3.3節・5.1.2節）",
+  "description": "quality.status（公開状態）と quality.ai・quality.expert（確認の記録）・quality.legacy（旧記録）・quality.transition（経過措置の印。問題だけ）。checks・verified・issues など検証状態を表す欄は持たない。",
+  "type": "object",
+  "required": [
+    "status",
+    "ai",
+    "expert"
+  ],
+  "properties": {
+    "status": {
+      "$ref": "urn:cartesia:schema:quality:2#/$defs/status"
+    },
+    "ai": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:cartesia:schema:quality:2#/$defs/aiRecord"
+      }
+    },
+    "expert": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:cartesia:schema:quality:2#/$defs/expertRecord"
+      }
+    },
+    "legacy": {
+      "$ref": "urn:cartesia:schema:quality:2#/$defs/legacy"
+    },
+    "transition": {
+      "$ref": "urn:cartesia:schema:quality:2#/$defs/transition"
+    }
+  },
+  "additionalProperties": false
+}

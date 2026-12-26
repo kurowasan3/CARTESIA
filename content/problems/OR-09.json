@@ -144,6 +144,104 @@
   }
  },
  {
+  "id": "OR-09-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-09",
+  "level": 2,
+  "minutes": 12,
+  "theme": "有機化合物の酸化の化学量論／酸化数で電子を数える",
+  "unit": "有機化合物の酸化の化学量論",
+  "topic": "酸化数で電子を数える",
+  "statement": {
+   "tex": "二クロム酸カリウム $\\mathrm{K_2Cr_2O_7}$（$294.18\\,\\mathrm{g/mol}$）は酸性で $\\mathrm{Cr}$ が $+6$ から $+3$ になる酸化剤である．エタノールは $46.07\\,\\mathrm{g/mol}$．\n\\begin{enumerate}\n\\item エタノールの OH が付いた炭素の酸化数と，酢酸のカルボキシ基の炭素の酸化数を答えよ．\n\\item 2-プロパノールをアセトンに酸化するとき，$\\mathrm{Cr_2O_7^{2-}}$ $1\\,\\mathrm{mol}$ で何 mol の 2-プロパノールを酸化できるか．\n\\item エタノール $1.00\\,\\mathrm g$ を酢酸まで酸化するのに必要な $\\mathrm{K_2Cr_2O_7}$ の質量（g）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-1$，$+3$ \\quad (2) $3$ \\quad (3) $4.26\\,\\mathrm{g}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) C より電気陰性な O との結合を $+1$，H との結合を $-1$ と数える．エタノールの C1 は O 1本，H 2本で $\\boldsymbol{-1}$．酢酸の C1 は O 3本分（C=O は2本）で $\\boldsymbol{+3}$．アルコールから酸へは4電子の酸化．\n\n(2) $\\mathrm{Cr_2O_7^{2-}}$ は $2\\times3=6$ 電子を受け取る．アルコール→ケトンは2電子（酸化数 $0\\to+2$）なので $\\boldsymbol3\\,\\mathrm{mol}$．\n\n(3) $1.00/46.07=0.02171\\,\\mathrm{mol}$，4電子ずつで $0.0868\\,\\mathrm{mol}$ の電子．二クロム酸は $0.0868/6=0.01447\\,\\mathrm{mol}$，$\\boldsymbol{4.26\\,\\mathrm g}$．\n\n有機反応の酸化・還元も，炭素の酸化数の変化で電子を数えれば，無機の酸化還元滴定と同じように化学量論を立てられる．呼気アルコール検知器の初期の方式はこの反応の色の変化（橙→緑）を使った．"
+   }
+  ],
+  "idea": {
+   "tex": "炭素の酸化数の変化が移る電子の数．酸化剤の受け取る電子と釣り合わせる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) -1 ; +3\n(2) 3\n(3) [g]：≈4.26"
+  },
+  "methods": [],
+  "tags": [
+   "酸化数",
+   "酸化還元",
+   "化学量論"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-09-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-09",
+  "level": 2,
+  "minutes": 12,
+  "theme": "炭素が1つ減る転位／ホフマン転位とクルチウス転位の生成物の分子式",
+  "unit": "炭素が1つ減る転位",
+  "topic": "ホフマン転位とクルチウス転位の生成物の分子式",
+  "statement": {
+   "tex": "ホフマン転位は第一級アミド $\\mathrm{RCONH_2}$ を $\\mathrm{Br_2}$ と NaOH で処理して，炭素が1つ少ないアミン $\\mathrm{RNH_2}$ を得る（カルボニル炭素は $\\mathrm{CO_2}$ として失われる）．クルチウス転位はアシルアジド $\\mathrm{RCON_3}$ を加熱して $\\mathrm{N_2}$ を失わせ，イソシアナート $\\mathrm{RN{=}C{=}O}$ を得る．\n\\begin{enumerate}\n\\item ヘキサンアミド $\\mathrm{C_5H_{11}CONH_2}$ のホフマン転位で得られるアミンの分子式を答えよ．\n\\item ヘキサノイルアジド $\\mathrm{C_5H_{11}CON_3}$ のクルチウス転位で得られるイソシアナートの分子式を答えよ．\n\\item (2) のイソシアナートを水と反応させてアミンにすると，その分子式は何か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{C_5H_{13}N}$ \\quad (2) $\\mathrm{C_6H_{11}NO}$ \\quad (3) $\\mathrm{C_5H_{13}N}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) アルキル基 $\\mathrm{C_5H_{11}}$ がカルボニル炭素から窒素に移り，ペンチルアミン $\\mathrm{C_5H_{11}NH_2}=\\boldsymbol{\\mathrm{C_5H_{13}N}}$．\n\n(2) $\\mathrm{C_6H_{11}N_3O}$ から $\\mathrm{N_2}$ が抜けて $\\boldsymbol{\\mathrm{C_6H_{11}NO}}$（ペンチルイソシアナート $\\mathrm{C_5H_{11}NCO}$）．\n\n(3) イソシアナートに水が付加してカルバミン酸になり，$\\mathrm{CO_2}$ が抜けて $\\boldsymbol{\\mathrm{C_5H_{13}N}}$．(1) と同じペンチルアミン．\n\n2つの転位はどちらもアシルニトレン（またはそれに相当する中間体）から，アルキル基が窒素へ立体配置を保ったまま移る．カルボン酸誘導体から，炭素を1つ減らしたアミンを作る方法になる．"
+   }
+  ],
+  "idea": {
+   "tex": "アルキル基がカルボニル炭素から窒素に移り，カルボニル炭素が CO₂ として抜ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 化学式 C5H13N\n(2) 化学式 C6H11NO\n(3) 化学式 C5H13N"
+  },
+  "methods": [],
+  "tags": [
+   "転位反応",
+   "ホフマン転位",
+   "クルチウス転位"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "OR-09-004",
   "schema": "lemma.problem/1",
   "kind": "written",

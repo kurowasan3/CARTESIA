@@ -148,6 +148,54 @@
   }
  },
  {
+  "id": "TH-03-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-03",
+  "level": 3,
+  "minutes": 12,
+  "theme": "液体を満たした密閉容器を温めたときの圧力の上昇",
+  "topic": "液体を満たした密閉容器を温めたときの圧力の上昇",
+  "statement": {
+   "tex": "定積のもとでの圧力の温度変化は $\\left(\\dfrac{\\partial p}{\\partial T}\\right)_V=\\dfrac{\\alpha}{\\kappa_T}$（$\\alpha$：熱膨張率，$\\kappa_T$：等温圧縮率）で与えられる．$25^\\circ\\mathrm C$ の水は $\\alpha=2.1\\times10^{-4}\\,\\mathrm{K^{-1}}$，$\\kappa_T=4.6\\times10^{-10}\\,\\mathrm{Pa^{-1}}$ とする．\n\\begin{enumerate}\n\\item 水で満たした変形しない容器の $\\left(\\partial p/\\partial T\\right)_V$ を bar/K で有効数字2桁で求めよ（$1\\,\\mathrm{bar}=10^5\\,\\mathrm{Pa}$）．\n\\item $10\\,\\mathrm K$ 温めると圧力は何 MPa 上がるか（有効数字2桁，係数は一定とする）．\n\\item 理想気体（$1\\,\\mathrm{bar}$，$298\\,\\mathrm K$）の $\\left(\\partial p/\\partial T\\right)_V$ を bar/K で有効数字2桁で求め，(1) と比べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4.6\\,\\mathrm{bar/K}$ \\quad (2) $4.6\\,\\mathrm{MPa}$ \\quad (3) $3.4\\times10^{-3}\\,\\mathrm{bar/K}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{2.1\\times10^{-4}}{4.6\\times10^{-10}}=4.6\\times10^5\\,\\mathrm{Pa/K}=\\boldsymbol{4.6\\,\\mathrm{bar/K}}$．\n\n(2) $4.6\\times10^5\\times10=\\boldsymbol{4.6\\,\\mathrm{MPa}}$（約46気圧）．\n\n(3) $p/T=1/298=\\boldsymbol{3.4\\times10^{-3}\\,\\mathrm{bar/K}}$．液体は気体の千倍以上．\n\n(1) は循環則 $\\left(\\dfrac{\\partial p}{\\partial T}\\right)_V=-\\dfrac{(\\partial V/\\partial T)_p}{(\\partial V/\\partial p)_T}$ から出る．液体はほとんど縮まないので，少し膨張しようとするだけで大きな圧力が生じる．液体を満杯にした瓶を温めると割れる理由で，配管や容器には膨張の逃げ場を設ける．"
+   }
+  ],
+  "idea": {
+   "tex": "定積の圧力変化は α/κ．縮みにくい液体ほど大きな圧力が生じる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [bar/K]：≈4.6\n(2) [MPa]：≈4.6\n(3) [bar/K]：≈3.4e-3"
+  },
+  "methods": [],
+  "tags": [
+   "熱膨張率",
+   "圧縮率",
+   "偏微分の循環則"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "TH-03-004",
   "schema": "lemma.problem/1",
   "kind": "written",

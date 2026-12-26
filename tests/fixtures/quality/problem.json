@@ -1,0 +1,13 @@
+{
+  "id": "ZZ-01-001", "schema": "lemma.problem/1", "kind": "written", "field": "ZZ-01", "level": 2, "minutes": 10,
+  "theme": "作り物の問題", "topic": "テスト", "unit": "テスト",
+  "statement": {"tex": "0.100 mol/L の酢酸（$K_a=1.8\\times10^{-5}$）の pH を有効数字3桁で求めよ．"},
+  "answer": {"tex": "$2.87$"},
+  "solutions": [{"id": "main", "kind": "main", "tex": "$[\\mathrm H^+]=\\sqrt{K_aC}=1.34\\times10^{-3}$，pH $=2.87$．"}],
+  "idea": {"tex": "弱酸の近似．"},
+  "grading": {"spec": "(1) pH：≈2.87 ±0.03abs"},
+  "images": [{"at": "statement", "id": "fig-a"}, {"at": "solution", "id": "fig-b"}],
+  "methods": [], "tags": ["弱酸", "pH"], "atlas": ["law.henderson-hasselbalch"],
+  "provenance": {"created": "2026-12-09"},
+  "quality": {"status": "published", "ai": [], "expert": [], "legacy": {"checks": {"dual": false, "sympy": false, "human": false}, "verified": false}}
+}

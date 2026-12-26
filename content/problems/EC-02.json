@@ -76,7 +76,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) E [V]：≈1.04\n(2) ≈1.5e37 (10%)"
+   "spec": "(1) E [V]：≈1.04 ±0.01abs\n(2) ≈1.5e37 (10%)"
   },
   "methods": [],
   "tags": [
@@ -146,6 +146,102 @@
   }
  },
  {
+  "id": "EC-02-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "電池の起電力から溶解度積を求める",
+  "topic": "電池の起電力から溶解度積を求める",
+  "statement": {
+   "tex": "次の電池の起電力を $25^\\circ\\mathrm C$ で測ったところ $0.3460\\,\\mathrm V$ だった（右が正極）．\n\\[ \\mathrm{Ag\\,|\\,AgCl(s),\\ KCl(0.010\\,M)\\ ||\\ AgNO_3(0.010\\,M)\\,|\\,Ag} \\]\n両極とも $\\mathrm{Ag^+/Ag}$ の電極として働き，起電力は $E=0.05916\\log_{10}\\dfrac{[\\mathrm{Ag^+}]_{\\text{右}}}{[\\mathrm{Ag^+}]_{\\text{左}}}$ である（活量係数は1とする）．\n\\begin{enumerate}\n\\item 左の溶液の $[\\mathrm{Ag^+}]$ を有効数字2桁で求めよ．\n\\item AgCl の溶解度積を有効数字2桁で求めよ．\n\\item 左の KCl を $0.10\\,\\mathrm M$ にすると，起電力は何 V になるか（有効数字3桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.4\\times10^{-8}\\,\\mathrm{M}$ \\quad (2) $1.4\\times10^{-10}$ \\quad (3) $0.405\\,\\mathrm{V}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\log_{10}([\\mathrm{Ag^+}]_{\\text{右}}/[\\mathrm{Ag^+}]_{\\text{左}})=0.3460/0.05916=5.849$．$[\\mathrm{Ag^+}]_{\\text{左}}=0.010\\times10^{-5.849}=\\boldsymbol{1.4\\times10^{-8}\\,\\mathrm M}$．\n\n(2) $K_{sp}=[\\mathrm{Ag^+}][\\mathrm{Cl^-}]=1.42\\times10^{-8}\\times0.010=\\boldsymbol{1.4\\times10^{-10}}$．\n\n(3) $[\\mathrm{Ag^+}]_{\\text{左}}$ が $1/10$ になるので起電力は $0.05916\\,\\mathrm V$ 増え，$\\boldsymbol{0.405\\,\\mathrm V}$．\n\n溶解度が小さすぎて直接測れない塩の $K_{sp}$ も，濃淡電池の形にすれば電位から求められる．"
+   }
+  ],
+  "idea": {
+   "tex": "片方の極の Ag⁺ を沈殿平衡で決めれば，濃淡電池の起電力が $K_{sp}$ を与える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [M]：≈1.42e-8 (5%)\n(2) K_sp：≈1.42e-10 (5%)\n(3) E [V]：≈0.405"
+  },
+  "methods": [],
+  "tags": [
+   "溶解度積",
+   "濃淡電池",
+   "ネルンストの式"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-02-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "ガラス電極の2点校正と傾き",
+  "topic": "ガラス電極の2点校正と傾き",
+  "statement": {
+   "tex": "pH 計のガラス電極を2つの標準緩衝液で校正した．pH 4.01 で $+171.2\\,\\mathrm{mV}$，pH 7.00 で $-1.6\\,\\mathrm{mV}$ だった（$25^\\circ\\mathrm C$，理想の傾きは $-59.16\\,\\mathrm{mV/pH}$）．\n\\begin{enumerate}\n\\item 実際の傾き（mV/pH）を有効数字4桁で求めよ．\n\\item 理想の傾きに対する比（\\%）を有効数字3桁で求めよ．\n\\item 試料が $+85.0\\,\\mathrm{mV}$ を示した．2点校正による pH を有効数字3桁で求めよ．\n\\item pH 7.00 の1点だけで校正し理想の傾きを使った場合の pH を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-57.79\\,\\mathrm{mV/pH}$ \\quad (2) $97.7\\,\\%$ \\quad (3) $5.50$ \\quad (4) $5.54$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{-1.6-171.2}{7.00-4.01}=\\boldsymbol{-57.79\\,\\mathrm{mV/pH}}$．\n\n(2) $57.79/59.16=\\boldsymbol{97.7\\,\\%}$．ガラス膜の劣化や温度で，傾きは理想よりやや小さくなる．\n\n(3) $4.01+\\dfrac{85.0-171.2}{-57.79}=\\boldsymbol{5.50}$．\n\n(4) $7.00+\\dfrac{85.0+1.6}{-59.16}=\\boldsymbol{5.54}$．$0.04$ のずれ．\n\n1点の校正は切片（不斉電位）しか合わせられない．校正点から遠い pH ほど傾きの誤差が効くので，試料の pH を挟む2つの緩衝液で校正する．"
+   }
+  ],
+  "idea": {
+   "tex": "2点で傾きと切片を決め，その直線で読む．1点校正は傾きの誤差を残す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [mV/pH]：≈-57.79 (0.5%)\n(2) [%]：≈97.7\n(3) pH：≈5.50 (0.5%)\n(4) pH：≈5.54 (0.5%)"
+  },
+  "methods": [],
+  "tags": [
+   "ガラス電極",
+   "pH",
+   "校正"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "EC-02-004",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -172,7 +268,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) E [V]：≈-0.041 (3%)\n(2) E [V]：0.368\n(3) K：≈1.66e6 (5%)"
+   "spec": "(1) E [V]：≈-0.041 ±0.003abs\n(2) E [V]：0.368\n(3) K：≈1.66e6 (5%)"
   },
   "methods": [],
   "tags": [
@@ -220,7 +316,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) E [V]：≈0.815\n(2) E [V]：≈-0.414\n(3) 傾き [V/pH]：≈-0.1775\n(4) 記述：O2/H2O と H+/H2 の電位がどちらも −0.0592 V/pH で動き差が一定だから"
+   "spec": "(1) E [V]：≈0.815 ±0.003abs\n(2) E [V]：≈-0.414 ±0.003abs\n(3) 傾き [V/pH]：≈-0.1775\n(4) 記述：O2/H2O と H+/H2 の電位がどちらも −0.0592 V/pH で動き差が一定だから"
   },
   "methods": [],
   "tags": [

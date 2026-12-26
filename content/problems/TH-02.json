@@ -49,6 +49,54 @@
   }
  },
  {
+  "id": "TH-02-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-02",
+  "level": 1,
+  "minutes": 10,
+  "theme": "ヒートポンプの成績係数と外気温",
+  "topic": "ヒートポンプの成績係数と外気温",
+  "statement": {
+   "tex": "室内を $20^\\circ\\mathrm C$ に保つヒートポンプ（暖房）を考える．カルノーサイクルで動く理想のヒートポンプの成績係数（室内に送る熱／使う仕事）は $\\mathrm{COP}=\\dfrac{T_h}{T_h-T_c}$ である（$T_h$：室内，$T_c$：外気，絶対温度）．\n\\begin{enumerate}\n\\item 外気が $0^\\circ\\mathrm C$ のときの理想の COP を有効数字3桁で求めよ．\n\\item 実際の機械の COP が理想の $40\\,\\%$ のとき，$10\\,\\mathrm{kW}$ の熱を送るのに必要な電力（kW）を有効数字3桁で求めよ．\n\\item 外気が $-20^\\circ\\mathrm C$ に下がったときの実際の COP（理想の $40\\,\\%$）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $14.7$ \\quad (2) $1.71\\,\\mathrm{kW}$ \\quad (3) $2.93$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $293.15/20=\\boldsymbol{14.7}$．\n\n(2) COP $=0.40\\times14.66=5.86$．電力 $=10/5.86=\\boldsymbol{1.71\\,\\mathrm{kW}}$．電気ヒーター（COP $=1$）の約6分の1で済む．ヒートポンプは熱を作るのではなく，冷たい外気から暖かい室内へ「汲み上げる」．\n\n(3) $0.40\\times293.15/40=\\boldsymbol{2.93}$．温度差が2倍になると COP は半分．寒冷地でヒートポンプの効率が落ちるのは第2法則による．\n\n冷房（冷凍機）では COP $=T_c/(T_h-T_c)$ で，暖房より1だけ小さい（使った仕事も室内の熱として出てくるため）．"
+   }
+  ],
+  "idea": {
+   "tex": "汲み上げる温度差が小さいほど仕事が少なくて済む（第2法則）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) COP：≈14.7\n(2) [kW]：≈1.71\n(3) COP：≈2.93"
+  },
+  "methods": [],
+  "tags": [
+   "ヒートポンプ",
+   "成績係数",
+   "第2法則"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "TH-02-002",
   "schema": "lemma.problem/1",
   "kind": "written",

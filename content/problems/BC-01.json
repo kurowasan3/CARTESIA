@@ -128,7 +128,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) pI：5.97\n(2) pI：9.74\n(3) pI：≈2.77"
+   "spec": "(1) pI：5.97\n(2) pI：9.74\n(3) pI：≈2.77 ±0.03abs"
   },
   "methods": [],
   "tags": [
@@ -141,6 +141,246 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-01-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "グルコースの変旋光と α・β の平衡",
+  "topic": "グルコースの変旋光と α・β の平衡",
+  "statement": {
+   "tex": "$\\alpha$-D-グルコピラノースの比旋光度は $+112.2^\\circ$，$\\beta$-D-グルコピラノースは $+18.7^\\circ$ である．どちらを水に溶かしても，時間とともに比旋光度が変わり $+52.7^\\circ$ で一定になる（変旋光）．平衡では $\\alpha$ と $\\beta$ だけがあるとする．\n\\begin{enumerate}\n\\item 平衡での $\\beta$ の割合を有効数字3桁で求めよ．\n\\item $\\alpha\\rightleftharpoons\\beta$ の平衡定数と，$298\\,\\mathrm K$ の標準反応ギブズエネルギー（kJ/mol）を有効数字3桁で求めよ．\n\\item $\\alpha$ と $\\beta$ の $1:1$ の混合物を溶かした直後の比旋光度を求め，その後に増えるか減るかを答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.636$ \\quad (2) $1.75$，$-1.39\\,\\mathrm{kJ/mol}$ \\quad (3) $+65.5^\\circ$，減る"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\beta$ の割合を $x$ とすると $112.2(1-x)+18.7x=52.7$．$x=\\dfrac{112.2-52.7}{112.2-18.7}=\\boldsymbol{0.636}$．\n\n(2) $K=0.636/0.364=\\boldsymbol{1.75}$．$\\Delta G^\\circ=-RT\\ln K=\\boldsymbol{-1.39\\,\\mathrm{kJ/mol}}$．$\\beta$ ではすべての置換基がエクアトリアルになるので安定．ただし差は小さく，アノマー効果（電気陰性な置換基がアキシアルを好む）が一部を打ち消している．\n\n(3) $(112.2+18.7)/2=\\boldsymbol{+65.5^\\circ}$．平衡の $52.7^\\circ$ より大きいので，$\\alpha$ が $\\beta$ に変わりながら比旋光度は $\\boldsymbol{減る}$．\n\n相互変換は，環が開いた鎖状のアルデヒドを経て進む．混合物の比旋光度は各成分の比旋光度の重み付き平均になる．"
+   }
+  ],
+  "idea": {
+   "tex": "混合物の比旋光度は成分の重み付き平均．平衡値から組成と平衡定数が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈0.636\n(2) K：≈1.75 ; ΔG° [kJ/mol]：≈-1.39\n(3) [°]：≈65.5 ; 記述：減る"
+  },
+  "methods": [],
+  "tags": [
+   "変旋光",
+   "アノマー",
+   "比旋光度"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-01-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "280 nm の吸光度からタンパク質の濃度を求める",
+  "topic": "280 nm の吸光度からタンパク質の濃度を求める",
+  "statement": {
+   "tex": "タンパク質の $280\\,\\mathrm{nm}$ のモル吸光係数は，アミノ酸の組成から $\\varepsilon=5500\\,n_{\\mathrm{Trp}}+1490\\,n_{\\mathrm{Tyr}}+125\\,n_{\\mathrm{SS}}\\ (\\mathrm{M^{-1}cm^{-1}})$ で見積もれる（$n_{\\mathrm{SS}}$：ジスルフィド結合の数）．ある酵素（分子量 $25000$）は Trp 4，Tyr 10，ジスルフィド結合2を含む．\n\\begin{enumerate}\n\\item モル吸光係数を求めよ．\n\\item 光路長 $1.00\\,\\mathrm{cm}$ で吸光度が $0.743$ のときの濃度（M）を有効数字2桁で求めよ．\n\\item その濃度を $\\mathrm{mg/mL}$ で表せ（有効数字2桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $37150\\,\\mathrm{M^{-1}cm^{-1}}$ \\quad (2) $2.0\\times10^{-5}\\,\\mathrm{M}$ \\quad (3) $0.50$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $4\\times5500+10\\times1490+2\\times125=\\boldsymbol{37150\\,\\mathrm{M^{-1}cm^{-1}}}$．\n\n(2) $c=A/\\varepsilon b=0.743/37150=\\boldsymbol{2.0\\times10^{-5}\\,\\mathrm M}$．\n\n(3) $2.0\\times10^{-5}\\times25000=0.50\\,\\mathrm{g/L}=\\boldsymbol{0.50\\,\\mathrm{mg/mL}}$．\n\n$280\\,\\mathrm{nm}$ の吸収はほとんど Trp と Tyr の芳香環による．Trp を含まないタンパク質は吸収が弱く，この方法では誤差が大きい．核酸（$260\\,\\mathrm{nm}$ に強い吸収）が混じっていると高く出るので，$A_{280}/A_{260}$ の比で純度を確かめる．"
+   }
+  ],
+  "idea": {
+   "tex": "芳香族アミノ酸の数からモル吸光係数を組み立て，ランベルト＝ベールの法則で濃度に．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ε：37150\n(2) [M]：≈2.0e-5\n(3) [mg/mL]：≈0.50"
+  },
+  "methods": [],
+  "tags": [
+   "タンパク質",
+   "吸光度",
+   "ランベルト＝ベールの法則"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-01-009",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "シャルガフの規則と二本鎖 DNA の水素結合の数",
+  "topic": "シャルガフの規則と二本鎖 DNA の水素結合の数",
+  "statement": {
+   "tex": "二本鎖 DNA では A と T，G と C がそれぞれ2本と3本の水素結合で対をつくる．\n\\begin{enumerate}\n\\item 二本鎖 DNA の塩基の $30\\,\\%$ が A のとき，G は何 \\% か．\n\\item その DNA $100$ 塩基対あたりの塩基対の間の水素結合の数を求めよ．\n\\item あるウイルスの DNA の組成は A $25\\,\\%$，T $33\\,\\%$，G $24\\,\\%$，C $18\\,\\%$ だった．この DNA の相補鎖の A の割合（\\%）を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $20\\,\\%$ \\quad (2) $240$ \\quad (3) $33\\,\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) A $=$ T $=30\\,\\%$，残り $40\\,\\%$ を G と C が等分：G $=\\boldsymbol{20\\,\\%}$．\n\n(2) 100 塩基対のうち A–T が 60，G–C が 40．$60\\times2+40\\times3=\\boldsymbol{240}$．G–C が多いほど二本鎖は安定で，融解温度が高い．\n\n(3) A と T が等しくない（$25\\ne33$）ので一本鎖の DNA である．相補鎖では A が元の鎖の T と対になるので $\\boldsymbol{33\\,\\%}$（T は $25\\,\\%$，G は $18\\,\\%$，C は $24\\,\\%$）．\n\nシャルガフの規則（A=T，G=C）は二本鎖であることの結果で，一本鎖では成り立たない．"
+   }
+  ],
+  "idea": {
+   "tex": "二本鎖なら A=T，G=C．一本鎖では成り立たず，相補鎖の組成は対の相手の入れ替え．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [%]：20\n(2) 240\n(3) [%]：33"
+  },
+  "methods": [],
+  "tags": [
+   "DNA",
+   "シャルガフの規則",
+   "塩基対"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-01-014",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 1,
+  "minutes": 8,
+  "theme": "トリプシン消化で生じるペプチドの数",
+  "topic": "トリプシン消化で生じるペプチドの数",
+  "statement": {
+   "tex": "トリプシンはリシン（K）またはアルギニン（R）の C 末端側のペプチド結合を切るが，次がプロリン（P）のときは切らない．次の10残基のペプチド（N 末端から）を完全に消化する．\n\\[ \\text{A–K–G–R–P–L–K–W–R–S} \\]\n\\begin{enumerate}\n\\item 生じるペプチド断片の数を答えよ．\n\\item 最も長い断片の残基数を答えよ．\n\\item プロリンの規則が無いとしたら，断片はいくつになるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4$ \\quad (2) $5$ \\quad (3) $5$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "切れる候補は K2，R4，K7，R9 の後ろ．R4 の次は P5 なので切れない．\n\n(1) A–K ｜ G–R–P–L–K ｜ W–R ｜ S の $\\boldsymbol4$ 断片．\n\n(2) G–R–P–L–K の $\\boldsymbol5$ 残基．\n\n(3) R4 の後ろも切れて $\\boldsymbol5$ 断片．\n\nタンパク質を質量分析で同定するとき，トリプシン消化でできるペプチドの質量の組（ペプチドマスフィンガープリント）をデータベースと照合する．断片の C 末端が必ず K か R になるので，配列の解析がしやすい．"
+   }
+  ],
+  "idea": {
+   "tex": "切断の規則（K/R の後ろ，P の前は除く）を配列に当てはめて数える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 4\n(2) 5\n(3) 5"
+  },
+  "methods": [],
+  "tags": [
+   "トリプシン",
+   "ペプチド",
+   "質量分析"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-01-015",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 1,
+  "minutes": 8,
+  "theme": "金属タンパク質の金属の数を元素分析から決める",
+  "topic": "金属タンパク質の金属の数を元素分析から決める",
+  "statement": {
+   "tex": "精製した酵素（分子量 $30000$）の溶液 $2.0\\,\\mathrm{mg/mL}$ を ICP 発光分析で測ると，Zn が $4.36\\,\\mu\\mathrm{g/mL}$ だった．Zn の原子量は $65.38$．\n\\begin{enumerate}\n\\item タンパク質のモル濃度（M）を有効数字2桁で求めよ．\n\\item Zn のモル濃度（M）を有効数字2桁で求めよ．\n\\item タンパク質1分子あたりの Zn の数を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $6.7\\times10^{-5}\\,\\mathrm{M}$ \\quad (2) $6.7\\times10^{-5}\\,\\mathrm{M}$ \\quad (3) $1.0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $2.0\\,\\mathrm{g/L}/30000=\\boldsymbol{6.7\\times10^{-5}\\,\\mathrm M}$．\n\n(2) $4.36\\times10^{-3}\\,\\mathrm{g/L}/65.38=\\boldsymbol{6.7\\times10^{-5}\\,\\mathrm M}$．\n\n(3) $\\boldsymbol{1.0}$．1分子に Zn が1つ結合している．\n\n値が整数からずれるとき（例えば $0.8$），金属が抜けたアポ酵素が混じっているか，タンパク質の濃度の見積もり（吸光係数）が違う可能性がある．金属酵素の性質を調べる前に，金属の数をこのように確かめる．"
+   }
+  ],
+  "idea": {
+   "tex": "質量濃度をモル濃度に直してから比をとる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [M]：≈6.7e-5\n(2) [M]：≈6.7e-5\n(3) ≈1.0"
+  },
+  "methods": [],
+  "tags": [
+   "金属タンパク質",
+   "化学量論",
+   "元素分析"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,
@@ -199,6 +439,198 @@
   }
  },
  {
+  "id": "BC-01-010",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "油脂のヨウ素価とけん化価",
+  "topic": "油脂のヨウ素価とけん化価",
+  "statement": {
+   "tex": "油脂 $100\\,\\mathrm g$ が付加できる $\\mathrm I_2$ の質量（g）をヨウ素価，油脂 $1\\,\\mathrm g$ をけん化するのに要る KOH の質量（mg）をけん化価という．C=C 1つに $\\mathrm I_2$ 1分子が付加する．モル質量は $\\mathrm I_2$ $253.8$，KOH $56.11$，トリオレイン（C=C を3つ含む）$885.4$，トリリノレイン（C=C を6つ含む）$879.4\\,\\mathrm{g/mol}$．\n\\begin{enumerate}\n\\item トリオレインのヨウ素価を有効数字3桁で求めよ．\n\\item トリオレインのけん化価を有効数字3桁で求めよ．\n\\item トリオレインとトリリノレインだけからなる油のヨウ素価が $120$ だった．トリオレインの質量分率を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $86.0$ \\quad (2) $190$ \\quad (3) $0.61$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $885.4\\,\\mathrm g$ に $3\\times253.8=761.4\\,\\mathrm g$ が付加する．$100\\,\\mathrm g$ あたり $\\boldsymbol{86.0}$．\n\n(2) エステル結合が3つあるので，$1\\,\\mathrm{mol}$ に KOH $3\\,\\mathrm{mol}$．$3\\times56.11\\times1000/885.4=\\boldsymbol{190}$．\n\n(3) トリリノレインのヨウ素価は $6\\times253.8/879.4\\times100=173.2$．$86.0w+173.2(1-w)=120$ より $w=\\boldsymbol{0.61}$．\n\nヨウ素価は不飽和の度合い（乾きやすさ・酸化されやすさ），けん化価は平均の分子量（鎖の長さ）の目安になる．ヨウ素価の高い油（亜麻仁油など）は空気中で酸化重合して固まり，塗料に使われる．"
+   }
+  ],
+  "idea": {
+   "tex": "不飽和の数と結合の数を化学量論で数え，質量に直す．混合物は加成性で．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈86.0\n(2) ≈190\n(3) w：≈0.61"
+  },
+  "methods": [],
+  "tags": [
+   "油脂",
+   "ヨウ素価",
+   "けん化価"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-01-011",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 2,
+  "minutes": 15,
+  "theme": "ペプチドの正味の電荷の pH 依存と等電点",
+  "topic": "ペプチドの正味の電荷の pH 依存と等電点",
+  "statement": {
+   "tex": "トリペプチド Glu-His-Lys の解離する基の $\\mathrm pK_a$ を，N 末端 $8.0$，C 末端 $3.1$，Glu の側鎖 $4.1$，His の側鎖 $6.0$，Lys の側鎖 $10.5$ とする．正の電荷をもちうる基（N 末端・His・Lys）の電荷は $\\dfrac{1}{1+10^{\\mathrm{pH}-\\mathrm pK_a}}$，負の電荷をもちうる基（C 末端・Glu）の電荷は $-\\dfrac{1}{1+10^{\\mathrm pK_a-\\mathrm{pH}}}$ である．\n\\begin{enumerate}\n\\item pH 5.0 での正味の電荷を有効数字2桁で求めよ．\n\\item pH 7.0 での正味の電荷を小数第2位まで求めよ．\n\\item 等電点を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.0$ \\quad (2) $0.00$ \\quad (3) $7.0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) N 末端 $+0.999$，His $+0.909$，Lys $+1.000$，C 末端 $-0.988$，Glu $-0.888$．和は $\\boldsymbol{1.0}$（$1.03$）．\n\n(2) N 末端 $+0.909$，His $+0.091$，Lys $+1.000$，C 末端 $-1.000$，Glu $-0.999$．和は $\\boldsymbol{0.00}$（$+0.001$）．\n\n(3) 正味の電荷が0になる pH を探すと $\\boldsymbol{7.0}$．\n\n単独のアミノ酸の等電点は2つの $\\mathrm pK_a$ の平均で求まるが，解離基が多いと「正味の電荷が0になる点」を数値的に探す必要がある．この例では，中性付近で N 末端と His が部分的に電荷をもち，その和がちょうど1になる点が等電点になっている．"
+   }
+  ],
+  "idea": {
+   "tex": "各基の電荷の分率を足して正味の電荷にする．等電点はその関数の零点．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈1.03 (5%)\n(2) 0.00\n(3) pI：≈7.0"
+  },
+  "methods": [],
+  "tags": [
+   "ペプチド",
+   "等電点",
+   "電荷"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-01-012",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "薬の吸収とイオントラップ（ヘンダーソン＝ハッセルバルヒの式）",
+  "topic": "薬の吸収とイオントラップ（ヘンダーソン＝ハッセルバルヒの式）",
+  "statement": {
+   "tex": "アスピリン（弱酸，$\\mathrm pK_a=3.5$）は，電荷をもたない形だけが細胞膜を通り抜ける．\n\\begin{enumerate}\n\\item 胃（pH 1.5）で電荷をもたない形の割合を有効数字3桁で求めよ．\n\\item 小腸（pH 6.5）で電荷をもたない形の割合を有効数字2桁で求めよ．\n\\item 胃と血漿（pH 7.4）の間で電荷をもたない形の濃度が等しくなったとき，血漿と胃の全濃度の比（血漿/胃）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.990$ \\quad (2) $1.0\\times10^{-3}$ \\quad (3) $7.9\\times10^{3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{1}{1+10^{\\mathrm{pH}-\\mathrm pK_a}}=\\dfrac{1}{1+10^{-2}}=\\boldsymbol{0.990}$．\n\n(2) $\\dfrac{1}{1+10^{3}}=\\boldsymbol{1.0\\times10^{-3}}$．\n\n(3) 全濃度は（電荷をもたない形）$\\times(1+10^{\\mathrm{pH}-\\mathrm pK_a})$．比は $\\dfrac{1+10^{3.9}}{1+10^{-2.0}}=\\boldsymbol{7.9\\times10^3}$．\n\n弱酸の薬は電荷をもたない形が多い胃で膜を通りやすく，通り抜けた先の血漿でイオンになって戻れなくなる（イオントラップ）．ただし小腸は表面積が圧倒的に大きいので，実際の吸収の多くは小腸で起きる．弱塩基の薬では逆に酸性側に集まる．"
+   }
+  ],
+  "idea": {
+   "tex": "膜を通るのは中性の形だけ．両側で中性の形が等しくなると，pH の差が全濃度の大きな差を生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈0.990\n(2) ≈1.0e-3\n(3) ≈7.9e3"
+  },
+  "methods": [],
+  "tags": [
+   "ヘンダーソン＝ハッセルバルヒの式",
+   "薬物動態",
+   "イオントラップ"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-01-016",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "キリアニ＝フィッシャー合成で糖の炭素を1つ延ばす",
+  "topic": "キリアニ＝フィッシャー合成で糖の炭素を1つ延ばす",
+  "statement": {
+   "tex": "キリアニ＝フィッシャー合成は，アルドースの CHO に HCN を付加し，炭素を1つ延ばしたアルドースを得る．新しくできる不斉炭素（新しい C2）の立体は両方できる．\n\\begin{enumerate}\n\\item D-アラビノース（アルドペントース）から得られるアルドヘキソースは何種類か．\n\\item 鎖状のアルドヘキソースの不斉炭素は4つある．アルドヘキソースの立体異性体は全部で何種類か．\n\\item そのうち D-系列（C5 の立体が D-グリセルアルデヒドと同じ）のものは何種類か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2$ \\quad (2) $16$ \\quad (3) $8$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 新しい C2 の立体が2通りできるので $\\boldsymbol2$ 種類．D-アラビノースからは D-グルコースと D-マンノース（互いに C2 エピマー）ができる．\n\n(2) $2^4=\\boldsymbol{16}$ 種類．\n\n(3) C5 を固定すると残り3つで $2^3=\\boldsymbol8$ 種類．\n\nキリアニ＝フィッシャー合成で延ばすと，元の糖の立体はそのまま C3〜C5 に残る．フィッシャーはこれと酸化（両端をカルボン酸にしてメソ体かどうかを調べる）を組み合わせて，グルコースの立体配置を決めた．逆に炭素を1つ減らすのはウォール分解．"
+   }
+  ],
+  "idea": {
+   "tex": "1炭素の延長で不斉炭素が1つ増え，その立体が2通り．元の立体は保存される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2\n(2) 16\n(3) 8"
+  },
+  "methods": [],
+  "tags": [
+   "糖",
+   "キリアニ＝フィッシャー合成",
+   "立体異性体"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BC-01-004",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -239,6 +671,54 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-01-013",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 3,
+  "minutes": 15,
+  "theme": "尿素による化学変性と線形外挿法",
+  "topic": "尿素による化学変性と線形外挿法",
+  "statement": {
+   "tex": "2状態で変性するタンパク質の変性のギブズエネルギーが，変性剤の濃度 $[\\mathrm D]$ とともに直線的に減るとする：$\\Delta G_{\\mathrm{unf}}([\\mathrm D])=\\Delta G_{\\mathrm{H_2O}}-m[\\mathrm D]$．$\\Delta G_{\\mathrm{H_2O}}=25.0\\,\\mathrm{kJ/mol}$，$m=5.0\\,\\mathrm{kJ\\,mol^{-1}M^{-1}}$，$RT=2.48\\,\\mathrm{kJ/mol}$ とする．\n\\begin{enumerate}\n\\item 半分が変性する尿素の濃度 $C_m$（M）を求めよ．\n\\item 尿素 $4.0\\,\\mathrm M$ で折りたたまれている割合を有効数字2桁で求めよ．\n\\item 尿素 $6.0\\,\\mathrm M$ で折りたたまれている割合を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $5.0\\,\\mathrm{M}$ \\quad (2) $0.88$ \\quad (3) $0.118$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\Delta G_{\\mathrm{unf}}=0$ のとき半分が変性：$C_m=25.0/5.0=\\boldsymbol{5.0\\,\\mathrm M}$．\n\n(2) $\\Delta G=25.0-20.0=5.0\\,\\mathrm{kJ/mol}$，$K_{\\mathrm{unf}}=e^{-5.0/2.48}=0.133$．折りたたまれた割合 $\\dfrac1{1+K}=\\boldsymbol{0.88}$．\n\n(3) $\\Delta G=-5.0$，$K=7.52$，割合 $\\boldsymbol{0.118}$．\n\n$C_m$ の前後わずか $\\pm1\\,\\mathrm M$ で大部分が変性する（協同的な転移）．測定できるのは転移の付近だけなので，水中の安定性 $\\Delta G_{\\mathrm{H_2O}}$ は直線を $[\\mathrm D]=0$ まで外挿して求める（線形外挿法）．$m$ は変性で溶媒に露出する表面積に比例する．"
+   }
+  ],
+  "idea": {
+   "tex": "変性のギブズエネルギーを変性剤の濃度の1次式とし，転移の中点と外挿で安定性を得る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) C_m [M]：5.0\n(2) ≈0.88\n(3) ≈0.118"
+  },
+  "methods": [],
+  "tags": [
+   "タンパク質の変性",
+   "変性剤",
+   "線形外挿法"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,

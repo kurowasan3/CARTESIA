@@ -152,6 +152,54 @@
   }
  },
  {
+  "id": "TH-01-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-01",
+  "level": 2,
+  "minutes": 15,
+  "theme": "熱量計の熱容量を決めてから中和熱を測る",
+  "topic": "熱量計の熱容量を決めてから中和熱を測る",
+  "statement": {
+   "tex": "発泡スチロールの熱量計で，熱量計そのものも熱を吸う．水の比熱は $4.184\\,\\mathrm{J\\,g^{-1}K^{-1}}$，溶液の比熱と密度は水と同じとする．\n\\begin{enumerate}\n\\item $20.0^\\circ\\mathrm C$ の水 $50.0\\,\\mathrm g$ が入った熱量計に，$60.0^\\circ\\mathrm C$ の水 $50.0\\,\\mathrm g$ を加えると $39.2^\\circ\\mathrm C$ になった．熱量計の熱容量（J/K）を有効数字3桁で求めよ．\n\\item この熱量計で，$22.0^\\circ\\mathrm C$ の $1.00\\,\\mathrm M$ 塩酸 $50.0\\,\\mathrm{mL}$ と $1.00\\,\\mathrm M$ NaOH 水溶液 $50.0\\,\\mathrm{mL}$ を混ぜると $28.5^\\circ\\mathrm C$ になった．中和のエンタルピー変化（kJ/mol）を有効数字3桁で求めよ．\n\\item 熱量計の熱容量を無視して計算すると，何 kJ/mol になるか（有効数字3桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $17.4\\,\\mathrm{J/K}$ \\quad (2) $-56.7\\,\\mathrm{kJ/mol}$ \\quad (3) $-54.4\\,\\mathrm{kJ/mol}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 熱い水が失った熱 $50.0\\times4.184\\times20.8=4351\\,\\mathrm J$，冷たい水が得た熱 $50.0\\times4.184\\times19.2=4017\\,\\mathrm J$．差 $334\\,\\mathrm J$ を熱量計が $19.2\\,\\mathrm K$ の温度上昇で吸ったので，$C=\\boldsymbol{17.4\\,\\mathrm{J/K}}$．\n\n(2) $q=(100\\times4.184+17.4)\\times6.5=2833\\,\\mathrm J$．中和した量 $0.0500\\,\\mathrm{mol}$ で $\\Delta H=-q/n=\\boldsymbol{-56.7\\,\\mathrm{kJ/mol}}$．\n\n(3) $-418.4\\times6.5/0.0500=\\boldsymbol{-54.4\\,\\mathrm{kJ/mol}}$．約 $4\\,\\%$ 小さく出る．\n\n熱量計の熱容量は，同じ装置・同じ液量で，熱の出入りが分かっている操作（温水の混合，既知の反応，電気加熱）で事前に決める．強酸と強塩基の中和熱は，どの組合せでも約 $-56\\,\\mathrm{kJ/mol}$（$\\mathrm{H^+}+\\mathrm{OH^-}\\to\\mathrm{H_2O}$）になる．"
+   }
+  ],
+  "idea": {
+   "tex": "熱量計の熱容量は熱収支の「行方不明の熱」から決め，本測定に加える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) C [J/K]：≈17.4 (3%)\n(2) ΔH [kJ/mol]：≈-56.7\n(3) ΔH [kJ/mol]：≈-54.4"
+  },
+  "methods": [],
+  "tags": [
+   "熱量計",
+   "中和熱",
+   "熱容量"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "TH-01-003",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -192,6 +240,103 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TH-01-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-01",
+  "level": 3,
+  "minutes": 15,
+  "theme": "断熱火炎温度／純酸素・空気・過剰な空気",
+  "unit": "断熱火炎温度",
+  "topic": "純酸素・空気・過剰な空気",
+  "statement": {
+   "tex": "メタンの燃焼 $\\mathrm{CH_4}+2\\mathrm{O_2}\\longrightarrow\\mathrm{CO_2}+2\\mathrm{H_2O(g)}$ の反応エンタルピーは $-802.3\\,\\mathrm{kJ/mol}$ である．$298\\,\\mathrm K$ の反応物が断熱的に燃え，出た熱がすべて生成物（と残った気体）の温度上昇に使われるとする．高温での平均のモル熱容量（$\\mathrm{J\\,K^{-1}mol^{-1}}$）は $\\mathrm{CO_2}$ $54$，$\\mathrm{H_2O(g)}$ $41$，$\\mathrm{N_2}$ $32$，$\\mathrm{O_2}$ $35$ とし，解離は無視する．空気は $\\mathrm{O_2}:\\mathrm{N_2}=1:3.76$．\n\\begin{enumerate}\n\\item 純酸素（ちょうど必要な量）で燃やしたときの火炎温度（K）を有効数字2桁で求めよ．\n\\item 空気（ちょうど必要な量）で燃やしたときの火炎温度（K）を有効数字3桁で求めよ．\n\\item $50\\,\\%$ 過剰の空気で燃やしたときの火炎温度（K）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $6.2\\times10^{3}\\,\\mathrm{K}$ \\quad (2) $2.43\\times10^{3}\\,\\mathrm{K}$ \\quad (3) $1.81\\times10^{3}\\,\\mathrm{K}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "生成物の熱容量の和を $C$ とすると $T=298+802300/C$．\n\n(1) $C=54+2(41)=136$，$T=298+5899=\\boldsymbol{6.2\\times10^3\\,\\mathrm K}$．実際は $\\mathrm{CO_2}$ や $\\mathrm{H_2O}$ が解離して熱を吸い，約 $3000\\,\\mathrm K$ にとどまる．計算の前提が崩れる温度である．\n\n(2) $\\mathrm N_2$ が $2\\times3.76=7.52\\,\\mathrm{mol}$ 加わり $C=376.6$，$T=298+2130=\\boldsymbol{2.43\\times10^3\\,\\mathrm K}$．\n\n(3) 余分な $\\mathrm O_2$ $1\\,\\mathrm{mol}$ と，$\\mathrm N_2$ が合計 $11.28\\,\\mathrm{mol}$：$C=531.9$，$T=298+1508=\\boldsymbol{1.81\\times10^3\\,\\mathrm K}$．\n\n燃焼に関わらない気体も熱を分け合うので，空気の窒素や過剰な空気は火炎温度を大きく下げる．高温が必要な溶接には純酸素を使う．"
+   }
+  ],
+  "idea": {
+   "tex": "出た熱を「温める相手」の熱容量の和で割る．反応しない気体も熱を奪う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) T [K]：≈6197 (5%)\n(2) T [K]：≈2428\n(3) T [K]：≈1806"
+  },
+  "methods": [],
+  "tags": [
+   "断熱火炎温度",
+   "燃焼",
+   "熱容量"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "TH-01-009",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "TH-01",
+  "level": 3,
+  "minutes": 15,
+  "theme": "ファンデルワールス気体の自由膨張と温度変化",
+  "topic": "ファンデルワールス気体の自由膨張と温度変化",
+  "statement": {
+   "tex": "断熱容器の中で，気体が真空に向かって膨張する（ジュールの実験）．仕事も熱の出入りも無いので内部エネルギーは変わらない．ファンデルワールス気体では $U=C_{V}T-\\dfrac{an^2}{V}+\\text{定数}$（$C_V$ は一定）なので，温度が変わる．$\\mathrm{CO_2}$ $1.00\\,\\mathrm{mol}$ について $a=0.364\\,\\mathrm{Pa\\,m^6mol^{-2}}$，定容モル熱容量 $28.8\\,\\mathrm{J\\,K^{-1}mol^{-1}}$ とする．\n\\begin{enumerate}\n\\item $1.00\\,\\mathrm L$ から $2.00\\,\\mathrm L$ に自由膨張したときの温度変化（K）を有効数字3桁で求めよ．\n\\item $1.00\\,\\mathrm L$ から無限に大きい体積に膨張したときの温度変化（K）を有効数字3桁で求めよ．\n\\item 理想気体では温度変化はいくらか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-6.32\\,\\mathrm{K}$ \\quad (2) $-12.6\\,\\mathrm{K}$ \\quad (3) $0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\Delta U=0$ より $C_V\\Delta T=an^2\\left(\\dfrac1{V_2}-\\dfrac1{V_1}\\right)$．\n\n(1) $\\Delta T=\\dfrac{0.364}{28.8}\\left(\\dfrac{1}{2.00\\times10^{-3}}-\\dfrac{1}{1.00\\times10^{-3}}\\right)=\\boldsymbol{-6.32\\,\\mathrm K}$．\n\n(2) $\\dfrac1{V_2}\\to0$ で $\\Delta T=-\\dfrac{0.364}{28.8\\times10^{-3}}=\\boldsymbol{-12.6\\,\\mathrm K}$．\n\n(3) 理想気体では分子間力が無く，内部エネルギーは温度だけで決まるので $\\boldsymbol0$．\n\n分子どうしが引き合っていると，離れるときに位置エネルギーを上げる分だけ運動エネルギー（温度）が下がる．$(\\partial U/\\partial V)_T=a/V_m^2$ が「内圧」で，ジュール＝トムソン効果（流れの膨張）とは別の量である．"
+   }
+  ],
+  "idea": {
+   "tex": "内部エネルギー一定のもとで，分子間の引力の位置エネルギーの増加が温度を下げる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ΔT [K]：≈-6.32\n(2) ΔT [K]：≈-12.6\n(3) 0"
+  },
+  "methods": [],
+  "tags": [
+   "ファンデルワールス気体",
+   "自由膨張",
+   "内部エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,

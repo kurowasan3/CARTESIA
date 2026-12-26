@@ -194,6 +194,54 @@
   }
  },
  {
+  "id": "CO-04-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CO-04",
+  "level": 3,
+  "minutes": 15,
+  "theme": "錯形成で変わる酸化還元電位（鉄のシアノ錯体と phen 錯体）",
+  "topic": "錯形成で変わる酸化還元電位（鉄のシアノ錯体と phen 錯体）",
+  "statement": {
+   "tex": "$\\mathrm{Fe^{3+}}+e^-\\rightleftharpoons\\mathrm{Fe^{2+}}$ の標準電極電位は $0.771\\,\\mathrm V$ である．両方の酸化状態が同じ配位子と錯体をつくると，錯体の標準電極電位は\n\\[ E^\\circ_{\\text{錯体}}=E^\\circ-0.05916\\log_{10}\\frac{\\beta_{\\mathrm{III}}}{\\beta_{\\mathrm{II}}} \\]\nになる（$\\beta$：全生成定数）．\n\\begin{enumerate}\n\\item $\\log\\beta_6$ が $\\mathrm{Fe(III)}$ $43.6$，$\\mathrm{Fe(II)}$ $35.4$ のシアノ錯体の $E^\\circ$（V）を有効数字3桁で求めよ．\n\\item $\\log\\beta_3$ が $\\mathrm{Fe(III)}$ $14.1$，$\\mathrm{Fe(II)}$ $21.3$ の 1,10-フェナントロリン錯体の $E^\\circ$（V）を有効数字3桁で求めよ．\n\\item どちらの配位子が鉄(III) を安定化しているか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.286\\,\\mathrm{V}$ \\quad (2) $1.20\\,\\mathrm{V}$ \\quad (3) シアン化物イオン"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0.771-0.05916\\times8.2=\\boldsymbol{0.286\\,\\mathrm V}$（実測は約 $0.36\\,\\mathrm V$）．\n\n(2) $0.771-0.05916\\times(14.1-21.3)=\\boldsymbol{1.20\\,\\mathrm V}$．\n\n(3) 酸化型をより強く結合する配位子は電位を下げる（酸化されやすくする）．$\\beta_{\\mathrm{III}}>\\beta_{\\mathrm{II}}$ の $\\boldsymbol{シアン化物イオン}$．phen は $\\pi$ 受容性で低スピンの $\\mathrm{Fe(II)}$（$\\mathrm{t_{2g}^6}$）を強く安定化し，電位を上げる．\n\nフェロインの赤（$\\mathrm{Fe(II)}$）と淡青（$\\mathrm{Fe(III)}$）の変化はこの高い電位で起きるので，セリウム(IV) による滴定の指示薬に使える．錯形成は，同じ金属でも酸化還元の性質を大きく変える．"
+   }
+  ],
+  "idea": {
+   "tex": "酸化型と還元型の生成定数の比だけ電位がずれる．酸化型を好む配位子は電位を下げる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) E° [V]：≈0.286\n(2) E° [V]：≈1.197\n(3) 記述：シアン化物イオン"
+  },
+  "methods": [],
+  "tags": [
+   "錯体",
+   "酸化還元電位",
+   "生成定数"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "CO-04-005",
   "schema": "lemma.problem/1",
   "kind": "written",

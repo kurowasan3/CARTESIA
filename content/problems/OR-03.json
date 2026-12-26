@@ -124,7 +124,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) pKa：3.42\n(2) pKa：4.47\n(3) pKa：≈7.16"
+   "spec": "(1) pKa：3.42\n(2) pKa：4.47\n(3) pKa：≈7.16 ±0.03abs"
   },
   "methods": [],
   "tags": [

@@ -26,7 +26,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) pH：2.00\n(2) pH：12.00\n(3) pH：≈2.30"
+   "spec": "(1) pH：2.00\n(2) pH：12.00\n(3) pH：≈2.30 ±0.03abs"
   },
   "methods": [],
   "tags": [
@@ -75,7 +75,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) pH：≈2.87\n(2) pH：≈4.74\n(3) pH：≈4.66"
+   "spec": "(1) pH：≈2.87 ±0.03abs\n(2) pH：≈4.74 ±0.03abs\n(3) pH：≈4.66 ±0.03abs"
   },
   "methods": [],
   "tags": [
@@ -124,7 +124,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) c [mol/L]：0.0800\n(2) pK_a：≈4.20\n(3) pH：≈8.42 (1%)"
+   "spec": "(1) c [mol/L]：0.0800\n(2) pK_a：≈4.20 ±0.03abs\n(3) pH：≈8.42 ±0.03abs"
   },
   "images": [
    {
@@ -182,7 +182,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) pH：≈2.87\n(2) pH：≈4.74\n(3) pH：≈8.72\n(4) 記述：フェノールフタレイン"
+   "spec": "(1) pH：≈2.87 ±0.03abs\n(2) pH：≈4.74 ±0.03abs\n(3) pH：≈8.72 ±0.03abs\n(4) 記述：フェノールフタレイン"
   },
   "methods": [],
   "tags": [
@@ -196,6 +196,152 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-01-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "緩衝能／pH を変えにくさの定量",
+  "unit": "緩衝能",
+  "topic": "pH を変えにくさの定量",
+  "statement": {
+   "tex": "濃度 $C$ の弱酸とその塩の緩衝液の緩衝能（強塩基を加えたときの $dC_b/d\\mathrm{pH}$）は，水の寄与を無視すると\n\\[ \\beta=2.303\\,C\\,\\frac{K_a[\\mathrm H^+]}{(K_a+[\\mathrm H^+])^2} \\]\nである．酢酸緩衝液（全濃度 $C=0.10\\,\\mathrm M$，$\\mathrm pK_a=4.76$）を考える．\n\\begin{enumerate}\n\\item $\\mathrm{pH}=\\mathrm pK_a$ のときの $\\beta$（M/pH）を有効数字3桁で求めよ．\n\\item $\\mathrm{pH}=\\mathrm pK_a+1$ のときの $\\beta$ を有効数字3桁で求めよ．\n\\item (1) の緩衝液に NaOH を $1.0\\,\\mathrm{mM}$ 相当加えると pH はおよそいくら変わるか（有効数字2桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.0576$ \\quad (2) $0.0190$ \\quad (3) $0.017$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[\\mathrm H^+]=K_a$ のとき $\\dfrac{K_a[\\mathrm H^+]}{(K_a+[\\mathrm H^+])^2}=\\dfrac14$．$\\beta=2.303\\times0.10/4=\\boldsymbol{0.0576\\,\\mathrm{M/pH}}$．これが最大値．\n\n(2) $[\\mathrm H^+]=K_a/10$ のとき $\\dfrac{10}{11^2}=0.0826$．$\\beta=\\boldsymbol{0.0190}$．$\\mathrm pK_a$ から1離れると緩衝能は $1/3$ になる．\n\n(3) $\\Delta\\mathrm{pH}\\approx0.0010/0.0576=\\boldsymbol{0.017}$．\n\n緩衝液は $\\mathrm pK_a\\pm1$ の範囲で使うのが原則で，緩衝能は全濃度 $C$ に比例する．目的の pH に $\\mathrm pK_a$ が近い酸を選び，濃度で能力を調整する．"
+   }
+  ],
+  "idea": {
+   "tex": "緩衝能は $\\mathrm{p}K_a$ で最大（$2.303C/4$）で，濃度に比例する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) β：≈0.0576\n(2) β：≈0.0190\n(3) ΔpH：≈0.017 (5%)"
+  },
+  "methods": [],
+  "tags": [
+   "緩衝能",
+   "緩衝液",
+   "酸塩基平衡"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-01-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "ケルダール法／窒素の逆滴定とタンパク質の量",
+  "unit": "ケルダール法",
+  "topic": "窒素の逆滴定とタンパク質の量",
+  "statement": {
+   "tex": "食品試料 $0.5000\\,\\mathrm g$ を濃硫酸で分解し，窒素をすべて $\\mathrm{NH_4^+}$ にした．強塩基を加えて $\\mathrm{NH_3}$ を蒸留し，$0.1000\\,\\mathrm M$ 塩酸 $25.00\\,\\mathrm{mL}$ に吸収させた．残った塩酸を $0.1000\\,\\mathrm M$ NaOH で滴定すると $10.50\\,\\mathrm{mL}$ を要した．N の原子量は $14.007$．\n\\begin{enumerate}\n\\item 吸収された $\\mathrm{NH_3}$ の物質量（mol）を求めよ．\n\\item 試料中の窒素の質量パーセントを有効数字3桁で求めよ．\n\\item 窒素からタンパク質への換算係数を $6.25$ とすると，タンパク質は何 \\% か（有効数字3桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.450\\times10^{-3}\\,\\mathrm{mol}$ \\quad (2) $4.06\\,\\%$ \\quad (3) $25.4\\,\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 塩酸 $2.500\\times10^{-3}\\,\\mathrm{mol}$ のうち NaOH で中和された分 $1.050\\times10^{-3}\\,\\mathrm{mol}$ を引いて，$\\mathrm{NH_3}$ は $\\boldsymbol{1.450\\times10^{-3}\\,\\mathrm{mol}}$．\n\n(2) $1.450\\times10^{-3}\\times14.007=0.02031\\,\\mathrm g$，$0.02031/0.5000=\\boldsymbol{4.06\\,\\%}$．\n\n(3) $4.06\\times6.25=\\boldsymbol{25.4\\,\\%}$．\n\n換算係数 $6.25$ は「タンパク質の窒素の含量が $16\\,\\%$」という平均の仮定による．窒素を含むがタンパク質でない物質（メラミンなど）を混ぜると見かけのタンパク質が増えてしまう．この弱点を突いた食品偽装事件が実際に起きた．"
+   }
+  ],
+  "idea": {
+   "tex": "揮発させた NH₃ を過剰の酸に吸わせ，残りの酸を逆滴定する．窒素から換算係数でタンパク質へ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [mol]：≈1.450e-3\n(2) [%]：≈4.06\n(3) [%]：≈25.4"
+  },
+  "methods": [],
+  "tags": [
+   "ケルダール法",
+   "逆滴定",
+   "窒素の定量"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-01-010",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "金属イオンの加水分解と水溶液の酸性",
+  "topic": "金属イオンの加水分解と水溶液の酸性",
+  "statement": {
+   "tex": "水和した金属イオンは，配位した水から $\\mathrm H^+$ を放す弱酸として働く：$[\\mathrm M(\\mathrm H_2\\mathrm O)_6]^{n+}\\rightleftharpoons[\\mathrm M(\\mathrm H_2\\mathrm O)_5(\\mathrm{OH})]^{(n-1)+}+\\mathrm H^+$．\n\\begin{enumerate}\n\\item $[\\mathrm{Al(H_2O)_6}]^{3+}$（$K_a=1.4\\times10^{-5}$）の $0.10\\,\\mathrm M$ 溶液の pH を有効数字3桁で求めよ（$[\\mathrm H^+]=\\sqrt{K_aC}$）．\n\\item $[\\mathrm{Fe(H_2O)_6}]^{3+}$（$K_a=6.3\\times10^{-3}$）の $0.10\\,\\mathrm M$ 溶液の pH を，二次方程式を解いて有効数字3桁で求めよ．\n\\item $\\mathrm{Na^+}$ の水溶液がほぼ中性である理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.93$ \\quad (2) $1.65$ \\quad (3) 電荷が小さく半径が大きいので，配位した水を分極させない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sqrt{1.4\\times10^{-6}}=1.18\\times10^{-3}$，$\\mathrm{pH}=\\boldsymbol{2.93}$．酢酸と同じくらいの酸性．\n\n(2) $x^2/(0.10-x)=6.3\\times10^{-3}$ を解いて $x=0.0221$，$\\mathrm{pH}=\\boldsymbol{1.65}$．$K_a$ が大きいので $\\sqrt{K_aC}$（$0.025$）の近似は誤差が大きい．\n\n(3) 金属イオンの電荷が大きく半径が小さいほど（電荷密度が高いほど），配位した水の O–H 結合の電子を引き寄せ，$\\mathrm H^+$ を放しやすくする．$\\mathrm{Na^+}$ は電荷 $+1$ で半径が大きく，この効果がほとんど無い．\n\n$\\mathrm{Fe^{3+}}$ の水溶液が黄褐色なのは，加水分解でできた水酸化物イオンの錯体の色による．塩酸を加えると加水分解が抑えられ，色が薄くなる．"
+   }
+  ],
+  "idea": {
+   "tex": "電荷密度の高い金属イオンほど配位水を分極させ，強い酸になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) pH：≈2.93 (0.5%)\n(2) pH：≈1.65 (0.5%)\n(3) 記述：電荷が小さく半径が大きいので配位水を分極させない"
+  },
+  "methods": [],
+  "tags": [
+   "加水分解",
+   "金属イオン",
+   "弱酸"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,
@@ -232,7 +378,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) pH：≈4.68\n(2) pH：≈9.78\n(3) ≈1.58"
+   "spec": "(1) pH：≈4.68 ±0.03abs\n(2) pH：≈9.78 ±0.03abs\n(3) ≈1.58"
   },
   "methods": [],
   "tags": [
@@ -246,6 +392,54 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-01-009",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-01",
+  "level": 3,
+  "minutes": 15,
+  "theme": "両性物質（NaHA）の pH と濃度依存",
+  "topic": "両性物質（NaHA）の pH と濃度依存",
+  "statement": {
+   "tex": "二塩基酸 $\\mathrm{H_2A}$（$K_1=1.0\\times10^{-4}$，$K_2=1.0\\times10^{-8}$）の酸性塩 NaHA の水溶液（濃度 $C$）の水素イオン濃度は，物質収支と電荷収支から近似的に\n\\[ [\\mathrm H^+]=\\sqrt{\\frac{K_1K_2C+K_1K_w}{K_1+C}} \\]\nとなる（$K_w=1.0\\times10^{-14}$）．\n\\begin{enumerate}\n\\item $C=0.10\\,\\mathrm M$ の pH を有効数字3桁で求めよ．\n\\item $C=1.0\\times10^{-4}\\,\\mathrm M$ の pH を有効数字3桁で求めよ．\n\\item (1) の溶液で，全体のうち $\\mathrm{HA^-}$ として存在する割合を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $6.00$ \\quad (2) $6.15$ \\quad (3) $0.980$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $C\\gg K_1$，$K_2C\\gg K_w$ なので $[\\mathrm H^+]\\approx\\sqrt{K_1K_2}$，$\\mathrm{pH}=\\dfrac{\\mathrm pK_1+\\mathrm pK_2}{2}=\\boldsymbol{6.00}$．濃度によらない．\n\n(2) 分母の $K_1$ と $C$ が同じ大きさになり，分子の $K_1K_w$ も効く．$[\\mathrm H^+]=\\sqrt{\\dfrac{10^{-16}+10^{-18}}{2\\times10^{-4}}}=7.1\\times10^{-7}$，$\\mathrm{pH}=\\boldsymbol{6.15}$．薄いと「平均の式」は成り立たない．\n\n(3) $\\alpha_{\\mathrm{HA^-}}=\\dfrac{1}{1+[\\mathrm H^+]/K_1+K_2/[\\mathrm H^+]}=\\dfrac{1}{1+0.01+0.01}=\\boldsymbol{0.980}$．$\\mathrm{HA^-}$ がわずかに $\\mathrm{H_2A}$ と $\\mathrm{A^{2-}}$ に不均化し，その2つの量が等しい点が $\\mathrm{pH}=(\\mathrm pK_1+\\mathrm pK_2)/2$ である．"
+   }
+  ],
+  "idea": {
+   "tex": "両性物質は自分自身と酸塩基反応する．$\\mathrm{H_2A}$ と $\\mathrm{A^{2-}}$ が等量の点が pH を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) pH：≈6.00 (0.5%)\n(2) pH：≈6.15 (0.5%)\n(3) ≈0.980 (0.5%)"
+  },
+  "methods": [],
+  "tags": [
+   "両性物質",
+   "多段階の酸",
+   "酸塩基平衡"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,
@@ -282,7 +476,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) h：(c+sqrt(c^2+4K_w))/2\n(2) pH：≈6.98\n(3) α：≈0.72 (3%)"
+   "spec": "(1) h：(c+sqrt(c^2+4K_w))/2\n(2) pH：≈6.98 ±0.03abs\n(3) α：≈0.72 (3%)"
   },
   "methods": [],
   "tags": [

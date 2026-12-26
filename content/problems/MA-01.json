@@ -150,6 +150,54 @@
   }
  },
  {
+  "id": "MA-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MA-01",
+  "level": 2,
+  "minutes": 15,
+  "theme": "ニュートン法でファンデルワールス気体のモル体積を求める",
+  "topic": "ニュートン法でファンデルワールス気体のモル体積を求める",
+  "statement": {
+   "tex": "$\\mathrm{CO_2}$（$a=3.640\\,\\mathrm{L^2\\,bar\\,mol^{-2}}$，$b=0.04267\\,\\mathrm{L/mol}$）の $300\\,\\mathrm K$，$50\\,\\mathrm{bar}$ のモル体積を，$f(V)=\\left(p+\\dfrac{a}{V^2}\\right)(V-b)-RT=0$ をニュートン法 $V_{k+1}=V_k-f(V_k)/f'(V_k)$ で解いて求める．$R=0.08314\\,\\mathrm{L\\,bar\\,K^{-1}mol^{-1}}$，$f'(V)=p+\\dfrac{a}{V^2}-\\dfrac{2a(V-b)}{V^3}$．\n\\begin{enumerate}\n\\item 出発値として理想気体のモル体積（L/mol）を有効数字4桁で求めよ．\n\\item 1回目の反復の値（L/mol）を有効数字3桁で求めよ．\n\\item 収束した値（L/mol）を有効数字3桁で求め，圧縮因子 $Z=pV/RT$ を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.4988\\,\\mathrm{L/mol}$ \\quad (2) $0.379\\,\\mathrm{L/mol}$ \\quad (3) $0.366\\,\\mathrm{L/mol}$，$Z=0.73$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $RT/p=0.08314\\times300/50=\\boldsymbol{0.4988\\,\\mathrm{L/mol}}$．\n\n(2) $f(0.4988)=(50+14.63)(0.4561)-24.94=4.54$，$f'(0.4988)=64.63-\\dfrac{2(3.640)(0.4561)}{0.4988^3}=64.63-26.76=37.87$．$V_1=0.4988-\\dfrac{4.54}{37.87}=\\boldsymbol{0.379\\,\\mathrm{L/mol}}$．\n\n(3) 反復を続けると $V=\\boldsymbol{0.366\\,\\mathrm{L/mol}}$（数回で収束），$Z=\\dfrac{50\\times0.366}{0.08314\\times300}=\\boldsymbol{0.73}$．引力（$a$）が効いて理想気体より $27\\,\\%$ 小さい．\n\nファンデルワールス式は $V$ について3次式なので，解析的に解くより数値的に解くほうが早い．臨界温度（$\\mathrm{CO_2}$ は $304\\,\\mathrm K$）より低い温度では実数解が3つになりうるので，出発値の選び方で気体側・液体側のどちらの解に収束するかが変わる．"
+   }
+  ],
+  "idea": {
+   "tex": "3次方程式は数値的に解く．理想気体の値を出発点にすれば気体側の解に収束する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) V [L/mol]：≈0.4988 (0.5%)\n(2) V [L/mol]：≈0.379\n(3) V [L/mol]：≈0.366 ; Z：≈0.73"
+  },
+  "methods": [],
+  "tags": [
+   "ニュートン法",
+   "ファンデルワールス式",
+   "数値計算"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "MA-01-004",
   "schema": "lemma.problem/1",
   "kind": "written",

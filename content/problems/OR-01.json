@@ -147,6 +147,151 @@
   }
  },
  {
+  "id": "OR-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-01",
+  "level": 2,
+  "minutes": 15,
+  "theme": "ラジカルハロゲン化の生成物の分布／塩素化と臭素化の選択性",
+  "unit": "ラジカルハロゲン化の生成物の分布",
+  "topic": "塩素化と臭素化の選択性",
+  "statement": {
+   "tex": "2-メチルブタン $\\mathrm{(CH_3)_2CHCH_2CH_3}$ を光でラジカル的にハロゲン化し，一ハロゲン化物を得る．H 1個あたりの相対的な反応性は，塩素化（$25^\\circ\\mathrm C$）で第一級：第二級：第三級 $=1:3.8:5.0$，臭素化で $1:82:1600$ とする．\n\\begin{enumerate}\n\\item 生じうる構造異性体の一塩素化物の数を答えよ．\n\\item 塩素化で最も多くできる一塩素化物の割合（\\%）を有効数字3桁で求めよ．\n\\item 塩素化で 2-クロロ-2-メチルブタン（第三級）の割合（\\%）を有効数字3桁で求めよ．\n\\item 臭素化で第三級の臭化物の割合（\\%）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4$ \\quad (2) $35.2\\,\\%$ \\quad (3) $23.1\\,\\%$ \\quad (4) $90.2\\,\\%$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 水素の種類は，C1 と C2 上のメチル（同等，第一級 6H），C2（第三級 1H），C3（第二級 2H），C4（第一級 3H）の4種．一塩素化物は $\\boldsymbol4$ 種．\n\n(2) 各生成物の重み（H の数×反応性）は $6\\times1=6$，$1\\times5.0=5.0$，$2\\times3.8=7.6$，$3\\times1=3$，合計 $21.6$．最も多いのは C3 の第二級（2-クロロ-3-メチルブタン）で $7.6/21.6=\\boldsymbol{35.2\\,\\%}$．\n\n(3) $5.0/21.6=\\boldsymbol{23.1\\,\\%}$．第三級の H は最も反応しやすいが1個しかないので，数で勝る H に負ける．\n\n(4) 重みは $6,\\ 1600,\\ 164,\\ 3$，合計 $1773$．$1600/1773=\\boldsymbol{90.2\\,\\%}$．\n\n臭素化の選択性が高いのは，H を引き抜く段階が吸熱的で遷移状態が生成物（ラジカル）に似る（ハモンドの仮説）ため，ラジカルの安定性の差がそのまま活性化エネルギーの差に現れるからである．"
+   }
+  ],
+  "idea": {
+   "tex": "生成比は「H の数 × H 1個の反応性」．選択性の低い塩素化では統計の重みが効く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 4\n(2) [%]：≈35.2\n(3) [%]：≈23.1\n(4) [%]：≈90.2"
+  },
+  "methods": [],
+  "tags": [
+   "ラジカル反応",
+   "ハロゲン化",
+   "選択性"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-01-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "燃焼熱から環のひずみエネルギーを求める",
+  "topic": "燃焼熱から環のひずみエネルギーを求める",
+  "statement": {
+   "tex": "シクロアルカン $(\\mathrm{CH_2})_n$ の燃焼熱を $\\mathrm{CH_2}$ 1つあたりに直すと（kJ/mol），シクロプロパン $697.1$，シクロブタン $686.2$，シクロペンタン $664.0$，シクロヘキサン $658.6$ である．シクロヘキサンをひずみの無い基準とする．\n\\begin{enumerate}\n\\item シクロプロパンの環のひずみエネルギー（kJ/mol）を有効数字3桁で求めよ．\n\\item シクロブタンの環のひずみエネルギー（kJ/mol）を有効数字3桁で求めよ．\n\\item シクロペンタンの環のひずみエネルギー（kJ/mol）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $116\\,\\mathrm{kJ/mol}$ \\quad (2) $110\\,\\mathrm{kJ/mol}$ \\quad (3) $27\\,\\mathrm{kJ/mol}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ひずみは「$\\mathrm{CH_2}$ 1つあたりの余分な燃焼熱 × $\\mathrm{CH_2}$ の数」．\n\n(1) $3\\times(697.1-658.6)=\\boldsymbol{116\\,\\mathrm{kJ/mol}}$（$115.5$）．\n\n(2) $4\\times(686.2-658.6)=\\boldsymbol{110\\,\\mathrm{kJ/mol}}$．\n\n(3) $5\\times(664.0-658.6)=\\boldsymbol{27\\,\\mathrm{kJ/mol}}$．\n\nシクロプロパンとシクロブタンのひずみはほぼ同じだが，原因の内訳が違う．三員環は角度ひずみ（$60^\\circ$）が大きく，四員環は折れ曲がることで角度ひずみを少し逃がす代わりにねじれひずみが残る．シクロペンタンは封筒形でねじれを減らし，シクロヘキサンはいす形で角度・ねじれのひずみがほぼ無い．燃焼熱は物質の「エネルギーの高さ」を比べる共通の物差しになる．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ数の CH₂ あたりで燃焼熱を比べれば，余分なエネルギーがひずみ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [kJ/mol]：≈115.5\n(2) [kJ/mol]：≈110.4\n(3) [kJ/mol]：≈27"
+  },
+  "methods": [],
+  "tags": [
+   "環のひずみ",
+   "燃焼熱",
+   "シクロアルカン"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-01-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "水素化熱でベンゼンの共鳴エネルギーと共役の安定化を比べる",
+  "topic": "水素化熱でベンゼンの共鳴エネルギーと共役の安定化を比べる",
+  "statement": {
+   "tex": "水素化熱（kJ/mol，発熱を負）は，1-ブテン $-126.8$，cis-2-ブテン $-119.6$，trans-2-ブテン $-115.5$，シクロヘキセン $-119.7$，1,3-シクロヘキサジエン $-231.8$，ベンゼン（3 mol の $\\mathrm{H_2}$ でシクロヘキサンに）$-208.4$ である．\n\\begin{enumerate}\n\\item 二重結合が互いに相互作用しない仮想の「シクロヘキサトリエン」の水素化熱（kJ/mol）を，シクロヘキセンの値から予想せよ．\n\\item ベンゼンの共鳴エネルギー（「シクロヘキセンの二重結合3つ分」との差）を有効数字3桁で求めよ．\n\\item 1,3-シクロヘキサジエンの共役による安定化（「シクロヘキセン2つ分」との差）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-359.1\\,\\mathrm{kJ/mol}$ \\quad (2) $151\\,\\mathrm{kJ/mol}$ \\quad (3) $7.6\\,\\mathrm{kJ/mol}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "どれも水素化すると同じ骨格（ブタン，シクロヘキサン）になるので，水素化熱の差がそのまま出発物質のエネルギーの差になる．\n\n(1) $3\\times(-119.7)=\\boldsymbol{-359.1\\,\\mathrm{kJ/mol}}$．\n\n(2) $3\\times119.7-208.4=\\boldsymbol{151\\,\\mathrm{kJ/mol}}$．\n\n(3) $2\\times119.7-231.8=\\boldsymbol{7.6\\,\\mathrm{kJ/mol}}$．\n\nただの共役（ジエン）の安定化は数 kJ/mol にすぎないのに，ベンゼンでは20倍の約 $150\\,\\mathrm{kJ/mol}$ になる．これが芳香族性の熱化学的な証拠で，ベンゼンが付加反応より置換反応を選ぶ理由でもある．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ生成物に至る反応熱の差は，出発物質どうしのエネルギーの差．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [kJ/mol]：≈-359.1\n(2) [kJ/mol]：≈150.7\n(3) [kJ/mol]：≈7.6"
+  },
+  "methods": [],
+  "tags": [
+   "水素化熱",
+   "芳香族性",
+   "共鳴エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "OR-01-004",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -188,6 +333,54 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-01-009",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-01",
+  "level": 3,
+  "minutes": 15,
+  "theme": "ラジカルハロゲン化の連鎖成長段階のエンタルピー",
+  "topic": "ラジカルハロゲン化の連鎖成長段階のエンタルピー",
+  "statement": {
+   "tex": "メタンのラジカルハロゲン化の連鎖成長は (a) $\\mathrm X\\cdot+\\mathrm{CH_4}\\to\\mathrm{HX}+\\mathrm{CH_3}\\cdot$，(b) $\\mathrm{CH_3}\\cdot+\\mathrm X_2\\to\\mathrm{CH_3X}+\\mathrm X\\cdot$ である．結合解離エネルギー（kJ/mol）は $\\mathrm{CH_3{-}H}$ $439$；H–Cl $432$，H–Br $366$，H–I $298$；$\\mathrm{CH_3{-}Cl}$ $350$，$\\mathrm{CH_3{-}Br}$ $294$，$\\mathrm{CH_3{-}I}$ $239$；Cl–Cl $243$，Br–Br $193$，I–I $151$．\n\\begin{enumerate}\n\\item 塩素化の (a) の $\\Delta H$（kJ/mol）を求めよ．\n\\item 臭素化の (a) の $\\Delta H$ を求めよ．\n\\item ヨウ素化の (a)+(b)（全体）の $\\Delta H$ を求めよ．\n\\item ヨウ素化が進まない理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $+7\\,\\mathrm{kJ/mol}$ \\quad (2) $+73\\,\\mathrm{kJ/mol}$ \\quad (3) $+53\\,\\mathrm{kJ/mol}$ \\quad (4) 全体が吸熱で，(a) が強く吸熱なので連鎖が続かない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(a) は $D(\\mathrm{CH_3{-}H})-D(\\mathrm{H{-}X})$，(b) は $D(\\mathrm X{-}\\mathrm X)-D(\\mathrm{CH_3{-}X})$．\n\n(1) $439-432=\\boldsymbol{+7\\,\\mathrm{kJ/mol}}$．\n\n(2) $439-366=\\boldsymbol{+73\\,\\mathrm{kJ/mol}}$．(b) は $193-294=-101$ で全体は $-28$．\n\n(3) (a) $439-298=+141$，(b) $151-239=-88$，全体 $\\boldsymbol{+53\\,\\mathrm{kJ/mol}}$．\n\n(4) 全体が吸熱で平衡が不利なうえ，(a) が $+141\\,\\mathrm{kJ/mol}$ と大きく吸熱なので，活性化エネルギーが大きく，ヨウ素原子は H を引き抜く前に再結合してしまう．連鎖が続かない．\n\n逆にフッ素化は (a) が $-131$，全体が $-432\\,\\mathrm{kJ/mol}$ と激しく発熱し，制御できない．臭素化は (a) が吸熱のため遷移状態が生成物に近く（ハモンドの仮説），選択性が高い．"
+   }
+  ],
+  "idea": {
+   "tex": "連鎖の各段階の ΔH を結合エネルギーで見積もると，ハロゲンごとの反応性と選択性が分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ΔH [kJ/mol]：7\n(2) ΔH [kJ/mol]：73\n(3) ΔH [kJ/mol]：53\n(4) 記述：全体が吸熱で連鎖成長の (a) が強く吸熱"
+  },
+  "methods": [],
+  "tags": [
+   "ラジカル連鎖反応",
+   "結合解離エネルギー",
+   "ハロゲン化"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,

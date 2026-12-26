@@ -253,6 +253,103 @@
   }
  },
  {
+  "id": "IN-03-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-03",
+  "level": 2,
+  "minutes": 12,
+  "theme": "カプスチンスキーの式／構造を知らずに格子エネルギーを見積もる",
+  "unit": "カプスチンスキーの式",
+  "topic": "構造を知らずに格子エネルギーを見積もる",
+  "statement": {
+   "tex": "結晶構造が分からなくても，格子エネルギーはカプスチンスキーの式\n\\[ U=\\frac{1.2025\\times10^5\\,\\nu\\,|z_+z_-|}{r_0}\\left(1-\\frac{34.5}{r_0}\\right)\\ \\mathrm{kJ/mol} \\]\nで見積もれる（$\\nu$：化学式あたりのイオンの数，$r_0$：陽イオンと陰イオンの半径の和を pm で表した数）．\n\\begin{enumerate}\n\\item NaCl（$r_+=102$，$r_-=181\\,\\mathrm{pm}$）の格子エネルギーを有効数字3桁で求めよ．\n\\item MgO（$r_+=72$，$r_-=140\\,\\mathrm{pm}$）の格子エネルギーを有効数字3桁で求めよ．\n\\item MgO の値は NaCl の何倍か．最も大きく効いている要因を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $746\\,\\mathrm{kJ/mol}$ \\quad (2) $3.80\\times10^{3}\\,\\mathrm{kJ/mol}$ \\quad (3) $5.09$ 倍，電荷の積"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\nu=2$，$|z_+z_-|=1$，$r_0=283$．$U=\\dfrac{1.2025\\times10^5\\times2}{283}\\times(1-0.122)=\\boldsymbol{746\\,\\mathrm{kJ/mol}}$（実測 $787$）．\n\n(2) $\\nu=2$，$|z_+z_-|=4$，$r_0=212$．$U=\\dfrac{1.2025\\times10^5\\times8}{212}\\times(1-0.163)=\\boldsymbol{3.80\\times10^3\\,\\mathrm{kJ/mol}}$．\n\n(3) $\\boldsymbol{5.09}$ 倍．電荷の積が4倍になる効果が最も大きく，イオン半径の和が小さくなる効果（$283/212=1.33$ 倍）がそれに加わる．MgO の融点（$2852^\\circ\\mathrm C$）が NaCl（$801^\\circ\\mathrm C$）よりはるかに高い理由である．\n\nマーデルング定数は構造でわずかしか変わらず，化学式あたりのイオンの数でほぼ決まる．カプスチンスキーの式はこれを利用している．構造が分からない塩や，多原子イオン（熱化学半径を使う）にも使える．"
+   }
+  ],
+  "idea": {
+   "tex": "格子エネルギーは電荷の積に比例し，距離に反比例する．構造の違いは小さな補正にすぎない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) U [kJ/mol]：≈746\n(2) U [kJ/mol]：≈3799\n(3) ≈5.09 ; 記述：電荷の積（4倍）"
+  },
+  "methods": [],
+  "tags": [
+   "格子エネルギー",
+   "カプスチンスキーの式",
+   "イオン結晶"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IN-03-009",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IN-03",
+  "level": 2,
+  "minutes": 12,
+  "theme": "最密充塡の隙間を埋める割合から組成式を決める",
+  "topic": "最密充塡の隙間を埋める割合から組成式を決める",
+  "statement": {
+   "tex": "陰イオン B が最密充塡をつくると，陰イオン1個あたり八面体形の隙間が1個，四面体形の隙間が2個できる．陽イオン A がこれらの隙間を埋める割合から組成式が決まる．陽イオン：陰イオンの比で答えよ．\n\\begin{enumerate}\n\\item 八面体形の隙間をすべて埋める（岩塩型）．\n\\item 四面体形の隙間の半分を埋める（閃亜鉛鉱型）．\n\\item 六方最密充塡で，八面体形の隙間の $2/3$ を埋める（コランダム型）．\n\\item 四面体形の隙間をすべて埋める（逆ホタル石型）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1:1$ \\quad (2) $1:1$ \\quad (3) $2:3$ \\quad (4) $2:1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 陰イオン1個に八面体の隙間1個：$\\boldsymbol{1:1}$（NaCl）．\n\n(2) 四面体の隙間2個の半分＝1個：$\\boldsymbol{1:1}$（ZnS）．\n\n(3) $2/3$ 個：$\\boldsymbol{2:3}$，$\\mathrm{A_2B_3}$（$\\mathrm{Al_2O_3}$）．埋める隙間の並び方は電荷の反発を避けるように規則的になる．\n\n(4) 2個：$\\boldsymbol{2:1}$，$\\mathrm{A_2B}$（$\\mathrm{Li_2O}$）．ホタル石型（$\\mathrm{CaF_2}$）は陽イオンと陰イオンの役を入れ替えた構造．\n\nどの隙間に入るかは，陽イオンと陰イオンの半径比で決まる．多くのイオン結晶は「陰イオンの最密充塡＋隙間の埋め方」という同じ言葉で記述できる．"
+   }
+  ],
+  "idea": {
+   "tex": "陰イオン1個あたり八面体の隙間1・四面体の隙間2．埋める割合から組成比が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1:1\n(2) 1:1\n(3) 2:3\n(4) 2:1"
+  },
+  "methods": [],
+  "tags": [
+   "最密充塡",
+   "隙間",
+   "イオン結晶"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "IN-03-004",
   "schema": "lemma.problem/1",
   "kind": "written",

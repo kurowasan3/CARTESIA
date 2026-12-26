@@ -1,5 +1,8 @@
 # 解法体系
 
+> **この文書は Lemma（受験数学）のものです（CARTESIA v0.3.1 で注記）。** データの形式（`lemma.techniques/2`）と仕組みは CARTESIA でも同じですが、カードの枚数・例は受験数学のものです。
+> **CARTESIA には、いまは化学の解法カードがありません。**
+
 ## データ：`content/techniques.json`（schema `lemma.techniques/2`）
 
 | 項目 | 意味 |

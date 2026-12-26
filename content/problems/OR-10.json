@@ -96,6 +96,103 @@
   }
  },
  {
+  "id": "OR-10-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-10",
+  "level": 1,
+  "minutes": 10,
+  "theme": "¹³C NMR と DEPT で炭素の種類を数える",
+  "topic": "¹³C NMR と DEPT で炭素の種類を数える",
+  "statement": {
+   "tex": "DEPT-135 のスペクトルでは，$\\mathrm{CH_3}$ と $\\mathrm{CH}$ の炭素が上向き，$\\mathrm{CH_2}$ が下向きに出て，H の付かない炭素は現れない．4-メチル-2-ペンタノン $\\mathrm{CH_3COCH_2CH(CH_3)_2}$ について答えよ．\n\\begin{enumerate}\n\\item 通常の ${}^{13}\\mathrm C$ NMR のシグナルの数を答えよ．\n\\item DEPT-135 で上向きのシグナルの数を答えよ．\n\\item DEPT-135 で下向きのシグナルの数を答えよ．\n\\item DEPT-135 に現れない炭素のシグナルの数を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $5$ \\quad (2) $3$ \\quad (3) $1$ \\quad (4) $1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "炭素は C1（$\\mathrm{CH_3}$，カルボニルの隣），C2（C=O），C3（$\\mathrm{CH_2}$），C4（$\\mathrm{CH}$），C5 と C4 上のメチル（等価な2つの $\\mathrm{CH_3}$）．\n\n(1) 等価な2つのメチルは1本になるので $\\boldsymbol5$ 本．\n\n(2) $\\mathrm{CH_3}$（C1），$\\mathrm{CH}$（C4），$\\mathrm{CH_3}$（2つのメチル）の $\\boldsymbol3$ 本．\n\n(3) $\\mathrm{CH_2}$（C3）の $\\boldsymbol1$ 本．\n\n(4) C=O の $\\boldsymbol1$ 本．\n\nDEPT は H の数に応じて偏極移動の位相が変わることを利用する．通常のスペクトルと引き算すれば，H の付かない炭素がどれかも分かる．DEPT-90 では CH だけが出るので，組み合わせると $\\mathrm{CH_3}$・$\\mathrm{CH_2}$・$\\mathrm{CH}$・C を完全に分けられる．"
+   }
+  ],
+  "idea": {
+   "tex": "等価な炭素をまとめ，H の数で DEPT の向きを決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 5\n(2) 3\n(3) 1\n(4) 1"
+  },
+  "methods": [],
+  "tags": [
+   "13C NMR",
+   "DEPT",
+   "構造決定"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-10-011",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-10",
+  "level": 1,
+  "minutes": 10,
+  "theme": "窒素則と不飽和度／分子イオンの質量から",
+  "unit": "窒素則と不飽和度",
+  "topic": "分子イオンの質量から",
+  "statement": {
+   "tex": "C，H，N，O，ハロゲンからなる化合物では，窒素の数が奇数なら分子量（整数の質量）は奇数，偶数（0を含む）なら偶数になる（窒素則）．不飽和度は $\\mathrm{C}-\\dfrac{\\mathrm H+\\mathrm X}{2}+\\dfrac{\\mathrm N}{2}+1$ である．\n\\begin{enumerate}\n\\item 分子イオンの $m/z$ が $101$ の化合物に含まれる窒素の数は偶数か奇数か．\n\\item 候補の分子式 $\\mathrm{C_6H_{15}N}$ の不飽和度を求めよ．\n\\item 分子イオンが $m/z\\ 128$ の化合物の分子式が $\\mathrm{C_7H_{16}N_2}$ のとき，不飽和度を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 奇数 \\quad (2) $0$ \\quad (3) $1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) C（12）と O（16）は偶数の質量で偶数の結合をもち，H（1）は奇数の質量で1本の結合をもつ．N（14）は偶数の質量なのに3本（奇数）の結合をもつので，N が1つ入るごとに H の数（＝質量の偶奇）が1つずれる．分子量が奇数なら N は $\\boldsymbol{奇数}$．\n\n(2) $6-\\dfrac{15}{2}+\\dfrac12+1=\\boldsymbol0$．飽和のアミン（例：トリエチルアミン）．\n\n(3) $7-8+1+1=\\boldsymbol1$．分子量 128 は偶数で，N が2つ（偶数）なので窒素則と合う．環か二重結合が1つある（例：ピペラジンの誘導体）．\n\n窒素則は分子イオンかどうかの判定にも使える．分子イオン（ラジカルカチオン）は偶数の質量なのに，主なフラグメント（偶数電子のイオン）は奇数の質量になる．"
+   }
+  ],
+  "idea": {
+   "tex": "N だけが「偶数の質量・奇数の結合」をもつので，分子量の偶奇が N の数の偶奇を映す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：奇数\n(2) 0\n(3) 1"
+  },
+  "methods": [],
+  "tags": [
+   "質量分析",
+   "窒素則",
+   "不飽和度"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "OR-10-006",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -190,6 +287,103 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-10-009",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-10",
+  "level": 2,
+  "minutes": 12,
+  "theme": "質量スペクトル／マクラファティ転位で異性体を見分ける",
+  "unit": "質量スペクトル",
+  "topic": "マクラファティ転位で異性体を見分ける",
+  "statement": {
+   "tex": "ケトンの電子イオン化質量スペクトルでは，カルボニルの隣の結合が切れる $\\alpha$ 開裂（アシリウムイオン $\\mathrm{RC{\\equiv}O^+}$ ができる）と，カルボニルから見て $\\gamma$ 位の H がカルボニルの酸素に移り，$\\alpha$–$\\beta$ 間の結合が切れて $\\beta$・$\\gamma$ 炭素を含むアルケンが抜けるマクラファティ転位が起きる．原子量は H 1，C 12，O 16 とする．\n\\begin{enumerate}\n\\item 2-ヘキサノン $\\mathrm{CH_3COCH_2CH_2CH_2CH_3}$（分子量 100）のマクラファティ転位のイオンの $m/z$ を求めよ．\n\\item 2-ヘキサノンの $\\alpha$ 開裂で生じる2つのアシリウムイオンの $m/z$ を答えよ．\n\\item 異性体の 3-メチル-2-ペンタノン $\\mathrm{CH_3COCH(CH_3)CH_2CH_3}$ のマクラファティ転位のイオンの $m/z$ を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $58$ \\quad (2) $43$，$85$ \\quad (3) $72$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 2-ヘキサノンでは C3 が $\\alpha$，C4 が $\\beta$，C5 が $\\gamma$．C5 の H が酸素に移り，C3–C4 の結合が切れて C4=C5 を含むプロペン $\\mathrm{CH_2{=}CHCH_3}$（$42$）が抜ける．残るのはエノールのラジカルカチオン $\\mathrm{CH_2{=}C(OH)CH_3^{+\\bullet}}$ で $100-42=\\boldsymbol{58}$．\n\n(2) カルボニルの両側で切れる：$\\mathrm{CH_3CO^+}$ $\\boldsymbol{43}$ と $\\mathrm{C_4H_9CO^+}$ $\\boldsymbol{85}$．\n\n(3) C3 が $\\alpha$（メチルが付く），C4 が $\\beta$，C5 が $\\gamma$．C5 の H が移り，C3–C4 の結合が切れてエチレン $\\mathrm{CH_2{=}CH_2}$（$28$）が抜ける．残るのは $\\mathrm{CH_3C(OH){=}CHCH_3^{+\\bullet}}$．$100-28=\\boldsymbol{72}$．\n\n分子量が同じ異性体でも，マクラファティ転位で抜けるアルケンの大きさが違うので，偶数の $m/z$ のピークの位置で見分けられる．$\\gamma$ 位に H が無いケトン（例えば 3,3-ジメチル-2-ブタノン）ではこの転位は起きない．"
+   }
+  ],
+  "idea": {
+   "tex": "α 開裂はカルボニルの両隣，マクラファティは γ-H の移動と β–γ の切断．抜けるアルケンで異性体を区別．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) m/z：58\n(2) m/z：{43, 85}\n(3) m/z：72"
+  },
+  "methods": [],
+  "tags": [
+   "質量分析",
+   "マクラファティ転位",
+   "構造決定"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-10-010",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-10",
+  "level": 2,
+  "minutes": 12,
+  "theme": "ウッドワード＝フィーザー則で α,β-不飽和ケトンの吸収極大を見積もる",
+  "topic": "ウッドワード＝フィーザー則で α,β-不飽和ケトンの吸収極大を見積もる",
+  "statement": {
+   "tex": "$\\alpha,\\beta$-不飽和ケトン（鎖状または六員環）の $\\pi\\to\\pi^*$ 吸収の極大波長は次の規則で見積もれる：基本値 $215\\,\\mathrm{nm}$；$\\alpha$ 位のアルキル基・環の残り 1つにつき $+10$；$\\beta$ 位のアルキル基・環の残り 1つにつき $+12$；環外の二重結合 $+5$．\n\\begin{enumerate}\n\\item メシチルオキシド $\\mathrm{(CH_3)_2C{=}CHCOCH_3}$ の極大波長を見積もれ．\n\\item イソホロン（3,5,5-トリメチル-2-シクロヘキセン-1-オン）の極大波長を見積もれ．\n\\item カルボン（2-メチル-5-イソプロペニル-2-シクロヘキセン-1-オン）の極大波長を見積もれ．イソプロペニル基の二重結合は共役していない．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $239\\,\\mathrm{nm}$ \\quad (2) $239\\,\\mathrm{nm}$ \\quad (3) $237\\,\\mathrm{nm}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\beta$ 炭素に2つのメチル：$215+2\\times12=\\boldsymbol{239\\,\\mathrm{nm}}$（実測 $236$）．\n\n(2) C2=C3 が $\\alpha$=$\\beta$．$\\beta$（C3）にはメチルと環の残り（C4）の2つ，$\\alpha$（C2）には何も付かない．$215+24=\\boldsymbol{239\\,\\mathrm{nm}}$（実測 $235$）．5位のメチルは共役系に付いていないので数えない．\n\n(3) $\\alpha$（C2）にメチル $+10$，$\\beta$（C3）に環の残り（C4）$+12$．$215+10+12=\\boldsymbol{237\\,\\mathrm{nm}}$（実測 $235$）．C=C は環の中にあるので環外の二重結合にはならない．\n\n置換基は共役系を少し広げ（超共役），HOMO–LUMO の間隔を狭めて吸収を長波長に移す．どの炭素に何が付いているかを正しく数えることが要点で，鎖状と環状でも同じ数え方になる．"
+   }
+  ],
+  "idea": {
+   "tex": "共役系の α・β の炭素に付くものを数えて加算する．共役していない部分は数えない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) λ [nm]：239\n(2) λ [nm]：239\n(3) λ [nm]：237"
+  },
+  "methods": [],
+  "tags": [
+   "UVスペクトル",
+   "ウッドワード＝フィーザー則",
+   "共役エノン"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,

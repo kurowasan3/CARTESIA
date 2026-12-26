@@ -199,6 +199,54 @@
   }
  },
  {
+  "id": "OR-02-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "ジアステレオトピックな H と NMR の化学的に異なる H の数",
+  "topic": "ジアステレオトピックな H と NMR の化学的に異なる H の数",
+  "statement": {
+   "tex": "同じ炭素に付いた2つの H を，一方ずつ別の基 Z に置き換えたとき，生じる2つの化合物が鏡像異性体ならエナンチオトピック（NMR で等価），ジアステレオマーならジアステレオトピック（NMR で非等価）という．OH の H も1種と数える．\n\\begin{enumerate}\n\\item エタノール $\\mathrm{CH_3CH_2OH}$ の化学的に異なる H の種類の数を答えよ．\n\\item (S)-2-ブタノール $\\mathrm{CH_3CH(OH)CH_2CH_3}$ の化学的に異なる H の種類の数を答えよ．\n\\item 3-ペンタノール $\\mathrm{(CH_3CH_2)_2CHOH}$（キラルでない）の化学的に異なる H の種類の数を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3$ \\quad (2) $6$ \\quad (3) $5$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{CH_2}$ の2つの H を置き換えると鏡像異性体の対になる（エナンチオトピック）．$\\mathrm{CH_3}$・$\\mathrm{CH_2}$・$\\mathrm{OH}$ の $\\boldsymbol3$ 種．\n\n(2) 不斉炭素の隣の $\\mathrm{CH_2}$ の2つの H は，置き換えるとジアステレオマーになり非等価．C1 の $\\mathrm{CH_3}$，C2 の H，C3 の $\\mathrm H_a$ と $\\mathrm H_b$，C4 の $\\mathrm{CH_3}$，OH の $\\boldsymbol6$ 種．\n\n(3) 分子はキラルでないが，C3 は2つのエチル基で「擬似的な不斉中心」になり，各 $\\mathrm{CH_2}$ の2つの H はジアステレオトピック．2つのエチル基どうしは鏡面で等価．$\\mathrm{CH_3}$（6H），$\\mathrm H_a$（2H），$\\mathrm H_b$（2H），CH，OH の $\\boldsymbol5$ 種．\n\nジアステレオトピックかどうかは，分子全体がキラルかどうかではなく，その2つの H を区別する環境があるかどうかで決まる．実際のスペクトルでは差が小さく重なることもある．"
+   }
+  ],
+  "idea": {
+   "tex": "置き換えテスト：鏡像体ならエナンチオトピック（等価），ジアステレオマーなら非等価．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 3\n(2) 6\n(3) 5"
+  },
+  "methods": [],
+  "tags": [
+   "NMR",
+   "ジアステレオトピック",
+   "立体化学"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "OR-02-004",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -239,6 +287,55 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-02-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-02",
+  "level": 3,
+  "minutes": 15,
+  "theme": "カーティン＝ハメットの原理／配座の比と生成物の比",
+  "unit": "カーティン＝ハメットの原理",
+  "topic": "配座の比と生成物の比",
+  "statement": {
+   "tex": "配座異性体 A と B は速く相互変換し，平衡定数は $K=[\\mathrm B]/[\\mathrm A]=0.20$（$298\\,\\mathrm K$）である．A は活性化ギブズエネルギー $70.0\\,\\mathrm{kJ/mol}$（A から測る）で生成物 $\\mathrm P_A$ に，B は $66.0\\,\\mathrm{kJ/mol}$（B から測る）で $\\mathrm P_B$ になる．どちらの反応も配座の相互変換よりずっと遅い．$RT=2.479\\,\\mathrm{kJ/mol}$．\n\\begin{enumerate}\n\\item 生成物の比 $[\\mathrm P_B]/[\\mathrm P_A]$ を有効数字3桁で求めよ．\n\\item $\\mathrm P_B$ に至る遷移状態のギブズエネルギーは，$\\mathrm P_A$ に至る遷移状態より何 kJ/mol 低いか（有効数字2桁，高ければ負）．\n\\item 溶媒を変えて $K$ が $0.40$ になり，活性化ギブズエネルギーは変わらないとき，生成物の比を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.00$ \\quad (2) $0.010\\,\\mathrm{kJ/mol}$ \\quad (3) $2.01$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 速い平衡のもとで，$\\dfrac{[\\mathrm P_B]}{[\\mathrm P_A]}=K\\dfrac{k_B}{k_A}=0.20\\times e^{4.0/2.479}=0.20\\times5.02=\\boldsymbol{1.00}$．\n\n(2) B は A より $-RT\\ln K=3.99\\,\\mathrm{kJ/mol}$ 高い．B の遷移状態は $3.99+66.0=69.99$，A の遷移状態は $70.0$（A を基準）．差は $\\boldsymbol{0.010\\,\\mathrm{kJ/mol}}$ で，ほぼ同じ高さ．生成物の比は2つの遷移状態の高さの差だけで決まり，(1) と一致する．\n\n(3) $0.40\\times5.02=\\boldsymbol{2.01}$．\n\nこれがカーティン＝ハメットの原理である．生成物の比は「どちらの配座が多いか」でも「どちらの活性化エネルギーが小さいか」でもなく，両者を足した遷移状態のギブズエネルギーの差で決まる．少ない配座（B）から生成物の半分ができることもある．"
+   }
+  ],
+  "idea": {
+   "tex": "速い平衡にある配座からの反応では，生成物比 = 遷移状態どうしのエネルギー差．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈1.00\n(2) [kJ/mol]：≈0.010 (30%)\n(3) ≈2.01"
+  },
+  "methods": [],
+  "tags": [
+   "カーティン＝ハメットの原理",
+   "配座",
+   "反応速度"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,
@@ -289,6 +386,55 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "OR-02-009",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "OR-02",
+  "level": 4,
+  "minutes": 20,
+  "theme": "速度論的光学分割／選択性因子と残った基質の鏡像体過剰率",
+  "unit": "速度論的光学分割",
+  "topic": "選択性因子と残った基質の鏡像体過剰率",
+  "statement": {
+   "tex": "ラセミ体の基質の一方の鏡像体だけが速く反応する速度論的光学分割では，選択性因子 $s=k_{\\text{速}}/k_{\\text{遅}}$，変換率 $c$，残った基質の鏡像体過剰率 $ee$ の間に\n\\[ s=\\frac{\\ln[(1-c)(1-ee)]}{\\ln[(1-c)(1+ee)]} \\]\nの関係がある．\n\\begin{enumerate}\n\\item $s=20$ のとき，$c=0.50$ で残った基質の $ee$ を有効数字2桁で求めよ（数値的に解け）．\n\\item $s=20$ で残った基質の $ee$ を $0.99$ にするのに必要な変換率 $c$ を有効数字2桁で求めよ．\n\\item 変換率 $0.55$ で $ee=0.99$ を得るのに必要な $s$ を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.79$ \\quad (2) $0.62$ \\quad (3) $49$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $c=0.5$ で $(1-c)=0.5$ を入れて $s=20$ になる $ee$ を探すと $ee=\\boldsymbol{0.79}$．半分反応させても純度はまだ不十分．\n\n(2) $x=1-c$ とおくと $\\ln x+\\ln(1-ee)=s(\\ln x+\\ln(1+ee))$ から $\\ln x=\\dfrac{s\\ln(1+ee)-\\ln(1-ee)}{1-s}$．$ee=0.99$，$s=20$ で $x=0.380$，$c=\\boldsymbol{0.62}$．\n\n(3) $s=\\dfrac{\\ln(0.45\\times0.01)}{\\ln(0.45\\times1.99)}=\\boldsymbol{49}$．\n\n速度論的光学分割の強みは，変換を進めるほど残る基質の $ee$ が必ず上がる点で，$s$ が小さくても収率を犠牲にすれば高い純度が得られる．ただし理論収率は最大 $50\\,\\%$ で，これを超えるには基質のラセミ化を組み合わせる（動的速度論的光学分割）．"
+   }
+  ],
+  "idea": {
+   "tex": "残った基質の ee は変換率とともに単調に上がる．$s$ は純度と収率の交換比を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ee：≈0.79 (3%)\n(2) c：≈0.62 (3%)\n(3) s：≈49 (5%)"
+  },
+  "methods": [],
+  "tags": [
+   "速度論的光学分割",
+   "鏡像体過剰率",
+   "選択性"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,

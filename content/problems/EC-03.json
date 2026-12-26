@@ -198,6 +198,102 @@
   }
  },
  {
+  "id": "EC-03-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-03",
+  "level": 2,
+  "minutes": 12,
+  "theme": "腐食電流から腐食の速さを求める",
+  "topic": "腐食電流から腐食の速さを求める",
+  "statement": {
+   "tex": "鉄が $\\mathrm{Fe}\\to\\mathrm{Fe^{2+}}+2e^-$ で一様に腐食し，その腐食電流密度が $1.0\\,\\mu\\mathrm{A/cm^2}$ だった．Fe のモル質量 $55.85\\,\\mathrm{g/mol}$，密度 $7.87\\,\\mathrm{g/cm^3}$，$F=96485\\,\\mathrm{C/mol}$，1年 $=3.156\\times10^7\\,\\mathrm s$．\n\\begin{enumerate}\n\\item 1年で表面が何 $\\mu\\mathrm m$ 減るか（有効数字3桁）．\n\\item 同じ電流密度で，面積 $1.0\\,\\mathrm{m^2}$ の鋼を守るために犠牲陽極の亜鉛（$65.38\\,\\mathrm{g/mol}$，$\\mathrm{Zn}\\to\\mathrm{Zn^{2+}}+2e^-$）が代わりに流す電流を1年流すと，亜鉛は何 g 消費されるか（有効数字3桁）．\n\\item 腐食電流密度が10倍になると，(1) の値はどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $11.6\\,\\mathrm{\\mu m}$ \\quad (2) $107\\,\\mathrm{g}$ \\quad (3) $116\\,\\mathrm{\\mu m}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 単位面積あたりの溶ける質量の速さは $\\dfrac{iM}{nF}=\\dfrac{1.0\\times10^{-6}\\times55.85}{2\\times96485}=2.89\\times10^{-10}\\,\\mathrm{g\\,cm^{-2}s^{-1}}$．密度で割って1年分にすると $1.16\\times10^{-3}\\,\\mathrm{cm}=\\boldsymbol{11.6\\,\\mu\\mathrm m}$．\n\n(2) 電流 $1.0\\times10^{-6}\\times10^4=1.0\\times10^{-2}\\,\\mathrm A$．1年の電気量 $3.156\\times10^5\\,\\mathrm C$，亜鉛 $\\dfrac{3.156\\times10^5}{2\\times96485}\\times65.38=\\boldsymbol{107\\,\\mathrm g}$．\n\n(3) 比例して $\\boldsymbol{116\\,\\mu\\mathrm m}$．\n\n腐食は電気化学反応なので，腐食電流（分極曲線のターフェル外挿などで求める）からファラデーの法則で質量の損失に直せる．犠牲陽極は鉄より卑な亜鉛が代わりに酸化されることで，鉄の溶出を止める．"
+   }
+  ],
+  "idea": {
+   "tex": "腐食電流 → ファラデーの法則で質量 → 密度で厚さ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [μm]：≈11.6\n(2) [g]：≈107\n(3) [μm]：≈116"
+  },
+  "methods": [],
+  "tags": [
+   "腐食",
+   "ファラデーの法則",
+   "犠牲陽極"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-03-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-03",
+  "level": 2,
+  "minutes": 12,
+  "theme": "鉛蓄電池の放電と硫酸の消費",
+  "topic": "鉛蓄電池の放電と硫酸の消費",
+  "statement": {
+   "tex": "鉛蓄電池の放電は $\\mathrm{Pb}+\\mathrm{PbO_2}+2\\mathrm{H_2SO_4}\\to2\\mathrm{PbSO_4}+2\\mathrm{H_2O}$ で，この反応で電子が2個流れる．$F=96485\\,\\mathrm{C/mol}$，$\\mathrm{H_2SO_4}$ $98.08$，$\\mathrm{H_2O}$ $18.02\\,\\mathrm{g/mol}$．\n\\begin{enumerate}\n\\item $1.0\\,\\mathrm{Ah}$ の放電で消費される $\\mathrm{H_2SO_4}$ の質量（g）を有効数字3桁で求めよ．\n\\item そのとき生じる水の質量（g）を有効数字3桁で求めよ．\n\\item $50\\,\\mathrm{Ah}$ の電池を完全に放電したとき消費される $\\mathrm{H_2SO_4}$（g）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3.66\\,\\mathrm{g}$ \\quad (2) $0.672\\,\\mathrm{g}$ \\quad (3) $1.8\\times10^{2}\\,\\mathrm{g}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$1.0\\,\\mathrm{Ah}=3600\\,\\mathrm C$，電子 $3600/96485=0.0373\\,\\mathrm{mol}$．反応式で電子2個あたり $\\mathrm{H_2SO_4}$ 2個，つまり電子1個あたり1個．\n\n(1) $0.0373\\times98.08=\\boldsymbol{3.66\\,\\mathrm g}$．\n\n(2) 電子1個あたり水1個：$0.0373\\times18.02=\\boldsymbol{0.672\\,\\mathrm g}$．\n\n(3) $50\\times3.66=\\boldsymbol{1.8\\times10^2\\,\\mathrm g}$．\n\n放電で硫酸が減り水が増えるので，電解液の密度が下がる．密度（比重）を測れば充電の状態がわかる．両極とも硫酸鉛になるので，放電しきって放置すると硫酸鉛が大きな結晶になり（サルフェーション），充電で戻りにくくなる．"
+   }
+  ],
+  "idea": {
+   "tex": "電気量 → 電子の物質量 → 反応式の係数で消費量．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [g]：≈3.66\n(2) [g]：≈0.672\n(3) [g]：≈183 (3%)"
+  },
+  "methods": [],
+  "tags": [
+   "鉛蓄電池",
+   "ファラデーの法則",
+   "化学量論"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "EC-03-004",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -224,7 +320,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) E [V]：≈0.118\n(2) E [mV]：≈-89.0"
+   "spec": "(1) E [V]：≈0.118 ±0.003abs\n(2) E [mV]：≈-89.0 ±0.5abs"
   },
   "methods": [],
   "tags": [
@@ -273,7 +369,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) E [V]：≈1.229 (0.2%)\n(2) ≈0.830\n(3) E [V]：≈1.481 (0.2%)\n(4) ≈0.47 (3%)"
+   "spec": "(1) E [V]：≈1.229 ±0.003abs\n(2) ≈0.830\n(3) E [V]：≈1.481 ±0.003abs\n(4) ≈0.47 (3%)"
   },
   "methods": [],
   "tags": [

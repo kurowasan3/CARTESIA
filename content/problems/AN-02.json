@@ -124,7 +124,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) K'：≈1.6e10 (3%)\n(2) pCa：≈6.25\n(3) 記述：EDTA がプロトン化して α(Y4−) が小さくなり K' が下がるため"
+   "spec": "(1) K'：≈1.6e10 (3%)\n(2) pCa：≈6.25 ±0.03abs\n(3) 記述：EDTA がプロトン化して α(Y4−) が小さくなり K' が下がるため"
   },
   "methods": [],
   "tags": [
@@ -138,6 +138,102 @@
   },
   "quality": {
    "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-02-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "滴定のデータから溶解度積を求める",
+  "topic": "滴定のデータから溶解度積を求める",
+  "statement": {
+   "tex": "$\\mathrm{Ca(OH)_2}$ の飽和水溶液 $25.00\\,\\mathrm{mL}$ を $0.0500\\,\\mathrm M$ の塩酸で滴定したところ，終点まで $21.0\\,\\mathrm{mL}$ を要した．$\\mathrm{Ca(OH)_2}$ のモル質量は $74.09\\,\\mathrm{g/mol}$．\n\\begin{enumerate}\n\\item 飽和溶液の $[\\mathrm{OH^-}]$（M）を求めよ．\n\\item 溶解度積 $K_{sp}$ を有効数字3桁で求めよ．\n\\item 溶解度（g/100 mL）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.0420\\,\\mathrm{M}$ \\quad (2) $3.70\\times10^{-5}$ \\quad (3) $0.156$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[\\mathrm{OH^-}]=0.0500\\times21.0/25.00=\\boldsymbol{0.0420\\,\\mathrm M}$．\n\n(2) $[\\mathrm{Ca^{2+}}]=0.0210\\,\\mathrm M$．$K_{sp}=0.0210\\times(0.0420)^2=\\boldsymbol{3.70\\times10^{-5}}$．\n\n(3) $0.0210\\times74.09=1.556\\,\\mathrm{g/L}$，$\\boldsymbol{0.156\\,\\mathrm{g/100\\,mL}}$．\n\n$\\mathrm{Ca(OH)_2}$ は水酸化物の中では溶けやすく，飽和溶液の pH は約 12.6 になる．溶解度積を表の値（約 $5\\times10^{-6}$）と比べると大きく出るのは，活量係数を1としたため（イオン強度が約 $0.06$ と大きい）で，濃い溶液ほど活量の補正が効く．"
+   }
+  ],
+  "idea": {
+   "tex": "飽和溶液の OH⁻ を滴定すれば溶解度がわかり，$K_{sp}$ が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [M]：≈0.0420\n(2) K_sp：≈3.70e-5\n(3) [g/100mL]：≈0.156"
+  },
+  "methods": [],
+  "tags": [
+   "溶解度積",
+   "滴定",
+   "活量"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "AN-02-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "陽イオン交換樹脂の交換容量と硬水の軟化",
+  "topic": "陽イオン交換樹脂の交換容量と硬水の軟化",
+  "statement": {
+   "tex": "H 形の陽イオン交換樹脂 $1.00\\,\\mathrm g$ に NaCl 水溶液を十分流し，出てきた溶液を $0.100\\,\\mathrm M$ NaOH で滴定すると $42.5\\,\\mathrm{mL}$ を要した．Ca の原子量 $40.08$，$\\mathrm{CaCO_3}$ $100.09$．\n\\begin{enumerate}\n\\item 樹脂の交換容量（meq/g）を求めよ．\n\\item $\\mathrm{Ca^{2+}}$ を $120\\,\\mathrm{mg/L}$ 含む水 $10\\,\\mathrm L$ の $\\mathrm{Ca^{2+}}$ をすべて除くのに要る樹脂の質量（g）を有効数字3桁で求めよ．\n\\item この水の硬度を $\\mathrm{CaCO_3}$ に換算した濃度（mg/L）で表せ（有効数字3桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4.25\\,\\mathrm{meq/g}$ \\quad (2) $14.1\\,\\mathrm{g}$ \\quad (3) $300\\,\\mathrm{mg/L}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{Na^+}$ と入れ替わって出た $\\mathrm{H^+}$ が $0.100\\times42.5=4.25\\,\\mathrm{mmol}$．交換容量 $\\boldsymbol{4.25\\,\\mathrm{meq/g}}$．\n\n(2) $\\mathrm{Ca^{2+}}$ は $1200\\,\\mathrm{mg}/40.08=29.9\\,\\mathrm{mmol}$，2価なので $59.9\\,\\mathrm{meq}$．$59.9/4.25=\\boldsymbol{14.1\\,\\mathrm g}$．\n\n(3) $120/40.08\\times100.09=\\boldsymbol{300\\,\\mathrm{mg/L}}$（かなりの硬水）．\n\n交換容量は「当量」（電荷の量）で数えるので，2価のイオンは1個で2つの交換基を使う．樹脂は2価のイオンをより強く保持するので，硬水の軟化では $\\mathrm{Na^+}$ 形の樹脂が $\\mathrm{Ca^{2+}}$ を取り込む．濃い食塩水を流すと，質量作用で $\\mathrm{Na^+}$ 形に戻せる（再生）．"
+   }
+  ],
+  "idea": {
+   "tex": "交換容量は電荷の当量で数える．2価のイオンは2当量．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [meq/g]：4.25\n(2) [g]：≈14.1\n(3) [mg/L]：≈300"
+  },
+  "methods": [],
+  "tags": [
+   "イオン交換",
+   "交換容量",
+   "硬度"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
    "checks": {
     "dual": false,
     "sympy": false,
@@ -197,6 +293,54 @@
   }
  },
  {
+  "id": "AN-02-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "AN-02",
+  "level": 3,
+  "minutes": 15,
+  "theme": "弱酸の塩の溶解度の pH 依存（CaF₂）",
+  "topic": "弱酸の塩の溶解度の pH 依存（CaF₂）",
+  "statement": {
+   "tex": "$\\mathrm{CaF_2}$ の溶解度積は $3.9\\times10^{-11}$，HF の酸解離定数は $6.8\\times10^{-4}$ である．溶解度を $s$ とすると，溶けた F の全量は $2s$ で，そのうち $\\mathrm F^-$ の割合は $\\dfrac{K_a}{K_a+[\\mathrm H^+]}$ である．\n\\begin{enumerate}\n\\item 中性（HF の生成を無視できる）での溶解度（M）を有効数字2桁で求めよ．\n\\item pH 2.00 での溶解度（M）を有効数字2桁で求めよ．\n\\item 溶解度が (1) のちょうど2倍になる pH を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.1\\times10^{-4}\\,\\mathrm{M}$ \\quad (2) $1.3\\times10^{-3}\\,\\mathrm{M}$ \\quad (3) $2.91$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$K_{sp}=s\\left(\\dfrac{2sK_a}{K_a+[\\mathrm H^+]}\\right)^2$ より $s=s_0\\left(1+\\dfrac{[\\mathrm H^+]}{K_a}\\right)^{2/3}$，$s_0=(K_{sp}/4)^{1/3}$．\n\n(1) $s_0=(3.9\\times10^{-11}/4)^{1/3}=\\boldsymbol{2.1\\times10^{-4}\\,\\mathrm M}$．\n\n(2) $1+10^{-2}/6.8\\times10^{-4}=15.7$，$s=2.14\\times10^{-4}\\times15.7^{2/3}=\\boldsymbol{1.3\\times10^{-3}\\,\\mathrm M}$．\n\n(3) $(1+[\\mathrm H^+]/K_a)^{2/3}=2$ より $1+[\\mathrm H^+]/K_a=2^{3/2}=2.83$，$[\\mathrm H^+]=1.24\\times10^{-3}$，$\\mathrm{pH}=\\boldsymbol{2.91}$．\n\n陰イオンが弱酸の共役塩基である塩は酸に溶けやすくなる．歯のエナメル質（ヒドロキシアパタイト）が酸で溶け，フッ化物（フルオロアパタイト，HF の $\\mathrm pK_a$ がリン酸より低い）で溶けにくくなるのも同じ考え方である．"
+   }
+  ],
+  "idea": {
+   "tex": "陰イオンがプロトン化すると，溶けた量の一部しか溶解度積に効かなくなり，溶解度が上がる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) [M]：≈2.14e-4\n(2) [M]：≈1.34e-3\n(3) pH：≈2.91 (0.5%)"
+  },
+  "methods": [],
+  "tags": [
+   "溶解度",
+   "pH",
+   "弱酸の塩"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "AN-02-005",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -223,7 +367,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) pH：≈3.39\n(2) [Cu2+] [mol/L]：≈1.0e-21\n(3) 記述：S2− 濃度が [H+]^2 に反比例するので，酸性では K_sp の小さい硫化物だけを沈殿させ分離できる"
+   "spec": "(1) pH：≈3.39 ±0.03abs\n(2) [Cu2+] [mol/L]：≈1.0e-21\n(3) 記述：S2− 濃度が [H+]^2 に反比例するので，酸性では K_sp の小さい硫化物だけを沈殿させ分離できる"
   },
   "methods": [],
   "tags": [

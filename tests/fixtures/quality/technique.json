@@ -1,0 +1,6 @@
+{
+  "id": "tech.zz-ice", "former": [], "name": "作り物の解法", "group": "g", "kind": "standard",
+  "summary": "要約", "essence": "核心", "when": "場面", "cue": "着眼点", "caution": "注意",
+  "pre": [], "rec": [], "rel": [], "alt": [], "tags": ["平衡"], "weak": [],
+  "status": "draft", "review": {"ai": [], "expert": [], "legacy": {"reviewed": false}}
+}

@@ -1,0 +1,7 @@
+{
+  "id": "law.zz-test", "former": ["law.zz-old"], "kind": "law", "name": "作り物の法則", "aliases": ["ZZ則", "ZZ の式"],
+  "field": "TH-01", "summary": "テスト用の項目．", "tex": "a=b", "conditions": [{"text": "理想的なとき"}],
+  "misconceptions": [{"wrong": "常に成り立つ", "right": "条件つき"}], "links": {"requires": [], "related": []},
+  "sources": [{"title": "テスト用の教科書", "chapter": "1"}], "problems": ["ZZ-01-001"],
+  "status": "draft", "review": {"ai": [], "expert": [], "legacy": {"reviewed": false}}
+}

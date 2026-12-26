@@ -96,6 +96,102 @@
   }
  },
  {
+  "id": "SF-02-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SF-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "ホール効果でキャリアの密度と種類を決める",
+  "topic": "ホール効果でキャリアの密度と種類を決める",
+  "statement": {
+   "tex": "厚さ $t=1.0\\,\\mathrm{mm}$ の半導体の板に電流 $I=0.10\\,\\mathrm A$ を流し，板に垂直に磁束密度 $B=0.50\\,\\mathrm T$ をかけると，電流と磁場の両方に垂直な向きにホール電圧 $V_H=2.0\\,\\mu\\mathrm V$ が生じた．キャリアが1種類のとき $V_H=\\dfrac{IB}{nqt}$ である（$q=1.602\\times10^{-19}\\,\\mathrm C$）．\n\\begin{enumerate}\n\\item キャリアの密度 $n$（$\\mathrm{m^{-3}}$）を有効数字2桁で求めよ．\n\\item それは何 $\\mathrm{cm^{-3}}$ か．\n\\item ホール電圧の符号から何が分かるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.6\\times10^{26}\\,\\mathrm{m^{-3}}$ \\quad (2) $1.6\\times10^{20}\\,\\mathrm{cm^{-3}}$ \\quad (3) キャリアの電荷の符号（n 型か p 型か）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $n=\\dfrac{IB}{qV_Ht}=\\dfrac{0.10\\times0.50}{1.602\\times10^{-19}\\times2.0\\times10^{-6}\\times1.0\\times10^{-3}}=\\boldsymbol{1.6\\times10^{26}\\,\\mathrm{m^{-3}}}$．\n\n(2) $\\boldsymbol{1.6\\times10^{20}\\,\\mathrm{cm^{-3}}}$．高濃度にドープした半導体の値．\n\n(3) ローレンツ力は電荷の符号によらず同じ側にキャリアを寄せるので，寄ったキャリアが正か負かで電圧の符号が逆になる．符号から主なキャリアが電子（n 型）か正孔（p 型）かが分かる．\n\n電気伝導率 $\\sigma=nq\\mu$ だけでは密度 $n$ と移動度 $\\mu$ を分けられないが，ホール効果で $n$ を決めれば $\\mu$ も求まる．"
+   }
+  ],
+  "idea": {
+   "tex": "ホール電圧はキャリアの密度に反比例し，符号はキャリアの電荷の符号を示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) n [m^-3]：≈1.56e26 (5%)\n(2) n [cm^-3]：≈1.56e20 (5%)\n(3) 記述：キャリアの電荷の符号（n型かp型か）"
+  },
+  "methods": [],
+  "tags": [
+   "ホール効果",
+   "半導体",
+   "キャリア密度"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "SF-02-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "SF-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "固体電解質のイオン伝導率の温度依存",
+  "topic": "固体電解質のイオン伝導率の温度依存",
+  "statement": {
+   "tex": "ある固体電解質のイオン伝導率 $\\sigma$ は $\\sigma T=Ae^{-E_a/k_BT}$ に従う．$300\\,\\mathrm K$ で $1.0\\times10^{-4}\\,\\mathrm{S/cm}$，$400\\,\\mathrm K$ で $1.0\\times10^{-2}\\,\\mathrm{S/cm}$ だった．$k_B=8.617\\times10^{-5}\\,\\mathrm{eV/K}$．\n\\begin{enumerate}\n\\item 活性化エネルギー（eV）を有効数字3桁で求めよ．\n\\item $350\\,\\mathrm K$ の伝導率（S/cm）を有効数字2桁で求めよ．\n\\item 液体の電解液の伝導率（約 $10^{-2}\\,\\mathrm{S/cm}$）に並ぶのは何 K か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.506\\,\\mathrm{eV}$ \\quad (2) $1.4\\times10^{-3}\\,\\mathrm{S/cm}$ \\quad (3) $400\\,\\mathrm{K}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\ln\\dfrac{(1.0\\times10^{-2})(400)}{(1.0\\times10^{-4})(300)}=\\ln133.3=4.893=\\dfrac{E_a}{k_B}\\left(\\dfrac1{300}-\\dfrac1{400}\\right)$ より $E_a=\\boldsymbol{0.506\\,\\mathrm{eV}}$．\n\n(2) $\\sigma T$ を $350\\,\\mathrm K$ に内挿：$\\sigma=\\dfrac{0.030\\times e^{-5872(1/350-1/300)}}{350}=\\boldsymbol{1.4\\times10^{-3}\\,\\mathrm{S/cm}}$．\n\n(3) 与えられたデータから $\\boldsymbol{400\\,\\mathrm K}$．\n\nイオンが格子の空孔や隙間を跳び移る（ホッピング）ので，伝導率は活性化型の温度依存を示す．全固体電池では，活性化エネルギーの小さい（$0.2$〜$0.3\\,\\mathrm{eV}$）硫化物などで室温でも液体並みの伝導率を目指している．前因子の $1/T$ は，跳び移りの拡散係数とネルンスト＝アインシュタインの関係から来る．"
+   }
+  ],
+  "idea": {
+   "tex": "ホッピング伝導は σT が活性化型．2点から活性化エネルギーを決めて内挿する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) E_a [eV]：≈0.506\n(2) σ [S/cm]：≈1.40e-3\n(3) T [K]：400"
+  },
+  "methods": [],
+  "tags": [
+   "イオン伝導",
+   "固体電解質",
+   "活性化エネルギー"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "hidden",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "SF-02-003",
   "schema": "lemma.problem/1",
   "kind": "written",

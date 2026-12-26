@@ -383,6 +383,30 @@ def to_problem(rec, key, issues):
     return p
 
 
+def carry_quality(content, out, notes):
+    """品質の移行（1-B）の後は、取り込みで品質の記録を作り直さない（第2.4版 5節・1.3節）。
+    今の content/ にある問題は quality をそのまま引き継ぎ（公開状態だけは「非表示」タグから）、
+    新しい問題は新しい形（ai・expert は空、管理表の「検証」の列は legacy にだけ書く）にする。
+    移行の前（台帳が無い）は何もしない（旧形式のまま）。本格的な引き継ぎの検査は 1-C"""
+    if not (content / 'quality' / 'transition-ledger.json').exists():
+        return
+    old = {}
+    for f in (content / 'problems').glob('*.json'):
+        for p in json.loads(f.read_text(encoding='utf-8')):
+            old[p.get('id')] = p.get('quality')
+    for items in out.values():
+        for p in items:
+            q = p['quality']
+            prev = old.get(p['id'])
+            if isinstance(prev, dict) and 'ai' in prev:
+                p['quality'] = dict(prev, status=q['status'])
+            else:
+                legacy = {'checks': q['checks'], 'verified': q['verified'], 'from': '管理表の取り込み（1-B の後）'}
+                p['quality'] = {'status': q['status'], 'ai': [], 'expert': [], 'legacy': legacy}
+            if q.get('issues'):
+                notes.append(f'{p["id"]}: 取り込みの注意 {", ".join(q["issues"])}（移行の後は quality に書かない）')
+
+
 def convert(src, content=ROOT / 'content', new_fields=False):
     """Excel を読み、content/problems/*.json と content/meta.json を書く。戻り値：(問題数, 注意の一覧)"""
     src, content = Path(src), Path(content)
@@ -440,6 +464,7 @@ def convert(src, content=ROOT / 'content', new_fields=False):
             notes.append(f'{where}: ' + ', '.join(issues))
     if errors:
         raise ImportFailure('\n'.join(errors))
+    carry_quality(content, out, notes)
     if new_fields:
         tax.save()
     pdir = content / 'problems'
