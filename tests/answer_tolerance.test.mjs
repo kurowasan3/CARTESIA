@@ -5,6 +5,7 @@
 //   ・pH 8.72 の欄で 8.55 が不正解になること（課題 A-1 の再現）
 import fs from 'fs';
 import { parseSpec, checkField, fieldTeX } from '../js/answer.js';
+import { makeProblem } from '../js/drill.js';
 
 let passed = 0;
 const fail = (...a) => { console.log('FAIL', ...a); process.exitCode = 1; };
@@ -143,6 +144,14 @@ T('(1) {4+sqrt(5), 4-sqrt(5)}', '4±√5', true);
     else { passed++; n++; }
   }
   if (n !== 31) fail('対象の欄の数', n);
+}
+
+// ---- 計算トレーニングの pH：難しさに関係なく絶対誤差 ±0.02（相対誤差 1% だと pH 13 で ±0.13 まで正解になっていた）
+for (let i = 0; i < 300; i++) {
+  const p = makeProblem('ph'), v = parseFloat(p.ans.replace('≈', '')), f = p.field;
+  const at = (x) => checkField(f, { mode: 'plain', text: x.toFixed(2) }).ok;
+  if (f.tolAbs === 0.02 && at(v) && at(v + 0.02) && at(v - 0.02) && !at(v + 0.03) && !at(v - 0.03)) passed++;
+  else { fail('計算トレーニングの pH の許容誤差', p.ans); break; }
 }
 
 console.log(`answer_tolerance.test: ${passed} 件 OK${process.exitCode ? '（失敗あり）' : ''}`);

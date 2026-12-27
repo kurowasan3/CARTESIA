@@ -6,6 +6,7 @@
 //              2H2 + O2 -> 2H2O、Cu^2+ + 2e- -> Cu、N2 + 3H2 <=> 2NH3（(aq) (s) (l) (g) は無視）
 //   構造式   … SMILES。原子のつながり方（各原子の元素・結合している H の数）と全体の電荷が同じなら正解。
 //              結合の次数の書き方（ケクレ構造と芳香族の小文字・共鳴構造の電荷の置き方）と立体（@ / \）は問わない。
+//              同位体の指定（[13C]・[2H]）は区別する（標識した位置がちがえば別の構造）。
 
 const ELEMENTS = ('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr '
   + 'Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir '
@@ -258,7 +259,7 @@ export function parseSmiles(text) {
       if (!ELSET.has(el)) throw new Error(`元素記号「${el}」がありません`);
       let ch = 0;
       if (m[5]) { const sign = m[5][0] === '+' ? 1 : -1; const d = m[5].match(/\d+/); ch = sign * (d ? +d[0] : m[5].length); }
-      addAtom({ el, arom, bracket: true, h: m[4] ? (m[4].length > 1 ? +m[4].slice(1) : 1) : 0, charge: ch });
+      addAtom({ el, arom, bracket: true, iso: m[1] ? +m[1] : 0, h: m[4] ? (m[4].length > 1 ? +m[4].slice(1) : 1) : 0, charge: ch });
       i = j + 1; continue;
     }
     const two = s.slice(i, i + 2);
@@ -279,10 +280,10 @@ export function parseSmiles(text) {
     const v = ORGANIC[a.el].find(x => x >= sum);
     a.h = v == null ? 0 : v - sum;
   }
-  // [H] の原子は、となりの原子の H にまとめる（H2 のような H だけの分子はそのまま）
+  // [H] の原子は、となりの原子の H にまとめる（H2 のような H だけの分子と、同位体を指定した [2H] などはそのまま）
   const drop = new Set();
   for (const [k, a] of atoms.entries()) {
-    if (a.el === 'H' && a.nb.length === 1 && atoms[a.nb[0]].el !== 'H' && !a.charge) { atoms[a.nb[0]].h += 1 + a.h; drop.add(k); }
+    if (a.el === 'H' && a.nb.length === 1 && atoms[a.nb[0]].el !== 'H' && !a.charge && !(a.iso > 1)) { atoms[a.nb[0]].h += 1 + a.h; drop.add(k); }
   }
   const idx = new Map(); const out = [];
   atoms.forEach((a, k) => { if (!drop.has(k)) { idx.set(k, out.length); out.push(a); } });
@@ -290,7 +291,7 @@ export function parseSmiles(text) {
   for (const b of bonds) if (idx.has(b.a) && idx.has(b.b)) { adj[idx.get(b.a)].add(idx.get(b.b)); adj[idx.get(b.b)].add(idx.get(b.a)); }
   const counts = {}; let charge = 0;
   for (const a of out) { counts[a.el] = (counts[a.el] || 0) + 1; if (a.h) counts.H = (counts.H || 0) + a.h; charge += a.charge; }
-  return { atoms: out.map(a => ({ el: a.el, h: a.h, charge: a.charge })), adj, formula: { counts, charge } };
+  return { atoms: out.map(a => ({ el: a.el, h: a.h, charge: a.charge, iso: a.iso || 0 })), adj, formula: { counts, charge } };
 }
 
 // 原子のつながり（元素と H の数で色を付けたグラフ）が同じか
@@ -299,7 +300,7 @@ export function sameStructure(u, e) {
   const n = u.atoms.length;
   if (n !== e.atoms.length) return false;
   const refine = (g) => {
-    let col = g.atoms.map(a => `${a.el}${a.h}`);
+    let col = g.atoms.map(a => `${a.iso || ''}${a.el}${a.h}`);
     let classes = new Set(col).size;
     for (let it = 0; it <= g.atoms.length; it++) {
       const next = col.map((c, k) => c + '|' + [...g.adj[k]].map(j => col[j]).sort().join(','));

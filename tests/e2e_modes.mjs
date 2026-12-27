@@ -1,10 +1,10 @@
 // 解答の形式（設定）を切り替えて、記述式・選択式・自己採点の画面と記録を確かめる（Playwright・Chromium）
 //   node tests/e2e_modes.mjs [問題ID]      SHOTS=フォルダ を付けるとスクリーンショットを保存
 import http from 'http'; import fs from 'fs'; import path from 'path';
-import { createRequire } from 'module';
+import { createRequire } from 'module'; import { fileURLToPath } from 'url';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = process.env.SHOTS || null;
 const SHOT = !!out;
 let failed = 0;

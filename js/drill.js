@@ -184,12 +184,12 @@ const GEN = {
   ],
   ph: [
     () => { const c = pick([1.0e-1, 5.0e-2, 1.0e-2, 2.0e-3, 1.0e-3]), base = Math.random() < 0.5, pH = base ? 14 + Math.log10(c) : -Math.log10(c);
-      return { q: `${tex(String(c))}\\,\\mathrm{mol/L}\\ ${base ? '\\mathrm{NaOH}' : '\\mathrm{HCl}'}`, ask: 'pH を求めよ（$K_w=1.0\\times10^{-14}$）', ans: `≈${pH.toFixed(2)} (1%)`, a: `\\mathrm{pH}=${pH.toFixed(2)}` }; },
+      return { q: `${tex(String(c))}\\,\\mathrm{mol/L}\\ ${base ? '\\mathrm{NaOH}' : '\\mathrm{HCl}'}`, ask: 'pH を求めよ（$K_w=1.0\\times10^{-14}$）', ans: `≈${pH.toFixed(2)} ±0.02abs`, a: `\\mathrm{pH}=${pH.toFixed(2)}` }; },
     () => { const [nm, Ka] = pick([['酢酸', 1.8e-5], ['ギ酸', 1.8e-4], ['安息香酸', 6.3e-5], ['HCN', 6.2e-10], ['フッ化水素', 6.8e-4]]), c = pick([0.10, 0.010, 0.050, 0.20]);
       const h = (-Ka + Math.sqrt(Ka * Ka + 4 * Ka * c)) / 2, pH = -Math.log10(h);
-      return { q: `${c}\\,\\mathrm{mol/L}\\ \\text{${nm}}\\ (K_a=${tex(String(Ka))})`, ask: 'pH を求めよ（電離の2次方程式を解く）', ans: `≈${pH.toFixed(2)} (1%)`, a: `\\mathrm{pH}=${pH.toFixed(2)}` }; },
+      return { q: `${c}\\,\\mathrm{mol/L}\\ \\text{${nm}}\\ (K_a=${tex(String(Ka))})`, ask: 'pH を求めよ（電離の2次方程式を解く）', ans: `≈${pH.toFixed(2)} ±0.02abs`, a: `\\mathrm{pH}=${pH.toFixed(2)}` }; },
     () => { const pKa = pick([4.76, 7.20, 9.25, 3.75]), r = pick([0.25, 0.5, 2, 4, 10]), pH = pKa + Math.log10(r);
-      return { q: `\\mathrm pK_a=${pKa},\\quad [\\mathrm{A^-}]/[\\mathrm{HA}]=${r}`, ask: '緩衝液の pH を求めよ', ans: `≈${pH.toFixed(2)} (1%)`, a: `\\mathrm{pH}=${pH.toFixed(2)}` }; },
+      return { q: `\\mathrm pK_a=${pKa},\\quad [\\mathrm{A^-}]/[\\mathrm{HA}]=${r}`, ask: '緩衝液の pH を求めよ', ans: `≈${pH.toFixed(2)} ±0.02abs`, a: `\\mathrm{pH}=${pH.toFixed(2)}` }; },
   ],
   gas: [
     () => { const n = pick([0.500, 1.00, 2.00]), T = pick([273, 298, 300, 350, 400]), V = pick([1.00, 5.00, 10.0, 22.4]), p = n * 8.314 * T / (V / 1000) / 1000;
