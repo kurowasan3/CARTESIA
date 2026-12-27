@@ -314,7 +314,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $[\\mathrm A]=a/2$ のとき $[\\mathrm B]=b-a/2$．$\\ln\\dfrac{(b-a/2)a}{(a/2)b}=\\ln\\dfrac{2b-a}{b}$ より $\\boldsymbol{t=\\dfrac{1}{(b-a)k}\\ln\\dfrac{2b-a}{b}}$．\n\n(2) $\\dfrac{\\ln1.5}{0.010\\times0.50}=\\boldsymbol{81.1\\,\\mathrm s}$．\n\n(3) $\\ln\\dfrac{2b-a}{b}\\approx\\dfrac ab$ … ではなく，$\\ln(2-a/b)\\to\\ln2$，$b-a\\to b$ なので $\\boldsymbol{t\\approx\\dfrac{\\ln2}{kb}}$：見かけの1次反応（擬1次，$k_{\\mathrm{obs}}=kb$）．一方の反応物を大過剰にして次数を1つずつ調べる方法を孤立法という．"
+    "tex": "(1) $[\\mathrm A]=a/2$ のとき $[\\mathrm B]=b-a/2$．$\\ln\\dfrac{(b-a/2)a}{(a/2)b}=\\ln\\dfrac{2b-a}{b}$ より $\\boldsymbol{t=\\dfrac{1}{(b-a)k}\\ln\\dfrac{2b-a}{b}}$．\n\n(2) $\\dfrac{\\ln1.5}{0.010\\times0.50}=\\boldsymbol{81.1\\,\\mathrm s}$．\n\n(3) $\\ln\\dfrac{2b-a}{b}=\\ln\\left(2-\\dfrac ab\\right)\\to\\ln2$，$b-a\\to b$ なので $\\boldsymbol{t\\approx\\dfrac{\\ln2}{kb}}$：見かけの1次反応（擬1次，$k_{\\mathrm{obs}}=kb$）．一方の反応物を大過剰にして次数を1つずつ調べる方法を孤立法という．"
    }
   ],
   "idea": {
@@ -414,7 +414,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 1次反応の半減期は一定なので，$1/4$ になるには半減期2回分：$\\boldsymbol2$．\n\n(2) 2次反応では $1/[\\mathrm A]-1/[\\mathrm A]_0=kt$．半分：$kt_{1/2}=1/[\\mathrm A]_0$，$1/4$：$kt_{3/4}=3/[\\mathrm A]_0$．比は $\\boldsymbol3$．濃度が減るほど遅くなる．\n\n(3) $n\\ne1$ では $t_{3/4}/t_{1/2}=\\dfrac{4^{n-1}-1}{2^{n-1}-1}=2^{n-1}+1$．$2^{n-1}=1.41$ より $n-1=0.50$，$n=\\boldsymbol{1.5}$（例：$\\mathrm{H_2}+\\mathrm{Br_2}$ の初期段階の臭素についての次数）．\n\nこの比は初濃度にも速度定数にもよらないので，1回の実験の濃度–時間曲線から次数を見分けられる．"
+    "tex": "(1) 1次反応の半減期は一定なので，$1/4$ になるには半減期2回分：$\\boldsymbol2$．\n\n(2) 2次反応では $1/[\\mathrm A]-1/[\\mathrm A]_0=kt$．半分：$kt_{1/2}=1/[\\mathrm A]_0$，$1/4$：$kt_{3/4}=3/[\\mathrm A]_0$．比は $\\boldsymbol3$．濃度が減るほど遅くなる．\n\n(3) $n\\ne1$ では $t_{3/4}/t_{1/2}=\\dfrac{4^{n-1}-1}{2^{n-1}-1}=2^{n-1}+1$．$2^{n-1}=1.41$ より $n-1=0.50$，$n=\\boldsymbol{1.5}$（例：アセトアルデヒドの熱分解．連鎖反応で，次数が分数になる）．\n\nこの比は初濃度にも速度定数にもよらないので，1回の実験の濃度–時間曲線から次数を見分けられる．"
    }
   ],
   "idea": {

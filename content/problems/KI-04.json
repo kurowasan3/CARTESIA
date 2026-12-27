@@ -114,7 +114,7 @@
   "theme": "競合阻害",
   "topic": "競合阻害",
   "statement": {
-   "tex": "前問の酵素（$K_m=2.0\\,\\mathrm{mmol/L}$，$V_{\\max}=10\\,\\mu\\mathrm{mol\\,L^{-1}s^{-1}}$）に，競合阻害剤（阻害定数 $K_i=5.0\\,\\mu\\mathrm{mol/L}$）を $10\\,\\mu\\mathrm{mol/L}$ 加える．競合阻害では見かけの $K_m$ が $K_m\\left(1+\\dfrac{[\\mathrm I]}{K_i}\\right)$ になり，$V_{\\max}$ は変わらない．\n\\begin{enumerate}\n\\item 見かけの $K_m$（mmol/L）を求めよ．\n\\item $[\\mathrm S]=2.0\\,\\mathrm{mmol/L}$ での $v$ を求めよ．\n\\item ラインウィーバー＝バークプロット（$1/v$ 対 $1/[\\mathrm S]$）で，阻害剤の有無で変わらないのは傾きと縦軸切片のどちらか．\n\\end{enumerate}"
+   "tex": "ある酵素（$K_m=2.0\\,\\mathrm{mmol/L}$，$V_{\\max}=10\\,\\mu\\mathrm{mol\\,L^{-1}s^{-1}}$）に，競合阻害剤（阻害定数 $K_i=5.0\\,\\mu\\mathrm{mol/L}$）を $10\\,\\mu\\mathrm{mol/L}$ 加える．競合阻害では見かけの $K_m$ が $K_m\\left(1+\\dfrac{[\\mathrm I]}{K_i}\\right)$ になり，$V_{\\max}$ は変わらない．\n\\begin{enumerate}\n\\item 見かけの $K_m$（mmol/L）を求めよ．\n\\item $[\\mathrm S]=2.0\\,\\mathrm{mmol/L}$ での $v$ を求めよ．\n\\item ラインウィーバー＝バークプロット（$1/v$ 対 $1/[\\mathrm S]$）で，阻害剤の有無で変わらないのは傾きと縦軸切片のどちらか．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1) $6.0\\,\\mathrm{mmol/L}$ \\quad (2) $2.5$ \\quad (3) 縦軸切片"
@@ -222,7 +222,7 @@
   "theme": "不均一触媒のラングミュア＝ヒンシェルウッド機構",
   "topic": "不均一触媒のラングミュア＝ヒンシェルウッド機構",
   "statement": {
-   "tex": "表面に吸着した A と B が反応する．同じサイトを取り合う競争吸着で，被覆率は\n\\[\\theta_A=\\frac{K_Ap_A}{1+K_Ap_A+K_Bp_B},\\quad \\theta_B=\\frac{K_Bp_B}{1+K_Ap_A+K_Bp_B}\\]\nであり，反応速度は $v=k\\theta_A\\theta_B$ である．\n\\begin{enumerate}\n\\item $v$ を $k,K_A,K_B,p_A,p_B$ で表せ．\n\\item $p_B$ を一定にして $p_A$ を変えたとき，$v$ を最大にする $p_A$ を求めよ．\n\\item そのときの $\\theta_A$ を $K_B,p_B$ を用いずに答えよ（数値）．ただし $K_Bp_B\\ll1$ とする．\n\\item $p_A$ を (2) より大きくすると速度が下がる理由を述べよ．\n\\end{enumerate}"
+   "tex": "表面に吸着した A と B が反応する．同じサイトを取り合う競争吸着で，被覆率は\n\\[\\theta_A=\\frac{K_Ap_A}{1+K_Ap_A+K_Bp_B},\\quad \\theta_B=\\frac{K_Bp_B}{1+K_Ap_A+K_Bp_B}\\]\nであり，反応速度は $v=k\\theta_A\\theta_B$ である．\n\\begin{enumerate}\n\\item $v$ を $k,K_A,K_B,p_A,p_B$ で表せ．\n\\item $p_B$ を一定にして $p_A$ を変えたとき，$v$ を最大にする $p_A$ を求めよ．\n\\item そのときの $\\theta_A$ を数値で答えよ．\n\\item $p_A$ を (2) より大きくすると速度が下がる理由を述べよ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1) $\\dfrac{kK_AK_Bp_Ap_B}{(1+K_Ap_A+K_Bp_B)^2}$ \\quad (2) $\\dfrac{1+K_Bp_B}{K_A}$ \\quad (3) $\\dfrac12$ \\quad (4) 解説参照"
@@ -231,7 +231,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\boldsymbol{v=\\dfrac{kK_AK_Bp_Ap_B}{(1+K_Ap_A+K_Bp_B)^2}}$．\n\n(2) $u=K_Ap_A$，$c=1+K_Bp_B$ とおくと $v\\propto\\dfrac{u}{(c+u)^2}$．微分して $(c+u)-2u=0$，$u=c$．$\\boldsymbol{p_A=\\dfrac{1+K_Bp_B}{K_A}}$．\n\n(3) $\\theta_A=\\dfrac{c}{2c}=\\boldsymbol{\\dfrac12}$（$K_Bp_B\\ll1$ ならば $\\theta_B\\approx0$）．\n\n(4) A が表面を覆いすぎると，B が吸着するサイトがなくなる（A による自己阻害）．$p_A$ に対する速度の極大は，吸着した種どうしが反応するラングミュア＝ヒンシェルウッド機構の特徴で，気相の B が吸着した A に直接ぶつかるイーレー＝リディール機構では現れない．自動車の三元触媒での CO の酸化が典型例である．"
+    "tex": "(1) $\\boldsymbol{v=\\dfrac{kK_AK_Bp_Ap_B}{(1+K_Ap_A+K_Bp_B)^2}}$．\n\n(2) $u=K_Ap_A$，$c=1+K_Bp_B$ とおくと $v\\propto\\dfrac{u}{(c+u)^2}$．微分して $(c+u)-2u=0$，$u=c$．$\\boldsymbol{p_A=\\dfrac{1+K_Bp_B}{K_A}}$．\n\n(3) $\\theta_A=\\dfrac{c}{2c}=\\boldsymbol{\\dfrac12}$（$K_Bp_B$ の値によらない）．\n\n(4) A が表面を覆いすぎると，B が吸着するサイトがなくなる（A による自己阻害）．$p_A$ に対する速度の極大は，吸着した種どうしが反応するラングミュア＝ヒンシェルウッド機構の特徴で，気相の B が吸着した A に直接ぶつかるイーレー＝リディール機構では現れない．自動車の三元触媒での CO の酸化が典型例である．"
    }
   ],
   "idea": {
