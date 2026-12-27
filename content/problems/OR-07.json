@@ -300,7 +300,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 酢酸エチル（\\texttt{CCOC(C)=O}）．\n\n(2) $\\mathrm{CH_3COOH+C_2H_5OH\\rightleftarrows CH_3COOC_2H_5+H_2O}$（分子式では $\\mathrm{C_2H_4O_2+C_2H_6O\\rightleftarrows C_4H_8O_2+H_2O}$）．\n\n(3) エステルを $x\\,\\mathrm{mol}$ とすると，体積は約分されて\n\\[K=\\frac{x^2}{(1.0-x)^2}=4.0\\quad\\Longrightarrow\\quad\\frac{x}{1.0-x}=2.0,\\qquad x=\\boldsymbol{\\frac23\\,\\mathrm{mol}}\\]\n\n硫酸は触媒（カルボニル O をプロトン化して求電子性を上げる）であり，脱水剤として水を除くことで平衡を右にずらす役目もある．$\\mathrm{^{18}O}$ で標識したエタノールを使うと $\\mathrm{^{18}O}$ はエステルに入り，水には入らない（酸の OH が抜ける）．"
+    "tex": "(1) 酢酸エチル（\\texttt{CCOC(C)=O}）．\n\n(2) $\\mathrm{CH_3COOH+C_2H_5OH\\rightleftarrows CH_3COOC_2H_5+H_2O}$（分子式では $\\mathrm{C_2H_4O_2+C_2H_6O\\rightleftarrows C_4H_8O_2+H_2O}$）．\n\n(3) エステルを $x\\,\\mathrm{mol}$ とすると，体積は約分されて\n\\[K=\\frac{x^2}{(1.0-x)^2}=4.0\\quad\\Longrightarrow\\quad\\frac{x}{1.0-x}=2.0,\\qquad x=\\boldsymbol{\\frac23\\,\\mathrm{mol}}\\]\n\n硫酸は触媒（カルボニル O をプロトン化して求電子性を上げる）であり，平衡定数は変えない．多量に使うと，水を取り込んで平衡を右にずらす働きもする（この問題は少量なので考えない）．$\\mathrm{^{18}O}$ で標識したエタノールを使うと $\\mathrm{^{18}O}$ はエステルに入り，水には入らない（酸の OH が抜ける）．"
    }
   ],
   "idea": {
@@ -344,7 +344,7 @@
   "theme": "ケト–エノール互変異性",
   "topic": "ケト–エノール互変異性",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item 2,4-ペンタンジオンのエノール化の平衡定数 $K=[\\text{エノール}]/[\\text{ケト}]$ が非極性溶媒中で $4.0$ である．エノールの割合を求めよ．\n\\item アセトンでは $K\\approx6\\times10^{-9}$ である．2,4-ペンタンジオンのエノールが特に安定な理由を2つ述べよ．\n\\item 水中では 2,4-ペンタンジオンのエノールの割合が下がる理由を述べよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item 2,4-ペンタンジオンのエノール化の平衡定数 $K=[\\text{エノール}]/[\\text{ケト}]$ が，ある有機溶媒中で $4.0$ である．エノールの割合を求めよ．\n\\item アセトンでは $K\\approx6\\times10^{-9}$ である．2,4-ペンタンジオンのエノールが特に安定な理由を2つ述べよ．\n\\item 水中では 2,4-ペンタンジオンのエノールの割合が下がる理由を述べよ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1) $0.80$ \\quad (2)(3) 解説参照"
