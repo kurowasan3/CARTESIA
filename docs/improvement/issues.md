@@ -40,7 +40,7 @@
 - `docs/quality.md`・`docs/improvement-plan.md`・`docs/simulation.md`・`docs/techniques.md` が Lemma（数学）の文書のまま。特に `docs/quality.md` の「全問が検証済み」は CARTESIA では誤り
 - **直し方**：README の数字は build が書き出す統計から生成する（手で書かない）。Lemma の文書は `docs/lemma/` に移すか、冒頭に「Lemma の文書」と明記
 
-### A-6　解法カードが 0 枚（S2）
+### A-6　解法カードが 0 枚（S2）　→ 一部解決（v0.3.2：34枚・主な解法のある問題198問。専門家の確認は未実施）
 
 - **事実**：`data/techniques.json` は空、全問の `methods` が空。習熟度（`mastery.js`）・「この解法を使う問題」・解法の詳しい画面が、化学では何もしない
 - **直し方**：Phase 2（`roadmap.md`）
@@ -113,10 +113,10 @@ Phase 1 の前に残るもの：
 
 | ID | 内容 | 重要度 |
 |---|---|---|
-| C-1 | 計算トレーニングの pH の種目が相対誤差 1% で採点（`js/drill.js`、Lemma 系と共通のファイル） | S2 |
+| C-1 | （解決 v0.3.2）計算トレーニングの pH の種目が相対誤差 1% で採点 → 絶対誤差 ±0.02。pH の種目は CARTESIA だけにあり、Lemma には影響しない | S2 |
 | C-2 | `make_xlsx.py` が管理表の「検証:SymPy等」に一律「✓」を書く。さらに `xlsx_to_content.py` は管理表の「済」から `checks` を、「検証済み」列の「✓」または3つとも「済」から `verified` を作り、`build_app_data.py` がアプリに渡す（`ok: 1`）。証拠の無い検証状態が入り込む経路（今は全問 false なので実害なし）。`quality-standards.md` 第2版 5節で Phase 1 に直す | S2 |
 | C-3 | 品質の記録の新しい書式（`quality-standards.md` 5節）が未実装。全問が未確認のまま | S2 |
-| C-4 | 設定画面の版の表示が「CARTESIA v0.3」のまま（共通の `js/app.js`） | S4 |
+| C-4 | （解決 v0.3.2）設定画面の版の表示が「CARTESIA v0.3」のまま。`sw.js` と同じ版であることをテストで確かめる | S4 |
 | C-5 | 問題文の「0.05916 V（298 K）」は 298.15 K の値（298 K ちょうどでは 0.05913 V、差 0.05%）。慣例どおりで誤りではないが、厳密にするなら「25 °C」と書く | S4 |
 | C-6 | Phase 0.5 / 0.5.1 の変更が未コミット（`docs/improvement/` と新しいテスト・道具を含む） | — |
 | C-7 | 取り込み（`xlsx_to_content.py`）が content/ だけの項目を引き継がず、`check_sync.py` が問題の全項目を比べる。Phase 1 で確認の記録を content/ に持つと、取り込みで記録が消える（安全装置が止める）。品質基準 第2.1版 1.3節・data-sync.md 4節 | S2 |
