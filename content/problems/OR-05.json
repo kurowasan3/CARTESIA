@@ -28,6 +28,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 2\n(2) 1"
   },
+  "atlas": [
+   "rx.alkene-addition"
+  ],
   "technique_main": "or-intermediate",
   "technique_support": [],
   "methods": [],
@@ -140,6 +143,9 @@
     "id": "or-propene-ans"
    }
   ],
+  "atlas": [
+   "rx.alkene-addition"
+  ],
   "technique_main": "or-intermediate",
   "technique_support": [],
   "methods": [],
@@ -190,6 +196,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述：C2\n(2) 記述：trans\n(3) 2"
   },
+  "atlas": [
+   "rx.alkene-addition"
+  ],
   "technique_main": "or-stereo-track",
   "technique_support": [],
   "methods": [],
@@ -290,6 +299,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 2\n(2) 4\n(3) 記述：エンド体（二次軌道相互作用で遷移状態が安定化）\n(4) 記述：エキソ体が熱力学的に安定で，高温では可逆になり平衡支配になるため"
   },
+  "atlas": [
+   "rx.diels-alder"
+  ],
   "technique_main": "or-stereo-track",
   "technique_support": [],
   "methods": [],
@@ -390,6 +402,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述：メチル基\n(2) (2, 3)\n(3) k_r/k_c：≈4.9 (3%)"
   },
+  "atlas": [
+   "rx.alkene-addition"
+  ],
   "technique_main": "kn-branch",
   "technique_support": [],
   "methods": [],

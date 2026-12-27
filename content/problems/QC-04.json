@@ -29,6 +29,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 2\n(2) 5/2 ; 3/2\n(3) 2"
   },
+  "atlas": [
+   "con.mo-diatomic"
+  ],
   "technique_main": "qc-fill",
   "technique_support": [],
   "methods": [],
@@ -80,6 +83,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 1 ; 2\n(2) 2 ; 0\n(3) 5/2"
   },
+  "atlas": [
+   "con.mo-diatomic"
+  ],
   "technique_main": "qc-fill",
   "technique_support": [],
   "methods": [],
@@ -136,6 +142,9 @@
     "at": "q",
     "id": "qc-o2-mo"
    }
+  ],
+  "atlas": [
+   "con.mo-diatomic"
   ],
   "technique_main": "qc-fill",
   "technique_support": [],

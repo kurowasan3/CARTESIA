@@ -44,7 +44,11 @@
   "tags": "水のイオン積,ファントホッフの式,中性,pH",
   "input": "(1) K_w：≈9.9e-15 (3%)\n(2) K_w：≈2.36e-14 (5%)\n(3) pH：≈6.81 ±0.03abs",
   "technique_main": "eq-dg-k",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "law.dg-k",
+   "law.van-t-hoff"
+  ]
  },
  {
   "tid": "X01-4",

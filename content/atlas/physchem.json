@@ -85,7 +85,12 @@
     "calc.drill.thermo"
    ],
    "sim": [],
-   "misconceptions": [],
+   "misconceptions": [
+    {
+     "wrong": "ΔG が負の反応は、すぐに進む",
+     "right": "ΔG は進む向きを示すだけで、速さは示さない。室温の水素と酸素のように、ΔG が大きく負でも混ぜただけでは進まない反応がある"
+    }
+   ],
    "cards": "auto",
    "reviewed": false,
    "sources": [
@@ -121,7 +126,12 @@
    },
    "calc": [],
    "sim": [],
-   "misconceptions": [],
+   "misconceptions": [
+    {
+     "wrong": "物質は、いつも濃度の高い方から低い方へ移る",
+     "right": "移る向きを決めるのは化学ポテンシャル。相が違えば、濃度の低い方から高い方へ移ることもある（溶けやすさの違う2つの液体の間の分配など）"
+    }
+   ],
    "cards": "auto",
    "reviewed": false,
    "sources": [
@@ -287,7 +297,12 @@
    },
    "calc": [],
    "sim": [],
-   "misconceptions": [],
+   "misconceptions": [
+    {
+     "wrong": "ギブズエネルギーの温度変化の傾き (∂G/∂T) は −H である",
+     "right": "(∂G/∂T)_p = −S。H が出てくるのは、G/T を温度で微分したとき"
+    }
+   ],
    "cards": "auto",
    "reviewed": false,
    "sources": [
@@ -345,7 +360,12 @@
     "calc.drill.thermo"
    ],
    "sim": [],
-   "misconceptions": [],
+   "misconceptions": [
+    {
+     "wrong": "温度を上げると、平衡定数は必ず大きくなる",
+     "right": "大きくなるのは吸熱反応（ΔH° > 0）。発熱反応では小さくなる"
+    }
+   ],
    "cards": "auto",
    "reviewed": false,
    "sources": [
@@ -393,7 +413,12 @@
    },
    "calc": [],
    "sim": [],
-   "misconceptions": [],
+   "misconceptions": [
+    {
+     "wrong": "固体と液体の境界にも、この式を使える",
+     "right": "気体の体積だけを考える近似が成り立たない。融解曲線には、近似の前のクラペイロンの式 dp/dT = ΔH/(TΔV) を使う"
+    }
+   ],
    "cards": "auto",
    "reviewed": false,
    "sources": [
@@ -443,7 +468,11 @@
    "reviewed": false,
    "sources": [
     "アトキンス物理化学 第10版"
-   ]
+   ],
+   "figure": {
+    "id": "ki-arrhenius",
+    "caption": "アレニウスプロットの例（ln k を 1/T に対して描く）"
+   }
   },
   {
    "id": "con.steady-state",
@@ -478,7 +507,12 @@
     "sim.preset.consecutive",
     "sim.preset.michaelis-menten"
    ],
-   "misconceptions": [],
+   "misconceptions": [
+    {
+     "wrong": "定常状態近似では、すべての物質の濃度が一定になる",
+     "right": "一定とみなすのは反応性の高い中間体だけ。反応物は減り、生成物は増え続ける"
+    }
+   ],
    "cards": "auto",
    "reviewed": false,
    "sources": [
@@ -491,8 +525,7 @@
    "name": "ヘンダーソン＝ハッセルバルヒの式",
    "aliases": [
     "ヘンダーソン＝ハッセルバルヒの式",
-    "緩衝液",
-    "pKa"
+    "緩衝液"
    ],
    "field": "AN-01",
    "summary": "緩衝液の pH は pKa と、共役塩基と弱酸の濃度比の対数で決まる。半当量点では pH = pKa。",
@@ -526,12 +559,21 @@
    "sim": [
     "sim.preset.weak-acid-titration"
    ],
-   "misconceptions": [],
+   "misconceptions": [
+    {
+     "wrong": "緩衝液を薄めても、pH は決して変わらない",
+     "right": "比が変わらない範囲でほぼ一定なだけ。とても薄くすると、水の電離が効いて 7 に近づく"
+    }
+   ],
    "cards": "auto",
    "reviewed": false,
    "sources": [
     "アトキンス物理化学 第10版"
-   ]
+   ],
+   "figure": {
+    "id": "an-titration-curve",
+    "caption": "弱酸の滴定曲線の例。当量点の半分の体積での pH が pKa に当たる"
+   }
   },
   {
    "id": "law.nernst",
@@ -571,12 +613,950 @@
     "calc.drill.thermo"
    ],
    "sim": [],
-   "misconceptions": [],
+   "misconceptions": [
+    {
+     "wrong": "反応式を2倍にすると、電位も2倍になる",
+     "right": "電子の数 n と Q の指数が一緒に2倍になるので、電位は変わらない。2倍になるのは ΔG"
+    }
+   ],
    "cards": "auto",
    "reviewed": false,
    "sources": [
     "アトキンス物理化学 第10版"
    ]
+  },
+  {
+   "id": "con.isothermal-adiabatic",
+   "kind": "concept",
+   "name": "等温変化と断熱変化",
+   "aliases": [
+    "等温膨張",
+    "断熱膨張",
+    "断熱変化"
+   ],
+   "field": "TH-01",
+   "summary": "気体を膨張させるとき、温度を保つか（等温）、熱の出入りを断つか（断熱）で、着く状態も仕事も変わる。断熱では仕事の分だけ内部エネルギーが減り、温度が下がる。",
+   "tex": "\\begin{gathered}pV=\\text{一定}\\ (\\text{等温})\\\\[6pt] pV^{\\gamma}=\\text{一定}\\ (\\text{断熱})\\\\[6pt] \\gamma=\\frac{C_p}{C_V}\\end{gathered}",
+   "figure": {
+    "id": "th-pv-iso-adia",
+    "caption": "単原子理想気体 1 mol を 298 K、10 L から 20 L まで可逆に膨張させた例（計算で描いた）"
+   },
+   "conditions": [
+    {
+     "text": "理想気体で、変化が可逆（各瞬間に系と外界がつり合っている）"
+    },
+    {
+     "text": "断熱の式は、熱容量が温度によらないとみなせる範囲で使う"
+    }
+   ],
+   "derivation": [
+    {
+     "step": "可逆な断熱変化では dU = −p dV。理想気体では dU = nC_V dT"
+    },
+    {
+     "step": "p = nRT/V を代入して積分すると T V^(γ−1) = 一定"
+    },
+    {
+     "step": "T = pV/nR を使って T を消すと pV^γ = 一定"
+    }
+   ],
+   "facts": {},
+   "links": {
+    "related": [
+     "law.carnot",
+     "con.entropy"
+    ]
+   },
+   "calc": [
+    "calc.drill.thermo"
+   ],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "断熱変化では熱の出入りが無いので温度は変わらない",
+     "right": "熱の代わりに仕事でエネルギーが出入りするので、断熱膨張では温度が下がり、断熱圧縮では上がる（真空への自由膨張は、理想気体なら温度が変わらない）"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "law.carnot",
+   "kind": "law",
+   "name": "カルノーサイクルと熱機関の効率の上限",
+   "aliases": [
+    "カルノーサイクル",
+    "カルノーの定理",
+    "熱効率"
+   ],
+   "field": "TH-02",
+   "summary": "2つの熱源の間で働く熱機関の効率は、可逆なときに最大になり、熱源の温度だけで決まる。T–S 図では、四角形の面積が取り出せる仕事になる。",
+   "tex": "\\eta_{\\max}=1-\\frac{T_{\\text{low}}}{T_{\\text{high}}}",
+   "figure": {
+    "id": "th-carnot-ts",
+    "caption": "高温熱源 500 K、低温熱源 300 K のカルノーサイクルの T–S 図"
+   },
+   "conditions": [
+    {
+     "text": "可逆な熱機関のときに等号が成り立つ。実際の（不可逆な）熱機関の効率はこれより低い"
+    },
+    {
+     "text": "温度は絶対温度（K）"
+    },
+    {
+     "text": "決まった温度の2つの熱源の間で働く熱機関が対象（燃料電池のように熱を経ないものの上限ではない）"
+    }
+   ],
+   "derivation": [
+    {
+     "step": "可逆な1サイクルで、系のエントロピーは元に戻る：q_high/T_high = q_low/T_low",
+     "why": "con.entropy"
+    },
+    {
+     "step": "エネルギー保存より w = q_high − q_low"
+    },
+    {
+     "step": "η = w/q_high = 1 − T_low/T_high"
+    }
+   ],
+   "facts": {},
+   "links": {
+    "requires": [
+     "con.entropy"
+    ],
+    "related": [
+     "con.isothermal-adiabatic"
+    ]
+   },
+   "calc": [
+    "calc.drill.thermo"
+   ],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "摩擦などの損失を無くせば、熱をすべて仕事に変えられる",
+     "right": "損失が無くても、低温熱源に T_low ΔS の熱を捨てないとエントロピーの収支が合わない。効率 1 は T_low = 0 K のときだけ"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.phase-diagram",
+   "kind": "concept",
+   "name": "相図（1成分系）",
+   "aliases": [
+    "相図",
+    "状態図",
+    "三重点",
+    "臨界点",
+    "ギブズの相律"
+   ],
+   "field": "TH-04",
+   "summary": "温度と圧力の平面で、どの相が安定かを示した図。境界線の上では2つの相が、三重点では3つの相が共存する。",
+   "tex": "\\begin{gathered}F=C-P+2\\\\[6pt] (\\text{1成分 }C=1:\\ F=3-P)\\end{gathered}",
+   "figure": {
+    "id": "th-co2-phase",
+    "caption": "二酸化炭素の相図（模式図）"
+   },
+   "conditions": [
+    {
+     "text": "平衡状態を表す図（過冷却や過熱のような準安定状態は表さない）"
+    },
+    {
+     "text": "気体と液体の境界線は臨界点で終わる。その先では2つの相の区別が無い"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "requires": [
+     "con.chemical-potential"
+    ],
+    "related": [
+     "law.clausius-clapeyron",
+     "con.regular-solution"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "圧力をかければ、どの物質も融点が上がる",
+     "right": "境界線の傾きは融解の体積変化の符号で決まる。水のように融けると体積が減る物質では、融解曲線が右下がりになる"
+    },
+    {
+     "wrong": "1気圧で液体にならない物質には、液体の状態が無い",
+     "right": "三重点の圧力が1気圧より高いだけ。二酸化炭素も約 5.2 bar 以上では液体になれる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.regular-solution",
+   "kind": "concept",
+   "name": "正則溶液と相分離",
+   "aliases": [
+    "正則溶液",
+    "マーギュレス式",
+    "活量係数",
+    "過剰ギブズエネルギー",
+    "相分離"
+   ],
+   "field": "TH-05",
+   "summary": "混合のエントロピーは理想溶液と同じで、混合のエンタルピーだけが 0 でないとする溶液の模型。異種分子の相性が悪い（A が大きい）と曲線に2つの谷ができ、2つの液相に分かれる。",
+   "tex": "\\frac{\\Delta_{\\text{mix}}G}{RT}=x_1\\ln x_1+x_2\\ln x_2+A\\,x_1x_2",
+   "figure": {
+    "id": "th-mix-gibbs",
+    "caption": "モル混合ギブズエネルギーと組成。A は成分間の相互作用の大きさ（RT 単位、計算で描いた）"
+   },
+   "conditions": [
+    {
+     "text": "分子の大きさがほぼ同じで、混ざり方が無秩序とみなせる（高分子溶液にはフローリー＝ハギンズの式を使う）"
+    },
+    {
+     "text": "この対称な模型では、A > 2 のとき相分離する組成の範囲が現れる"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "requires": [
+     "con.chemical-potential"
+    ],
+    "related": [
+     "con.phase-diagram"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "混合ギブズエネルギーが負なら、必ず均一に混ざる",
+     "right": "負でも、曲線に上に凸の部分があれば、共通接線の両端の組成の2相に分かれた方がギブズエネルギーが低い"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.reaction-extent",
+   "kind": "concept",
+   "name": "反応進行度とギブズエネルギーの最小",
+   "aliases": [
+    "反応進行度",
+    "反応ギブズエネルギー"
+   ],
+   "field": "TH-06",
+   "summary": "定温・定圧の系は、全体のギブズエネルギーが最小になる組成で止まる。反応物と生成物が混ざることによる安定化があるので、途中の組成で最小になる。",
+   "tex": "\\Delta_{\\text r}G=\\left(\\frac{\\partial G}{\\partial\\xi}\\right)_{T,p}=0\\quad(\\text{平衡})",
+   "figure": {
+    "id": "th-g-xi",
+    "caption": "理想気体の異性化 A⇌B、K = 3、298 K の例（計算で描いた）"
+   },
+   "conditions": [
+    {
+     "text": "定温・定圧で、体積仕事以外の仕事が無い"
+    },
+    {
+     "text": "純粋な固体や液体だけの反応のように混ざらない場合は、途中で止まらず、片方が無くなるまで進む"
+    }
+   ],
+   "derivation": [
+    {
+     "step": "組成が少し変わると dG = μ_A dn_A + μ_B dn_B = (μ_B − μ_A) dξ",
+     "why": "con.chemical-potential"
+    },
+    {
+     "step": "傾き Δ_rG = μ_B − μ_A が 0 の点が最小"
+    }
+   ],
+   "facts": {},
+   "links": {
+    "requires": [
+     "con.gibbs-energy"
+    ],
+    "related": [
+     "law.dg-k",
+     "law.mass-action"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "ΔG° が負なら反応は完全に進み、正ならまったく進まない",
+     "right": "ΔG° は標準状態での差で、平衡の位置（K）を決めるだけ。進む向きは、そのときの組成での傾き Δ_rG で決まる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "law.boltzmann",
+   "kind": "law",
+   "name": "ボルツマン分布",
+   "aliases": [
+    "ボルツマン分布",
+    "ボルツマン因子",
+    "分配関数"
+   ],
+   "field": "ST-01",
+   "summary": "熱平衡にある系で、エネルギーの高い状態ほど占有される確率が指数関数的に小さい。温度が上がると、占有は縮重度の比に近づく。",
+   "tex": "\\frac{N_i}{N_j}=\\frac{g_i}{g_j}\\,e^{-(E_i-E_j)/k_{\\text B}T}",
+   "figure": {
+    "id": "st-three-level",
+    "caption": "エネルギーが 0、ε、2ε の3準位の占有率と温度（計算で描いた）"
+   },
+   "conditions": [
+    {
+     "text": "熱平衡にある（レーザーの反転分布のような非平衡には使えない）"
+    },
+    {
+     "text": "粒子を区別して数えてよい、または占有が十分に薄い（電子や光子のような場合はフェルミ分布・ボース分布を使う）"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "law.arrhenius",
+     "con.rotational-levels"
+    ]
+   },
+   "calc": [],
+   "sim": [
+    "sim.preset.schottky"
+   ],
+   "misconceptions": [
+    {
+     "wrong": "基底準位が必ずいちばん多く占有される",
+     "right": "1つの状態あたりではそうだが、縮重度の大きい準位では、準位の合計の方が多いことがある（回転準位など）"
+    },
+    {
+     "wrong": "温度をいくらでも上げれば、上の準位の占有が下の準位を追い越す",
+     "right": "熱平衡では、1状態あたりの占有は等しくなるところまでで、追い越さない"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.particle-in-box",
+   "kind": "concept",
+   "name": "箱の中の粒子",
+   "aliases": [
+    "井戸型ポテンシャル",
+    "自由電子モデル",
+    "零点エネルギー"
+   ],
+   "field": "QC-01",
+   "summary": "壁の間に閉じ込めた粒子のエネルギーは、とびとびの値だけをとる。箱が狭いほど、粒子が軽いほど、準位の間隔が広い。共役系の π 電子の最も簡単な模型になる。",
+   "tex": "E_n=\\frac{n^2h^2}{8mL^2}\\quad(n=1,2,3,\\dots)",
+   "figure": {
+    "id": "qc-box-levels",
+    "caption": "準位の間隔と波動関数の形（波動関数の振れ幅は模式的）"
+   },
+   "conditions": [
+    {
+     "text": "箱の中でポテンシャルが一定で、壁で無限に高い"
+    },
+    {
+     "text": "相対論の効果を無視できる速さ"
+    }
+   ],
+   "derivation": [
+    {
+     "step": "箱の中では −(ħ²/2m)ψ″ = Eψ。解は sin と cos"
+    },
+    {
+     "step": "両端で ψ = 0 なので ψ = sin(nπx/L)"
+    },
+    {
+     "step": "代入すると E = n²h²/(8mL²)"
+    }
+   ],
+   "facts": {},
+   "links": {
+    "related": [
+     "con.huckel"
+    ]
+   },
+   "calc": [],
+   "sim": [
+    "sim.preset.particle-box-2d"
+   ],
+   "misconceptions": [
+    {
+     "wrong": "いちばん低い準位では粒子が止まっている",
+     "right": "n = 0 は波動関数がどこでも 0 になるので許されない。最低でも E₁ のエネルギー（零点エネルギー）をもつ"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.radial-distribution",
+   "kind": "concept",
+   "name": "動径分布関数と確率密度",
+   "aliases": [
+    "動径分布",
+    "動径分布関数",
+    "ボーア半径",
+    "動径節"
+   ],
+   "field": "QC-02",
+   "summary": "確率密度 |ψ|² は「その点の近く」、動径分布 P(r) は「原子核から距離 r の薄い球殻のどこか」で電子を見つける確率を表す。球殻の体積は r² に比例するので、2つは違う形になる。",
+   "tex": "\\begin{gathered}P(r)=r^2\\,|R(r)|^2\\\\[6pt] \\text{1s}:\\ P(r)\\propto r^2e^{-2r/a}\\end{gathered}",
+   "figure": {
+    "id": "qc-1s-radial",
+    "caption": "水素原子の 1s 軌道。実線が動径分布、破線が確率密度（それぞれの最大を 1 とした）"
+   },
+   "conditions": [
+    {
+     "text": "1s の式は、電子が1個の水素原子のもの（電子が1個のイオンでは a を a/Z に置きかえる）"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {},
+   "calc": [],
+   "sim": [
+    "sim.preset.hydrogen-radial"
+   ],
+   "misconceptions": [
+    {
+     "wrong": "1s の電子は、原子核からボーア半径 a だけ離れた円の上を回っている",
+     "right": "a は動径分布が最大になる距離にすぎない。電子は広い範囲に分布し、平均の距離は 1.5a"
+    },
+    {
+     "wrong": "動径分布が原子核の位置で 0 なので、そこに電子は来ない",
+     "right": "0 になるのは球殻の体積が 0 だから。1s の確率密度は、原子核の位置で最大になる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.mo-diatomic",
+   "kind": "concept",
+   "name": "等核2原子分子の分子軌道",
+   "aliases": [
+    "分子軌道",
+    "結合次数",
+    "等核2原子分子"
+   ],
+   "field": "QC-04",
+   "summary": "2つの原子軌道が重なると、エネルギーの低い結合性軌道と高い反結合性軌道ができる。電子を下から詰めると、結合次数と磁性が分かる。",
+   "tex": "\\text{結合次数}=\\frac{n_{\\text{結合性}}-n_{\\text{反結合性}}}{2}",
+   "figure": {
+    "id": "qc-o2-mo",
+    "caption": "酸素分子の、2p からできる分子軌道の準位（電子は入れていない）"
+   },
+   "conditions": [
+    {
+     "text": "1つの電子配置で状態を表せるとき"
+    },
+    {
+     "text": "第2周期では、窒素分子までと酸素分子からで、2p からできる σ と π の順が入れ替わる（2s と 2p の混ざり方の違い）"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "con.huckel"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "電子が偶数個の分子は、必ず反磁性である",
+     "right": "酸素分子は電子が16個だが、縮重した2つの π* 軌道に1個ずつ入るので常磁性"
+    },
+    {
+     "wrong": "電子を取り去ると、結合は必ず弱くなる",
+     "right": "反結合性軌道の電子を取り去ると、結合次数が増えて結合は強くなる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.huckel",
+   "kind": "concept",
+   "name": "ヒュッケル法",
+   "aliases": [
+    "ヒュッケル法",
+    "ヒュッケル近似",
+    "非局在化エネルギー"
+   ],
+   "field": "QC-05",
+   "summary": "共役系の π 電子だけを取り出し、隣り合う炭素の間の相互作用 β だけを考えて、分子軌道の準位と係数を求める近似。",
+   "tex": "\\begin{gathered}\\det(\\mathbf H-E\\mathbf 1)=0\\\\[6pt] H_{ii}=\\alpha,\\ H_{ij}=\\beta\\ (\\text{隣どうし})\\end{gathered}",
+   "figure": {
+    "id": "qc-butadiene-mo",
+    "caption": "1,3-ブタジエンの4つの π 分子軌道。円の大きさは係数の大きさ、色は符号"
+   },
+   "conditions": [
+    {
+     "text": "平面の共役系で、σ 結合と π 結合を分けて考えられる"
+    },
+    {
+     "text": "原子軌道の重なりと、電子どうしの反発を無視している（準位の順や傾向をみるための近似で、エネルギーの精密な値には向かない）"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "con.particle-in-box",
+     "con.aromaticity"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "β は正の値なので、α＋2β はエネルギーが高い",
+     "right": "β は負の値。α＋2β の方が α より低く、安定な準位になる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.aromaticity",
+   "kind": "concept",
+   "name": "芳香族性とヒュッケル則",
+   "aliases": [
+    "芳香族性",
+    "ヒュッケル則",
+    "4n+2 則",
+    "反芳香族"
+   ],
+   "field": "QC-05",
+   "summary": "環状に平面で共役した系は、π 電子が 4n＋2 個のとき特に安定になる。準位は、いちばん下が1つで、その上に2つずつ縮重した組が並ぶので、4n＋2 個でちょうど組が埋まる。",
+   "tex": "\\begin{gathered}E_k=\\alpha+2\\beta\\cos\\frac{2\\pi k}{N}\\\\[6pt] (k=0,\\pm1,\\pm2,\\dots)\\end{gathered}",
+   "figure": {
+    "id": "qc-frost-circle",
+    "caption": "ベンゼンとシクロブタジエンの準位（フロストの円）"
+   },
+   "conditions": [
+    {
+     "text": "環のすべての原子が p 軌道をもち、環がほぼ平面であること"
+    },
+    {
+     "text": "1つの環の系の規則。いくつもの環が縮合した系には、そのまま当てはめられないことがある"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "requires": [
+     "con.huckel"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "二重結合が1つおきに並んだ環は、すべて芳香族である",
+     "right": "π 電子が 4n 個のシクロブタジエンは芳香族ではない。シクロオクタテトラエンは平面をやめて、折れ曲がった形になる"
+    },
+    {
+     "wrong": "環の原子の非共有電子対は、すべて π 電子に数える",
+     "right": "数えるのは p 軌道にあるものだけ。ピロールの N の電子対は数えるが、ピリジンの N の電子対は環の面内にあるので数えない"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.energy-profile",
+   "kind": "concept",
+   "name": "反応のエネルギー図と律速段階",
+   "aliases": [
+    "エネルギー図",
+    "律速段階",
+    "遷移状態",
+    "中間体",
+    "触媒"
+   ],
+   "field": "KI-02",
+   "summary": "反応の進み方に沿ってエネルギーを描いた図。山が遷移状態、谷が中間体で、反応の速さを決めるのは、おもにいちばん高い山になる。",
+   "tex": "",
+   "figure": {
+    "id": "ki-profile",
+    "caption": "中間体を1つ通る2段階の反応の例（数値は仮のもの）"
+   },
+   "conditions": [
+    {
+     "text": "縦軸がエンタルピーかギブズエネルギーかで、読める量が違う（速度定数に直接つながるのは活性化ギブズエネルギー）"
+    },
+    {
+     "text": "「律速段階が1つ」とみなせるのは、1つの山がほかよりはっきり高いとき"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "law.arrhenius",
+     "con.steady-state"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "遷移状態は、濃度の低い中間体と同じである",
+     "right": "中間体はエネルギーの谷にあり、寿命をもつ。遷移状態は山の頂上で、取り出せない"
+    },
+    {
+     "wrong": "触媒は反応熱や平衡定数を変える",
+     "right": "触媒は山を低くした別の道を作るだけで、反応物と生成物のエネルギーは変えない。正反応と逆反応の両方が速くなる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.consecutive-reaction",
+   "kind": "concept",
+   "name": "逐次反応と中間体の最大",
+   "aliases": [
+    "逐次反応",
+    "中間体の最大濃度"
+   ],
+   "field": "KI-02",
+   "summary": "A→B→C と続く反応では、中間体 B がいったん増えてから減る。B が最大になる時刻に止めれば、中間体を多く取り出せる。",
+   "tex": "t_{\\max}=\\frac{\\ln(k_1/k_2)}{k_1-k_2}",
+   "figure": {
+    "id": "ki-consecutive",
+    "caption": "A→B→C の濃度の変化の例（計算で描いた）"
+   },
+   "conditions": [
+    {
+     "text": "どちらの段階も1次で、逆反応を無視できる"
+    },
+    {
+     "text": "k₁ = k₂ のときは、上の式の極限 t_max = 1/k₁ を使う"
+    }
+   ],
+   "derivation": [
+    {
+     "step": "B の速度式は d[B]/dt = k₁[A] − k₂[B]、[A] = [A]₀e^(−k₁t)"
+    },
+    {
+     "step": "解くと [B] は e^(−k₁t) − e^(−k₂t) に比例する"
+    },
+    {
+     "step": "時間で微分して 0 とおくと t_max が出る"
+    }
+   ],
+   "facts": {},
+   "links": {
+    "related": [
+     "con.steady-state"
+    ]
+   },
+   "calc": [
+    "calc.drill.kin"
+   ],
+   "sim": [
+    "sim.preset.consecutive"
+   ],
+   "misconceptions": [
+    {
+     "wrong": "B が最大になる瞬間、反応は止まっている",
+     "right": "B の生成と消費の速さがつり合っただけで、A の減少も C の増加も続いている"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "law.marcus",
+   "kind": "law",
+   "name": "マーカス理論",
+   "aliases": [
+    "マーカス理論",
+    "再配向エネルギー",
+    "逆転領域",
+    "電子移動"
+   ],
+   "field": "KI-05",
+   "summary": "電子移動の活性化エネルギーを、反応物と生成物の2つの放物線の交点の高さで表す理論。駆動力を大きくしていくと速くなるが、−ΔG° が λ を超えると、かえって遅くなる（逆転領域）。",
+   "tex": "\\Delta G^\\ddagger=\\frac{(\\lambda+\\Delta G^\\circ)^2}{4\\lambda}",
+   "figure": {
+    "id": "ki-marcus",
+    "caption": "λ = 1.0 eV で駆動力を変えた例。R は反応物、P は生成物"
+   },
+   "conditions": [
+    {
+     "text": "外圏型の電子移動（結合の組みかえを伴わない）"
+    },
+    {
+     "text": "反応物と生成物のギブズエネルギー曲線が、同じ曲がり方の放物線とみなせる"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "law.arrhenius",
+     "con.energy-profile"
+    ]
+   },
+   "calc": [],
+   "sim": [
+    "sim.preset.marcus"
+   ],
+   "misconceptions": [
+    {
+     "wrong": "反応は、発エルゴンであるほどいつも速い",
+     "right": "−ΔG° = λ で障壁が無くなり、それより発エルゴンにすると、交点が反対側に移って障壁がまた現れる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "law.michaelis-menten",
+   "kind": "law",
+   "name": "ミカエリス＝メンテンの式",
+   "aliases": [
+    "ミカエリス定数",
+    "ラインウィーバー＝バークプロット",
+    "酵素反応",
+    "ミカエリス＝メンテン機構"
+   ],
+   "field": "KI-04",
+   "summary": "酵素反応の速度は、基質が薄いと濃度に比例し、濃いと最大値 V_max に近づく。速度が V_max の半分になる基質の濃度が K_M。",
+   "tex": "v=\\frac{V_{\\max}[\\mathrm S]}{K_{\\mathrm M}+[\\mathrm S]}",
+   "figure": {
+    "id": "bc-lineweaver",
+    "caption": "ラインウィーバー＝バークプロットの例（1/v を 1/[S] に対して描く）"
+   },
+   "conditions": [
+    {
+     "text": "酵素–基質複合体に定常状態（または前段平衡）の近似が使える"
+    },
+    {
+     "text": "基質が酵素よりずっと多く、生成物がまだ少ない初速度を使う"
+    }
+   ],
+   "derivation": [
+    {
+     "step": "複合体 ES に定常状態近似：k₁[E][S] = (k₋₁＋k_cat)[ES]",
+     "why": "con.steady-state"
+    },
+    {
+     "step": "全酵素 [E]₀ = [E]＋[ES] で [E] を消す"
+    },
+    {
+     "step": "v = k_cat[ES] に代入し、V_max = k_cat[E]₀ とおく"
+    }
+   ],
+   "facts": {},
+   "links": {
+    "requires": [
+     "con.steady-state"
+    ],
+    "related": [
+     "law.langmuir",
+     "con.cooperative-binding"
+    ]
+   },
+   "calc": [
+    "calc.drill.kin"
+   ],
+   "sim": [
+    "sim.preset.michaelis-menten"
+   ],
+   "misconceptions": [
+    {
+     "wrong": "K_M は、いつも基質と酵素の解離定数に等しい",
+     "right": "K_M = (k₋₁＋k_cat)/k₁。解離定数に等しいとみなせるのは、解離が反応よりずっと速いとき（k₋₁ ≫ k_cat）だけ"
+    },
+    {
+     "wrong": "逆数プロットの直線は、値を決めるのに最もよい方法である",
+     "right": "1/v は、v が小さい点の誤差を大きく広げる。値を決めるには、もとの式に直接当てはめる方がよい"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "law.langmuir",
+   "kind": "law",
+   "name": "ラングミュアの吸着等温式",
+   "aliases": [
+    "ラングミュアの吸着等温線",
+    "被覆率",
+    "単分子層吸着"
+   ],
+   "field": "SF-03",
+   "summary": "固体の表面に、同じ種類の吸着席が決まった数だけあるとして、席がふさがる割合（被覆率）を圧力で表す式。低圧では圧力に比例し、高圧では 1 に近づく。",
+   "tex": "\\theta=\\frac{Kp}{1+Kp}",
+   "figure": {
+    "id": "sf-langmuir",
+    "caption": "K = 0.50 kPa⁻¹ の例（計算で描いた）"
+   },
+   "conditions": [
+    {
+     "text": "吸着席がすべて同等で、1つの席に1分子だけ"
+    },
+    {
+     "text": "吸着した分子どうしが影響しあわない"
+    },
+    {
+     "text": "吸着と脱着が平衡にある（多層に吸着するときは BET の式を使う）"
+    }
+   ],
+   "derivation": [
+    {
+     "step": "吸着の速さ k_a p(1−θ) と脱着の速さ k_d θ が等しい"
+    },
+    {
+     "step": "K = k_a/k_d とおいて θ について解く"
+    }
+   ],
+   "facts": {},
+   "links": {
+    "related": [
+     "law.mass-action"
+    ]
+   },
+   "calc": [],
+   "sim": [
+    "sim.preset.langmuir"
+   ],
+   "misconceptions": [
+    {
+     "wrong": "圧力を2倍にすれば、吸着量も2倍になる",
+     "right": "比例するのは低圧（Kp ≪ 1）だけ。席がほとんどふさがると、圧力を上げても増えない"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.galvanic-cell",
+   "kind": "concept",
+   "name": "電池の構成と起電力",
+   "aliases": [
+    "ダニエル電池",
+    "起電力",
+    "塩橋",
+    "アノード",
+    "カソード"
+   ],
+   "field": "EC-03",
+   "summary": "酸化と還元を別々の場所で起こし、電子を外の導線に流す装置。起電力は、還元が起こる正極の電位から、酸化が起こる負極の電位を引いた値になる。",
+   "tex": "E_{\\text{cell}}=E_{\\text{右（還元）}}-E_{\\text{左（酸化）}}",
+   "figure": {
+    "id": "ec-daniell",
+    "caption": "ダニエル電池"
+   },
+   "conditions": [
+    {
+     "text": "電流がほとんど流れていないときの値（流すと、内部抵抗と過電圧の分だけ下がる）"
+    },
+    {
+     "text": "塩橋などで、2つの溶液の間の電位差を小さくしている"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "law.nernst",
+     "law.dg-k"
+    ]
+   },
+   "calc": [
+    "calc.drill.thermo"
+   ],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "電子は、塩橋の中を通って戻る",
+     "right": "電子が流れるのは導線だけ。溶液と塩橋の中では、イオンが動いて電荷のつり合いを保つ"
+    },
+    {
+     "wrong": "アノードは、いつも負極である",
+     "right": "アノードは酸化が起こる極のこと。電池では負極だが、電気分解では電源の正極につながれた陽極になる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.pourbaix",
+   "kind": "concept",
+   "name": "プールベ図（電位–pH 図）",
+   "aliases": [
+    "プールベ図",
+    "電位–pH 図",
+    "水の安定領域"
+   ],
+   "field": "EC-02",
+   "summary": "電位と pH の平面で、どの化学種が安定かを示した図。金属の腐食や、水溶液の中で使える酸化剤・還元剤の範囲を読むのに使う。",
+   "tex": "\\begin{gathered}E=E^\\circ-\\frac{0.0592\\,m}{n}\\,\\mathrm{pH}\\\\[6pt] (m:\\ \\mathrm{H^+}\\text{ の数},\\ n:\\ \\text{電子の数})\\end{gathered}",
+   "figure": {
+    "id": "ec-pourbaix-water",
+    "caption": "25 °C での水の安定領域"
+   },
+   "conditions": [
+    {
+     "text": "平衡の図で、反応の速さは表さない"
+    },
+    {
+     "text": "温度と、溶けている化学種の濃度（気体なら圧力）を決めて描く。0.0592 V は 25 °C での値"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "requires": [
+     "law.nernst"
+    ],
+    "related": [
+     "con.frost-diagram"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "水の安定領域の外に電位がある化学種は、水の中で存在できない",
+     "right": "熱力学的には水と反応してよいが、反応が遅いと長く残る。過マンガン酸イオンの水溶液がその例"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
   }
  ]
 }

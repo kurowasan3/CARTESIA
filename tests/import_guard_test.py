@@ -30,7 +30,7 @@ ok(I.compare_problems(old, old) == ([], [], []), '同じなら何も無い')
 # 「図鑑」列（v0.3）：読み取りと、列の無い古い管理表で明示の指定が消えるのを止める
 import json, tempfile, openpyxl
 import xlsx_to_content as X
-ok(X.parse_atlas(None) is None and X.parse_atlas('  ') is None, '空の「図鑑」列は None（タグから自動）')
+ok(X.parse_atlas(None) is None and X.parse_atlas('  ') is None, '空の「図鑑」列は None（図鑑に結ばない）')
 ok(X.parse_atlas('law.van-t-hoff、con.chemical-potential, law.van-t-hoff') == ['law.van-t-hoff', 'con.chemical-potential'], '読点・カンマ区切り、重複は1つに')
 for bad in ['ファントホッフの式', 'tech.ice', 'OR-08-006']:
     try:

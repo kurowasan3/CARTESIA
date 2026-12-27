@@ -331,6 +331,9 @@
     "caption": "1次元の強結合バンド"
    }
   ],
+  "atlas": [
+   "con.tight-binding"
+  ],
   "methods": [],
   "tags": [
    "強結合近似",

@@ -28,6 +28,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 1000\n(2) ≈999"
   },
+  "atlas": [
+   "con.repeat-unit"
+  ],
   "methods": [],
   "tags": [
    "重合度",
@@ -77,6 +80,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 100\n(2) p：0.999\n(3) 199"
   },
+  "atlas": [
+   "con.most-probable-distribution"
+  ],
   "methods": [],
   "tags": [
    "逐次重合",
@@ -131,6 +137,9 @@
     "id": "po-polymers"
    }
   ],
+  "atlas": [
+   "con.repeat-unit"
+  ],
   "methods": [],
   "tags": [
    "付加重合",
@@ -179,6 +188,9 @@
    "format": "lemma-input/1",
    "spec": "(1) [R] [mol/L]：≈7.07e-8\n(2) R_p：≈3.54e-5\n(3) ν：≈354\n(4) 2 ; 1/2"
   },
+  "atlas": [
+   "con.steady-state"
+  ],
   "technique_main": "kn-ssa",
   "technique_support": [],
   "methods": [],

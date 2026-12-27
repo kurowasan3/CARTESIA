@@ -604,7 +604,6 @@ try {
   // 9b. 図鑑・ツール・「関連」パネル（v0.3）
   {
     const page = await newPage();
-    const LINKS = JSON.parse(fs.readFileSync(path.join(root, 'data/links.json'), 'utf8'));
     await page.goto(U + '#today'); await page.waitForTimeout(1000);
     ok((await page.locator('.tabbar a').evaluateAll(xs => xs.map(x => x.dataset.tab))).join() === 'today,atlas,tools,map,settings', 'タブは 今日・図鑑・ツール・定着度・設定の5つ');
     await page.goto(U + '#drill'); await page.waitForTimeout(800);
@@ -645,8 +644,8 @@ try {
     await page.goto(U + '#tools=drill'); await page.waitForTimeout(800);
     // 図鑑：一覧・検索・項目（式・導出を1段ずつ）・関連パネル
     await page.goto(U + '#atlas'); await page.waitForTimeout(1200);
-    ok(await page.locator('.atlas-sec').count() === 6, '図鑑：6部門が並ぶ（準備中の部門も見える）');
-    ok(await page.locator('.atlas-row').count() >= 10, `図鑑：物理化学の項目（${await page.locator('.atlas-row').count()}）`);
+    ok(await page.locator('.atlas-sec').count() === 6, '図鑑：6部門が並ぶ');
+    ok(await page.locator('.atlas-row').count() >= 10, `図鑑：項目が並ぶ（${await page.locator('.atlas-row').count()}）`);
     await page.fill('#aq', 'ファントホッフ'); await page.press('#aq', 'Enter'); await page.waitForTimeout(600);
     ok(decodeURIComponent(page.url()).endsWith('#atlas=q=ファントホッフ'), '図鑑：検索の URL');
     ok((await page.locator('.atlas-list').first().locator('.atlas-row__title').allInnerTexts()).some(t => t.startsWith('ファントホッフの式')), '図鑑：名前の一部で見つかる');
@@ -664,6 +663,17 @@ try {
     ok(groups.includes('前提の概念・法則') && groups.includes('この内容の問題'), `関連パネル：前提と問題（${groups}）`);
     await page.locator('.rel-group[data-g="requires"] .rel-row').first().click(); await page.waitForTimeout(800);
     ok(/#atlas=law\.(dg-k|gibbs-helmholtz)$/.test(page.url()), `関連パネル：前提の項目へ移れる（${page.url()}）`);
+    // 解法カードへのリンク（ID に tech. が付かない。名前で出て、カードが開く）
+    await page.goto(U + '#atlas=law.mass-action'); await page.waitForTimeout(800);
+    await page.waitForSelector('.rel-panel:not([hidden])');
+    await page.locator('.rel-panel summary').click(); await page.waitForTimeout(200);
+    const tl = page.locator('.rel-group[data-g="techniques"] .rel-row').first();
+    ok(/^#tech=/.test(await tl.getAttribute('href')) && !/^[a-z]+-/.test(await tl.locator('.rel-name').innerText()), `関連パネル：解法カードは名前で出る（${await tl.locator('.rel-name').innerText()}）`);
+    await tl.click(); await page.waitForTimeout(1000);
+    ok(page.url().includes('#tech=') && !(await page.locator('#view').innerText()).includes('見つかりません'), '関連パネル：解法カードが開く');
+    // 図のある項目（v0.3.3）
+    await page.goto(U + '#atlas=con.frost-diagram'); await page.waitForTimeout(1000);
+    ok(await page.locator('.atlas-item figure.qfig img').evaluate(i => i.complete && i.naturalWidth > 0 && i.alt.length > 20), '図鑑：図と代替テキストが出る');
     await page.goto(U + '#atlas=law.nothing'); await page.waitForTimeout(600);
     ok((await page.locator('#view').innerText()).includes('見つかりません'), '図鑑：無い ID は「見つかりません」');
     // 関連の問題の順：要復習 → 未着手 → 解いた（同じ部品を図鑑・問題・シミュレーターで使う）
@@ -696,10 +706,8 @@ try {
     ok((await page.locator('.rel-panel .rel-name').allTextContents()).includes('アレニウスの式'), 'シミュレーター：下に関連パネル（使う法則）');
     await page.goto(U + '#tools=calc/calc.drill.ph'); await page.waitForTimeout(1000);
     ok(await page.locator('.drill input').count() > 0, '計算：計算トレーニングの種目が始まる');
-    // 問題の解答後：関連パネル（明示の図鑑・タグから自動の印）
-    const specOf = Object.fromEntries(fs.readdirSync(path.join(root, 'content/problems')).flatMap(f => JSON.parse(fs.readFileSync(path.join(root, 'content/problems', f), 'utf8')).map(p => [p.id, (p.grading || {}).spec || ''])));
-    const autoPid = Object.entries(LINKS.problems).find(([id, v]) => v.auto && !/化学式|反応式|構造式|記述/.test(specOf[id] || ''))[0];
-    for (const [pid, auto] of [['KI-03-006', false], [autoPid, true]]) {
+    // 問題の解答後：関連パネル（図鑑の結びつきは明示の指定だけ。タグからの自動は v0.3.3 でやめた）
+    for (const [pid, atlasId] of [['KI-03-006', 'law.arrhenius'], ['TH-06-003', 'law.van-t-hoff']]) {
       await page.goto(U + '#today'); await page.waitForTimeout(800);
       await page.evaluate(`__lemma.open(['${pid}'])`); await page.waitForTimeout(1000);
       await page.locator('#conf button').nth(0).click();
@@ -715,7 +723,7 @@ try {
       if (await page.locator('#self button').count()) { await page.locator('#self button').first().click(); await page.waitForTimeout(800); }
       await page.waitForSelector('.rel-panel:not([hidden])', { timeout: 4000 }).catch(() => {});
       ok(await page.locator('#view > .rel-panel:not([hidden])').count() === 1, `問題 ${pid}：解答後に関連パネル`);
-      ok((await page.locator('.rel-group[data-g="seeds"] h3').textContent()).includes('（自動）') === auto, `問題 ${pid}：${auto ? 'タグから自動の結びつきには（自動）' : '「図鑑」列の指定には（自動）を付けない'}`);
+      ok(await page.locator(`.rel-group[data-g="seeds"] a[href="#atlas=${atlasId}"]`).count() === 1, `問題 ${pid}：「図鑑」列で指定した ${atlasId} が出る`);
     }
     // 広い画面（iPad 横・PC）では右の列に置き、開いておく
     await page.setViewportSize({ width: 1280, height: 900 });

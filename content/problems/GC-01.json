@@ -29,6 +29,9 @@
    "format": "lemma-input/1",
    "spec": "(1) C [g]：≈1.20\n(2) 1:2:1\n(3) n：6"
   },
+  "atlas": [
+   "con.elemental-analysis"
+  ],
   "technique_main": "st-mole-bridge",
   "technique_support": [],
   "methods": [],
@@ -184,6 +187,9 @@
     "at": "q",
     "id": "gc-combustion"
    }
+  ],
+  "atlas": [
+   "con.elemental-analysis"
   ],
   "technique_main": "st-mole-bridge",
   "technique_support": [],

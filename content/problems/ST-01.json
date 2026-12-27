@@ -28,6 +28,9 @@
    "format": "lemma-input/1",
    "spec": "(1) ≈0.617\n(2) ≈1.85\n(3) 3"
   },
+  "atlas": [
+   "law.boltzmann"
+  ],
   "technique_main": "sm-boltzmann",
   "technique_support": [],
   "methods": [],
@@ -84,6 +87,9 @@
     "id": "st-three-level",
     "caption": "準位の占有と温度"
    }
+  ],
+  "atlas": [
+   "law.boltzmann"
   ],
   "technique_main": "sm-boltzmann",
   "technique_support": [],
@@ -185,6 +191,9 @@
    "format": "lemma-input/1",
    "spec": "(1) q：≈1.55\n(2) ≈0.645\n(3) ≈0.550"
   },
+  "atlas": [
+   "law.boltzmann"
+  ],
   "technique_main": "sm-boltzmann",
   "technique_support": [],
   "methods": [],
@@ -237,6 +246,9 @@
    "format": "lemma-input/1",
    "spec": "(1) Λ [pm]：≈16.0\n(2) S [J/(K mol)]：≈154.8 (0.5%)\n(3) ΔS [J/(K mol)]：≈-19.1"
   },
+  "atlas": [
+   "con.entropy"
+  ],
   "methods": [],
   "tags": [
    "サッカー＝テトロードの式",

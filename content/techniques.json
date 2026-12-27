@@ -47,7 +47,8 @@
    "tags": [],
    "weak": [],
    "atlas": [
-    "con.entropy"
+    "con.entropy",
+    "law.born-haber"
    ],
    "reviewed": false
   },
@@ -72,7 +73,8 @@
    "weak": [],
    "atlas": [
     "con.gibbs-energy",
-    "con.entropy"
+    "con.entropy",
+    "con.ellingham"
    ],
    "reviewed": false
   },
@@ -99,7 +101,8 @@
    "weak": [],
    "atlas": [
     "law.dg-k",
-    "con.gibbs-energy"
+    "con.gibbs-energy",
+    "con.frost-diagram"
    ],
    "reviewed": false
   },
@@ -149,7 +152,8 @@
    "tags": [],
    "weak": [],
    "atlas": [
-    "con.chemical-potential"
+    "con.chemical-potential",
+    "con.phase-diagram"
    ],
    "reviewed": false
   },
@@ -196,7 +200,9 @@
    "tags": [],
    "weak": [],
    "atlas": [
-    "law.henderson-hasselbalch"
+    "law.henderson-hasselbalch",
+    "con.titration-curve",
+    "con.species-distribution"
    ],
    "reviewed": false
   },
@@ -247,7 +253,9 @@
    "tags": [],
    "weak": [],
    "atlas": [
-    "law.nernst"
+    "law.nernst",
+    "con.pourbaix",
+    "con.galvanic-cell"
    ],
    "reviewed": false
   },
@@ -269,6 +277,9 @@
    "alt": [],
    "tags": [],
    "weak": [],
+   "atlas": [
+    "con.redox-titration"
+   ],
    "reviewed": false
   },
   {
@@ -289,6 +300,9 @@
    "alt": [],
    "tags": [],
    "weak": [],
+   "atlas": [
+    "con.elemental-analysis"
+   ],
    "reviewed": false
   },
   {
@@ -310,6 +324,9 @@
    "alt": [],
    "tags": [],
    "weak": [],
+   "atlas": [
+    "con.particle-in-box"
+   ],
    "reviewed": false
   },
   {
@@ -331,6 +348,9 @@
    "alt": [],
    "tags": [],
    "weak": [],
+   "atlas": [
+    "con.huckel"
+   ],
    "reviewed": false
   },
   {
@@ -353,6 +373,11 @@
    "alt": [],
    "tags": [],
    "weak": [],
+   "atlas": [
+    "con.mo-diatomic",
+    "con.crystal-field",
+    "con.aromaticity"
+   ],
    "reviewed": false
   },
   {
@@ -393,6 +418,9 @@
    "alt": [],
    "tags": [],
    "weak": [],
+   "atlas": [
+    "law.boltzmann"
+   ],
    "reviewed": false
   },
   {
@@ -414,6 +442,10 @@
    "alt": [],
    "tags": [],
    "weak": [],
+   "atlas": [
+    "con.normal-modes",
+    "pg.C2v"
+   ],
    "reviewed": false
   },
   {
@@ -436,6 +468,9 @@
    "alt": [],
    "tags": [],
    "weak": [],
+   "atlas": [
+    "con.normal-modes"
+   ],
    "reviewed": false
   },
   {
@@ -500,6 +535,11 @@
    "alt": [],
    "tags": [],
    "weak": [],
+   "atlas": [
+    "law.michaelis-menten",
+    "law.langmuir",
+    "con.cooperative-binding"
+   ],
    "reviewed": false
   },
   {
@@ -563,6 +603,10 @@
    "alt": [],
    "tags": [],
    "weak": [],
+   "atlas": [
+    "con.cfse",
+    "con.crystal-field"
+   ],
    "reviewed": false
   },
   {
@@ -583,6 +627,10 @@
    "alt": [],
    "tags": [],
    "weak": [],
+   "atlas": [
+    "xtal.perovskite",
+    "xtal.fluorite"
+   ],
    "reviewed": false
   },
   {
@@ -625,6 +673,10 @@
    "alt": [],
    "tags": [],
    "weak": [],
+   "atlas": [
+    "rx.aldol",
+    "rx.grignard"
+   ],
    "reviewed": false
   },
   {
@@ -646,6 +698,9 @@
    "alt": [],
    "tags": [],
    "weak": [],
+   "atlas": [
+    "rx.alkene-addition"
+   ],
    "reviewed": false
   },
   {
@@ -666,6 +721,10 @@
    "alt": [],
    "tags": [],
    "weak": [],
+   "atlas": [
+    "con.stereoisomers",
+    "con.octahedral-isomers"
+   ],
    "reviewed": false
   },
   {
@@ -688,6 +747,11 @@
    "alt": [],
    "tags": [],
    "weak": [],
+   "atlas": [
+    "mech.sn2",
+    "mech.e2",
+    "rx.diels-alder"
+   ],
    "reviewed": false
   },
   {
@@ -727,6 +791,10 @@
    "alt": [],
    "tags": [],
    "weak": [],
+   "atlas": [
+    "spec.ir",
+    "spec.h-nmr"
+   ],
    "reviewed": false
   },
   {
@@ -772,6 +840,9 @@
    "alt": [],
    "tags": [],
    "weak": [],
+   "atlas": [
+    "rx.diels-alder"
+   ],
    "reviewed": false
   }
  ],

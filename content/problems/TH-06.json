@@ -29,6 +29,9 @@
    "format": "lemma-input/1",
    "spec": "(1) x：7/9\n(2) HI [mol]：14/9"
   },
+  "atlas": [
+   "law.mass-action"
+  ],
   "technique_main": "eq-ice",
   "technique_support": [],
   "methods": [],
@@ -80,6 +83,10 @@
    "format": "lemma-input/1",
    "spec": "(1) K：≈0.148\n(2) α：≈0.189"
   },
+  "atlas": [
+   "law.mass-action",
+   "law.dg-k"
+  ],
   "technique_main": "eq-dg-k",
   "technique_support": [],
   "methods": [],
@@ -180,6 +187,9 @@
    "format": "lemma-input/1",
    "spec": "(1) K：≈4.58\n(2) T [K]：≈320 (0.5%)"
   },
+  "atlas": [
+   "law.van-t-hoff"
+  ],
   "technique_main": "th-lnk-invt",
   "technique_support": [
    "eq-dg-k"
@@ -234,6 +244,9 @@
    "format": "lemma-input/1",
    "spec": "(1) α：sqrt(K/(K+4p))\n(2) α：≈0.520\n(3) 1"
   },
+  "atlas": [
+   "law.mass-action"
+  ],
   "technique_main": "eq-ice",
   "technique_support": [],
   "methods": [],
@@ -292,6 +305,10 @@
     "id": "th-g-xi",
     "caption": "反応進行度とギブズエネルギー"
    }
+  ],
+  "atlas": [
+   "con.reaction-extent",
+   "con.gibbs-energy"
   ],
   "methods": [],
   "tags": [

@@ -77,6 +77,9 @@
    "format": "lemma-input/1",
    "spec": "(1) k_cat [s^-1]：1.0e4\n(2) [μs]：100"
   },
+  "atlas": [
+   "law.michaelis-menten"
+  ],
   "technique_main": "kn-saturation",
   "technique_support": [],
   "methods": [],
@@ -133,6 +136,9 @@
     "id": "bc-lineweaver"
    }
   ],
+  "atlas": [
+   "law.michaelis-menten"
+  ],
   "technique_main": "kn-saturation",
   "technique_support": [],
   "methods": [],
@@ -183,6 +189,9 @@
    "format": "lemma-input/1",
    "spec": "(1) K_m [mmol/L]：1.0\n(2) V_max：10"
   },
+  "atlas": [
+   "law.michaelis-menten"
+  ],
   "technique_main": "kn-saturation",
   "technique_support": [],
   "methods": [],
@@ -386,6 +395,9 @@
     "id": "bc-hill",
     "caption": "ヒルの式の曲線"
    }
+  ],
+  "atlas": [
+   "con.cooperative-binding"
   ],
   "technique_main": "kn-saturation",
   "technique_support": [],

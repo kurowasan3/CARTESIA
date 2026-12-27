@@ -273,6 +273,10 @@
    "format": "lemma-input/1",
    "spec": "(1) K_f：R T_f^2 M/L\n(2) K_f [K kg/mol]：≈1.86\n(3) K_f [K kg/mol]：≈5.11"
   },
+  "atlas": [
+   "con.chemical-potential",
+   "law.gibbs-helmholtz"
+  ],
   "technique_main": "th-mu-equal",
   "technique_support": [],
   "methods": [],

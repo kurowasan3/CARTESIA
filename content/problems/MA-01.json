@@ -281,6 +281,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述：ラグランジアンを p_i で微分して p_i ∝ e^{-βE_i}\n(2) U：ε/(e^(β ε)+1)\n(3) C：k_B (β ε)^2 e^(β ε)/(e^(β ε)+1)^2"
   },
+  "atlas": [
+   "law.boltzmann",
+   "con.entropy"
+  ],
   "methods": [],
   "tags": [
    "ラグランジュの未定乗数法",

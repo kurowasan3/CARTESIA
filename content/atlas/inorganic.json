@@ -1,0 +1,446 @@
+{
+ "schema": "cartesia.atlas/1",
+ "section": "inorganic",
+ "name": "無機・固体化学",
+ "desc": "結晶構造・錯体・酸化還元の図・点群",
+ "order": 5,
+ "items": [
+  {
+   "id": "law.born-haber",
+   "kind": "law",
+   "name": "ボルン＝ハーバーサイクル",
+   "aliases": [
+    "ボルン＝ハーバーサイクル",
+    "格子エネルギー",
+    "格子エンタルピー"
+   ],
+   "field": "IN-03",
+   "summary": "イオン結晶の格子エンタルピーのように直接測れない量を、測れる段階（昇華・解離・イオン化・電子付加・生成）をつないで求めるヘスの法則の応用。",
+   "tex": "\\begin{gathered}\\Delta_{\\text f}H=\\Delta_{\\text{sub}}H+\\tfrac12\\Delta_{\\text{diss}}H\\\\ {}+I+\\Delta_{\\text{ea}}H-\\Delta_{\\text L}H\\end{gathered}",
+   "figure": {
+    "id": "th-born-haber",
+    "caption": "塩化ナトリウムのサイクル（kJ/mol）"
+   },
+   "conditions": [
+    {
+     "text": "すべての段階のエンタルピーを、同じ温度の値でそろえる"
+    },
+    {
+     "text": "上の式は NaCl のような MX 型のもの。Δ_LH は、結晶を気体のイオンに分ける向き（正の値）"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "xtal.fluorite"
+    ]
+   },
+   "calc": [
+    "calc.drill.thermo"
+   ],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "格子エンタルピーが大きければ、その化合物は必ず安定である",
+     "right": "イオンを作るのに要るエネルギーとの差で決まる。2価の陽イオンでは、格子の得と大きなイオン化エネルギーを比べる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "xtal.perovskite",
+   "kind": "crystal",
+   "name": "ペロブスカイト型構造",
+   "aliases": [
+    "ペロブスカイト",
+    "ABX3",
+    "許容因子"
+   ],
+   "field": "IN-03",
+   "summary": "組成 ABX₃ の代表的な結晶構造。立方体の頂点に大きい陽イオン A、中心に小さい陽イオン B、面の中心に陰イオン X がある。B は X の八面体に囲まれる。",
+   "tex": "t=\\frac{r_A+r_X}{\\sqrt2\\,(r_B+r_X)}",
+   "figure": {
+    "id": "in-perovskite",
+    "caption": "SrTiO₃ の単位格子"
+   },
+   "conditions": [
+    {
+     "text": "理想の立方晶は、許容因子 t が 1 に近いとき。ずれると八面体が傾いたり、ひずんだりする"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "xtal.fluorite"
+    ]
+   },
+   "calc": [
+    "calc.drill.mat"
+   ],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "頂点の陽イオンのまわりの陰イオンは、中心の陽イオンと同じ 6 個である",
+     "right": "6 個なのは中心の陽イオン。頂点の陽イオンは、隣の単位格子の分も含めて 12 個の陰イオンに囲まれる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "xtal.fluorite",
+   "kind": "crystal",
+   "name": "ホタル石型構造",
+   "aliases": [
+    "ホタル石",
+    "蛍石型構造",
+    "CaF2"
+   ],
+   "field": "IN-03",
+   "summary": "組成 AX₂ の代表的な結晶構造。陽イオンが面心立方に並び、その四面体のすき間8つすべてに陰イオンが入る。",
+   "tex": "\\rho=\\frac{Z\\,M}{N_{\\text A}\\,a^3}\\quad(Z=4)",
+   "figure": {
+    "id": "in-fluorite",
+    "caption": "CaF₂ の単位格子"
+   },
+   "conditions": [
+    {
+     "text": "陽イオンの配位数は 8、陰イオンの配位数は 4。大きめの陽イオンのときにとりやすい"
+    },
+    {
+     "text": "陽イオンと陰イオンを入れ替えたものが逆ホタル石型（Na₂O など）"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {},
+   "calc": [
+    "calc.drill.mat"
+   ],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "単位格子の中の陽イオンは、頂点と面で 14 個ある",
+     "right": "頂点は 1/8、面は 1/2 ずつ数えるので 4 個。中に完全に入っている陰イオンが 8 個で、比は 1：2 になる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.crystal-field",
+   "kind": "concept",
+   "name": "結晶場分裂とスピン状態",
+   "aliases": [
+    "結晶場理論",
+    "配位子場分裂",
+    "高スピン",
+    "低スピン",
+    "分光化学系列"
+   ],
+   "field": "CO-02",
+   "summary": "八面体の配位子に囲まれると、d 軌道は低い t₂g（3つ）と高い e_g（2つ）に分かれる。分裂 Δ_o とスピン対生成エネルギー P の大小で、高スピンか低スピンかが決まる。",
+   "tex": "\\begin{gathered}\\Delta_o>P:\\ \\text{低スピン}\\\\[6pt] \\Delta_o<P:\\ \\text{高スピン}\\end{gathered}",
+   "figure": {
+    "id": "co-d6-spin",
+    "caption": "d⁶ の八面体錯体で、分裂が小さい場合（左）と大きい場合（右）"
+   },
+   "conditions": [
+    {
+     "text": "八面体で高スピンと低スピンの両方がありうるのは d⁴〜d⁷"
+    },
+    {
+     "text": "配位子を点電荷とみる模型なので、配位子の強さの順（分光化学系列）は説明できない。それには金属と配位子の結合を考える配位子場理論を使う"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "con.mo-diatomic"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "錯体の色は、分裂 Δ_o に当たる波長の色である",
+     "right": "その波長は吸収される光。見えるのは、残った補色に近い色"
+    },
+    {
+     "wrong": "CN⁻ は負の電荷をもつから、分裂を大きくする",
+     "right": "電荷だけなら F⁻ なども強いはず。CN⁻ は金属の d 電子を π* 軌道に受け入れるので、分裂が大きい"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.cfse",
+   "kind": "concept",
+   "name": "結晶場安定化エネルギー",
+   "aliases": [
+    "CFSE",
+    "結晶場安定化エネルギー",
+    "水和エンタルピー",
+    "八面体位置選択エネルギー"
+   ],
+   "field": "CO-02",
+   "summary": "d 電子が低い軌道に多く入ることで得られる安定化。高スピンの2価イオンの水和エンタルピーが、d 電子の数に対して二つのこぶを描く理由になる。",
+   "tex": "\\text{CFSE}=(-0.4\\,n_{t_{2g}}+0.6\\,n_{e_g})\\,\\Delta_o",
+   "figure": {
+    "id": "co-cfse-hump",
+    "caption": "高スピン八面体の安定化の大きさと d 電子の数"
+   },
+   "conditions": [
+    {
+     "text": "八面体の式。四面体では分裂の上下が逆になり、大きさは約 4/9"
+    },
+    {
+     "text": "スピン状態の違うものを比べるときは、スピン対の数の差に当たる P も加える"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "requires": [
+     "con.crystal-field"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "d 電子が多いほど、安定化も大きい",
+     "right": "高スピンの d⁵ と d¹⁰ では、低い軌道の得と高い軌道の損が打ち消しあって 0 になる"
+    },
+    {
+     "wrong": "水和エンタルピーは、ほとんどが結晶場の安定化でできている",
+     "right": "大部分は静電的な引力。結晶場の寄与は1割ほどで、全体の傾向の上に小さなこぶを作るだけ"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.octahedral-isomers",
+   "kind": "concept",
+   "name": "八面体錯体の異性",
+   "aliases": [
+    "幾何異性",
+    "シス・トランス異性",
+    "fac",
+    "mer",
+    "光学異性"
+   ],
+   "field": "CO-01",
+   "summary": "同じ組成でも、配位子の並び方で別の化合物になる。MA₄B₂ ではシスとトランス、MA₃B₃ では fac と mer ができる。鏡像と重ならなければ光学異性体もある。",
+   "tex": "",
+   "figure": {
+    "id": "co-cis-trans",
+    "caption": "[CoCl₂(NH₃)₄]⁺ の2つの幾何異性体"
+   },
+   "conditions": [
+    {
+     "text": "配位子の入れ替わりが遅い錯体（Co³⁺ や Cr³⁺ など）でないと、異性体を分けて取り出せない"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {},
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "シス形には、必ず光学異性体がある",
+     "right": "[CoCl₂(NH₃)₄]⁺ のシス形は対称面をもつのでキラルではない。エチレンジアミンが2つ付いた [CoCl₂(en)₂]⁺ のシス形はキラルになる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.frost-diagram",
+   "kind": "concept",
+   "name": "フロスト図",
+   "aliases": [
+    "フロスト図",
+    "不均化",
+    "ラティマー図",
+    "標準電位"
+   ],
+   "field": "IN-04",
+   "summary": "各酸化数の化学種について、単体を 0 とした安定さ NE° を酸化数 N に対して描いた図。低い位置ほど安定で、2点を結ぶ直線の傾きが、その組の標準電位になる。",
+   "tex": "\\begin{gathered}NE^\\circ=-\\frac{\\Delta G^\\circ}{F}\\\\[6pt] (\\text{酸化体から単体への還元})\\\\[6pt] \\text{傾き}=E^\\circ\\end{gathered}",
+   "figure": {
+    "id": "in-frost-mn",
+    "caption": "酸性溶液でのマンガンの例（一部の酸化数だけ）"
+   },
+   "conditions": [
+    {
+     "text": "決まった pH（酸性か塩基性か）と温度での図。液性が変わると描き直す"
+    },
+    {
+     "text": "両隣を結ぶ線より上にある化学種は、不均化しやすい"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "requires": [
+     "law.dg-k"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "いちばん高い位置にある化学種が、いちばん安定である",
+     "right": "逆。縦軸はギブズエネルギーに比例するので、低いほど安定。高い位置にある高酸化数の化学種は、強い酸化剤になる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.ellingham",
+   "kind": "concept",
+   "name": "エリンガム図",
+   "aliases": [
+    "エリンガム図",
+    "冶金",
+    "酸化物の還元"
+   ],
+   "field": "IN-04",
+   "summary": "酸素 1 mol と反応して酸化物ができるときの ΔG° を温度に対して描いた図。下にある線の元素は、上にある線の酸化物を還元できる。",
+   "tex": "\\begin{gathered}\\Delta G^\\circ=\\Delta H^\\circ-T\\Delta S^\\circ\\\\[6pt] (\\text{傾き}=-\\Delta S^\\circ)\\end{gathered}",
+   "figure": {
+    "id": "in-ellingham",
+    "caption": "鉄の酸化物と一酸化炭素の線が交わる温度"
+   },
+   "conditions": [
+    {
+     "text": "すべての線を、酸素 1 mol あたりにそろえる"
+    },
+    {
+     "text": "平衡の図なので、速さは分からない。相が変わる温度で線が折れる"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "requires": [
+     "con.gibbs-energy"
+    ],
+    "contrasts": [
+     "con.frost-diagram"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "どの酸化物の線も、右上がりになる",
+     "right": "酸素の気体が減る反応は右上がりだが、2C＋O₂→2CO は気体が増えるので右下がり。だから高温で炭素が強い還元剤になる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.tight-binding",
+   "kind": "concept",
+   "name": "強結合近似のバンド",
+   "aliases": [
+    "強結合近似",
+    "バンド構造",
+    "有効質量",
+    "分散関係"
+   ],
+   "field": "SF-02",
+   "summary": "原子軌道が隣どうしで重なると、準位が広がってバンドになる。無限に長い共役鎖のヒュッケル法と同じ式になる。",
+   "tex": "E(k)=\\alpha+2\\beta\\cos ka,\\qquad \\text{幅}=4|\\beta|",
+   "figure": {
+    "id": "sf-tight-binding",
+    "caption": "1次元の原子鎖のバンド（原子あたり電子1個のとき、低い側の半分が埋まる）"
+   },
+   "conditions": [
+    {
+     "text": "原子の並びが規則正しく、隣どうしの相互作用だけを考える"
+    },
+    {
+     "text": "電子どうしの反発と、格子のひずみを無視している（実際の1次元の鎖では、ひずんでギャップが開くことがある）"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "requires": [
+     "con.huckel"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "バンドが広いほど、電子は重い（動きにくい）",
+     "right": "有効質量はバンドの底の曲がり方に反比例する。重なりが大きくバンドが広いほど、有効質量は小さく動きやすい"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "pg.C2v",
+   "kind": "pointgroup",
+   "name": "点群 C₂ᵥ",
+   "aliases": [
+    "C2v",
+    "対称操作",
+    "対称要素",
+    "点群"
+   ],
+   "field": "GT-01",
+   "summary": "2回回転軸と、それを含む2枚の鏡映面をもつ点群。水、ジクロロメタン、シス形の1,2-ジクロロエテンなどが属する。",
+   "tex": "\\{E,\\ C_2,\\ \\sigma_v,\\ \\sigma_v^{\\prime}\\}\\quad(\\text{位数 }4)",
+   "figure": {
+    "id": "gt-h2o-symmetry",
+    "caption": "水分子の対称要素（分子面を xz 面にとった）"
+   },
+   "conditions": [
+    {
+     "text": "位数は 4、既約表現は A₁・A₂・B₁・B₂ の4つで、どれも1次元"
+    },
+    {
+     "text": "軸のとり方で B₁ と B₂ が入れ替わる。どの面を xz 面にしたかを必ず確かめる"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {},
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "対称要素と対称操作は同じものである",
+     "right": "要素は軸や面などの図形、操作は動かすこと。3回軸という1つの要素から、120° と 240° の2つの操作が出る"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  }
+ ]
+}

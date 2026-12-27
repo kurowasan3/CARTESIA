@@ -29,6 +29,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 2\n(2) 1"
   },
+  "atlas": [
+   "con.normal-modes"
+  ],
   "technique_main": "gt-selection",
   "technique_support": [],
   "methods": [],

@@ -85,6 +85,9 @@
     "caption": "逐次反応 A→B→C の濃度の変化"
    }
   ],
+  "atlas": [
+   "con.consecutive-reaction"
+  ],
   "methods": [],
   "tags": [
    "逐次反応",
@@ -139,6 +142,9 @@
     "id": "ki-profile"
    }
   ],
+  "atlas": [
+   "con.energy-profile"
+  ],
   "methods": [],
   "tags": [
    "エネルギー図",
@@ -187,6 +193,9 @@
    "format": "lemma-input/1",
    "spec": "(1) k_1 k_3 m/(k_2 m+k_3)\n(2) k_1 k_3/k_2\n(3) m：k_3/k_2"
   },
+  "atlas": [
+   "con.steady-state"
+  ],
   "technique_main": "kn-ssa",
   "technique_support": [],
   "methods": [],
@@ -340,6 +349,9 @@
    "format": "lemma-input/1",
    "spec": "(1) [Br]：sqrt(k_1 y/k_5)\n(2) 2k_2 sqrt(k_1/k_5) x sqrt(y)/(1+k_4 z/(k_3 y))\n(3) 3/2"
   },
+  "atlas": [
+   "con.steady-state"
+  ],
   "technique_main": "kn-ssa",
   "technique_support": [],
   "methods": [],

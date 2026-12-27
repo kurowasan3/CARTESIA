@@ -18,7 +18,6 @@
 quality.status が "hidden" の問題は出さない。
 """
 import hashlib
-import html
 import json
 import sys
 from pathlib import Path
@@ -28,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from latex_html import WARN, render  # noqa: E402
 import tags as TG  # noqa: E402
 import atlas as AT  # noqa: E402  図鑑（content/atlas/）と計算・シミュレーターの台帳（content/tools.json）
+from atlas import figure_alt  # noqa: E402
 import re  # noqa: E402
 import quality as Q  # noqa: E402  品質の判定（第2.4版）
 import transition as TR  # noqa: E402  経過措置の検査（5.1節）
@@ -183,13 +183,6 @@ def technique_spec(p):
     return p.get('technique_main', MISSING), p.get('technique_support', MISSING)
 
 
-def figure_alt(fid, root=ROOT):
-    """図の代替テキスト（figs/<名前>.svg の <title>。tools/figsrc.py が書く）。無ければ None"""
-    f = root / 'figs' / f'{fid}.svg'
-    m = re.search(r'<title>(.*?)</title>', f.read_text(encoding='utf-8'), re.S) if f.exists() else None
-    return html.unescape(m.group(1)) if m else None
-
-
 def select_techniques(main, support, tags, tag2tech, tname):
     """1問の解法の結びつきを決める。戻り値：(how, 結びつく解法 ID（主が先、補助は書いた順）, 主な解法 ID（0か1個）, 誤りの一覧)
 
@@ -281,7 +274,7 @@ def build(content=ROOT / 'content', out=ROOT / 'data', transition_check=True):
     tech_main = {t['id']: [] for t in techs}
     manual, nomain, bad_tech, links = [], [], [], {}
     missing_figs = []
-    patlas = []      # 図鑑の結びつき用：{id, atlas（管理表の「図鑑」列、無ければ None）, tg, lv}
+    patlas = []      # 図鑑の結びつき用：{id, atlas（管理表の「図鑑」列、無ければ None）, lv}
     index, bodies, hidden, search = [], {}, 0, []
     for p in problems:
         if p['quality']['status'] != 'published':
@@ -400,11 +393,11 @@ def build(content=ROOT / 'content', out=ROOT / 'data', transition_check=True):
     (out / 'techniques.json').write_text(json.dumps({'dataVersion': version, 'groups': tdoc['groups'], 'kinds': tdoc.get('kinds', []),
                                                      'manual': sorted(manual), 'nomain': sorted(nomain), 'techniques': tout},
                                                     ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    # 図鑑の逆引き：項目 → 問題（未指定の問題はタグから自動。auto に入る）・解法・計算・シミュレーター・前提と関連
+    # 図鑑の逆引き：項目 → 問題（明示の指定だけ）・解法・計算・シミュレーター・前提と関連
     L, ATD = AT.links(atlas, patlas, techs, version, cmap)
     (out / 'links.json').write_text(json.dumps(L, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     (out / 'atlas.json').write_text(json.dumps(ATD, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    return {'atlas': len(atlas['items']), 'atlas_linked': len(L['problems']), 'atlas_auto': sum(1 for v in L['problems'].values() if v.get('auto')),
+    return {'atlas': len(atlas['items']), 'atlas_linked': len(L['problems']),
             'techniques': len(techs), 'tech_linked': len(links), 'tech_main': len({i for v in tech_main.values() for i in v}), 'bad_tech': bad_tech,
             'collections': len(cols), 'count': len(index), 'choice': sum(1 for e in index if e.get('ch')), 'fields': len(fields), 'hidden': hidden, 'auto': sum(1 for e in index if e.get('in')),
             'dataVersion': version, 'unknown': sorted(unknown), 'warn': list(WARN)}
@@ -415,7 +408,7 @@ def main():
     r = build(args[0] if args else ROOT / 'content', args[1] if len(args) > 1 else ROOT / 'data')
     print(f"{r['count']}問を書き出しました（{r['fields']}分野、入力して採点できる問題 {r['auto']}問、"
           f"非表示 {r['hidden']}問、dataVersion {r['dataVersion']}）")
-    print(f"図鑑 {r['atlas']}項目（結びつく問題 {r['atlas_linked']}問・うちタグから自動 {r['atlas_auto']}問）")
+    print(f"図鑑 {r['atlas']}項目（結びつく問題 {r['atlas_linked']}問）")
     print(f"解法カード {r['techniques']}枚（結びつく問題 {r['tech_linked']}問・うち主な解法がある {r['tech_main']}問）")
     for b in r['bad_tech']:
         print('  解法の指定の誤り', b)

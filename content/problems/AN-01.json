@@ -77,6 +77,9 @@
    "format": "lemma-input/1",
    "spec": "(1) pH：≈2.87 ±0.03abs\n(2) pH：≈4.74 ±0.03abs\n(3) pH：≈4.66 ±0.03abs"
   },
+  "atlas": [
+   "law.henderson-hasselbalch"
+  ],
   "technique_main": "eq-dominant",
   "technique_support": [],
   "methods": [],
@@ -135,8 +138,8 @@
    }
   ],
   "atlas": [
-   "law.henderson-hasselbalch",
-   "law.mass-action"
+   "con.titration-curve",
+   "law.henderson-hasselbalch"
   ],
   "technique_main": "eq-dominant",
   "technique_support": [],
@@ -194,6 +197,10 @@
     "id": "an-weak-acid-curve",
     "caption": "滴定曲線"
    }
+  ],
+  "atlas": [
+   "con.titration-curve",
+   "law.henderson-hasselbalch"
   ],
   "technique_main": "eq-dominant",
   "technique_support": [],
@@ -399,6 +406,10 @@
     "id": "an-phosphate-dist",
     "caption": "リン酸の化学種の割合と pH"
    }
+  ],
+  "atlas": [
+   "con.species-distribution",
+   "law.henderson-hasselbalch"
   ],
   "technique_main": "eq-dominant",
   "technique_support": [],

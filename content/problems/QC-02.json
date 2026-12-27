@@ -86,6 +86,9 @@
     "caption": "1s 軌道の動径分布（実線）と確率密度（破線）"
    }
   ],
+  "atlas": [
+   "con.radial-distribution"
+  ],
   "methods": [],
   "tags": [
    "水素原子",
@@ -233,6 +236,9 @@
    "format": "lemma-input/1",
    "spec": "(1) r：2a\n(2) {(9-3sqrt(3))a/2, (9+3sqrt(3))a/2}\n(3) 0 ; 3"
   },
+  "atlas": [
+   "con.radial-distribution"
+  ],
   "methods": [],
   "tags": [
    "原子軌道",

@@ -28,6 +28,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 6\n(2) 2\n(3) 記述：C6H10"
   },
+  "atlas": [
+   "rx.diels-alder"
+  ],
   "technique_main": "or-fmo",
   "technique_support": [],
   "methods": [],
@@ -138,6 +141,9 @@
     "id": "or-da-ans"
    }
   ],
+  "atlas": [
+   "rx.diels-alder"
+  ],
   "technique_main": "or-fmo",
   "technique_support": [],
   "methods": [],
@@ -188,6 +194,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述：光\n(2) 記述：熱\n(3) 2"
   },
+  "atlas": [
+   "rx.diels-alder"
+  ],
   "technique_main": "or-fmo",
   "technique_support": [],
   "methods": [],

@@ -28,6 +28,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 2\n(2) 1\n(3) 記述：第三級"
   },
+  "atlas": [
+   "mech.sn2"
+  ],
   "technique_main": "kn-rate-law",
   "technique_support": [],
   "methods": [],
@@ -86,6 +89,9 @@
     "id": "or-sn2",
     "caption": "$\\mathrm{S_N2}$ 反応の立体化学"
    }
+  ],
+  "atlas": [
+   "mech.sn2"
   ],
   "technique_main": "or-stereo-track",
   "technique_support": [],
@@ -148,6 +154,9 @@
     "id": "or-elim-ans"
    }
   ],
+  "atlas": [
+   "mech.e2"
+  ],
   "methods": [],
   "tags": [
    "E2反応",
@@ -196,6 +205,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 0.75\n(2) 記述：増える（かさ高い塩基は C への攻撃が妨げられ H を引き抜きやすい）\n(3) 記述：増える（脱離はエントロピー的に有利で高温ほど効く）"
   },
+  "atlas": [
+   "mech.sn2",
+   "mech.e2"
+  ],
   "technique_main": "kn-branch",
   "technique_support": [],
   "methods": [],
@@ -347,6 +360,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述：H と Cl がアンチペリプラナー（いす形ではトランス・ジアキシアル）\n(2) 記述：Cl がアキシアルの配座が不安定でわずかしかなく，アキシアル H は C2 側だけだから\n(3) 記述：安定配座で Cl がアキシアルで，C2・C4 の両方にアキシアル H があり置換の多い方が主\n(4) 記述：C–H の切断が律速段階で起こる（E2）"
   },
+  "atlas": [
+   "mech.e2",
+   "con.cyclohexane-chair"
+  ],
   "technique_main": "or-stereo-track",
   "technique_support": [],
   "methods": [],

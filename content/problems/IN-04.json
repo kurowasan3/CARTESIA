@@ -184,6 +184,9 @@
     "caption": "マンガンのフロスト図（酸性）"
    }
   ],
+  "atlas": [
+   "con.frost-diagram"
+  ],
   "technique_main": "eq-dg-k",
   "technique_support": [],
   "methods": [],
@@ -243,6 +246,10 @@
     "caption": "エリンガム図"
    }
   ],
+  "atlas": [
+   "con.ellingham",
+   "con.gibbs-energy"
+  ],
   "technique_main": "th-dg-sign",
   "technique_support": [],
   "methods": [],
@@ -294,6 +301,9 @@
    "format": "lemma-input/1",
    "spec": "(1) ΔH [kJ/mol]：-95\n(2) ΔH [kJ/mol]：-645\n(3) ΔH [kJ/mol]：-455\n(4) 記述：第2イオン化エネルギーの投資を2価陽イオンの大きな格子エンタルピーの増加が上回るため，不均化して MgCl2 になる"
   },
+  "atlas": [
+   "law.born-haber"
+  ],
   "technique_main": "th-state-path",
   "technique_support": [],
   "methods": [],

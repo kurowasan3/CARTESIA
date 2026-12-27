@@ -74,7 +74,10 @@
   "solution": "(1) $4n+2=18$ より $\\boldsymbol{n=4}$．\n\n(2) 外部磁場で芳香環に反磁性の環電流が流れ，環の内側では外部磁場を打ち消す（遮蔽），外側では強める（反遮蔽）向きの磁場ができる．外側の 12 個の H は $\\delta\\approx9.3$（低磁場），内側の 6 個の H は $\\delta\\approx-3$（TMS より高磁場）に現れる．この大きな差が「芳香族性の実験的な証拠」になる．\n\n(3) 反芳香族の $4n$ 系では常磁性の環電流が流れ，逆に内側の H が低磁場（$\\delta\\approx10$），外側が高磁場（$\\delta\\approx5$）にずれる．低温で配座の交換を止めると観測できる．",
   "idea": "芳香族性は環電流として NMR に現れ，内側と外側で化学シフトが逆向きにずれる．",
   "tags": "アヌレン,芳香族性,環電流,NMR",
-  "input": "(1) n：4\n(2) 記述：内側（6 H）は遮蔽されて高磁場（δ ≈ −3），外側は反遮蔽されて低磁場（δ ≈ 9）\n(3) 記述：常磁性環電流で逆になり，内側が低磁場・外側が高磁場にずれる"
+  "input": "(1) n：4\n(2) 記述：内側（6 H）は遮蔽されて高磁場（δ ≈ −3），外側は反遮蔽されて低磁場（δ ≈ 9）\n(3) 記述：常磁性環電流で逆になり，内側が低磁場・外側が高磁場にずれる",
+  "atlas": [
+   "con.aromaticity"
+  ]
  },
  {
   "tid": "OR02-1",
@@ -91,7 +94,10 @@
   "tags": "不斉炭素,立体異性体,メソ体",
   "input": "(1) 2\n(2) 3\n(3) 16",
   "technique_main": "or-stereo-count",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.stereoisomers"
+  ]
  },
  {
   "tid": "OR02-2",
@@ -124,7 +130,11 @@
   "input": "(1) K：≈19\n(2) ≈0.950\n(3) ≈0.9998 (0.01%)",
   "technique_main": "sm-boltzmann",
   "technique_support": [],
-  "figs": "問題：or-cyclohexane-chair｜メチルシクロヘキサンの2つのいす形配座"
+  "figs": "問題：or-cyclohexane-chair｜メチルシクロヘキサンの2つのいす形配座",
+  "atlas": [
+   "law.boltzmann",
+   "con.cyclohexane-chair"
+  ]
  },
  {
   "tid": "OR02-4",
@@ -141,7 +151,10 @@
   "tags": "立体異性,シクロヘキサン,メソ体,環反転",
   "input": "(1) 3\n(2) 3\n(3) 2\n(4) 記述：平面で描くと鏡映面をもつメソ体で，いす形の鏡像配座は環反転で速く入れ替わるため",
   "technique_main": "or-stereo-count",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.stereoisomers"
+  ]
  },
  {
   "tid": "OR02-5",
@@ -158,7 +171,10 @@
   "tags": "立体異性体,メソ体,イノシトール,数え上げ",
   "input": "(1) 3\n(2) 9\n(3) 1",
   "technique_main": "or-stereo-count",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.stereoisomers"
+  ]
  },
  {
   "tid": "OR03-1",
@@ -226,7 +242,11 @@
   "tags": "アミン,塩基性,pKa,芳香族性",
   "input": "(1) ≈4.0e-3 (3%)\n(2) ≈1.0e6\n(3) 記述：N の非共有電子対が芳香族 6π 系の一部で，プロトン化すると芳香族性を失うため",
   "technique_main": "or-acid",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.aromaticity",
+   "law.henderson-hasselbalch"
+  ]
  },
  {
   "tid": "OR03-5",
@@ -260,7 +280,10 @@
   "tags": "SN1,SN2,速度式,反応機構",
   "input": "(1) 2\n(2) 1\n(3) 記述：第三級",
   "technique_main": "kn-rate-law",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "mech.sn2"
+  ]
  },
  {
   "tid": "OR04-2",
@@ -278,7 +301,10 @@
   "input": "(1) 記述：S\n(2) 記述：平面のカルボカチオンを経てほぼラセミ化（イオン対のため反転体がやや多い）",
   "technique_main": "or-stereo-track",
   "technique_support": [],
-  "figs": "解説：or-sn2｜$\\mathrm{S_N2}$ 反応の立体化学"
+  "figs": "解説：or-sn2｜$\\mathrm{S_N2}$ 反応の立体化学",
+  "atlas": [
+   "mech.sn2"
+  ]
  },
  {
   "tid": "OR04-3",
@@ -295,7 +321,11 @@
   "tags": "置換と脱離,E2,SN2,並発反応",
   "input": "(1) 0.75\n(2) 記述：増える（かさ高い塩基は C への攻撃が妨げられ H を引き抜きやすい）\n(3) 記述：増える（脱離はエントロピー的に有利で高温ほど効く）",
   "technique_main": "kn-branch",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "mech.sn2",
+   "mech.e2"
+  ]
  },
  {
   "tid": "OR04-4",
@@ -329,7 +359,11 @@
   "tags": "E2,アンチペリプラナー,配座解析,同位体効果",
   "input": "(1) 記述：H と Cl がアンチペリプラナー（いす形ではトランス・ジアキシアル）\n(2) 記述：Cl がアキシアルの配座が不安定でわずかしかなく，アキシアル H は C2 側だけだから\n(3) 記述：安定配座で Cl がアキシアルで，C2・C4 の両方にアキシアル H があり置換の多い方が主\n(4) 記述：C–H の切断が律速段階で起こる（E2）",
   "technique_main": "or-stereo-track",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "mech.e2",
+   "con.cyclohexane-chair"
+  ]
  },
  {
   "tid": "OR05-1",
@@ -346,7 +380,10 @@
   "tags": "マルコフニコフ則,付加反応,カルボカチオン,ラジカル",
   "input": "(1) 2\n(2) 1",
   "technique_main": "or-intermediate",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "rx.alkene-addition"
+  ]
  },
  {
   "tid": "OR05-2",
@@ -380,7 +417,10 @@
   "tags": "ヒドロホウ素化,シン付加,位置選択性,立体選択性",
   "input": "(1) 記述：C2\n(2) 記述：trans\n(3) 2",
   "technique_main": "or-stereo-track",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "rx.alkene-addition"
+  ]
  },
  {
   "tid": "OR05-4",
@@ -397,7 +437,10 @@
   "tags": "ディールス＝アルダー反応,エンド則,速度支配,熱力学支配",
   "input": "(1) 2\n(2) 4\n(3) 記述：エンド体（二次軌道相互作用で遷移状態が安定化）\n(4) 記述：エキソ体が熱力学的に安定で，高温では可逆になり平衡支配になるため",
   "technique_main": "or-stereo-track",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "rx.diels-alder"
+  ]
  },
  {
   "tid": "OR05-5",
@@ -414,7 +457,10 @@
   "tags": "カルボカチオン,転位,付加反応,生成物比",
   "input": "(1) 記述：メチル基\n(2) (2, 3)\n(3) k_r/k_c：≈4.9 (3%)",
   "technique_main": "kn-branch",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "rx.alkene-addition"
+  ]
  },
  {
   "tid": "OR06-1",
@@ -514,7 +560,10 @@
   "tags": "カルボニル,水和,平衡定数,求核付加",
   "input": "(1) ≈0.9995 (0.01%)\n(2) ≈1.4e-3\n(3) 記述：アルキル基の電子供与でカルボニルが安定化し，付加体では立体的に混み合うため",
   "technique_main": "or-nu-e",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "law.mass-action"
+  ]
  },
  {
   "tid": "OR07-2",
@@ -531,7 +580,10 @@
   "tags": "アルドール反応,エノラート,交差反応,選択性",
   "input": "(1) 4\n(2) 記述：ベンズアルデヒドは α 水素がなくエノラートにならず，求電子性も高いため",
   "technique_main": "or-nu-e",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "rx.aldol"
+  ]
  },
  {
   "tid": "OR07-3",
@@ -563,7 +615,10 @@
   "tags": "グリニャール反応,エステル,求核付加,選択性",
   "input": "(1) 2\n(2) [g]：≈19.8\n(3) 記述：中間体のケトンの方がエステルより求電子性が高く，すぐ2分子目と反応するため",
   "technique_main": "or-nu-e",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "rx.grignard"
+  ]
  },
  {
   "tid": "OR07-5",
@@ -595,7 +650,10 @@
   "tags": "ディールス＝アルダー反応,環化付加,ペリ環状反応",
   "input": "(1) 6\n(2) 2\n(3) 記述：C6H10",
   "technique_main": "or-fmo",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "rx.diels-alder"
+  ]
  },
  {
   "tid": "OR08-2",
@@ -629,7 +687,10 @@
   "tags": "ウッドワード＝ホフマン則,環化付加,光化学",
   "input": "(1) 記述：光\n(2) 記述：熱\n(3) 2",
   "technique_main": "or-fmo",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "rx.diels-alder"
+  ]
  },
  {
   "tid": "OR08-4",
@@ -723,7 +784,10 @@
   "solution": "(1) 生じたグリニャール試薬が，同じ分子や他の分子のアルデヒドと直ちに反応してしまう（自己反応）．\n\n(2) エチレングリコールと酸触媒で環状アセタール（1,3-ジオキソラン）にする．アセタールは塩基・求核剤・グリニャール試薬に安定で，酸性の水で元のアルデヒドに戻せる．\n\n(3) $\\boldsymbol4$ 段階．保護基は余分な2段階と原子を消費するので，できれば官能基を選択的に反応させる方法（化学選択性）で避けるのが望ましい（保護基のない合成）．",
   "idea": "保護基は「反応させたくない官能基を一時的に不活性にする」．入れる・外す条件を他の官能基と両立させる．",
   "tags": "保護基,アセタール,グリニャール試薬,化学選択性",
-  "input": "(1) 記述：生じたグリニャール試薬が分子内・分子間のアルデヒドと反応してしまうため\n(2) 記述：環状アセタール（1,3-ジオキソラン）\n(3) 4"
+  "input": "(1) 記述：生じたグリニャール試薬が分子内・分子間のアルデヒドと反応してしまうため\n(2) 記述：環状アセタール（1,3-ジオキソラン）\n(3) 4",
+  "atlas": [
+   "rx.grignard"
+  ]
  },
  {
   "tid": "OR09-5",
@@ -759,6 +823,9 @@
   "technique_main": null,
   "technique_support": [
    "or-structure"
+  ],
+  "atlas": [
+   "spec.h-nmr"
   ]
  },
  {
@@ -795,7 +862,11 @@
   "tags": "構造決定,NMR,赤外分光,不飽和度",
   "input": "(1) 5\n(2) 記述：アセトフェノン\n(3) 記述：C=O がベンゼン環と共役して結合次数が下がるため",
   "technique_main": "or-structure",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "spec.ir",
+   "spec.h-nmr"
+  ]
  },
  {
   "tid": "OR10-4",
@@ -827,6 +898,9 @@
   "tags": "構造決定,NMR,質量分析,エステル",
   "input": "(1) 1\n(2) 記述：酢酸エチル（OCH2 の四重線が δ 4.1 にあり，プロピオン酸メチルなら OCH3 一重線が 3.7）\n(3) 4\n(4) 記述：CH3CO+（アシリウムイオン）",
   "technique_main": "or-structure",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "spec.h-nmr"
+  ]
  }
 ]

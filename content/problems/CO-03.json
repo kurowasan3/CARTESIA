@@ -78,6 +78,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 4\n(2) 0\n(3) 記述：F− は弱い（π供与性）配位子で Δ_o が小さく，NH3 は強いので [Co(NH3)6]3+ の Δ_o が大きい"
   },
+  "atlas": [
+   "con.crystal-field"
+  ],
   "technique_main": "qc-fill",
   "technique_support": [],
   "methods": [],

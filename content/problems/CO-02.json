@@ -28,6 +28,10 @@
    "format": "lemma-input/1",
    "spec": "(1) -1.2\n(2) -2.4\n(3) -0.4"
   },
+  "atlas": [
+   "con.crystal-field",
+   "con.cfse"
+  ],
   "technique_main": "in-cfse",
   "technique_support": [],
   "methods": [],
@@ -86,6 +90,9 @@
     "caption": "$d^6$ の高スピンと低スピン"
    }
   ],
+  "atlas": [
+   "con.crystal-field"
+  ],
   "technique_main": "qc-fill",
   "technique_support": [
    "in-cfse"
@@ -140,6 +147,9 @@
    "format": "lemma-input/1",
    "spec": "(1) Δ_o [cm^-1]：20000\n(2) Δ_o [kJ/mol]：≈239\n(3) CFSE [kJ/mol]：≈-95.7\n(4) 記述：赤紫"
   },
+  "atlas": [
+   "con.crystal-field"
+  ],
   "technique_main": "qc-levels-to-light",
   "technique_support": [],
   "methods": [],
@@ -239,6 +249,9 @@
    "format": "lemma-input/1",
    "spec": "(1) -1.2\n(2) ≈-0.356\n(3) ≈0.844\n(4) 記述：Fe3+（d5）は位置の好みがなく，Fe2+（d6）が八面体を好むため Fe3+ が四面体位置に入る"
   },
+  "atlas": [
+   "con.cfse"
+  ],
   "technique_main": "in-cfse",
   "technique_support": [],
   "methods": [],
@@ -296,6 +309,9 @@
     "id": "co-cfse-hump",
     "caption": "高スピン正八面体錯体の配位子場安定化エネルギー"
    }
+  ],
+  "atlas": [
+   "con.cfse"
   ],
   "technique_main": "in-cfse",
   "technique_support": [],

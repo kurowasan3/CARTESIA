@@ -270,6 +270,9 @@
    "format": "lemma-input/1",
    "spec": "(1) x [mg/L]：≈14.6\n(2) 記述：共存物質（マトリックス）が感度を変える試料"
   },
+  "atlas": [
+   "con.calibration-curve"
+  ],
   "methods": [],
   "tags": [
    "標準添加法",
@@ -952,6 +955,9 @@
    "format": "lemma-input/1",
    "spec": "(1) LOD [ppm]：≈0.120\n(2) LOQ [ppm]：≈0.400\n(3) LOD [ppm]：≈0.0600"
   },
+  "atlas": [
+   "con.calibration-curve"
+  ],
   "methods": [],
   "tags": [
    "検出限界",

@@ -28,6 +28,9 @@
    "format": "lemma-input/1",
    "spec": "(1) [mol]：1.00e-3\n(2) c [mol/L]：≈0.0200"
   },
+  "atlas": [
+   "con.redox-titration"
+  ],
   "technique_main": "st-electron-balance",
   "technique_support": [],
   "methods": [],
@@ -78,6 +81,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 1:1\n(2) Cu [%]：≈31.8"
   },
+  "atlas": [
+   "con.redox-titration"
+  ],
   "technique_main": "st-electron-balance",
   "technique_support": [],
   "methods": [],
@@ -134,6 +140,9 @@
     "id": "an-redox-titration"
    }
   ],
+  "atlas": [
+   "con.redox-titration"
+  ],
   "technique_main": "st-electron-balance",
   "technique_support": [],
   "methods": [],
@@ -184,6 +193,10 @@
    "format": "lemma-input/1",
    "spec": "(1) E [V]：0.68\n(2) E [V]：1.06\n(3) E [V]：1.44"
   },
+  "atlas": [
+   "con.redox-titration",
+   "law.nernst"
+  ],
   "technique_main": "ec-nernst",
   "technique_support": [],
   "methods": [],
@@ -235,6 +248,9 @@
    "format": "lemma-input/1",
    "spec": "(1) [mol]：≈8.75e-5\n(2) COD [mg/L]：≈35.0"
   },
+  "atlas": [
+   "con.redox-titration"
+  ],
   "technique_main": "st-electron-balance",
   "technique_support": [],
   "methods": [],
@@ -286,6 +302,10 @@
    "format": "lemma-input/1",
    "spec": "(1) E [V]：≈1.37 ±0.01abs\n(2) E [V]：≈1.29 ±0.01abs\n(3) 記述：2つのネルンストの式を電子数で重みづけて足すと当量点では濃度比の対数が消える"
   },
+  "atlas": [
+   "con.redox-titration",
+   "law.nernst"
+  ],
   "technique_main": "ec-nernst",
   "technique_support": [],
   "methods": [],

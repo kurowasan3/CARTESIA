@@ -280,6 +280,9 @@
     "caption": "可逆な系のサイクリックボルタモグラム（計算で描いた模式図）"
    }
   ],
+  "atlas": [
+   "con.cyclic-voltammetry"
+  ],
   "methods": [],
   "tags": [
    "サイクリックボルタンメトリー",

@@ -223,6 +223,9 @@
    "format": "lemma-input/1",
    "spec": "(1) a_A：≈0.333 ; γ_A：≈0.833\n(2) A：≈-0.506\n(3) G^E [J/mol]：≈-314 (5%)"
   },
+  "atlas": [
+   "con.regular-solution"
+  ],
   "methods": [],
   "tags": [
    "活量",
@@ -279,6 +282,9 @@
     "caption": "正則溶液の混合ギブズエネルギー"
    }
   ],
+  "atlas": [
+   "con.regular-solution"
+  ],
   "methods": [],
   "tags": [
    "ギブズ＝デュエムの式",
@@ -328,6 +334,9 @@
    "format": "lemma-input/1",
    "spec": "(1) φ_c：1/(1+sqrt(N))\n(2) χ_c：(1+1/sqrt(N))^2/2\n(3) φ_c：≈0.0909 ; χ_c：≈0.605\n(4) 1/2"
   },
+  "atlas": [
+   "con.regular-solution"
+  ],
   "methods": [],
   "tags": [
    "フローリー＝ハギンズ理論",

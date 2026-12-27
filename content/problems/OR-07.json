@@ -28,6 +28,9 @@
    "format": "lemma-input/1",
    "spec": "(1) ≈0.9995 (0.01%)\n(2) ≈1.4e-3\n(3) 記述：アルキル基の電子供与でカルボニルが安定化し，付加体では立体的に混み合うため"
   },
+  "atlas": [
+   "law.mass-action"
+  ],
   "technique_main": "or-nu-e",
   "technique_support": [],
   "methods": [],
@@ -79,6 +82,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 4\n(2) 記述：ベンズアルデヒドは α 水素がなくエノラートにならず，求電子性も高いため"
   },
+  "atlas": [
+   "rx.aldol"
+  ],
   "technique_main": "or-nu-e",
   "technique_support": [],
   "methods": [],
@@ -188,6 +194,9 @@
     "id": "or-grignard-ans"
    }
   ],
+  "atlas": [
+   "rx.grignard"
+  ],
   "technique_main": "or-nu-e",
   "technique_support": [],
   "methods": [],
@@ -248,6 +257,9 @@
     "id": "or-aldol-ans"
    }
   ],
+  "atlas": [
+   "rx.aldol"
+  ],
   "technique_main": "or-nu-e",
   "technique_support": [],
   "methods": [],
@@ -298,6 +310,9 @@
    "format": "lemma-input/1",
    "spec": "(1) エステル：構造式 CCOC(C)=O\n(2) 反応式 CH3COOH + C2H5OH <=> CH3COOC2H5 + H2O\n(3) エステル [mol]：2/3"
   },
+  "atlas": [
+   "law.mass-action"
+  ],
   "technique_main": "eq-ice",
   "technique_support": [],
   "methods": [],
@@ -397,6 +412,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 2\n(2) [g]：≈19.8\n(3) 記述：中間体のケトンの方がエステルより求電子性が高く，すぐ2分子目と反応するため"
   },
+  "atlas": [
+   "rx.grignard"
+  ],
   "technique_main": "or-nu-e",
   "technique_support": [],
   "methods": [],

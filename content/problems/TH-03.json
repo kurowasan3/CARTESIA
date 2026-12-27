@@ -29,6 +29,10 @@
    "format": "lemma-input/1",
    "spec": "(1) ΔG [kJ/mol]：≈130.4 (0.5%)\n(2) T [K]：≈1110"
   },
+  "atlas": [
+   "con.entropy",
+   "con.gibbs-energy"
+  ],
   "technique_main": "th-dg-sign",
   "technique_support": [],
   "methods": [],
@@ -129,6 +133,9 @@
    "format": "lemma-input/1",
    "spec": "(1) ΔV [cm^3/mol]：≈-1.92\n(2) p [GPa]：≈1.51 (3%)"
   },
+  "atlas": [
+   "con.gibbs-energy"
+  ],
   "technique_main": "th-mu-equal",
   "technique_support": [],
   "methods": [],
@@ -229,6 +236,10 @@
    "format": "lemma-input/1",
    "spec": "(1) ΔS：-b-2c T\n(2) ΔH：a-c T^2\n(3) ΔC_p：-2c T"
   },
+  "atlas": [
+   "con.entropy",
+   "law.gibbs-helmholtz"
+  ],
   "methods": [],
   "tags": [
    "ギブズ＝ヘルムホルツの式",
@@ -277,6 +288,9 @@
    "format": "lemma-input/1",
    "spec": "(1) ln φ：B p/(R T)\n(2) B [m^3/mol]：≈-1.62e-5\n(3) φ：≈0.937\n(4) Δμ [J/mol]：≈-162 (5%)"
   },
+  "atlas": [
+   "con.chemical-potential"
+  ],
   "methods": [],
   "tags": [
    "フガシティー",

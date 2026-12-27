@@ -324,6 +324,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述：N2 と H2 は 1:3 のまま減るので残りのモル分率を 1/4・3/4 に分けて分圧を代入する\n(2) x：≈0.17 (5%)\n(3) x：≈1.23e-3 (5%)\n(4) 記述：低温では N≡N 切断が遅すぎるので，平衡と速度の妥協として高温・高圧で行い NH3 を除いて循環させる"
   },
+  "atlas": [
+   "law.mass-action"
+  ],
   "technique_main": "eq-ice",
   "technique_support": [],
   "methods": [],

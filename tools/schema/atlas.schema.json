@@ -267,6 +267,26 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "figure": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "caption"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$",
+                "description": "図の名前（figs/<名前>.svg。tools/figsrc.py で描く）"
+              },
+              "caption": {
+                "type": "string",
+                "minLength": 1,
+                "description": "図の下に出す一言。計算で描いた模式図・特定の条件の例はそう書く"
+              }
+            }
           }
         },
         "oneOf": [

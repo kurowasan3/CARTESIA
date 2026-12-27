@@ -181,6 +181,10 @@
    "format": "lemma-input/1",
    "spec": "(1) ≈4.0e-3 (3%)\n(2) ≈1.0e6\n(3) 記述：N の非共有電子対が芳香族 6π 系の一部で，プロトン化すると芳香族性を失うため"
   },
+  "atlas": [
+   "con.aromaticity",
+   "law.henderson-hasselbalch"
+  ],
   "technique_main": "or-acid",
   "technique_support": [],
   "methods": [],

@@ -183,6 +183,9 @@
     "caption": "データと最小2乗直線"
    }
   ],
+  "atlas": [
+   "con.calibration-curve"
+  ],
   "methods": [],
   "tags": [
    "最小二乗法",

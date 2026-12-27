@@ -115,7 +115,10 @@
   "idea": "中間体が最大になるのは生成と消費の速さが等しい瞬間．",
   "tags": "逐次反応,中間体,速度式",
   "input": "(1) ln(k_1/k_2)/(k_1-k_2)\n(2) t [s]：≈13.9\n(3) 1/2",
-  "figs": "解説：ki-consecutive｜逐次反応 A→B→C の濃度の変化"
+  "figs": "解説：ki-consecutive｜逐次反応 A→B→C の濃度の変化",
+  "atlas": [
+   "con.consecutive-reaction"
+  ]
  },
  {
   "tid": "KI02-3",
@@ -132,7 +135,10 @@
   "tags": "リンデマン機構,定常状態近似,単分子反応,圧力依存",
   "input": "(1) k_1 k_3 m/(k_2 m+k_3)\n(2) k_1 k_3/k_2\n(3) m：k_3/k_2",
   "technique_main": "kn-ssa",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.steady-state"
+  ]
  },
  {
   "tid": "KI02-4",
@@ -166,7 +172,10 @@
   "tags": "連鎖反応,定常状態近似,反応機構,分数次数",
   "input": "(1) [Br]：sqrt(k_1 y/k_5)\n(2) 2k_2 sqrt(k_1/k_5) x sqrt(y)/(1+k_4 z/(k_3 y))\n(3) 3/2",
   "technique_main": "kn-ssa",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.steady-state"
+  ]
  },
  {
   "tid": "KI03-1",
@@ -183,7 +192,10 @@
   "tags": "アレニウスの式,活性化エネルギー,温度依存性",
   "input": "(1) E_a [kJ/mol]：≈53.6\n(2) ≈3.8 (3%)",
   "technique_main": "th-lnk-invt",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "law.arrhenius"
+  ]
  },
  {
   "tid": "KI03-2",
@@ -200,7 +212,10 @@
   "tags": "アレニウスの式,活性化エネルギー,頻度因子",
   "input": "(1) E_a [kJ/mol]：≈68.3\n(2) A [s^-1]：≈7.8e8 (5%)",
   "technique_main": "th-lnk-invt",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "law.arrhenius"
+  ]
  },
  {
   "tid": "KI03-3",
@@ -262,7 +277,11 @@
   "solution": "(1) $e^{20000/(8.314\\times298)}=e^{8.07}=\\boldsymbol{3.2\\times10^3}$ 倍．活性化エネルギーのわずかな差が，指数関数のため大きな速度の差になる．\n\n(2) \\textbf{変えない}．触媒は正反応と逆反応の活性化エネルギーを同じだけ下げ，反応物と生成物のエネルギー（$\\Delta G^\\circ$）は変えない．平衡に早く達するだけである．",
   "idea": "速度は $e^{-E_a/RT}$ に比例．触媒は経路を変えるが始点と終点は変えない．",
   "tags": "触媒,活性化エネルギー,平衡定数",
-  "input": "(1) ≈3.2e3 (3%)\n(2) 記述：変えない（正逆の活性化エネルギーを同じだけ下げる）"
+  "input": "(1) ≈3.2e3 (3%)\n(2) 記述：変えない（正逆の活性化エネルギーを同じだけ下げる）",
+  "atlas": [
+   "con.energy-profile",
+   "law.arrhenius"
+  ]
  },
  {
   "tid": "KI04-2",
@@ -279,7 +298,10 @@
   "tags": "ミカエリス＝メンテンの式,酵素反応,Km",
   "input": "(1) v：5.0\n(2) v：9.0\n(3) 9",
   "technique_main": "kn-saturation",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "law.michaelis-menten"
+  ]
  },
  {
   "tid": "KI04-3",
@@ -296,7 +318,10 @@
   "tags": "競合阻害,ラインウィーバー＝バークプロット,酵素反応",
   "input": "(1) K_m [mmol/L]：6.0\n(2) v：2.5\n(3) 記述：縦軸切片",
   "technique_main": "kn-saturation",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "law.michaelis-menten"
+  ]
  },
  {
   "tid": "KI04-4",
@@ -313,7 +338,11 @@
   "tags": "ミカエリス＝メンテン機構,定常状態近似,拡散律速,特異性定数",
   "input": "(1) K_m：(k_r+k_2)/k_1\n(2) K_m [mol/L]：≈1.1e-4 (3%)\n(3) [L/(mol s)]：≈9.1e7 (3%)",
   "technique_main": "kn-ssa",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "law.michaelis-menten",
+   "con.steady-state"
+  ]
  },
  {
   "tid": "KI04-5",
@@ -330,7 +359,10 @@
   "tags": "不均一触媒,ラングミュア＝ヒンシェルウッド機構,吸着,被覆率",
   "input": "(1) k K_A K_B p_A p_B/(1+K_A p_A+K_B p_B)^2\n(2) p_A：(1+K_B p_B)/K_A\n(3) θ_A：1/2\n(4) 記述：A が表面を覆いすぎて B の吸着サイトがなくなる（自己阻害）",
   "technique_main": "kn-saturation",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "law.langmuir"
+  ]
  },
  {
   "tid": "KI05-1",
@@ -406,6 +438,9 @@
   "idea": "2つの放物線の交点が障壁．$-\\Delta G^\\circ$ が $\\lambda$ を超えると障壁が増える（逆転領域）．",
   "tags": "マーカス理論,電子移動,再配列エネルギー,逆転領域",
   "input": "(1) ΔG [eV]：0.25\n(2) ΔG° [eV]：-1.0\n(3) 0.0625 ; 0.0625\n(4) 記述：発エルゴン性が λ を超えると放物線の交点が反対側に回り障壁が増える（逆転領域）",
-  "figs": "解説：ki-marcus｜反応物（R）と生成物（P）のギブズエネルギー曲線"
+  "figs": "解説：ki-marcus｜反応物（R）と生成物（P）のギブズエネルギー曲線",
+  "atlas": [
+   "law.marcus"
+  ]
  }
 ]

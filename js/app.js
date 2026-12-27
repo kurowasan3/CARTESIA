@@ -421,7 +421,7 @@ const techText = (s) => esc(s || '').replace(/\*\*(.+?)\*\*/g, '<strong>$1</stro
 const techBlock = (s) => techText(s).replace(/(?=[①-⑨])/g, '<br>').replace(/([。）])<strong>/g, '$1<br><strong>').replace(/^<br>/, '');
 const techName = (id) => { const t = TECH && TECH.byId.get(id); return t ? t.name : id; };
 // 推薦の理由に入れる名前（数式を含む名前は $ を外して読める形に）
-const plainName = (id) => techName(id).replace(/\$([^$]*)\$/g, (_, m) => m.replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '$1/$2').replace(/\\/g, ''));
+const plainName = (id) => techName(id).replace(/\$([^$]*)\$/g, (_, m) => m.replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '$1/$2').replace(/\\Delta\s*/g, 'Δ').replace(/\^\\circ/g, '°').replace(/\\/g, ''));
 const STATUS_CLS = { none: 'st-none', learning: 'st-learning', review: 'st-review', mastered: 'st-mastered' };
 const statusChip = (m) => `<span class="chip st ${STATUS_CLS[m.status]}">${STATUS[m.status]}</span>`;
 // 解法ごとの「文脈」（別の分野・組み合わせ・補助）。解法カードを読み込んだあと一度だけ作る
@@ -2777,7 +2777,7 @@ function renderSettings() {
   const newCount = state.log.filter(l => l.t > since).length;
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">CARTESIA v0.3.2（エンジン v${VERSION}）</div>
+      <div class="kicker">CARTESIA v0.3.3（エンジン v${VERSION}）</div>
       <h1>設定</h1>
       ${sync ? '<h2>アカウントと同期</h2><div class="panel" id="acct"></div>' : ''}
       <h2>解答の形式</h2>
@@ -2924,7 +2924,7 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (
 mountBird();
 const drillCtx = { state, save, math, tex, esc, toast, play, ICON, birdSay, setImmersive: (on) => document.body.classList.toggle('immersive', on), go: (h) => { location.hash = h; } };
 // 図鑑・関連パネル（js/atlas.js）とツールのタブ（js/tools.js）に渡すもの（v0.3）
-const relCtx = () => ({ view, state, math, tex, techName: (id) => (TECH && TECH.byId.has(id) ? plainName(id) : id) });
+const relCtx = () => ({ view, state, math, tex, loadTech: async () => { if (!TECH) TECH = await loadTechniques(); }, techName: (id) => (TECH && TECH.byId.has(id) ? plainName(id) : id) });
 // グラフの化学の例を、自由グラフの式として入れる（例のボタンを押したときと同じ）。シミュレーターの開き先
 function applyPreset(name, mode) {
   const p = (mode === '3d' ? PRESETS3 : PRESETS).find(x => x.name === name);

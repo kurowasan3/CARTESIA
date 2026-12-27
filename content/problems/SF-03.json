@@ -35,6 +35,9 @@
     "caption": "ラングミュアの吸着等温線"
    }
   ],
+  "atlas": [
+   "law.langmuir"
+  ],
   "technique_main": "kn-saturation",
   "technique_support": [],
   "methods": [],
@@ -332,6 +335,9 @@
    "format": "lemma-input/1",
    "spec": "(1) ΔH [kJ/mol]：≈-38.0\n(2) 記述：物理吸着"
   },
+  "atlas": [
+   "law.clausius-clapeyron"
+  ],
   "technique_main": "th-lnk-invt",
   "technique_support": [],
   "methods": [],

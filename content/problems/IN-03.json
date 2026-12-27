@@ -132,6 +132,9 @@
     "id": "in-perovskite"
    }
   ],
+  "atlas": [
+   "xtal.perovskite"
+  ],
   "technique_main": "xt-cell-count",
   "technique_support": [],
   "methods": [],
@@ -188,6 +191,9 @@
     "id": "in-fluorite"
    }
   ],
+  "atlas": [
+   "xtal.fluorite"
+  ],
   "technique_main": "xt-cell-count",
   "technique_support": [],
   "methods": [],
@@ -239,6 +245,9 @@
    "format": "lemma-input/1",
    "spec": "(1) U [kJ/mol]：787\n(2) 記述：固体を気体のイオンにばらばらにする過程は実現できないので，ヘスの法則で求める"
   },
+  "atlas": [
+   "law.born-haber"
+  ],
   "technique_main": "th-state-path",
   "technique_support": [],
   "methods": [],

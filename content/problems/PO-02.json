@@ -28,6 +28,9 @@
    "format": "lemma-input/1",
    "spec": "(1) M_n：≈1.82e4\n(2) M_w：5.50e4\n(3) ≈3.03 (1%)"
   },
+  "atlas": [
+   "con.most-probable-distribution"
+  ],
   "methods": [],
   "tags": [
    "数平均分子量",
@@ -82,6 +85,9 @@
     "id": "po-flory",
     "caption": "最確分布（反応率 0.99）"
    }
+  ],
+  "atlas": [
+   "con.most-probable-distribution"
   ],
   "methods": [],
   "tags": [

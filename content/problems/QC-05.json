@@ -28,6 +28,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 6\n(2) 2\n(3) 8"
   },
+  "atlas": [
+   "con.aromaticity"
+  ],
   "methods": [],
   "tags": [
    "ヒュッケル則",
@@ -82,6 +85,9 @@
     "id": "qc-butadiene-mo",
     "caption": "ブタジエンの $\\pi$ 分子軌道"
    }
+  ],
+  "atlas": [
+   "con.huckel"
   ],
   "technique_main": "qc-secular",
   "technique_support": [],
@@ -141,6 +147,9 @@
     "caption": "環状共役系の準位"
    }
   ],
+  "atlas": [
+   "con.aromaticity"
+  ],
   "technique_main": "qc-fill",
   "technique_support": [],
   "methods": [],
@@ -193,6 +202,9 @@
    "format": "lemma-input/1",
    "spec": "(1) p_12：sqrt(2)/2\n(2) q_1：1/2\n(3) q_1：3/2"
   },
+  "atlas": [
+   "con.huckel"
+  ],
   "technique_main": "qc-fill",
   "technique_support": [],
   "methods": [],
@@ -244,6 +256,9 @@
    "format": "lemma-input/1",
    "spec": "(1) (N/2, N/2+1)\n(2) ΔE：-4β sin(pi/(2(N+1)))\n(3) ≈0.890\n(4) 2pi(-β)/(N+1)"
   },
+  "atlas": [
+   "con.huckel"
+  ],
   "methods": [],
   "tags": [
    "ヒュッケル法",

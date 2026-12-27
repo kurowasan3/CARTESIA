@@ -28,6 +28,9 @@
    "format": "lemma-input/1",
    "spec": "(1) δ [ppm]：7.30\n(2) [Hz]：4380\n(3) 記述：周波数差は磁場に比例するので，比で表すと装置によらない"
   },
+  "atlas": [
+   "spec.h-nmr"
+  ],
   "methods": [],
   "tags": [
    "NMR",
@@ -123,6 +126,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 1:3:3:1\n(2) 7\n(3) 12"
   },
+  "atlas": [
+   "spec.h-nmr"
+  ],
   "technique_main": null,
   "technique_support": [
    "or-structure"
@@ -175,6 +181,9 @@
    "format": "lemma-input/1",
    "spec": "(1) ν [MHz]：≈400\n(2) ν [MHz]：≈100.7 (1%)\n(3) ΔN/N：≈3.2e-5 (3%)"
   },
+  "atlas": [
+   "law.boltzmann"
+  ],
   "technique_main": "sm-boltzmann",
   "technique_support": [],
   "methods": [],

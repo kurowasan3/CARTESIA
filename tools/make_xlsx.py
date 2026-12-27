@@ -148,7 +148,7 @@ def main():
         '(10) 生成物：構造式 CC(=O)O        ← SMILES。原子のつながりで照合（別解は「 | 」で区切る）',
         '変数は1文字（＋添字）だけ。ab は a×b。e はネイピア数、E は変数。',
         '',
-        '■ 図鑑（この問題が扱う図鑑の項目の ID。読点区切り。空欄ならタグから自動で結ぶ）',
+        '■ 図鑑（この問題が扱う図鑑の項目の ID。読点区切り。空欄なら図鑑に結ばない。候補は python3 tools/atlas.py --candidates）',
         'law.van-t-hoff、con.chemical-potential       ← ID は content/atlas/*.json（python3 tools/atlas.py で検査）',
         '',
         '■ 図（figs/<名前>.svg。tools/figsrc.py で描く）',

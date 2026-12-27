@@ -36,6 +36,9 @@
     "caption": "水分子の対称要素"
    }
   ],
+  "atlas": [
+   "pg.C2v"
+  ],
   "methods": [],
   "tags": [
    "対称操作",
@@ -84,6 +87,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述：D3h，C3v，C2v，C2h，C1\n(2) 3\n(3) 1"
   },
+  "atlas": [
+   "pg.C2v"
+  ],
   "methods": [],
   "tags": [
    "点群",

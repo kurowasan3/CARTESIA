@@ -29,6 +29,9 @@
    "format": "lemma-input/1",
    "spec": "(1) E_a [kJ/mol]：≈53.6\n(2) ≈3.8 (3%)"
   },
+  "atlas": [
+   "law.arrhenius"
+  ],
   "technique_main": "th-lnk-invt",
   "technique_support": [],
   "methods": [],
@@ -79,6 +82,9 @@
    "format": "lemma-input/1",
    "spec": "(1) E_a [kJ/mol]：≈68.3\n(2) A [s^-1]：≈7.8e8 (5%)"
   },
+  "atlas": [
+   "law.arrhenius"
+  ],
   "technique_main": "th-lnk-invt",
   "technique_support": [],
   "methods": [],

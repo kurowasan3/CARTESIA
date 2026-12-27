@@ -317,6 +317,10 @@
    "format": "lemma-input/1",
    "spec": "(1) K_w：≈9.9e-15 (3%)\n(2) K_w：≈2.36e-14 (5%)\n(3) pH：≈6.81 ±0.03abs"
   },
+  "atlas": [
+   "law.dg-k",
+   "law.van-t-hoff"
+  ],
   "technique_main": "eq-dg-k",
   "technique_support": [],
   "methods": [],

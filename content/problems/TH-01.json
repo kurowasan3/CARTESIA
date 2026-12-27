@@ -86,6 +86,9 @@
     "caption": "等温膨張と断熱膨張"
    }
   ],
+  "atlas": [
+   "con.isothermal-adiabatic"
+  ],
   "methods": [],
   "tags": [
    "第1法則",
@@ -140,6 +143,9 @@
     "at": "q",
     "id": "th-born-haber"
    }
+  ],
+  "atlas": [
+   "law.born-haber"
   ],
   "technique_main": "th-state-path",
   "technique_support": [],

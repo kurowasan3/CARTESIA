@@ -14,7 +14,10 @@
   "tags": "元素分析,組成式,分子式,物質量",
   "input": "(1) C [g]：≈1.20\n(2) 1:2:1\n(3) n：6",
   "technique_main": "st-mole-bridge",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.elemental-analysis"
+  ]
  },
  {
   "tid": "GC01-2",
@@ -219,7 +222,11 @@
   "tags": "凝固点降下,化学ポテンシャル,ギブズ＝ヘルムホルツの式,束一的性質",
   "input": "(1) K_f：R T_f^2 M/L\n(2) K_f [K kg/mol]：≈1.86\n(3) K_f [K kg/mol]：≈5.11",
   "technique_main": "th-mu-equal",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.chemical-potential",
+   "law.gibbs-helmholtz"
+  ]
  },
  {
   "tid": "GC03-5",

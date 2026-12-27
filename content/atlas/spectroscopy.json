@@ -1,0 +1,578 @@
+{
+ "schema": "cartesia.atlas/1",
+ "section": "spectroscopy",
+ "name": "分光・分析",
+ "desc": "スペクトルの読み方・滴定・定量の方法",
+ "order": 4,
+ "items": [
+  {
+   "id": "con.elemental-analysis",
+   "kind": "concept",
+   "name": "元素分析",
+   "aliases": [
+    "組成式",
+    "実験式",
+    "燃焼分析"
+   ],
+   "field": "GC-01",
+   "summary": "試料を完全に燃やし、できた水と二酸化炭素を別々に吸収させて質量を測り、水素と炭素の割合から組成式を決める方法。",
+   "tex": "\\begin{gathered}n_{\\mathrm C}=\\frac{m(\\mathrm{CO_2})}{44.0}\\\\[6pt] n_{\\mathrm H}=\\frac{2\\,m(\\mathrm{H_2O})}{18.0}\\\\[6pt] (m:\\ \\mathrm g)\\end{gathered}",
+   "figure": {
+    "id": "gc-combustion",
+    "caption": "燃焼管と2本の吸収管"
+   },
+   "conditions": [
+    {
+     "text": "試料が完全に燃え、できた気体がすべて吸収される"
+    },
+    {
+     "text": "酸素は直接測らず、試料の質量から炭素と水素の分を引いて求める（ほかの元素が無いとき）"
+    },
+    {
+     "text": "分子式にするには、分子量が別に要る"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {},
+   "calc": [
+    "calc.drill.mol"
+   ],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "2本の吸収管の順番は、どちらでもよい",
+     "right": "ソーダ石灰は水も二酸化炭素も吸収するので、先に置くと2つを分けて測れない。塩化カルシウムを先に置く"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.species-distribution",
+   "kind": "concept",
+   "name": "多段階の酸の化学種の分布",
+   "aliases": [
+    "化学種の分布",
+    "分布曲線",
+    "多段階解離",
+    "等電点"
+   ],
+   "field": "AN-01",
+   "summary": "pH を決めると、酸の各段階の化学種の割合が決まる。pH が pKa に等しい所で、隣り合う2つの化学種が同じ量になる。",
+   "tex": "\\begin{gathered}\\alpha_1=\\frac{K_{a1}[\\mathrm H^+]}{[\\mathrm H^+]^2+K_{a1}[\\mathrm H^+]+K_{a1}K_{a2}}\\\\[6pt] (\\text{2段階の酸の } \\mathrm{HA^-})\\end{gathered}",
+   "figure": {
+    "id": "an-phosphate-dist",
+    "caption": "リン酸の4つの化学種の割合"
+   },
+   "conditions": [
+    {
+     "text": "割合は pH だけで決まり、全濃度によらない（会合などが無いとき）"
+    },
+    {
+     "text": "隣り合う pKa が 3 以上離れていれば、1つの pH では2つの化学種だけを考えればよい"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "requires": [
+     "law.mass-action"
+    ],
+    "related": [
+     "law.henderson-hasselbalch",
+     "con.titration-curve"
+    ]
+   },
+   "calc": [
+    "calc.drill.ph"
+   ],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "第1当量点では、できた塩が水を加水分解するだけなので、必ず塩基性になる",
+     "right": "中間の化学種は酸にも塩基にもなる。pH はおよそ (pKa1＋pKa2)/2 で、リン酸二水素塩の水溶液は酸性になる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.titration-curve",
+   "kind": "concept",
+   "name": "中和滴定曲線",
+   "aliases": [
+    "滴定曲線",
+    "中和滴定",
+    "当量点",
+    "半当量点",
+    "指示薬"
+   ],
+   "field": "AN-01",
+   "summary": "加えた塩基の体積に対して pH を描いた曲線。半当量点の pH から pKa、急に立ち上がる所から当量点が分かる。指示薬は、変色域が立ち上がりの中に入るものを選ぶ。",
+   "tex": "\\mathrm{pH}_{\\text{半当量点}}\\approx\\mathrm pK_a",
+   "figure": {
+    "id": "an-weak-acid-curve",
+    "caption": "0.100 mol/L の酢酸 25.0 mL を、同じ濃度の NaOH で滴定した例（計算で描いた）"
+   },
+   "conditions": [
+    {
+     "text": "1価の弱酸を強塩基で滴定するとき。酸がとても弱いか、とても薄いと、立ち上がりが見えなくなる"
+    },
+    {
+     "text": "半当量点の関係は、解離や加水分解による濃度のずれを無視できるとき"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "requires": [
+     "law.henderson-hasselbalch"
+    ],
+    "related": [
+     "con.redox-titration"
+    ]
+   },
+   "calc": [
+    "calc.drill.ph"
+   ],
+   "sim": [
+    "sim.preset.weak-acid-titration"
+   ],
+   "misconceptions": [
+    {
+     "wrong": "当量点の pH は、いつも 7 である",
+     "right": "7 になるのは強酸と強塩基の組。弱酸と強塩基では、できた共役塩基のために塩基性側になる"
+    },
+    {
+     "wrong": "当量点と終点は同じものである",
+     "right": "当量点は量がちょうど合う理論上の点、終点は指示薬の色などで見る点。違いが滴定の誤差になる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.redox-titration",
+   "kind": "concept",
+   "name": "酸化還元滴定",
+   "aliases": [
+    "酸化還元滴定",
+    "過マンガン酸塩滴定",
+    "ヨウ素滴定",
+    "逆滴定"
+   ],
+   "field": "AN-03",
+   "summary": "濃度の分かった酸化剤（還元剤）と反応させ、やりとりした電子の数が等しいことから相手の量を求める方法。",
+   "tex": "\\begin{gathered}n_{\\text{ox}}\\,c_{\\text{ox}}V_{\\text{ox}}=n_{\\text{red}}\\,c_{\\text{red}}V_{\\text{red}}\\\\[6pt] (n:\\ \\text{1粒子がやりとりする電子の数})\\end{gathered}",
+   "figure": {
+    "id": "an-redox-titration",
+    "caption": "二クロム酸カリウムで鉄(II) を滴定する装置"
+   },
+   "conditions": [
+    {
+     "text": "反応が速く、決まった比で完全に進む"
+    },
+    {
+     "text": "液性を保つ。過マンガン酸イオンが受けとる電子は、酸性で5個、中性・塩基性では3個"
+    },
+    {
+     "text": "当量点を、色の変化・指示薬・電位で見分けられる"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "law.nernst"
+    ]
+   },
+   "calc": [
+    "calc.drill.mol"
+   ],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "過マンガン酸塩の滴定では、塩酸で酸性にしてもよい",
+     "right": "塩化物イオンも酸化されるので、酸化剤を余分に使ってしまう。硫酸を使う"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.calibration-curve",
+   "kind": "concept",
+   "name": "検量線と最小二乗法",
+   "aliases": [
+    "検量線",
+    "最小二乗法",
+    "標準添加法",
+    "検出限界"
+   ],
+   "field": "MA-03",
+   "summary": "濃度の分かった標準液の信号から直線を決め、試料の信号を濃度に直す方法。直線は、縦のずれの2乗の和が最小になるように決める。",
+   "tex": "\\begin{gathered}b=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sum(x_i-\\bar x)^2}\\\\[6pt] a=\\bar y-b\\,\\bar x\\end{gathered}",
+   "figure": {
+    "id": "ma-calibration",
+    "caption": "吸光度の検量線の例"
+   },
+   "conditions": [
+    {
+     "text": "標準液の範囲の中で使う（外側に延ばすと、直線から外れていても気づけない）"
+    },
+    {
+     "text": "濃度の誤差が信号の誤差よりずっと小さく、信号のばらつきがどの濃度でも同じくらい"
+    },
+    {
+     "text": "試料の共存物質が感度を変えるときは、標準添加法を使う"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {},
+   "calc": [
+    "calc.drill.mat"
+   ],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "相関係数が 1 に近ければ、直線でよい",
+     "right": "曲がっていても相関係数は 1 に近くなる。残差を濃度に対して描いて、偏りが無いことを確かめる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.cyclic-voltammetry",
+   "kind": "concept",
+   "name": "サイクリックボルタンメトリー",
+   "aliases": [
+    "CV",
+    "サイクリックボルタモグラム",
+    "ランドルズ＝セブチックの式",
+    "ピーク電流"
+   ],
+   "field": "EC-04",
+   "summary": "電極の電位を一定の速さで行き帰りさせて電流を測る方法。山の位置から酸化還元電位、山の高さから濃度や拡散係数、2つの山の間隔から電子移動の速さが分かる。",
+   "tex": "i_p=0.4463\\,nFAc\\sqrt{\\frac{nFvD}{RT}}",
+   "figure": {
+    "id": "ec-cv",
+    "caption": "可逆な1電子の系（計算で描いた模式図。還元の電流を正とした）"
+   },
+   "conditions": [
+    {
+     "text": "溶液をかき混ぜず、平らな電極へ拡散だけで物質が運ばれる"
+    },
+    {
+     "text": "この式は、電極での電子移動が十分に速い可逆系のもの（ランドルズ＝セブチックの式）"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "requires": [
+     "law.nernst"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "電位をさらに進めるほど、電流は大きくなり続ける",
+     "right": "電極の近くの反応物が無くなり、拡散が追いつかなくなるので、山を過ぎると電流は減る"
+    },
+    {
+     "wrong": "山の電位が、そのまま酸化還元電位である",
+     "right": "可逆系では、2つの山の中点が半波電位（およそ標準電位）に当たる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.rotational-levels",
+   "kind": "concept",
+   "name": "回転準位と回転スペクトル",
+   "aliases": [
+    "剛体回転子",
+    "回転定数",
+    "回転スペクトル"
+   ],
+   "field": "SP-01",
+   "summary": "直線分子の回転のエネルギーは J(J＋1) に比例し、吸収線は 2B の間隔で並ぶ。線の強さは、縮重度 2J＋1 の増え方と、ボルツマン因子の減り方の競争で決まる。",
+   "tex": "\\begin{gathered}F(J)=BJ(J+1)\\\\[6pt] \\tilde\\nu_{J\\to J+1}=2B(J+1)\\end{gathered}",
+   "figure": {
+    "id": "sp-co-rot",
+    "caption": "298 K での一酸化炭素の回転準位の占有数（J = 0 を 1 とした、計算で描いた）"
+   },
+   "conditions": [
+    {
+     "text": "剛体とみなせるとき（J が大きいと、遠心力で結合が伸びて間隔が少しずつ狭くなる）"
+    },
+    {
+     "text": "純回転の吸収には永久双極子モーメントが要る。選択律は ΔJ = ±1"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "con.morse"
+    ]
+   },
+   "calc": [
+    "calc.drill.spec"
+   ],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "いちばん占有数の多い準位は J = 0 である",
+     "right": "J = 0 は縮重度が 1 しかない。室温の一酸化炭素では J = 7 の準位が最も多い"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.morse",
+   "kind": "concept",
+   "name": "モースポテンシャルと解離エネルギー",
+   "aliases": [
+    "モースポテンシャル",
+    "非調和性",
+    "解離エネルギー",
+    "零点エネルギー"
+   ],
+   "field": "SP-02",
+   "summary": "結合を伸ばすといつかは切れることを表すポテンシャル。振動準位の間隔は上に行くほど狭くなり、束縛された準位の数には限りがある。",
+   "tex": "\\begin{gathered}V(r)=D_e\\left(1-e^{-a(r-r_e)}\\right)^2\\\\[6pt] G(v)=\\tilde\\omega_e\\left(v+\\tfrac12\\right)\\\\ {}-\\tilde\\omega_ex_e\\left(v+\\tfrac12\\right)^2\\end{gathered}",
+   "figure": {
+    "id": "sp-morse",
+    "caption": "D_e と D₀ の違い（模式図。準位は一部だけ）"
+   },
+   "conditions": [
+    {
+     "text": "2原子分子の、平衡距離のまわりから中くらいの伸びまでのよい近似。解離極限の近くではずれが大きい"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "con.normal-modes"
+    ]
+   },
+   "calc": [
+    "calc.drill.spec"
+   ],
+   "sim": [
+    "sim.preset.morse"
+   ],
+   "misconceptions": [
+    {
+     "wrong": "実験で測る解離エネルギーは、谷の底から測った深さ D_e である",
+     "right": "分子は最低でも零点エネルギーをもつので、実際に要るのは D₀ = D_e − G(0)"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.normal-modes",
+   "kind": "concept",
+   "name": "基準振動と赤外・ラマン活性",
+   "aliases": [
+    "基準振動",
+    "赤外活性",
+    "ラマン活性",
+    "交互禁制律"
+   ],
+   "field": "SP-02",
+   "summary": "分子の振動は、すべての原子が同じ振動数で動く「基準振動」の組合せで表せる。双極子モーメントが変わる振動は赤外に、分極率が変わる振動はラマンに現れる。",
+   "tex": "\\begin{gathered}\\text{振動の数}=3N-6\\\\[6pt] (\\text{直線分子では }3N-5)\\end{gathered}",
+   "figure": {
+    "id": "gt-h2o-modes",
+    "caption": "水分子の3つの基準振動（矢印は動く向き。長さは模式的）"
+   },
+   "conditions": [
+    {
+     "text": "原子の変位が小さく、力がばねのように働くとみなせる（調和近似）"
+    },
+    {
+     "text": "対称中心のある分子では、赤外活性の振動はラマン不活性で、その逆も成り立つ（交互禁制律）"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "pg.C2v"
+    ]
+   },
+   "calc": [
+    "calc.drill.spec"
+   ],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "双極子モーメントが 0 の分子は、赤外を吸収しない",
+     "right": "必要なのは振動で双極子モーメントが変わること。二酸化炭素は無極性だが、逆対称伸縮と変角は赤外活性"
+    },
+    {
+     "wrong": "スペクトルに出る線の数は、いつも 3N−6 本である",
+     "right": "縮重した振動は1本に重なり、不活性な振動は出ない。倍音や結合音が加わることもある"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.franck-condon",
+   "kind": "concept",
+   "name": "フランク＝コンドンの原理とストークスシフト",
+   "aliases": [
+    "フランク＝コンドンの原理",
+    "ストークスシフト",
+    "蛍光",
+    "振動緩和",
+    "垂直遷移"
+   ],
+   "field": "SP-03",
+   "summary": "電子遷移は原子核の動きよりずっと速いので、核の位置を保ったまま（図では真上に）起こる。励起状態で振動緩和してから光るので、蛍光は吸収より長波長になる。",
+   "tex": "\\Delta\\tilde\\nu_{\\text{Stokes}}=\\tilde\\nu_{\\text{abs}}-\\tilde\\nu_{\\text{em}}",
+   "figure": {
+    "id": "sp-franck-condon",
+    "caption": "吸収と蛍光（模式図）"
+   },
+   "conditions": [
+    {
+     "text": "励起状態の寿命より、振動緩和がずっと速い（溶液ではふつう成り立つ）"
+    },
+    {
+     "text": "蛍光はふつう、いちばん低い励起一重項状態から出る（カシャの規則）"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "con.morse"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "励起に使う光の波長を短くすると、蛍光の波長も短くなる",
+     "right": "余分なエネルギーは振動緩和や内部転換で先に失われるので、蛍光の波長はふつう変わらない"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "spec.ir",
+   "kind": "spectral",
+   "name": "赤外スペクトルの読み方",
+   "aliases": [
+    "IR",
+    "赤外スペクトル",
+    "カルボニルの吸収",
+    "特性吸収"
+   ],
+   "field": "OR-10",
+   "summary": "結合の伸び縮みの振動数から、官能基の有無を読む。カルボニル基の強い吸収（1700 cm⁻¹ 付近）と、3200〜3600 cm⁻¹ の O–H の幅広い吸収を最初に見る。",
+   "tex": "\\tilde\\nu=\\frac{1}{2\\pi c}\\sqrt{\\frac k\\mu}",
+   "figure": {
+    "id": "or-ir-c3h6o",
+    "caption": "あるケトンの赤外スペクトル（模式図）"
+   },
+   "conditions": [
+    {
+     "text": "1500 cm⁻¹ より低い「指紋領域」は分子全体の振動が混ざるので、1本ずつ官能基に当てはめない"
+    },
+    {
+     "text": "共役や環のひずみ、水素結合で吸収の位置が動く（共役したカルボニル基は低い波数に、小さい環のケトンは高い波数にずれる）"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "con.normal-modes"
+    ],
+    "contrasts": [
+     "spec.h-nmr"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "1700 cm⁻¹ 付近に強い吸収があれば、ケトンと決めてよい",
+     "right": "アルデヒド・エステル・カルボン酸・アミドも近い位置に出る。O–H や C–O の吸収、NMR と合わせて決める"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "spec.h-nmr",
+   "kind": "spectral",
+   "name": "¹H NMR スペクトルの読み方",
+   "aliases": [
+    "NMR",
+    "核磁気共鳴",
+    "化学シフト",
+    "スピン–スピン結合",
+    "積分"
+   ],
+   "field": "OR-10",
+   "summary": "シグナルの数から水素の種類、面積から水素の数の比、化学シフトからまわりの環境、分裂から隣の水素の数を読む。",
+   "tex": "\\begin{gathered}\\delta=\\frac{\\nu-\\nu_{\\text{TMS}}}{\\nu_0}\\times10^6\\\\[6pt] \\text{分裂の数}=n+1\\end{gathered}",
+   "figure": {
+    "id": "or-nmr-c4h8o2",
+    "caption": "分子式 C₄H₈O₂ の化合物の ¹H NMR スペクトル（模式図）"
+   },
+   "conditions": [
+    {
+     "text": "n＋1 則は、隣の n 個の水素が互いに等価で、化学シフトの差が結合定数よりずっと大きいとき"
+    },
+    {
+     "text": "OH や NH の水素は交換するため、分裂が見えず、位置も条件で変わることが多い"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {},
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "面積の比は、水素の数そのものである",
+     "right": "分かるのは比だけ。分子式と合わせて数に直す"
+    },
+    {
+     "wrong": "磁場の強い装置で測ると、化学シフト δ の値が大きくなる",
+     "right": "δ は装置の周波数で割った値なので変わらない。結合定数 J（Hz）も変わらず、シグナルが重なりにくくなる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  }
+ ]
+}

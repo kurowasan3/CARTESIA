@@ -76,7 +76,11 @@
   "solution": "(1) $\\mathcal L=-k_B\\sum p_i\\ln p_i-\\lambda\\left(\\sum p_i-1\\right)-\\mu\\left(\\sum p_iE_i-U\\right)$ を $p_i$ で微分して $0$ とおくと $-k_B(\\ln p_i+1)-\\lambda-\\mu E_i=0$．よって $p_i=\\exp\\left(-1-\\dfrac{\\lambda}{k_B}\\right)e^{-\\mu E_i/k_B}$ で，$\\beta=\\mu/k_B$ とおけば $p_i\\propto e^{-\\beta E_i}$（ボルツマン分布）．\n\n(2) $p_1=\\dfrac{e^{-\\beta\\varepsilon}}{1+e^{-\\beta\\varepsilon}}$ なので $U=\\varepsilon p_1=\\boldsymbol{\\dfrac{\\varepsilon}{e^{\\beta\\varepsilon}+1}}$．\n\n(3) $\\dfrac{d\\beta}{dT}=-k_B\\beta^2$ より $C=\\dfrac{dU}{d\\beta}\\dfrac{d\\beta}{dT}=\\dfrac{\\varepsilon^2e^{\\beta\\varepsilon}}{(e^{\\beta\\varepsilon}+1)^2}\\cdot k_B\\beta^2=\\boldsymbol{\\dfrac{k_B(\\beta\\varepsilon)^2e^{\\beta\\varepsilon}}{(e^{\\beta\\varepsilon}+1)^2}}$．\n\n$C$ は $k_BT\\approx0.42\\varepsilon$ 付近で極大をもつ（ショットキー異常）．高温では $C\\approx k_B(\\beta\\varepsilon)^2/4\\to0$，低温では指数関数的に $0$ になる．",
   "idea": "制約つき最大化の乗数が逆温度になる．2準位系は「上限のあるエネルギー」のため熱容量が山をもつ．",
   "tags": "ラグランジュの未定乗数法,ボルツマン分布,2準位系,熱容量",
-  "input": "(1) 記述：ラグランジアンを p_i で微分して p_i ∝ e^{-βE_i}\n(2) U：ε/(e^(β ε)+1)\n(3) C：k_B (β ε)^2 e^(β ε)/(e^(β ε)+1)^2"
+  "input": "(1) 記述：ラグランジアンを p_i で微分して p_i ∝ e^{-βE_i}\n(2) U：ε/(e^(β ε)+1)\n(3) C：k_B (β ε)^2 e^(β ε)/(e^(β ε)+1)^2",
+  "atlas": [
+   "law.boltzmann",
+   "con.entropy"
+  ]
  },
  {
   "tid": "MA02-1",
@@ -93,7 +97,10 @@
   "tags": "固有値,行列式,ヒュッケル法,エチレン",
   "input": "(1) {α+β, α-β}\n(2) c：1/sqrt(2)",
   "technique_main": "qc-secular",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.huckel"
+  ]
  },
  {
   "tid": "MA02-2",
@@ -110,7 +117,10 @@
   "tags": "行列式,固有値,ヒュッケル法,アリル",
   "input": "(1) {0, sqrt(2), -sqrt(2)}\n(2) E：α+sqrt(2)β\n(3) E：4α+2sqrt(2)β",
   "technique_main": "qc-secular",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.huckel"
+  ]
  },
  {
   "tid": "MA02-3",
@@ -205,7 +215,10 @@
   "idea": "最小二乗の傾きは $S_{xy}/S_{xx}$，直線は必ず重心 $(\\bar x,\\bar y)$ を通る．",
   "tags": "最小二乗法,検量線,ランベルト＝ベールの法則",
   "input": "(1) m：≈0.0994\n(2) n：≈0.0035 (10%)\n(3) c [μmol/L]：≈2.48",
-  "figs": "解説：ma-calibration｜データと最小2乗直線"
+  "figs": "解説：ma-calibration｜データと最小2乗直線",
+  "atlas": [
+   "con.calibration-curve"
+  ]
  },
  {
   "tid": "MA03-4",

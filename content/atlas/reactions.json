@@ -1,0 +1,328 @@
+{
+ "schema": "cartesia.atlas/1",
+ "section": "reactions",
+ "name": "化学反応・反応機構",
+ "desc": "有機反応の機構・位置選択性・立体化学",
+ "order": 2,
+ "items": [
+  {
+   "id": "mech.sn2",
+   "kind": "mechanism",
+   "name": "SN2 反応",
+   "aliases": [
+    "SN2",
+    "ワルデン反転",
+    "求核置換反応",
+    "背面攻撃"
+   ],
+   "field": "OR-04",
+   "summary": "求核剤が脱離基の反対側から炭素を攻撃し、結合の生成と切断が1段階で起こる置換反応。反応した炭素の立体配置は反転する。",
+   "tex": "v=k\\,[\\mathrm{R{-}X}][\\mathrm{Nu^-}]",
+   "figure": {
+    "id": "or-sn2",
+    "caption": "(R)-2-ブロモブタンと水酸化物イオンの反応。矢印は電子対の動き"
+   },
+   "conditions": [
+    {
+     "text": "メチル・第一級の炭素で速く、第二級で遅い。第三級の炭素では、立体障害のため実際上起こらない"
+    },
+    {
+     "text": "よい求核剤と、非プロトン性の極性溶媒（アセトン、DMSO など）で進みやすい"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "con.stereoisomers"
+    ],
+    "contrasts": [
+     "mech.e2"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "立体配置が反転すれば、必ず R が S に、S が R に変わる",
+     "right": "R/S は置換基の優先順位で決まる記号。反転しても、優先順位が入れ替われば記号が変わらないことがある"
+    },
+    {
+     "wrong": "強い塩基ほど、よい求核剤である",
+     "right": "塩基性は平衡、求核性は速さの話。かさ高い tert-ブトキシドは強い塩基だが、求核剤としては働きにくい"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "mech.e2",
+   "kind": "mechanism",
+   "name": "E2 反応とアルケンの位置選択性",
+   "aliases": [
+    "E2",
+    "脱離反応",
+    "ザイツェフ則",
+    "ホフマン則",
+    "アンチペリプラナー"
+   ],
+   "field": "OR-04",
+   "summary": "塩基が水素を引き抜くのと同時に、二重結合ができて脱離基が外れる1段階の反応。切れる C–H と C–X が反対向きで同じ平面にある（アンチペリプラナー）配座から進む。",
+   "tex": "v=k\\,[\\mathrm{R{-}X}][\\text{塩基}]",
+   "figure": {
+    "id": "or-elim",
+    "caption": "塩基を変えた2つの脱離反応（A と B は、それぞれおもに生じるアルケン）"
+   },
+   "conditions": [
+    {
+     "text": "強い塩基を使う。高温は、置換より脱離に有利"
+    },
+    {
+     "text": "小さい塩基では、置換基の多い安定なアルケンがおもにできる（ザイツェフ則）。かさ高い塩基では、置換基の少ないアルケンが増える（ホフマン則）"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "con.cyclohexane-chair"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "脱離では、いつも最も安定なアルケンができる",
+     "right": "かさ高い塩基を使うときや、環の中でアンチの位置に水素が無いときは、安定でない方がおもにできる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "rx.alkene-addition",
+   "kind": "reaction",
+   "name": "アルケンへの付加の位置選択性",
+   "aliases": [
+    "マルコフニコフ則",
+    "過酸化物効果",
+    "ヒドロホウ素化",
+    "求電子付加"
+   ],
+   "field": "OR-05",
+   "summary": "アルケンに HX が付く向きは、途中でできるカチオンやラジカルの安定性で決まる。HBr だけなら安定なカルボカチオンを、過酸化物があれば安定なラジカルを通るので、付く向きが逆になる。",
+   "tex": "",
+   "figure": {
+    "id": "or-propene",
+    "caption": "プロペンの3つの反応（生成物は A・B・C とした）"
+   },
+   "conditions": [
+    {
+     "text": "カルボカチオンを通る付加では、骨格の転位が起こることがある"
+    },
+    {
+     "text": "過酸化物で向きが逆になるのは HBr のとき。HCl や HI では、ふつう見られない"
+    },
+    {
+     "text": "ヒドロホウ素化は1段階の付加で、カチオンを通らない。ホウ素は置換基の少ない炭素に付く"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "con.energy-profile"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "マルコフニコフ則は「水素の多い炭素に水素が付く」という暗記の規則である",
+     "right": "理由は中間体の安定性。電子求引基の付いたアルケンのように、安定なカチオンが逆側にできるときは、付く向きも逆になる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "rx.friedel-crafts-acylation",
+   "kind": "reaction",
+   "name": "フリーデル＝クラフツアシル化",
+   "aliases": [
+    "フリーデル＝クラフツ反応",
+    "アシル化",
+    "芳香族求電子置換"
+   ],
+   "field": "OR-06",
+   "summary": "芳香環の水素を、アシル基 RCO– に置きかえる求電子置換反応。続けてカルボニル基を CH₂ に還元すると、枝分かれのない長いアルキル基を環に付けられる。",
+   "tex": "\\mathrm{ArH+RCOCl\\xrightarrow{AlCl_3}ArCOR+HCl}",
+   "figure": {
+    "id": "or-fc",
+    "caption": "アシル化のあとにカルボニル基を還元する合成の流れ"
+   },
+   "conditions": [
+    {
+     "text": "ニトロ基のような強い電子求引基の付いた環では進まない"
+    },
+    {
+     "text": "塩化アルミニウムは生成物のケトンと錯体を作るので、触媒量では足りず、1当量以上使う"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {},
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "長いアルキル基は、アルキル化で直接付ければよい",
+     "right": "アルキル化ではカルボカチオンが転位し、枝分かれした生成物が混ざる。生成物の方が反応しやすいので、2つ目も付きやすい。アシル化ではどちらも起こりにくい"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "rx.grignard",
+   "kind": "reaction",
+   "name": "グリニャール反応",
+   "aliases": [
+    "グリニャール試薬",
+    "求核付加",
+    "有機マグネシウム"
+   ],
+   "field": "OR-07",
+   "summary": "有機ハロゲン化物とマグネシウムから作る RMgX の炭素が、カルボニル炭素を攻撃して新しい C–C 結合を作る反応。酸で処理するとアルコールになる。",
+   "tex": "\\begin{gathered}\\mathrm{RMgX+R'_2C{=}O\\longrightarrow R'_2C(OMgX)R}\\\\ \\mathrm{\\xrightarrow{H_3O^+}R'_2C(OH)R}\\end{gathered}",
+   "figure": {
+    "id": "or-grignard",
+    "caption": "グリニャール試薬の調製とケトンへの付加（A は試薬、B は生成物）"
+   },
+   "conditions": [
+    {
+     "text": "水やアルコールを除いた、乾いたエーテル系の溶媒を使う"
+    },
+    {
+     "text": "基質に OH・NH・COOH があると、試薬が先に酸塩基反応で壊れる"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "rx.aldol"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "エステルに1当量加えれば、ケトンで止まる",
+     "right": "途中でできるケトンの方がエステルより反応しやすいので、2回付加して第三級アルコールになる（ギ酸エステルでは第二級）"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "rx.aldol",
+   "kind": "reaction",
+   "name": "アルドール反応と縮合",
+   "aliases": [
+    "アルドール反応",
+    "アルドール縮合",
+    "エノラート"
+   ],
+   "field": "OR-07",
+   "summary": "カルボニル化合物から α 位の水素が取れたエノラートが、もう1分子のカルボニル炭素を攻撃する反応。β-ヒドロキシカルボニル化合物ができ、加熱すると水が取れて α,β-不飽和カルボニル化合物になる。",
+   "tex": "\\begin{gathered}2\\,\\mathrm{RCH_2CHO}\\\\ \\mathrm{\\xrightarrow{OH^-}RCH_2CH(OH)CH(R)CHO}\\end{gathered}",
+   "figure": {
+    "id": "or-aldol",
+    "caption": "アセトアルデヒドの反応（A は低温での生成物、B は加熱したときの生成物）"
+   },
+   "conditions": [
+    {
+     "text": "少なくとも一方が α 位に水素をもつ"
+    },
+    {
+     "text": "付加は可逆。ケトンどうしでは平衡が原料側に寄りやすく、脱水や水の除去で右に進める"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "rx.grignard"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "2種類のアルデヒドを混ぜれば、欲しい交差生成物だけができる",
+     "right": "どちらも α 水素をもつと4種類の組合せが混ざる。片方を α 水素の無いものにするか、エノラートを先に作っておく"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "rx.diels-alder",
+   "kind": "reaction",
+   "name": "ディールス＝アルダー反応",
+   "aliases": [
+    "ディールス＝アルダー反応",
+    "環化付加",
+    "エンド則",
+    "ペリ環状反応"
+   ],
+   "field": "OR-08",
+   "summary": "共役ジエンとアルケン（求ジエン体）が、環状の遷移状態を通って1段階で六員環を作る反応。π 電子は 4＋2 の6個で、熱で進む。",
+   "tex": "\\mathrm{C_4H_6+C_2H_4\\longrightarrow C_6H_{10}}",
+   "figure": {
+    "id": "or-da",
+    "caption": "1,3-ブタジエンと無水マレイン酸の反応（生成物を A とした）"
+   },
+   "conditions": [
+    {
+     "text": "ジエンが s-シス配座をとれる"
+    },
+    {
+     "text": "求ジエン体に電子求引基があると速い（ふつうの電子の需要のとき）"
+    },
+    {
+     "text": "逆反応も起こりうるので、高温で長くおくと生成物の安定性で比が決まる"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "con.stereoisomers"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "エンド体が主にできるのは、エンド体の方が安定だから",
+     "right": "エンド体は速くできるから多い（速度支配）。安定なのはエキソ体であることが多く、可逆になる条件ではエキソ体が増える"
+    },
+    {
+     "wrong": "求ジエン体のシス・トランスは、反応の途中で混ざる",
+     "right": "1段階で両端が結合するので、シス・トランスの関係は生成物にそのまま残る"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  }
+ ]
+}

@@ -84,6 +84,9 @@
     "caption": "吸収と蛍光（模式図）"
    }
   ],
+  "atlas": [
+   "con.franck-condon"
+  ],
   "methods": [],
   "tags": [
    "ストークスシフト",

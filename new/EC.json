@@ -89,7 +89,12 @@
   "tags": "標準電極電位,起電力,ダニエル電池,ギブズエネルギー",
   "input": "(1) E [V]：1.10\n(2) ΔG [kJ/mol]：≈-212",
   "technique_main": "eq-dg-k",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.galvanic-cell",
+   "con.gibbs-energy",
+   "law.dg-k"
+  ]
  },
  {
   "tid": "EC02-2",
@@ -106,7 +111,11 @@
   "tags": "ネルンストの式,起電力,平衡定数",
   "input": "(1) E [V]：≈1.04 ±0.01abs\n(2) ≈1.5e37 (10%)",
   "technique_main": "ec-nernst",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.galvanic-cell",
+   "law.nernst"
+  ]
  },
  {
   "tid": "EC02-3",
@@ -123,7 +132,10 @@
   "tags": "標準電極電位,平衡定数,酸化還元反応",
   "input": "(1) E [V]：0.620\n(2) K：≈9.1e20 (5%)\n(3) 記述：E° は電子1 mol あたりの量（示強性）で，ΔG° と n が同じ倍率で変わるから",
   "technique_main": "eq-dg-k",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "law.dg-k"
+  ]
  },
  {
   "tid": "EC02-4",
@@ -140,7 +152,11 @@
   "tags": "ラティマー図,不均化,標準電極電位",
   "input": "(1) E [V]：≈-0.041 ±0.003abs\n(2) E [V]：0.368\n(3) K：≈1.66e6 (5%)",
   "technique_main": "eq-dg-k",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.frost-diagram",
+   "law.dg-k"
+  ]
  },
  {
   "tid": "EC02-5",
@@ -158,7 +174,11 @@
   "input": "(1) E [V]：≈0.815 ±0.003abs\n(2) E [V]：≈-0.414 ±0.003abs\n(3) 傾き [V/pH]：≈-0.1775\n(4) 記述：O2/H2O と H+/H2 の電位がどちらも −0.0592 V/pH で動き差が一定だから",
   "technique_main": "ec-nernst",
   "technique_support": [],
-  "figs": "解説：ec-pourbaix-water｜水の電位–pH 図"
+  "figs": "解説：ec-pourbaix-water｜水の電位–pH 図",
+  "atlas": [
+   "con.pourbaix",
+   "law.nernst"
+  ]
  },
  {
   "tid": "EC03-1",
@@ -209,7 +229,11 @@
   "tags": "起電力,温度係数,エントロピー,エンタルピー",
   "input": "(1) ΔS [J/(K mol)]：≈-77.2\n(2) ΔH [kJ/mol]：≈-235\n(3) q [kJ]：≈23.0",
   "technique_main": "eq-dg-k",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.entropy",
+   "con.gibbs-energy"
+  ]
  },
  {
   "tid": "EC03-4",
@@ -226,7 +250,10 @@
   "tags": "濃淡電池,膜電位,ネルンストの式,神経",
   "input": "(1) E [V]：≈0.118 ±0.003abs\n(2) E [mV]：≈-89.0 ±0.5abs",
   "technique_main": "ec-nernst",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "law.nernst"
+  ]
  },
  {
   "tid": "EC03-5",
@@ -245,6 +272,9 @@
   "technique_main": null,
   "technique_support": [
    "eq-dg-k"
+  ],
+  "atlas": [
+   "con.gibbs-energy"
   ]
  },
  {
@@ -323,6 +353,9 @@
   "idea": "ピーク電流は $\\sqrt v$ に比例（拡散律速），ピーク電位差は可逆なら約 57/n mV（$2.22RT/nF$。慣用的に 59/n mV とも）で一定．",
   "tags": "サイクリックボルタンメトリー,ランドルズ＝セブチックの式,拡散,可逆性",
   "input": "(1) i_p [μA]：≈16.6\n(2) 2\n(3) ΔE [mV]：≈57 ±2.5abs\n(4) 記述：電極反応が遅い準可逆系で，広がりから標準速度定数が求まる",
-  "figs": "解説：ec-cv｜可逆な系のサイクリックボルタモグラム（計算で描いた模式図）"
+  "figs": "解説：ec-cv｜可逆な系のサイクリックボルタモグラム（計算で描いた模式図）",
+  "atlas": [
+   "con.cyclic-voltammetry"
+  ]
  }
 ]

@@ -83,6 +83,9 @@
     "caption": "$\\mathrm{[CoCl_2(NH_3)_4]^+}$ の2つの幾何異性体"
    }
   ],
+  "atlas": [
+   "con.octahedral-isomers"
+  ],
   "technique_main": "or-stereo-count",
   "technique_support": [],
   "methods": [],
@@ -133,6 +136,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 2\n(2) 2\n(3) 3"
   },
+  "atlas": [
+   "con.octahedral-isomers"
+  ],
   "technique_main": "or-stereo-count",
   "technique_support": [],
   "methods": [],
@@ -185,6 +191,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 5\n(2) 1\n(3) 3"
   },
+  "atlas": [
+   "con.octahedral-isomers"
+  ],
   "technique_main": "or-stereo-count",
   "technique_support": [],
   "methods": [],
@@ -286,6 +295,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 9.67\n(2) ΔG [kJ/mol]：≈-55.2\n(3) ΔS [J/(K mol)]：≈145\n(4) 記述：放出される単座配位子の分だけ粒子数が増えエントロピーが増す（実効濃度の効果）"
   },
+  "atlas": [
+   "con.entropy",
+   "con.gibbs-energy"
+  ],
   "technique_main": "th-dg-sign",
   "technique_support": [],
   "methods": [],

@@ -28,6 +28,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 3\n(2) 1\n(3) 2"
   },
+  "atlas": [
+   "spec.h-nmr"
+  ],
   "technique_main": null,
   "technique_support": [
    "or-structure"
@@ -235,6 +238,9 @@
     "id": "or-ir-c3h6o"
    }
   ],
+  "atlas": [
+   "spec.ir"
+  ],
   "technique_main": "or-structure",
   "technique_support": [],
   "methods": [],
@@ -285,6 +291,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 5\n(2) 記述：アセトフェノン\n(3) 記述：C=O がベンゼン環と共役して結合次数が下がるため"
   },
+  "atlas": [
+   "spec.ir",
+   "spec.h-nmr"
+  ],
   "technique_main": "or-structure",
   "technique_support": [],
   "methods": [],
@@ -444,6 +454,9 @@
     "caption": "X（酢酸エチル）の各 H の化学シフト"
    }
   ],
+  "atlas": [
+   "spec.h-nmr"
+  ],
   "technique_main": "or-structure",
   "technique_support": [],
   "methods": [],
@@ -544,6 +557,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 1\n(2) 記述：酢酸エチル（OCH2 の四重線が δ 4.1 にあり，プロピオン酸メチルなら OCH3 一重線が 3.7）\n(3) 4\n(4) 記述：CH3CO+（アシリウムイオン）"
   },
+  "atlas": [
+   "spec.h-nmr"
+  ],
   "technique_main": "or-structure",
   "technique_support": [],
   "methods": [],

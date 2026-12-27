@@ -15,7 +15,10 @@
   "input": "(1) ΔE：3h^2/(8m L^2)\n(2) λ [nm]：≈1099\n(3) 4",
   "technique_main": "qc-levels-to-light",
   "technique_support": [],
-  "figs": "問題：qc-box-levels｜箱の中の粒子の準位と波動関数（模式図）"
+  "figs": "問題：qc-box-levels｜箱の中の粒子の準位と波動関数（模式図）",
+  "atlas": [
+   "con.particle-in-box"
+  ]
  },
  {
   "tid": "QC01-2",
@@ -32,7 +35,10 @@
   "tags": "自由電子モデル,箱の中の粒子,共役ポリエン,HOMO-LUMO",
   "input": "(1) (3, 4)\n(2) λ [nm]：≈354\n(3) 1",
   "technique_main": "qc-levels-to-light",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.particle-in-box"
+  ]
  },
  {
   "tid": "QC01-3",
@@ -62,7 +68,10 @@
   "solution": "(1) $\\psi'=-\\dfrac{x}{2\\sigma^2}\\psi$，$\\psi''=\\left(\\dfrac{x^2}{4\\sigma^4}-\\dfrac{1}{2\\sigma^2}\\right)\\psi$．$\\langle p^2\\rangle=-\\hbar^2\\langle\\psi''/\\psi\\rangle=\\hbar^2\\left(\\dfrac{1}{2\\sigma^2}-\\dfrac{\\sigma^2}{4\\sigma^4}\\right)=\\dfrac{\\hbar^2}{4\\sigma^2}$．$\\boldsymbol{\\Delta p=\\hbar/2\\sigma}$（$\\langle p\\rangle=0$）．積は $\\hbar/2$ で，ガウス型は不確定性の下限を与える．\n\n(2) $\\langle p^2\\rangle=2mE_1=\\dfrac{\\pi^2\\hbar^2}{L^2}$ より $\\boldsymbol{\\Delta p=\\pi\\hbar/L}$．\n\n(3) $\\Delta x\\Delta p=\\pi\\hbar\\sqrt{\\frac{1}{12}-\\frac{1}{2\\pi^2}}=\\hbar\\sqrt{\\frac{\\pi^2}{12}-\\frac12}=\\boldsymbol{0.568}\\,\\hbar>\\hbar/2$．閉じ込めのエネルギー $E\\sim(\\Delta p)^2/2m\\sim\\hbar^2/(m\\Delta x^2)$ が，零点エネルギーや原子の大きさの見積もりに使える．",
   "idea": "$\\langle p^2\\rangle$ は2階微分か，運動エネルギー $\\langle p^2\\rangle/2m$ から求める．ガウス型だけが等号 $\\Delta x\\Delta p=\\hbar/2$ を満たす．",
   "tags": "不確定性関係,波束,箱の中の粒子,期待値",
-  "input": "(1) Δp：hbar/(2σ)\n(2) Δp：pi hbar/L\n(3) ≈0.568"
+  "input": "(1) Δp：hbar/(2σ)\n(2) Δp：pi hbar/L\n(3) ≈0.568",
+  "atlas": [
+   "con.particle-in-box"
+  ]
  },
  {
   "tid": "QC01-5",
@@ -77,7 +86,10 @@
   "solution": "(1) $e^{im(\\phi+2\\pi)}=e^{im\\phi}$ には $e^{2\\pi im}=1$，すなわち $m$ が整数であることが必要．$E_m$ は $m^2$ だけで決まるので $\\pm m$ の \\textbf{2重縮重}（右回り・左回り）．\n\n(2) $m=0$ に2個，$m=\\pm1$ に4個で6個．最高は $\\boldsymbol{|m|=1}$．閉殻（$4n+2$ 個）になるのがヒュッケル則の自由電子版である．\n\n(3) $E_2-E_1=(4-1)\\dfrac{\\hbar^2}{2m_eR^2}=\\boldsymbol{\\dfrac{3\\hbar^2}{2m_eR^2}}$．\n\n(4) $\\Delta E=\\dfrac{3\\times(1.0546\\times10^{-34})^2}{2\\times9.109\\times10^{-31}\\times(1.39\\times10^{-10})^2}=9.48\\times10^{-19}\\,\\mathrm J$，$\\lambda=hc/\\Delta E=\\boldsymbol{210\\,\\mathrm{nm}}$（ベンゼンの強い吸収帯 約 $204\\,\\mathrm{nm}$ に近い）．$\\Delta m=\\pm1$ の遷移は環の面内に偏った光で許容になる．",
   "idea": "周期境界条件が量子化をもたらし，$\\pm m$ の縮重が「$4n+2$ で閉殻」という芳香族性の条件になる．",
   "tags": "環の上の粒子,芳香族性,縮重,自由電子モデル",
-  "input": "(1) 縮重度：2\n(2) |m|：1\n(3) ΔE：3hbar^2/(2m_e R^2)\n(4) λ [nm]：≈210"
+  "input": "(1) 縮重度：2\n(2) |m|：1\n(3) ΔE：3hbar^2/(2m_e R^2)\n(4) λ [nm]：≈210",
+  "atlas": [
+   "con.particle-in-box"
+  ]
  },
  {
   "tid": "QC02-1",
@@ -110,7 +122,10 @@
   "idea": "確率密度と動径分布は違う．球殻の体積 $4\\pi r^2$ を掛けるのを忘れない．",
   "tags": "水素原子,動径分布関数,期待値,原子軌道",
   "input": "(1) P：4r^2/a^3 e^(-2r/a)\n(2) r：a\n(3) ⟨r⟩：3a/2",
-  "figs": "解説：qc-1s-radial｜1s 軌道の動径分布（実線）と確率密度（破線）"
+  "figs": "解説：qc-1s-radial｜1s 軌道の動径分布（実線）と確率密度（破線）",
+  "atlas": [
+   "con.radial-distribution"
+  ]
  },
  {
   "tid": "QC02-3",
@@ -125,7 +140,10 @@
   "solution": "(1) $2-\\rho=0$ より $\\boldsymbol{r=2a}$．\n\n(2) $2\\rho^2-18\\rho+27=0$ より $\\rho=\\dfrac{9\\pm3\\sqrt3}{2}$．$\\boldsymbol{r=\\dfrac{9\\mp3\\sqrt3}{2}a}$（$1.90a$ と $7.10a$）．\n\n(3) 動径節は $n-l-1$，角度節は $l$ 個．4f は $n=4,\\ l=3$ なので $\\boldsymbol{0}$ と $\\boldsymbol3$．全節数は $n-1$ でエネルギーとともに増える．\n\n動径節をもつ s 軌道は核の近くにも電子密度の小さな山があり（貫入），多電子原子で同じ $n$ の p・d より安定になる．",
   "idea": "動径節 $n-l-1$ 個，角度節 $l$ 個．動径節は動径関数の多項式部分の根．",
   "tags": "原子軌道,節,量子数,水素原子",
-  "input": "(1) r：2a\n(2) {(9-3sqrt(3))a/2, (9+3sqrt(3))a/2}\n(3) 0 ; 3"
+  "input": "(1) r：2a\n(2) {(9-3sqrt(3))a/2, (9+3sqrt(3))a/2}\n(3) 0 ; 3",
+  "atlas": [
+   "con.radial-distribution"
+  ]
  },
  {
   "tid": "QC02-4",
@@ -253,7 +271,10 @@
   "tags": "分子軌道,結合次数,常磁性,酸素",
   "input": "(1) 2\n(2) 5/2 ; 3/2\n(3) 2",
   "technique_main": "qc-fill",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.mo-diatomic"
+  ]
  },
  {
   "tid": "QC04-2",
@@ -270,7 +291,10 @@
   "tags": "分子軌道,s-p混合,結合次数,磁性",
   "input": "(1) 1 ; 2\n(2) 2 ; 0\n(3) 5/2",
   "technique_main": "qc-fill",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.mo-diatomic"
+  ]
  },
  {
   "tid": "QC04-3",
@@ -332,7 +356,10 @@
   "solution": "(1) 二重結合2つで4個，負電荷の炭素の非共有電子対2個で $\\boldsymbol6$（$n=1$，芳香族）．シクロペンタジエン（$\\mathrm pK_a\\approx16$）が炭化水素としては異常に酸性なのはこのため．\n\n(2) 二重結合1つの2個，陽イオンの炭素の空の p 軌道は 0 個で $\\boldsymbol2$（$n=0$，芳香族）．\n\n(3) $\\boldsymbol8$（$4n$）．平面だと反芳香族になるので，実際には桶型に曲がって共役を切り，ふつうのポリエンとしてふるまう．\n\n大学ではヒュッケル分子軌道法で環のエネルギー準位を計算し，$4n+2$ で閉殻になることを確かめる．",
   "idea": "環の π 電子：二重結合は2個，カルボアニオンの孤立電子対は2個，カルボカチオンは0個．",
   "tags": "ヒュッケル則,芳香族性,π電子",
-  "input": "(1) 6\n(2) 2\n(3) 8"
+  "input": "(1) 6\n(2) 2\n(3) 8",
+  "atlas": [
+   "con.aromaticity"
+  ]
  },
  {
   "tid": "QC05-2",
@@ -350,7 +377,10 @@
   "input": "(1) {(1+sqrt(5))/2, (sqrt(5)-1)/2}\n(2) E：4α+2sqrt(5)β\n(3) ≈0.472",
   "technique_main": "qc-secular",
   "technique_support": [],
-  "figs": "解説：qc-butadiene-mo｜ブタジエンの $\\pi$ 分子軌道"
+  "figs": "解説：qc-butadiene-mo｜ブタジエンの $\\pi$ 分子軌道",
+  "atlas": [
+   "con.huckel"
+  ]
  },
  {
   "tid": "QC05-3",
@@ -368,7 +398,10 @@
   "input": "(1) E：6α+8β\n(2) 2\n(3) E：4α+4β ; 不対電子：2",
   "technique_main": "qc-fill",
   "technique_support": [],
-  "figs": "解説：qc-frost-circle｜環状共役系の準位"
+  "figs": "解説：qc-frost-circle｜環状共役系の準位",
+  "atlas": [
+   "con.aromaticity"
+  ]
  },
  {
   "tid": "QC05-4",
@@ -385,7 +418,10 @@
   "tags": "ヒュッケル法,電子密度,結合次数,アリル",
   "input": "(1) p_12：sqrt(2)/2\n(2) q_1：1/2\n(3) q_1：3/2",
   "technique_main": "qc-fill",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.huckel"
+  ]
  },
  {
   "tid": "QC05-5",
@@ -400,7 +436,10 @@
   "solution": "(1) $N$ 電子が下から $N/2$ 個の準位を占めるので HOMO は $\\boldsymbol{k=N/2}$，LUMO は $\\boldsymbol{N/2+1}$．\n\n(2) $\\Delta E=2\\beta\\left[\\cos\\dfrac{(N/2+1)\\pi}{N+1}-\\cos\\dfrac{(N/2)\\pi}{N+1}\\right]$．$\\dfrac{N/2\\cdot\\pi}{N+1}=\\dfrac\\pi2-\\dfrac{\\pi}{2(N+1)}$ を使うと $\\Delta E=\\boldsymbol{-4\\beta\\sin\\dfrac{\\pi}{2(N+1)}}$．\n\n(3) $4\\sin(\\pi/14)=\\boldsymbol{0.890}$．\n\n(4) $\\sin x\\approx x$ より $\\Delta E\\approx\\boldsymbol{\\dfrac{2\\pi|\\beta|}{N+1}}$：鎖長に反比例してゼロに近づく．実際のポリアセチレンは結合交替（パイエルス転移）のため約 $1.5\\,\\mathrm{eV}$ のギャップが残り，半導体になる（ドーピングで導電性高分子となる）．",
   "idea": "準位は余弦の形で並び，中央付近の間隔は $1/N$ で縮む．結合交替がギャップを開く．",
   "tags": "ヒュッケル法,ポリエン,HOMO-LUMOギャップ,パイエルス転移",
-  "input": "(1) (N/2, N/2+1)\n(2) ΔE：-4β sin(pi/(2(N+1)))\n(3) ≈0.890\n(4) 2pi(-β)/(N+1)"
+  "input": "(1) (N/2, N/2+1)\n(2) ΔE：-4β sin(pi/(2(N+1)))\n(3) ≈0.890\n(4) 2pi(-β)/(N+1)",
+  "atlas": [
+   "con.huckel"
+  ]
  },
  {
   "tid": "QC06-1",

@@ -162,7 +162,10 @@
   "idea": "バンド幅は軌道の重なり，有効質量はバンドの曲率で決まる．バンドの詰まり方で金属か絶縁体かが決まる．",
   "tags": "強結合近似,バンド構造,有効質量,パイエルス転移",
   "input": "(1) -4β\n(2) m*：-hbar^2/(2β a^2)\n(3) ≈0.42 (3%)\n(4) 記述：金属（バンドが半分だけ埋まる．ただし1次元ではパイエルス転移で絶縁体になりうる）",
-  "figs": "解説：sf-tight-binding｜1次元の強結合バンド"
+  "figs": "解説：sf-tight-binding｜1次元の強結合バンド",
+  "atlas": [
+   "con.tight-binding"
+  ]
  },
  {
   "tid": "SF03-1",
@@ -180,7 +183,10 @@
   "input": "(1) θ：0.50\n(2) p [kPa]：18",
   "technique_main": "kn-saturation",
   "technique_support": [],
-  "figs": "解説：sf-langmuir｜ラングミュアの吸着等温線"
+  "figs": "解説：sf-langmuir｜ラングミュアの吸着等温線",
+  "atlas": [
+   "law.langmuir"
+  ]
  },
  {
   "tid": "SF03-2",
@@ -216,7 +222,10 @@
   "tags": "吸着熱,等量線,物理吸着,化学吸着",
   "input": "(1) ΔH [kJ/mol]：≈-38.0\n(2) 記述：物理吸着",
   "technique_main": "th-lnk-invt",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "law.clausius-clapeyron"
+  ]
  },
  {
   "tid": "SF03-4",

@@ -277,6 +277,9 @@
     "caption": "反応物（R）と生成物（P）のギブズエネルギー曲線"
    }
   ],
+  "atlas": [
+   "law.marcus"
+  ],
   "methods": [],
   "tags": [
    "マーカス理論",

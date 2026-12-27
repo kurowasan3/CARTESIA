@@ -29,7 +29,10 @@
   "tags": "幾何異性,光学異性,八面体錯体,キレート",
   "input": "(1) 2\n(2) 2\n(3) 3",
   "technique_main": "or-stereo-count",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.octahedral-isomers"
+  ]
  },
  {
   "tid": "CO01-3",
@@ -46,7 +49,10 @@
   "tags": "幾何異性,異性体の数,八面体錯体,平面四角形錯体",
   "input": "(1) 5\n(2) 1\n(3) 3",
   "technique_main": "or-stereo-count",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.octahedral-isomers"
+  ]
  },
  {
   "tid": "CO01-4",
@@ -80,7 +86,11 @@
   "tags": "キレート効果,生成定数,エントロピー,錯体",
   "input": "(1) 9.67\n(2) ΔG [kJ/mol]：≈-55.2\n(3) ΔS [J/(K mol)]：≈145\n(4) 記述：放出される単座配位子の分だけ粒子数が増えエントロピーが増す（実効濃度の効果）",
   "technique_main": "th-dg-sign",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.entropy",
+   "con.gibbs-energy"
+  ]
  },
  {
   "tid": "CO02-1",
@@ -97,7 +107,11 @@
   "tags": "結晶場理論,結晶場安定化エネルギー,八面体錯体",
   "input": "(1) -1.2\n(2) -2.4\n(3) -0.4",
   "technique_main": "in-cfse",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.crystal-field",
+   "con.cfse"
+  ]
  },
  {
   "tid": "CO02-2",
@@ -117,7 +131,10 @@
   "technique_support": [
    "in-cfse"
   ],
-  "figs": "解説：co-d6-spin｜$d^6$ の高スピンと低スピン"
+  "figs": "解説：co-d6-spin｜$d^6$ の高スピンと低スピン",
+  "atlas": [
+   "con.crystal-field"
+  ]
  },
  {
   "tid": "CO02-3",
@@ -134,7 +151,10 @@
   "tags": "結晶場分裂,吸収スペクトル,d-d遷移,補色",
   "input": "(1) Δ_o [cm^-1]：20000\n(2) Δ_o [kJ/mol]：≈239\n(3) CFSE [kJ/mol]：≈-95.7\n(4) 記述：赤紫",
   "technique_main": "qc-levels-to-light",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.crystal-field"
+  ]
  },
  {
   "tid": "CO02-4",
@@ -151,7 +171,10 @@
   "tags": "四面体錯体,結晶場安定化エネルギー,スピネル,位置選択",
   "input": "(1) -1.2\n(2) ≈-0.356\n(3) ≈0.844\n(4) 記述：Fe3+（d5）は位置の好みがなく，Fe2+（d6）が八面体を好むため Fe3+ が四面体位置に入る",
   "technique_main": "in-cfse",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.cfse"
+  ]
  },
  {
   "tid": "CO02-5",
@@ -169,7 +192,10 @@
   "input": "(1) -0.6 ; -0.6\n(2) {0, 5, 10}\n(3) -1.2 ; -1.2\n(4) 記述：CFSE を引くと点が滑らかな曲線に乗る．Cu2+ はヤーン＝テラーひずみで余分に安定化する",
   "technique_main": "in-cfse",
   "technique_support": [],
-  "figs": "解説：co-cfse-hump｜高スピン正八面体錯体の配位子場安定化エネルギー"
+  "figs": "解説：co-cfse-hump｜高スピン正八面体錯体の配位子場安定化エネルギー",
+  "atlas": [
+   "con.cfse"
+  ]
  },
  {
   "tid": "CO03-1",
@@ -203,7 +229,10 @@
   "tags": "磁気モーメント,スピン状態,分光化学系列,コバルト錯体",
   "input": "(1) 4\n(2) 0\n(3) 記述：F− は弱い（π供与性）配位子で Δ_o が小さく，NH3 は強いので [Co(NH3)6]3+ の Δ_o が大きい",
   "technique_main": "qc-fill",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.crystal-field"
+  ]
  },
  {
   "tid": "CO03-3",
@@ -265,7 +294,10 @@
   "tags": "生成定数,錯形成",
   "input": "(1) β_2：1.0e7\n(2) 1.0\n(3) 記述：空いた配位座が減る統計的効果と，配位子間の反発のため",
   "technique_main": "eq-add-reactions",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "law.mass-action"
+  ]
  },
  {
   "tid": "CO04-2",
@@ -297,7 +329,10 @@
   "tags": "配位子置換,解離機構,定常状態近似,反応機構",
   "input": "(1) k_1 k_3 y/(k_2 x+k_3 y)\n(2) k_1\n(3) 記述：会合機構では k_obs は y に比例して増え飽和しない",
   "technique_main": "kn-ssa",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.steady-state"
+  ]
  },
  {
   "tid": "CO04-4",
@@ -327,7 +362,11 @@
   "solution": "(1) $\\log K_{12}=0.30/0.05916=5.07$，$\\boldsymbol{K_{12}=1.2\\times10^5}$．\n\n(2) $\\sqrt{1.0\\times10^3\\times4.0\\times10^5\\times1.18\\times10^5}=\\boldsymbol{6.9\\times10^6}$．自己交換の幾何平均に駆動力の平方根を掛けた形で，マーカス理論の $\\Delta G^\\ddagger$ の式から導かれる．\n\n(3) 電子移動の前後で金属–配位子の結合長が大きく変わる錯体（例：$\\mathrm{Co^{2+}/Co^{3+}}$ のアンミン錯体，高スピン↔低スピンで $e_g$ の電子数が変わる）は，内圏の再配列エネルギー $\\lambda$ が大きく，自己交換が非常に遅い（$10^{-6}$ 程度）．$t_{2g}$ の電子だけが変わる組（$[\\mathrm{Ru(bpy)_3}]^{2+/3+}$ など）は構造変化が小さく，$10^8$ を超える速さになる．",
   "idea": "交差反応の速さは自己交換の幾何平均と駆動力で決まる（マーカスの交差関係）．",
   "tags": "マーカス理論,交差関係,電子移動,再配列エネルギー",
-  "input": "(1) K：≈1.18e5 (5%)\n(2) k [L/(mol s)]：≈6.86e6 (5%)\n(3) 記述：電子移動で結合長が大きく変わる組（e_g 電子数が変わる）は再配列エネルギーが大きく遅い"
+  "input": "(1) K：≈1.18e5 (5%)\n(2) k [L/(mol s)]：≈6.86e6 (5%)\n(3) 記述：電子移動で結合長が大きく変わる組（e_g 電子数が変わる）は再配列エネルギーが大きく遅い",
+  "atlas": [
+   "law.marcus",
+   "law.dg-k"
+  ]
  },
  {
   "tid": "CO05-1",

@@ -28,6 +28,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 4\n(2) 8000\n(3) G [%]：20"
   },
+  "atlas": [
+   "bio.peptide-bond"
+  ],
   "methods": [],
   "tags": [
    "ペプチド結合",
@@ -82,6 +85,9 @@
     "id": "bc-dipeptide"
    }
   ],
+  "atlas": [
+   "bio.peptide-bond"
+  ],
   "methods": [],
   "tags": [
    "ペプチド結合",
@@ -130,6 +136,9 @@
    "format": "lemma-input/1",
    "spec": "(1) pI：5.97\n(2) pI：9.74\n(3) pI：≈2.77 ±0.03abs"
   },
+  "atlas": [
+   "con.species-distribution"
+  ],
   "technique_main": "eq-dominant",
   "technique_support": [],
   "methods": [],
@@ -661,6 +670,10 @@
    "format": "lemma-input/1",
    "spec": "(1) ΔG [kJ/mol]：≈18.2\n(2) ≈8.6e-4 (5%)\n(3) 記述：多数の相互作用が協同的に壊れ ΔH が大きいので，K が温度で急に変わるため"
   },
+  "atlas": [
+   "con.gibbs-energy",
+   "law.van-t-hoff"
+  ],
   "technique_main": "th-dg-sign",
   "technique_support": [],
   "methods": [],

@@ -28,6 +28,11 @@
    "format": "lemma-input/1",
    "spec": "(1) E [V]：1.10\n(2) ΔG [kJ/mol]：≈-212"
   },
+  "atlas": [
+   "con.galvanic-cell",
+   "con.gibbs-energy",
+   "law.dg-k"
+  ],
   "technique_main": "eq-dg-k",
   "technique_support": [],
   "methods": [],
@@ -80,6 +85,10 @@
    "format": "lemma-input/1",
    "spec": "(1) E [V]：≈1.04 ±0.01abs\n(2) ≈1.5e37 (10%)"
   },
+  "atlas": [
+   "con.galvanic-cell",
+   "law.nernst"
+  ],
   "technique_main": "ec-nernst",
   "technique_support": [],
   "methods": [],
@@ -130,6 +139,9 @@
    "format": "lemma-input/1",
    "spec": "(1) E [V]：0.620\n(2) K：≈9.1e20 (5%)\n(3) 記述：E° は電子1 mol あたりの量（示強性）で，ΔG° と n が同じ倍率で変わるから"
   },
+  "atlas": [
+   "law.dg-k"
+  ],
   "technique_main": "eq-dg-k",
   "technique_support": [],
   "methods": [],
@@ -276,6 +288,10 @@
    "format": "lemma-input/1",
    "spec": "(1) E [V]：≈-0.041 ±0.003abs\n(2) E [V]：0.368\n(3) K：≈1.66e6 (5%)"
   },
+  "atlas": [
+   "con.frost-diagram",
+   "law.dg-k"
+  ],
   "technique_main": "eq-dg-k",
   "technique_support": [],
   "methods": [],
@@ -332,6 +348,10 @@
     "id": "ec-pourbaix-water",
     "caption": "水の電位–pH 図"
    }
+  ],
+  "atlas": [
+   "con.pourbaix",
+   "law.nernst"
   ],
   "technique_main": "ec-nernst",
   "technique_support": [],

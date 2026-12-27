@@ -29,6 +29,9 @@
    "format": "lemma-input/1",
    "spec": "(1) {α+β, α-β}\n(2) c：1/sqrt(2)"
   },
+  "atlas": [
+   "con.huckel"
+  ],
   "technique_main": "qc-secular",
   "technique_support": [],
   "methods": [],
@@ -81,6 +84,9 @@
    "format": "lemma-input/1",
    "spec": "(1) {0, sqrt(2), -sqrt(2)}\n(2) E：α+sqrt(2)β\n(3) E：4α+2sqrt(2)β"
   },
+  "atlas": [
+   "con.huckel"
+  ],
   "technique_main": "qc-secular",
   "technique_support": [],
   "methods": [],

@@ -84,6 +84,9 @@
     "id": "ec-daniell"
    }
   ],
+  "atlas": [
+   "con.galvanic-cell"
+  ],
   "methods": [],
   "tags": [
    "ダニエル電池",
@@ -181,6 +184,10 @@
    "format": "lemma-input/1",
    "spec": "(1) ΔS [J/(K mol)]：≈-77.2\n(2) ΔH [kJ/mol]：≈-235\n(3) q [kJ]：≈23.0"
   },
+  "atlas": [
+   "con.entropy",
+   "con.gibbs-energy"
+  ],
   "technique_main": "eq-dg-k",
   "technique_support": [],
   "methods": [],
@@ -328,6 +335,9 @@
    "format": "lemma-input/1",
    "spec": "(1) E [V]：≈0.118 ±0.003abs\n(2) E [mV]：≈-89.0 ±0.5abs"
   },
+  "atlas": [
+   "law.nernst"
+  ],
   "technique_main": "ec-nernst",
   "technique_support": [],
   "methods": [],
@@ -379,6 +389,9 @@
    "format": "lemma-input/1",
    "spec": "(1) E [V]：≈1.229 ±0.003abs\n(2) ≈0.830\n(3) E [V]：≈1.481 ±0.003abs\n(4) ≈0.47 (3%)"
   },
+  "atlas": [
+   "con.gibbs-energy"
+  ],
   "technique_main": null,
   "technique_support": [
    "eq-dg-k"

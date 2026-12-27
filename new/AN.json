@@ -29,7 +29,10 @@
   "tags": "弱酸,緩衝液,ヘンダーソン＝ハッセルバルヒの式,pH",
   "input": "(1) pH：≈2.87 ±0.03abs\n(2) pH：≈4.74 ±0.03abs\n(3) pH：≈4.66 ±0.03abs",
   "technique_main": "eq-dominant",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "law.henderson-hasselbalch"
+  ]
  },
  {
   "tid": "AN01-3",
@@ -47,7 +50,11 @@
   "input": "(1) pH：≈2.87 ±0.03abs\n(2) pH：≈4.74 ±0.03abs\n(3) pH：≈8.72 ±0.03abs\n(4) 記述：フェノールフタレイン",
   "technique_main": "eq-dominant",
   "technique_support": [],
-  "figs": "解説：an-weak-acid-curve｜滴定曲線"
+  "figs": "解説：an-weak-acid-curve｜滴定曲線",
+  "atlas": [
+   "con.titration-curve",
+   "law.henderson-hasselbalch"
+  ]
  },
  {
   "tid": "AN01-4",
@@ -65,7 +72,11 @@
   "input": "(1) pH：≈4.68 ±0.03abs\n(2) pH：≈9.78 ±0.03abs\n(3) ≈1.58",
   "technique_main": "eq-dominant",
   "technique_support": [],
-  "figs": "解説：an-phosphate-dist｜リン酸の化学種の割合と pH"
+  "figs": "解説：an-phosphate-dist｜リン酸の化学種の割合と pH",
+  "atlas": [
+   "con.species-distribution",
+   "law.henderson-hasselbalch"
+  ]
  },
  {
   "tid": "AN01-5",
@@ -99,7 +110,10 @@
   "tags": "溶解度積,共通イオン効果,沈殿",
   "input": "(1) s [mol/L]：≈1.34e-5\n(2) s [mol/L]：≈1.8e-8",
   "technique_main": "eq-ice",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "law.mass-action"
+  ]
  },
  {
   "tid": "AN02-2",
@@ -114,7 +128,10 @@
   "solution": "(1) $[\\mathrm{Ag^+}]=2s$，$[\\mathrm{CrO_4^{2-}}]=s$ で $4s^3=1.1\\times10^{-12}$，$s=\\boldsymbol{6.50\\times10^{-5}\\,\\mathrm{mol/L}}$．\n\n(2) $K_{sp}$ は小さいのに，溶解度は \\textbf{$\\mathrm{Ag_2CrO_4}$} の方が大きい．組成の違う塩の $K_{sp}$ を直接比べてはいけない．\n\n(3) $[\\mathrm{Ag^+}]=1.34\\times10^{-5}$，$[\\mathrm{CrO_4^{2-}}]=\\dfrac{1.1\\times10^{-12}}{(1.34\\times10^{-5})^2}=\\boldsymbol{6.1\\times10^{-3}\\,\\mathrm{mol/L}}$．実際には黄色が濃すぎて色が見にくいので，これより少なめに加え，わずかな過剰滴下を補正する．",
   "idea": "溶解度は $K_{sp}$ と組成から計算して比べる．沈殿の順序を利用するのが沈殿滴定の指示薬．",
   "tags": "溶解度積,沈殿滴定,モール法,クロム酸銀",
-  "input": "(1) s [mol/L]：≈6.50e-5\n(2) 記述：Ag2CrO4\n(3) [mol/L]：≈6.1e-3"
+  "input": "(1) s [mol/L]：≈6.50e-5\n(2) 記述：Ag2CrO4\n(3) [mol/L]：≈6.1e-3",
+  "atlas": [
+   "law.mass-action"
+  ]
  },
  {
   "tid": "AN02-3",
@@ -131,7 +148,10 @@
   "tags": "キレート滴定,EDTA,条件生成定数,錯形成",
   "input": "(1) K'：≈1.6e10 (3%)\n(2) pCa：≈6.25 ±0.03abs\n(3) 記述：EDTA がプロトン化して α(Y4−) が小さくなり K' が下がるため",
   "technique_main": "eq-add-reactions",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "law.mass-action"
+  ]
  },
  {
   "tid": "AN02-4",
@@ -148,7 +168,10 @@
   "tags": "錯形成,溶解度,溶解度積,全生成定数",
   "input": "(1) K：≈2.9e-3 (3%)\n(2) s [mol/L]：≈0.048 (3%)\n(3) ≈3.6e3 (4%)",
   "technique_main": "eq-add-reactions",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "law.mass-action"
+  ]
  },
  {
   "tid": "AN02-5",
@@ -165,7 +188,10 @@
   "tags": "分別沈殿,溶解度積,硫化物,定性分析",
   "input": "(1) pH：≈3.39 ±0.03abs\n(2) [Cu2+] [mol/L]：≈1.0e-21\n(3) 記述：S2− 濃度が [H+]^2 に反比例するので，酸性では K_sp の小さい硫化物だけを沈殿させ分離できる",
   "technique_main": "eq-add-reactions",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "law.mass-action"
+  ]
  },
  {
   "tid": "AN03-1",
@@ -182,7 +208,10 @@
   "tags": "酸化還元滴定,過マンガン酸カリウム,標定",
   "input": "(1) [mol]：1.00e-3\n(2) c [mol/L]：≈0.0200",
   "technique_main": "st-electron-balance",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.redox-titration"
+  ]
  },
  {
   "tid": "AN03-2",
@@ -199,7 +228,10 @@
   "tags": "ヨウ素滴定,酸化還元滴定,チオ硫酸ナトリウム",
   "input": "(1) 1:1\n(2) Cu [%]：≈31.8",
   "technique_main": "st-electron-balance",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.redox-titration"
+  ]
  },
  {
   "tid": "AN03-3",
@@ -216,7 +248,11 @@
   "tags": "酸化還元滴定,滴定曲線,ネルンストの式,当量点",
   "input": "(1) E [V]：0.68\n(2) E [V]：1.06\n(3) E [V]：1.44",
   "technique_main": "ec-nernst",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.redox-titration",
+   "law.nernst"
+  ]
  },
  {
   "tid": "AN03-4",
@@ -233,7 +269,10 @@
   "tags": "逆滴定,COD,二クロム酸,空試験",
   "input": "(1) [mol]：≈8.75e-5\n(2) COD [mg/L]：≈35.0",
   "technique_main": "st-electron-balance",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.redox-titration"
+  ]
  },
  {
   "tid": "AN03-5",
@@ -250,7 +289,11 @@
   "tags": "酸化還元滴定,当量点,ネルンストの式,過マンガン酸",
   "input": "(1) E [V]：≈1.37 ±0.01abs\n(2) E [V]：≈1.29 ±0.01abs\n(3) 記述：2つのネルンストの式を電子数で重みづけて足すと当量点では濃度比の対数が消える",
   "technique_main": "ec-nernst",
-  "technique_support": []
+  "technique_support": [],
+  "atlas": [
+   "con.redox-titration",
+   "law.nernst"
+  ]
  },
  {
   "tid": "AN04-1",
@@ -295,7 +338,10 @@
   "solution": "(1) 試料の濃度を $x$ とすると，添加後の濃度は $\\dfrac{10.0x+0.100\\times1000}{10.1}$．信号の比から $\\dfrac{0.400}{0.240}=\\dfrac{10.0x+100}{10.1x}$，$16.83x=10.0x+100$，$\\boldsymbol{x=14.6\\,\\mathrm{mg/L}}$．\n\n(2) 共存物質（マトリックス）が信号の大きさ（感度）を変える試料．試料そのものに標準を加えるので，マトリックスの影響が検量の側にも同じように入り，打ち消される．ただし信号と濃度が比例することが前提である．",
   "idea": "試料の中で感度を測り直すので，マトリックスによる感度の変化が打ち消される．",
   "tags": "標準添加法,マトリックス効果,定量分析",
-  "input": "(1) x [mg/L]：≈14.6\n(2) 記述：共存物質（マトリックス）が感度を変える試料"
+  "input": "(1) x [mg/L]：≈14.6\n(2) 記述：共存物質（マトリックス）が感度を変える試料",
+  "atlas": [
+   "con.calibration-curve"
+  ]
  },
  {
   "tid": "AN04-4",
@@ -310,7 +356,10 @@
   "solution": "(1) $3\\times0.0020/0.0500=\\boldsymbol{0.120\\,\\mathrm{ppm}}$．これ以上の信号なら「ある」と言える（偽陽性の確率が小さい）．\n\n(2) $\\boldsymbol{0.400\\,\\mathrm{ppm}}$．この値以上で，相対誤差 約 10 % の定量ができる．\n\n(3) 平均の標準偏差は $1/\\sqrt4$ なので $\\boldsymbol{0.0600\\,\\mathrm{ppm}}$．感度を上げるか雑音を下げるかが，検出限界を下げる2つの方法である．",
   "idea": "検出限界は雑音（空試験のばらつき）と感度の比．",
   "tags": "検出限界,定量限界,標準偏差,感度",
-  "input": "(1) LOD [ppm]：≈0.120\n(2) LOQ [ppm]：≈0.400\n(3) LOD [ppm]：≈0.0600"
+  "input": "(1) LOD [ppm]：≈0.120\n(2) LOQ [ppm]：≈0.400\n(3) LOD [ppm]：≈0.0600",
+  "atlas": [
+   "con.calibration-curve"
+  ]
  },
  {
   "tid": "AN04-5",
