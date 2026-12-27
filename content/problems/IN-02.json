@@ -127,6 +127,8 @@
    "format": "lemma-input/1",
    "spec": "(1) ΔH [kJ/mol]：-104\n(2) λ [nm]：≈494"
   },
+  "technique_main": "th-state-path",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "結合エンタルピー",

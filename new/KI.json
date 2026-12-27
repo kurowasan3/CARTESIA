@@ -12,7 +12,9 @@
   "solution": "(1) $kt=2.0\\times10^{-3}\\times600=1.2$，$e^{-1.2}=\\boldsymbol{0.301}$．\n\n(2) $e^{-kt}=0.1$ より $t=\\dfrac{\\ln10}{k}=\\boldsymbol{1.15\\times10^3\\,\\mathrm s}$（約 19 分）．\n\n(3) 1次反応では割合だけで時間が決まり，初濃度によらない：$\\boldsymbol1$ 倍．2次反応ではこれが成り立たないことが，反応次数の見分け方の1つになる．",
   "idea": "1次反応は「一定の時間ごとに一定の割合で減る」．時間は割合の対数で決まる．",
   "tags": "1次反応,積分速度式,半減期",
-  "input": "(1) ≈0.301\n(2) t [s]：≈1151\n(3) 1"
+  "input": "(1) ≈0.301\n(2) t [s]：≈1151\n(3) 1",
+  "technique_main": "kn-rate-law",
+  "technique_support": []
  },
  {
   "tid": "KI01-2",
@@ -27,7 +29,9 @@
   "solution": "(1) $\\dfrac{d[\\mathrm A]}{[\\mathrm A]^2}=-k\\,dt$ を積分して $\\dfrac{1}{[\\mathrm A]}=\\dfrac1a+kt$，$\\boldsymbol{[\\mathrm A]=\\dfrac{a}{1+akt}}$．\n\n(2) $\\dfrac{2}{a}=\\dfrac1a+kt_{1/2}$ より $t_{1/2}=\\dfrac{1}{ka}=\\boldsymbol{100\\,\\mathrm s}$．初濃度に反比例する．\n\n(3) $\\dfrac1{[\\mathrm A]}=5+0.050\\times300=20$，$\\boldsymbol{0.050\\,\\mathrm{mol/L}}$．$t=100,\\ 300$ s で $\\frac12,\\ \\frac14$．2次反応では半減期が次第に長くなる（$100\\to200$ s）．",
   "idea": "2次反応は $1/[\\mathrm A]$ が時間に比例して増える．半減期は初濃度に反比例．",
   "tags": "2次反応,積分速度式,半減期",
-  "input": "(1) a/(1+a k t)\n(2) t [s]：100\n(3) [A] [mol/L]：0.050"
+  "input": "(1) a/(1+a k t)\n(2) t [s]：100\n(3) [A] [mol/L]：0.050",
+  "technique_main": "kn-rate-law",
+  "technique_support": []
  },
  {
   "tid": "KI01-3",
@@ -42,7 +46,9 @@
   "solution": "(1) 実験1→2 で [A] が2倍，速度が4倍なので $m=\\boldsymbol2$．実験1→3 で [B] が2倍，速度が2倍なので $n=\\boldsymbol1$．\n\n(2) $k=\\dfrac{2.0\\times10^{-4}}{0.10^2\\times0.10}=\\boldsymbol{0.20\\,\\mathrm{L^2mol^{-2}s^{-1}}}$．\n\n(3) $0.20\\times0.30^2\\times0.050=\\boldsymbol{9.0\\times10^{-4}}$．\n\n反応次数は化学反応式の係数とは無関係で，実験で決める．次数から反応機構（素反応の組み合わせ）を推定するのが次の段階である．",
   "idea": "1つの濃度だけを変えた実験の組を比べると，その成分の次数が出る．",
   "tags": "初速度法,反応次数,速度式",
-  "input": "(1) m：2 ; n：1\n(2) k：0.20\n(3) v：9.0e-4"
+  "input": "(1) m：2 ; n：1\n(2) k：0.20\n(3) v：9.0e-4",
+  "technique_main": "kn-rate-law",
+  "technique_support": []
  },
  {
   "tid": "KI01-4",
@@ -57,7 +63,9 @@
   "solution": "(1) $[\\mathrm A]=a/2$ のとき $[\\mathrm B]=b-a/2$．$\\ln\\dfrac{(b-a/2)a}{(a/2)b}=\\ln\\dfrac{2b-a}{b}$ より $\\boldsymbol{t=\\dfrac{1}{(b-a)k}\\ln\\dfrac{2b-a}{b}}$．\n\n(2) $\\dfrac{\\ln1.5}{0.010\\times0.50}=\\boldsymbol{81.1\\,\\mathrm s}$．\n\n(3) $\\ln\\dfrac{2b-a}{b}\\approx\\dfrac ab$ … ではなく，$\\ln(2-a/b)\\to\\ln2$，$b-a\\to b$ なので $\\boldsymbol{t\\approx\\dfrac{\\ln2}{kb}}$：見かけの1次反応（擬1次，$k_{\\mathrm{obs}}=kb$）．一方の反応物を大過剰にして次数を1つずつ調べる方法を孤立法という．",
   "idea": "過剰な成分の濃度はほとんど変わらないので，速度式から外に出せる（擬1次）．",
   "tags": "2次反応,擬1次反応,孤立法,積分速度式",
-  "input": "(1) ln((2b-a)/b)/((b-a)k)\n(2) t [s]：≈81.1\n(3) ln(2)/(k b)"
+  "input": "(1) ln((2b-a)/b)/((b-a)k)\n(2) t [s]：≈81.1\n(3) ln(2)/(k b)",
+  "technique_main": "kn-rate-law",
+  "technique_support": []
  },
  {
   "tid": "KI01-5",
@@ -72,7 +80,9 @@
   "solution": "(1) $x=[\\mathrm B]$ として $\\dfrac{dx}{dt}=kx(c-x)$（ロジスティック方程式）．部分分数で $\\dfrac1c\\left(\\dfrac1x+\\dfrac{1}{c-x}\\right)dx=k\\,dt$，積分して $\\ln\\dfrac{x}{c-x}=kct+\\ln\\dfrac{b}{c-b}$．よって $\\boldsymbol{x=\\dfrac{c}{1+\\frac{c-b}{b}e^{-kct}}}$．\n\n(2) $kx(c-x)$ は $x=\\boldsymbol{c/2}$ で最大．\n\n(3) $\\dfrac{x}{c-x}=1$ より $\\boldsymbol{t^*=\\dfrac{1}{kc}\\ln\\dfrac{c-b}{b}}$．\n\n時間変化は S 字形で，はじめは触媒 B が少ないため遅く（誘導期），中ほどで加速し，A が尽きて止まる．誘導期の長さは初めの B の量の対数で決まる．BZ 反応などの振動反応やタンパク質の凝集（アミロイド形成）もこの型の正のフィードバックを含む．",
   "idea": "生成物が自分の生成を速める系はロジスティック方程式になり，S 字の時間変化と誘導期を示す．",
   "tags": "自己触媒,ロジスティック方程式,誘導期,微分方程式",
-  "input": "(1) c/(1+((c-b)/b) e^(-k c t))\n(2) c/2\n(3) t：ln((c-b)/b)/(k c)"
+  "input": "(1) c/(1+((c-b)/b) e^(-k c t))\n(2) c/2\n(3) t：ln((c-b)/b)/(k c)",
+  "technique_main": "kn-rate-law",
+  "technique_support": []
  },
  {
   "tid": "KI02-1",
@@ -87,7 +97,9 @@
   "solution": "(1) A の減り方は $-\\dfrac{d[\\mathrm A]}{dt}=(k_1+k_2)[\\mathrm A]$．$t_{1/2}=\\dfrac{\\ln2}{4.0\\times10^{-3}}=\\boldsymbol{173\\,\\mathrm s}$．\n\n(2) どの時刻でも $\\dfrac{d[\\mathrm B]}{d[\\mathrm C]}=\\dfrac{k_1}{k_2}$ なので，$\\dfrac{k_1}{k_1+k_2}=\\boldsymbol{0.75}$．\n\n並発反応の生成比は速度定数の比で決まり（速度支配），平衡定数とは関係しない．大学では温度による選択性の変化（活性化エネルギーの差）を学ぶ．",
   "idea": "並発反応では消費速度は速度定数の和，生成比は比．",
   "tags": "並発反応,速度支配,半減期",
-  "input": "(1) t [s]：≈173\n(2) 0.75"
+  "input": "(1) t [s]：≈173\n(2) 0.75",
+  "technique_main": "kn-branch",
+  "technique_support": []
  },
  {
   "tid": "KI02-2",
@@ -102,7 +114,8 @@
   "solution": "(1) $\\dfrac{d[\\mathrm B]}{dt}=0$ より $k_1e^{-k_1t}=k_2e^{-k_2t}$，$\\boldsymbol{t_{\\max}=\\dfrac{\\ln(k_1/k_2)}{k_1-k_2}}$．\n\n(2) $\\ln2/0.050=\\boldsymbol{13.9\\,\\mathrm s}$．\n\n(3) $t_{\\max}$ で $e^{-k_1t}=\\frac14$，$e^{-k_2t}=\\frac12$．$\\dfrac{0.10}{-0.050}\\left(\\frac14-\\frac12\\right)=\\boldsymbol{\\dfrac12}$．一般に $[\\mathrm B]_{\\max}/[\\mathrm A]_0=(k_1/k_2)^{k_2/(k_2-k_1)}$．目的の中間体を最大限得るには，この時刻で反応を止める．",
   "idea": "中間体が最大になるのは生成と消費の速さが等しい瞬間．",
   "tags": "逐次反応,中間体,速度式",
-  "input": "(1) ln(k_1/k_2)/(k_1-k_2)\n(2) t [s]：≈13.9\n(3) 1/2"
+  "input": "(1) ln(k_1/k_2)/(k_1-k_2)\n(2) t [s]：≈13.9\n(3) 1/2",
+  "figs": "解説：ki-consecutive｜逐次反応 A→B→C の濃度の変化"
  },
  {
   "tid": "KI02-3",
@@ -117,7 +130,9 @@
   "solution": "(1) $\\dfrac{d[\\mathrm A^*]}{dt}=k_1[\\mathrm A]m-k_2[\\mathrm A^*]m-k_3[\\mathrm A^*]=0$ より $[\\mathrm A^*]=\\dfrac{k_1m[\\mathrm A]}{k_2m+k_3}$．$v=k_3[\\mathrm A^*]$ なので $\\boldsymbol{k_{\\mathrm{uni}}=\\dfrac{k_1k_3m}{k_2m+k_3}}$．\n\n(2) $m\\to\\infty$ で $\\boldsymbol{k_\\infty=\\dfrac{k_1k_3}{k_2}}$（1次）．低圧では $k_{\\mathrm{uni}}\\to k_1m$ で，衝突による活性化が律速の2次反応になる．\n\n(3) $k_2m=k_3$，$\\boldsymbol{m_{1/2}=k_3/k_2}$．実測の $m_{1/2}$ は単純なリンデマン機構の予想より小さく，分子内の多くの振動にエネルギーが分配されること（RRK・RRKM 理論）が必要になる．",
   "idea": "活性化と反応の競合で，圧力によって1次と2次の間を移り変わる．",
   "tags": "リンデマン機構,定常状態近似,単分子反応,圧力依存",
-  "input": "(1) k_1 k_3 m/(k_2 m+k_3)\n(2) k_1 k_3/k_2\n(3) m：k_3/k_2"
+  "input": "(1) k_1 k_3 m/(k_2 m+k_3)\n(2) k_1 k_3/k_2\n(3) m：k_3/k_2",
+  "technique_main": "kn-ssa",
+  "technique_support": []
  },
  {
   "tid": "KI02-4",
@@ -132,7 +147,9 @@
   "solution": "(1) $[\\mathrm{N_2O_2}]=K[\\mathrm{NO}]^2$，$v=k_2K[\\mathrm{NO}]^2[\\mathrm{O_2}]$：全次数 $\\boldsymbol3$（実測と一致）．\n\n(2) $\\ln k_{\\mathrm{app}}=\\ln k_2+\\ln K$ を $1/T$ で微分すると $E_{\\mathrm{app}}=E_2+\\Delta H^\\circ=\\boldsymbol{-20\\,\\mathrm{kJ/mol}}$．\n\n(3) $E_{\\mathrm{app}}<0$ なので\\textbf{遅くなる}．高温では発熱的な2量化の平衡が左に寄り，中間体 $\\mathrm{N_2O_2}$ が減る効果が，第2段階の加速を上回る．「温度を上げると遅くなる」反応は，前駆平衡か障壁のない反応経路の手がかりになる．",
   "idea": "前駆平衡では見かけの活性化エネルギーに平衡の $\\Delta H^\\circ$ が加わり，負にもなりうる．",
   "tags": "前駆平衡,見かけの活性化エネルギー,反応機構,一酸化窒素",
-  "input": "(1) 3\n(2) E [kJ/mol]：-20\n(3) 記述：遅くなる（発熱的な前駆平衡が高温で左に寄るため）"
+  "input": "(1) 3\n(2) E [kJ/mol]：-20\n(3) 記述：遅くなる（発熱的な前駆平衡が高温で左に寄るため）",
+  "technique_main": "kn-ssa",
+  "technique_support": []
  },
  {
   "tid": "KI02-5",
@@ -147,7 +164,9 @@
   "solution": "(1) H と Br の定常状態の式を足すと，連鎖の伝搬の項（$k_2,k_3,k_4$）は打ち消し合い，$2k_1y=2k_5[\\mathrm{Br}]^2$ が残る．$\\boldsymbol{[\\mathrm{Br}]=\\sqrt{k_1y/k_5}}$．\n\n(2) H の定常状態：$k_2[\\mathrm{Br}]x=(k_3y+k_4z)[\\mathrm H]$．$\\dfrac{dz}{dt}=k_2[\\mathrm{Br}]x+k_3[\\mathrm H]y-k_4[\\mathrm H]z$ に代入すると\n\\[\\frac{dz}{dt}=2k_3[\\mathrm H]y=\\boldsymbol{\\frac{2k_2\\sqrt{k_1/k_5}\\,x\\sqrt y}{1+\\frac{k_4z}{k_3y}}}.\\]\n\n(3) $z\\approx0$ で $v\\propto xy^{1/2}$：全次数 $\\boldsymbol{3/2}$．分母の項は生成物 HBr による阻害で，ボーデンシュタインが実験から得た式と完全に一致する．分数の次数は連鎖反応の目印である．",
   "idea": "連鎖担体の定常状態の和をとると伝搬の項が消え，開始と停止の釣り合いだけが残る．",
   "tags": "連鎖反応,定常状態近似,反応機構,分数次数",
-  "input": "(1) [Br]：sqrt(k_1 y/k_5)\n(2) 2k_2 sqrt(k_1/k_5) x sqrt(y)/(1+k_4 z/(k_3 y))\n(3) 3/2"
+  "input": "(1) [Br]：sqrt(k_1 y/k_5)\n(2) 2k_2 sqrt(k_1/k_5) x sqrt(y)/(1+k_4 z/(k_3 y))\n(3) 3/2",
+  "technique_main": "kn-ssa",
+  "technique_support": []
  },
  {
   "tid": "KI03-1",
@@ -162,7 +181,9 @@
   "solution": "(1) $\\ln2=\\dfrac{E_a}{R}\\left(\\dfrac{1}{300}-\\dfrac{1}{310}\\right)$ より $E_a=\\dfrac{8.314\\times0.693}{1.075\\times10^{-4}}=\\boldsymbol{53.6\\,\\mathrm{kJ/mol}}$．\n\n(2) $\\ln\\dfrac{k_{320}}{k_{300}}=\\dfrac{53600}{8.314}\\left(\\dfrac1{300}-\\dfrac1{320}\\right)=1.343$，$\\boldsymbol{3.8}$ 倍（$2^2=4$ よりわずかに小さい）．\n\n「10 °C 上がると速さが 2 倍」は室温付近で $E_a\\approx50\\,\\mathrm{kJ/mol}$ の反応についての目安である．",
   "idea": "$\\ln k$ は $1/T$ に対して直線で，傾きが $-E_a/R$．",
   "tags": "アレニウスの式,活性化エネルギー,温度依存性",
-  "input": "(1) E_a [kJ/mol]：≈53.6\n(2) ≈3.8 (3%)"
+  "input": "(1) E_a [kJ/mol]：≈53.6\n(2) ≈3.8 (3%)",
+  "technique_main": "th-lnk-invt",
+  "technique_support": []
  },
  {
   "tid": "KI03-2",
@@ -177,7 +198,9 @@
   "solution": "(1) $E_a=\\dfrac{R\\ln(50)}{1/300-1/350}=\\dfrac{8.314\\times3.912}{4.762\\times10^{-4}}=\\boldsymbol{68.3\\,\\mathrm{kJ/mol}}$．\n\n(2) $A=ke^{E_a/RT}=1.0\\times10^{-3}\\times e^{27.38}=\\boldsymbol{7.8\\times10^8\\,\\mathrm{s^{-1}}}$．\n\n単分子反応の典型的な $A$（$10^{13}\\,\\mathrm{s^{-1}}$ 程度）よりかなり小さく，遷移状態がかたい（エントロピーが小さい）ことを示唆する．次問で活性化エントロピーとして定量化する．",
   "idea": "2点の傾きから $E_a$，どちらか1点に戻して $A$．",
   "tags": "アレニウスの式,活性化エネルギー,頻度因子",
-  "input": "(1) E_a [kJ/mol]：≈68.3\n(2) A [s^-1]：≈7.8e8 (5%)"
+  "input": "(1) E_a [kJ/mol]：≈68.3\n(2) A [s^-1]：≈7.8e8 (5%)",
+  "technique_main": "th-lnk-invt",
+  "technique_support": []
  },
  {
   "tid": "KI03-3",
@@ -192,7 +215,9 @@
   "solution": "(1) $68.3-8.314\\times325\\times10^{-3}=\\boldsymbol{65.6\\,\\mathrm{kJ/mol}}$．\n\n(2) $\\dfrac{ek_BT}{h}=1.84\\times10^{13}\\,\\mathrm{s^{-1}}$．$\\Delta S^\\ddagger=R\\ln\\dfrac{7.8\\times10^8}{1.84\\times10^{13}}=\\boldsymbol{-84\\,\\mathrm{J\\,K^{-1}mol^{-1}}}$．\n\n(3) 負に大きいので，遷移状態は反応物より自由度が少なく秩序だっている．環状の遷移状態（回転の自由度を失う）や，電荷が生じて溶媒が強く配向する（電縮）ことが考えられる．同じ $\\Delta H^\\ddagger$ でも $\\Delta S^\\ddagger$ によって速度は何けたも変わる．",
   "idea": "頻度因子はエントロピーの情報をもつ．$k_BT/h$ が「障壁を越える試行の頻度」．",
   "tags": "アイリングの式,遷移状態理論,活性化エントロピー,活性化エンタルピー",
-  "input": "(1) ΔH [kJ/mol]：≈65.6\n(2) ΔS [J/(K mol)]：≈-84 (3%)\n(3) 記述：負なので遷移状態は秩序だっている（環状の遷移状態・溶媒の配向など）"
+  "input": "(1) ΔH [kJ/mol]：≈65.6\n(2) ΔS [J/(K mol)]：≈-84 (3%)\n(3) 記述：負なので遷移状態は秩序だっている（環状の遷移状態・溶媒の配向など）",
+  "technique_main": "th-lnk-invt",
+  "technique_support": []
  },
  {
   "tid": "KI03-4",
@@ -252,7 +277,9 @@
   "solution": "(1) $[\\mathrm S]=K_m$ のとき $v=V_{\\max}/2=\\boldsymbol{5.0}$（$K_m$ の意味）．\n\n(2) $10\\times\\dfrac{18}{20}=\\boldsymbol{9.0}$．\n\n(3) $\\dfrac{x}{1+x}=0.9$ より $x=[\\mathrm S]/K_m=\\boldsymbol9$．飽和させるには $K_m$ の10倍近い基質が要る．",
   "idea": "$K_m$ は速度が最大の半分になる基質濃度．その数倍で飽和に近づく．",
   "tags": "ミカエリス＝メンテンの式,酵素反応,Km",
-  "input": "(1) v：5.0\n(2) v：9.0\n(3) 9"
+  "input": "(1) v：5.0\n(2) v：9.0\n(3) 9",
+  "technique_main": "kn-saturation",
+  "technique_support": []
  },
  {
   "tid": "KI04-3",
@@ -267,7 +294,9 @@
   "solution": "(1) $2.0\\times(1+10/5.0)=\\boldsymbol{6.0\\,\\mathrm{mmol/L}}$．\n\n(2) $10\\times\\dfrac{2.0}{6.0+2.0}=\\boldsymbol{2.5}$（阻害なしの半分）．\n\n(3) $\\dfrac1v=\\dfrac{K_m}{V_{\\max}}\\dfrac{1}{[\\mathrm S]}+\\dfrac{1}{V_{\\max}}$ で，$V_{\\max}$ が変わらないので\\textbf{縦軸切片}が共通，傾きが大きくなる．基質を十分に増やせば阻害を打ち消せるのが競合阻害の特徴で，非競合阻害では逆に $V_{\\max}$ が下がる．",
   "idea": "競合阻害は活性部位の取り合い．基質濃度を上げれば勝てるので $V_{\\max}$ は不変．",
   "tags": "競合阻害,ラインウィーバー＝バークプロット,酵素反応",
-  "input": "(1) K_m [mmol/L]：6.0\n(2) v：2.5\n(3) 記述：縦軸切片"
+  "input": "(1) K_m [mmol/L]：6.0\n(2) v：2.5\n(3) 記述：縦軸切片",
+  "technique_main": "kn-saturation",
+  "technique_support": []
  },
  {
   "tid": "KI04-4",
@@ -282,7 +311,9 @@
   "solution": "(1) $\\dfrac{d[\\mathrm{ES}]}{dt}=k_1[\\mathrm E][\\mathrm S]-(k_r+k_2)[\\mathrm{ES}]=0$ と $[\\mathrm E]_0=[\\mathrm E]+[\\mathrm{ES}]$ から $v=\\dfrac{k_2[\\mathrm E]_0[\\mathrm S]}{K_m+[\\mathrm S]}$，$\\boldsymbol{K_m=\\dfrac{k_r+k_2}{k_1}}$．$K_m$ は解離定数そのものではない（$k_2\\ll k_r$ のときだけ近づく）．\n\n(2) $\\dfrac{1.1\\times10^4}{1.0\\times10^8}=\\boldsymbol{1.1\\times10^{-4}\\,\\mathrm{mol/L}}$．\n\n(3) $k_{\\mathrm{cat}}=k_2$ として $\\dfrac{1.0\\times10^4}{1.1\\times10^{-4}}=\\boldsymbol{9.1\\times10^7}$．$k_{\\mathrm{cat}}/K_m=\\dfrac{k_1k_2}{k_r+k_2}\\le k_1$ なので，酵素と基質の出会い（拡散律速，$10^8$〜$10^9$）を超えられない．この値に達した酵素（カタラーゼ，トリオースリン酸イソメラーゼなど）は「触媒として完成している」といわれる．",
   "idea": "$k_{\\mathrm{cat}}/K_m$ は低基質濃度での2次の速度定数で，拡散の速さが上限．",
   "tags": "ミカエリス＝メンテン機構,定常状態近似,拡散律速,特異性定数",
-  "input": "(1) K_m：(k_r+k_2)/k_1\n(2) K_m [mol/L]：≈1.1e-4 (3%)\n(3) [L/(mol s)]：≈9.1e7 (3%)"
+  "input": "(1) K_m：(k_r+k_2)/k_1\n(2) K_m [mol/L]：≈1.1e-4 (3%)\n(3) [L/(mol s)]：≈9.1e7 (3%)",
+  "technique_main": "kn-ssa",
+  "technique_support": []
  },
  {
   "tid": "KI04-5",
@@ -297,7 +328,9 @@
   "solution": "(1) $\\boldsymbol{v=\\dfrac{kK_AK_Bp_Ap_B}{(1+K_Ap_A+K_Bp_B)^2}}$．\n\n(2) $u=K_Ap_A$，$c=1+K_Bp_B$ とおくと $v\\propto\\dfrac{u}{(c+u)^2}$．微分して $(c+u)-2u=0$，$u=c$．$\\boldsymbol{p_A=\\dfrac{1+K_Bp_B}{K_A}}$．\n\n(3) $\\theta_A=\\dfrac{c}{2c}=\\boldsymbol{\\dfrac12}$（$K_Bp_B\\ll1$ ならば $\\theta_B\\approx0$）．\n\n(4) A が表面を覆いすぎると，B が吸着するサイトがなくなる（A による自己阻害）．$p_A$ に対する速度の極大は，吸着した種どうしが反応するラングミュア＝ヒンシェルウッド機構の特徴で，気相の B が吸着した A に直接ぶつかるイーレー＝リディール機構では現れない．自動車の三元触媒での CO の酸化が典型例である．",
   "idea": "2つの吸着種が出会う必要があるので，片方が表面を占めすぎると速度は下がる．",
   "tags": "不均一触媒,ラングミュア＝ヒンシェルウッド機構,吸着,被覆率",
-  "input": "(1) k K_A K_B p_A p_B/(1+K_A p_A+K_B p_B)^2\n(2) p_A：(1+K_B p_B)/K_A\n(3) θ_A：1/2\n(4) 記述：A が表面を覆いすぎて B の吸着サイトがなくなる（自己阻害）"
+  "input": "(1) k K_A K_B p_A p_B/(1+K_A p_A+K_B p_B)^2\n(2) p_A：(1+K_B p_B)/K_A\n(3) θ_A：1/2\n(4) 記述：A が表面を覆いすぎて B の吸着サイトがなくなる（自己阻害）",
+  "technique_main": "kn-saturation",
+  "technique_support": []
  },
  {
   "tid": "KI05-1",
@@ -372,6 +405,7 @@
   "solution": "(1) $\\lambda/4=\\boldsymbol{0.25\\,\\mathrm{eV}}$．\n\n(2) $\\boldsymbol{\\Delta G^\\circ=-\\lambda=-1.0\\,\\mathrm{eV}}$ で $\\Delta G^\\ddagger=0$（障壁なし）．\n\n(3) $\\dfrac{0.5^2}{4}=\\boldsymbol{0.0625}$，$\\dfrac{(-0.5)^2}{4}=\\boldsymbol{0.0625\\,\\mathrm{eV}}$：同じ．\n\n(4) 反応物と生成物の自由エネルギー曲線を同じ曲率の放物線で表すと，発エルゴン性が $\\lambda$ を超えると交点が生成物の放物線の反対側に回り込み，障壁が再び上がる．そのため「より発熱的なのに遅くなる」\\textbf{逆転領域}が現れる．マーカスの予言は 1984 年にミラーらの実験で確かめられ，光合成の反応中心で逆電子移動（電荷再結合）が遅く保たれる仕組みもこれで説明される．",
   "idea": "2つの放物線の交点が障壁．$-\\Delta G^\\circ$ が $\\lambda$ を超えると障壁が増える（逆転領域）．",
   "tags": "マーカス理論,電子移動,再配列エネルギー,逆転領域",
-  "input": "(1) ΔG [eV]：0.25\n(2) ΔG° [eV]：-1.0\n(3) 0.0625 ; 0.0625\n(4) 記述：発エルゴン性が λ を超えると放物線の交点が反対側に回り障壁が増える（逆転領域）"
+  "input": "(1) ΔG [eV]：0.25\n(2) ΔG° [eV]：-1.0\n(3) 0.0625 ; 0.0625\n(4) 記述：発エルゴン性が λ を超えると放物線の交点が反対側に回り障壁が増える（逆転領域）",
+  "figs": "解説：ki-marcus｜反応物（R）と生成物（P）のギブズエネルギー曲線"
  }
 ]

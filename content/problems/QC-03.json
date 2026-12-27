@@ -28,6 +28,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 4\n(2) 5\n(3) 6"
   },
+  "technique_main": "qc-fill",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "電子配置",
@@ -323,6 +325,8 @@
    "format": "lemma-input/1",
    "spec": "(1) -11/4\n(2) ζ：27/16\n(3) E：-(27/16)^2\n(4) IE [eV]：≈23.1"
   },
+  "technique_main": "qc-variation",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "変分法",

@@ -179,6 +179,8 @@
    "format": "lemma-input/1",
    "spec": "(1) [R] [mol/L]：≈7.07e-8\n(2) R_p：≈3.54e-5\n(3) ν：≈354\n(4) 2 ; 1/2"
   },
+  "technique_main": "kn-ssa",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ラジカル重合",

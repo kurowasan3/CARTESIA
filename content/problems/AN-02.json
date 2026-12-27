@@ -28,6 +28,8 @@
    "format": "lemma-input/1",
    "spec": "(1) s [mol/L]：≈1.34e-5\n(2) s [mol/L]：≈1.8e-8"
   },
+  "technique_main": "eq-ice",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "溶解度積",
@@ -126,6 +128,8 @@
    "format": "lemma-input/1",
    "spec": "(1) K'：≈1.6e10 (3%)\n(2) pCa：≈6.25 ±0.03abs\n(3) 記述：EDTA がプロトン化して α(Y4−) が小さくなり K' が下がるため"
   },
+  "technique_main": "eq-add-reactions",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "キレート滴定",
@@ -272,6 +276,8 @@
    "format": "lemma-input/1",
    "spec": "(1) K：≈2.9e-3 (3%)\n(2) s [mol/L]：≈0.048 (3%)\n(3) ≈3.6e3 (4%)"
   },
+  "technique_main": "eq-add-reactions",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "錯形成",
@@ -369,6 +375,8 @@
    "format": "lemma-input/1",
    "spec": "(1) pH：≈3.39 ±0.03abs\n(2) [Cu2+] [mol/L]：≈1.0e-21\n(3) 記述：S2− 濃度が [H+]^2 に反比例するので，酸性では K_sp の小さい硫化物だけを沈殿させ分離できる"
   },
+  "technique_main": "eq-add-reactions",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "分別沈殿",

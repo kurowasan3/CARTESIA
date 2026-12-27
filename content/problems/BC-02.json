@@ -77,6 +77,8 @@
    "format": "lemma-input/1",
    "spec": "(1) k_cat [s^-1]：1.0e4\n(2) [μs]：100"
   },
+  "technique_main": "kn-saturation",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "代謝回転数",
@@ -131,6 +133,8 @@
     "id": "bc-lineweaver"
    }
   ],
+  "technique_main": "kn-saturation",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ミカエリス＝メンテンの式",
@@ -179,6 +183,8 @@
    "format": "lemma-input/1",
    "spec": "(1) K_m [mmol/L]：1.0\n(2) V_max：10"
   },
+  "technique_main": "kn-saturation",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ミカエリス＝メンテンの式",
@@ -374,6 +380,15 @@
    "format": "lemma-input/1",
    "spec": "(1) Y：≈0.978\n(2) Y：≈0.770\n(3) ≈0.21 (5%)\n(4) 記述：n=1 では肺と組織の差が小さい．協同性により狭い分圧範囲で結合と放出が切り替わる"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "bc-hill",
+    "caption": "ヒルの式の曲線"
+   }
+  ],
+  "technique_main": "kn-saturation",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ヒルの式",

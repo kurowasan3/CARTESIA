@@ -28,6 +28,8 @@
    "format": "lemma-input/1",
    "spec": "(1) ≈0.617\n(2) ≈1.85\n(3) 3"
   },
+  "technique_main": "sm-boltzmann",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ボルツマン分布",
@@ -76,6 +78,15 @@
    "format": "lemma-input/1",
    "spec": "(1) q：1+x+x^2\n(2) ⟨E⟩：ε(x+2x^2)/(1+x+x^2)\n(3) ≈0.665"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "st-three-level",
+    "caption": "準位の占有と温度"
+   }
+  ],
+  "technique_main": "sm-boltzmann",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "分配関数",
@@ -174,6 +185,8 @@
    "format": "lemma-input/1",
    "spec": "(1) q：≈1.55\n(2) ≈0.645\n(3) ≈0.550"
   },
+  "technique_main": "sm-boltzmann",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "分配関数",

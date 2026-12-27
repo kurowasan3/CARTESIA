@@ -28,6 +28,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 4\n(2) 1\n(3) 4"
   },
+  "technique_main": "or-structure",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "不飽和度",

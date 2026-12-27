@@ -12,7 +12,9 @@
   "solution": "(1) 反応エンタルピー＝（生成物の生成エンタルピーの和）－（反応物の和）．\n$(-393.5)+2(-285.8)-(-74.8)=\\boldsymbol{-890.3\\,\\mathrm{kJ/mol}}$．\n\n(2) $8.0/16.04=0.499\\,\\mathrm{mol}$．$0.499\\times890.3=\\boldsymbol{4.4\\times10^2\\,\\mathrm{kJ}}$ の発熱．\n\nエンタルピーは状態量なので，経路によらず始めと終わりで決まる（ヘスの法則）．大学ではこれを温度依存（キルヒホッフの法則）や結合エンタルピーの見積もりに広げる．",
   "idea": "状態量の差は経路によらない．生成エンタルピーを「各物質の高さ」とみて差をとる．",
   "tags": "ヘスの法則,生成エンタルピー,燃焼",
-  "input": "(1) ΔH [kJ/mol]：-890.3\n(2) 熱 [kJ]：≈444 (3%)"
+  "input": "(1) ΔH [kJ/mol]：-890.3\n(2) 熱 [kJ]：≈444 (3%)",
+  "technique_main": "th-state-path",
+  "technique_support": []
  },
  {
   "tid": "TH01-2",
@@ -27,7 +29,8 @@
   "solution": "(1) $w=-\\int p\\,dV=-nRT\\ln\\dfrac{V_2}{V_1}=-8.314\\times298\\ln2=\\boldsymbol{-1.72\\times10^3\\,\\mathrm J}$．$\\Delta U=0$ なので $q=+1.72\\,\\mathrm{kJ}$．\n\n(2) $TV^{\\gamma-1}=$ 一定，$\\gamma=5/3$ より $T_2=298\\times(1/2)^{2/3}=\\boldsymbol{188\\,\\mathrm K}$．\n\n(3) $q=0$ なので $w=\\Delta U=C_V(T_2-T_1)=\\frac32\\times8.314\\times(187.7-298)=\\boldsymbol{-1.38\\times10^3\\,\\mathrm J}$．\n\n断熱では熱が入らない分だけ気体は冷え，同じ体積変化でも取り出せる仕事が小さい．",
   "idea": "等温では $\\Delta U=0$ で $q=-w$，断熱では $q=0$ で $w=\\Delta U$．どちらも可逆なら $p$ は状態方程式で決まる．",
   "tags": "第1法則,可逆過程,断熱変化,仕事",
-  "input": "(1) w [J]：≈-1717\n(2) T [K]：≈188\n(3) w [J]：≈-1375"
+  "input": "(1) w [J]：≈-1717\n(2) T [K]：≈188\n(3) w [J]：≈-1375",
+  "figs": "解説：th-pv-iso-adia｜等温膨張と断熱膨張"
  },
  {
   "tid": "TH01-3",
@@ -42,7 +45,9 @@
   "solution": "(1) $2(35.06)-29.12-3(28.82)=\\boldsymbol{-45.46\\,\\mathrm{J\\,K^{-1}mol^{-1}}}$．\n\n(2) $\\Delta_rH(500)=\\Delta_rH(298)+\\Delta_rC_p\\times202\\,\\mathrm K=-92.2-9.18=\\boldsymbol{-101.4\\,\\mathrm{kJ/mol}}$．\n\n(3) $\\Delta H=\\Delta U+\\Delta n_{\\mathrm{gas}}RT$，$\\Delta n_{\\mathrm{gas}}=2-4=-2$．$\\Delta U=-92.2+2\\times8.314\\times298\\times10^{-3}=\\boldsymbol{-87.2\\,\\mathrm{kJ/mol}}$．気体の物質量が減る反応では，定圧では外界から $p\\Delta V$ の仕事をされる分，$\\Delta H$ の方が負に大きい．",
   "idea": "$\\partial\\Delta H/\\partial T=\\Delta C_p$．$\\Delta H-\\Delta U$ は気体の物質量の変化だけで決まる．",
   "tags": "キルヒホッフの法則,反応エンタルピー,内部エネルギー",
-  "input": "(1) ΔC_p：≈-45.46 (0.5%)\n(2) ΔH [kJ/mol]：≈-101.4 (0.5%)\n(3) ΔU [kJ/mol]：≈-87.2 (1%)"
+  "input": "(1) ΔC_p：≈-45.46 (0.5%)\n(2) ΔH [kJ/mol]：≈-101.4 (0.5%)\n(3) ΔU [kJ/mol]：≈-87.2 (1%)",
+  "technique_main": "th-state-path",
+  "technique_support": []
  },
  {
   "tid": "TH01-4",
@@ -72,7 +77,9 @@
   "solution": "(1) $C=0.825\\times26.43/2.152=\\boldsymbol{10.13\\,\\mathrm{kJ/K}}$．\n\n(2) 発熱 $10.132\\times2.380=24.11\\,\\mathrm{kJ}$．$0.600\\,\\mathrm g=4.681\\times10^{-3}\\,\\mathrm{mol}$ なので $\\Delta_cU=\\boldsymbol{-5151\\,\\mathrm{kJ/mol}}$．定容なので測った熱が $\\Delta U$．\n\n(3) $\\mathrm{C_{10}H_8(s)}+12\\mathrm{O_2}\\to10\\mathrm{CO_2}+4\\mathrm{H_2O(l)}$ で $\\Delta n_{\\mathrm{gas}}=-2$．$\\Delta_cH=\\Delta_cU-2RT=\\boldsymbol{-5156\\,\\mathrm{kJ/mol}}$．\n\n(4) $\\Delta_fH=10(-393.5)+4(-285.8)-(-5156)=\\boldsymbol{78\\,\\mathrm{kJ/mol}}$．数千 kJ の差として求まるので，燃焼熱の $0.1\\,\\%$ の誤差が生成エンタルピーでは約 $5\\,\\mathrm{kJ}$ の誤差になる．",
   "idea": "定容の熱は $\\Delta U$．$\\Delta n_{\\mathrm{gas}}RT$ で $\\Delta H$ に直し，ヘスの法則で生成エンタルピーに戻す．大きな数の差になることに注意．",
   "tags": "熱量測定,ボンベ熱量計,燃焼エンタルピー,生成エンタルピー",
-  "input": "(1) C [kJ/K]：≈10.13 (0.5%)\n(2) ΔU [kJ/mol]：≈-5151 (0.2%)\n(3) ΔH [kJ/mol]：≈-5156 (0.2%)\n(4) ΔH_f [kJ/mol]：≈78 (10%)"
+  "input": "(1) C [kJ/K]：≈10.13 (0.5%)\n(2) ΔU [kJ/mol]：≈-5151 (0.2%)\n(3) ΔH [kJ/mol]：≈-5156 (0.2%)\n(4) ΔH_f [kJ/mol]：≈78 (10%)",
+  "technique_main": "th-state-path",
+  "technique_support": []
  },
  {
   "tid": "TH02-1",
@@ -87,7 +94,8 @@
   "solution": "(1) $\\eta=1-300/500=\\boldsymbol{0.4}$．\n\n(2) $W=\\eta Q_{\\mathrm h}=\\boldsymbol{400\\,\\mathrm J}$．\n\n(3) エネルギー保存より $Q_{\\mathrm l}=1000-400=\\boldsymbol{600\\,\\mathrm J}$．\n\n(4) 高温熱源は $-1000/500=-2\\,\\mathrm{J/K}$，低温熱源は $+600/300=+2\\,\\mathrm{J/K}$，合計 $\\boldsymbol0$．可逆過程では宇宙のエントロピーが変わらない．実際の機関はこれより効率が低く，エントロピーが増える．",
   "idea": "可逆機関ではエントロピーの出入りがつりあい，効率は熱源の温度だけで決まる．",
   "tags": "カルノーサイクル,熱効率,エントロピー,第2法則",
-  "input": "(1) η：0.4\n(2) W [J]：400\n(3) Q [J]：600\n(4) ΔS [J/K]：0"
+  "input": "(1) η：0.4\n(2) W [J]：400\n(3) Q [J]：600\n(4) ΔS [J/K]：0",
+  "figs": "問題：th-carnot-ts｜カルノーサイクルの温度–エントロピー図"
  },
  {
   "tid": "TH02-2",
@@ -102,7 +110,9 @@
   "solution": "(1) $\\Delta S=\\int\\dfrac{C_p\\,dT}{T}=C_p\\ln\\dfrac{T_2}{T_1}=75.3\\ln\\dfrac{348}{298}=\\boldsymbol{11.7\\,\\mathrm{J/K}}$．\n\n(2) 沸点では可逆に相転移するので $\\Delta S=\\dfrac{\\Delta H}{T}=\\dfrac{40700}{373.15}=\\boldsymbol{109\\,\\mathrm{J\\,K^{-1}mol^{-1}}}$．多くの液体は約 $85\\,\\mathrm{J\\,K^{-1}mol^{-1}}$（トルートンの規則）で，水が大きいのは液体中の水素結合で秩序が高いため．",
   "idea": "エントロピーは可逆な経路で $dq_{\\mathrm{rev}}/T$ を積分する．相転移では $\\Delta H/T$．",
   "tags": "エントロピー,熱容量,相転移,トルートンの規則",
-  "input": "(1) ΔS [J/K]：≈11.7\n(2) ΔS [J/(K mol)]：≈109"
+  "input": "(1) ΔS [J/K]：≈11.7\n(2) ΔS [J/(K mol)]：≈109",
+  "technique_main": "th-state-path",
+  "technique_support": []
  },
  {
   "tid": "TH02-3",
@@ -117,7 +127,9 @@
   "solution": "(1) $\\Delta_{\\mathrm{mix}}S=-nR\\sum_ix_i\\ln x_i=-4\\times8.314\\,(0.25\\ln0.25+0.75\\ln0.75)=\\boldsymbol{18.7\\,\\mathrm{J/K}}$．\n\n(2) 自由膨張は不可逆だが，エントロピーは状態量なので同じ始状態・終状態を結ぶ可逆な等温膨張で計算できる（理想気体は $T$ が変わらない）．$\\Delta S=R\\ln2=\\boldsymbol{5.76\\,\\mathrm{J/K}}$．\n\n(3) 熱のやりとりがないので $\\boldsymbol0$．全体のエントロピーは $5.76\\,\\mathrm{J/K}$ 増え，過程は自発的で不可逆である．",
   "idea": "不可逆過程のエントロピー変化も，同じ端点をもつ可逆過程で計算する．混合は各成分の等温膨張と同じ．",
   "tags": "混合エントロピー,自由膨張,不可逆過程,エントロピー",
-  "input": "(1) ΔS [J/K]：≈18.7\n(2) ΔS [J/K]：≈5.76\n(3) 0"
+  "input": "(1) ΔS [J/K]：≈18.7\n(2) ΔS [J/K]：≈5.76\n(3) 0",
+  "technique_main": "th-state-path",
+  "technique_support": []
  },
  {
   "tid": "TH02-4",
@@ -162,7 +174,9 @@
   "solution": "(1) $178.3-298\\times0.1606=\\boldsymbol{130.4\\,\\mathrm{kJ/mol}}$．室温では標準状態で進まない．\n\n(2) $T=\\Delta H^\\circ/\\Delta S^\\circ=178.3\\times10^3/160.6=\\boldsymbol{1.11\\times10^3\\,\\mathrm K}$（約 $840\\,^\\circ\\mathrm C$）．これより高温では $\\mathrm{CO_2}$ の分圧が 1 bar を超えて分解が進む．\n\n吸熱でもエントロピーが増える反応（気体が生じる反応など）は，高温で自発的になる．単位を kJ と J でそろえること．",
   "idea": "$\\Delta H>0,\\ \\Delta S>0$ の反応は $T>\\Delta H/\\Delta S$ で自発的．",
   "tags": "ギブズエネルギー,自発性,エンタルピー,エントロピー",
-  "input": "(1) ΔG [kJ/mol]：≈130.4 (0.5%)\n(2) T [K]：≈1110"
+  "input": "(1) ΔG [kJ/mol]：≈130.4 (0.5%)\n(2) T [K]：≈1110",
+  "technique_main": "th-dg-sign",
+  "technique_support": []
  },
  {
   "tid": "TH03-2",
@@ -192,7 +206,9 @@
   "solution": "(1) $\\Delta V=12.01\\left(\\dfrac{1}{3.51}-\\dfrac{1}{2.25}\\right)=\\boldsymbol{-1.92\\,\\mathrm{cm^3/mol}}$．\n\n(2) $\\Delta G(p)=\\Delta G^\\circ+\\Delta V(p-p^\\circ)=0$ より $p-p^\\circ=\\dfrac{2900}{1.92\\times10^{-6}}=1.51\\times10^9\\,\\mathrm{Pa}$．$\\boldsymbol{p\\approx1.5\\,\\mathrm{GPa}}$．\n\n密な相ほど高圧で安定になる．実際の合成は反応を速めるため $2000\\,\\mathrm K$ 前後で行い，$\\Delta S$ の分だけ必要な圧力は 5 GPa 程度に上がる．室温・常圧のダイヤモンドは熱力学的には不安定だが，変換の活性化エネルギーが大きく速度論的に安定である．",
   "idea": "$(\\partial G/\\partial p)_T=V$．固体は $\\Delta V$ が小さいので，$G$ を変えるには巨大な圧力が要る．",
   "tags": "ギブズエネルギー,圧力依存,相転移,ダイヤモンド",
-  "input": "(1) ΔV [cm^3/mol]：≈-1.92\n(2) p [GPa]：≈1.51 (3%)"
+  "input": "(1) ΔV [cm^3/mol]：≈-1.92\n(2) p [GPa]：≈1.51 (3%)",
+  "technique_main": "th-mu-equal",
+  "technique_support": []
  },
  {
   "tid": "TH03-4",
@@ -237,7 +253,9 @@
   "solution": "(1) $\\ln\\dfrac{p_2}{101.3}=-\\dfrac{40700}{8.314}\\left(\\dfrac{1}{353.15}-\\dfrac{1}{373.15}\\right)=-0.743$．$p_2=\\boldsymbol{48.2\\,\\mathrm{kPa}}$（実測 47.4 kPa）．\n\n(2) $\\dfrac1T=\\dfrac{1}{373.15}-\\dfrac{8.314}{40700}\\ln\\dfrac{70.0}{101.3}=2.6799\\times10^{-3}+7.55\\times10^{-5}$，$T=\\boldsymbol{363\\,\\mathrm K}$（約 $90\\,^\\circ\\mathrm C$）．\n\n沸点は「蒸気圧＝外圧」となる温度である．",
   "idea": "$\\ln p$ は $1/T$ に対して直線で，傾きが $-\\Delta_{\\mathrm{vap}}H/R$．",
   "tags": "クラウジウス＝クラペイロンの式,蒸気圧,沸点",
-  "input": "(1) p [kPa]：≈48.2\n(2) T [K]：≈363 (0.5%)"
+  "input": "(1) p [kPa]：≈48.2\n(2) T [K]：≈363 (0.5%)",
+  "technique_main": "th-lnk-invt",
+  "technique_support": []
  },
  {
   "tid": "TH04-2",
@@ -282,7 +300,9 @@
   "solution": "(1) 三重点では $p_{\\mathrm s}=p_{\\mathrm l}$：$23.03-\\dfrac{3754}{T}=19.49-\\dfrac{3063}{T}$ より $T=\\dfrac{691}{3.54}=\\boldsymbol{195\\,\\mathrm K}$．\n\n(2) クラウジウス＝クラペイロンの式より傾き $=\\Delta_{\\mathrm{sub}}H/R$．$3754\\times8.314=\\boldsymbol{31.2\\,\\mathrm{kJ/mol}}$．\n\n(3) 同様に $\\Delta_{\\mathrm{vap}}H=25.5\\,\\mathrm{kJ/mol}$．三重点では $\\Delta_{\\mathrm{sub}}H=\\Delta_{\\mathrm{fus}}H+\\Delta_{\\mathrm{vap}}H$ なので $\\boldsymbol{\\Delta_{\\mathrm{fus}}H=5.74\\,\\mathrm{kJ/mol}}$．固体の蒸気圧曲線の方が急なのはこのため．",
   "idea": "2本の共存線の交点が三重点．エンタルピーは傾きから，昇華＝融解＋蒸発．",
   "tags": "三重点,蒸気圧,クラウジウス＝クラペイロンの式,昇華",
-  "input": "(1) T [K]：≈195\n(2) ΔH [kJ/mol]：≈31.2\n(3) ΔH [kJ/mol]：≈5.74"
+  "input": "(1) T [K]：≈195\n(2) ΔH [kJ/mol]：≈31.2\n(3) ΔH [kJ/mol]：≈5.74",
+  "technique_main": "th-lnk-invt",
+  "technique_support": []
  },
  {
   "tid": "TH04-5",
@@ -297,7 +317,9 @@
   "solution": "(1) $dn\\,\\mathrm{mol}$ が加わると体積は $V_mdn=4\\pi r^2dr$，表面積は $dA=8\\pi r\\,dr=\\dfrac{2V_m}{r}dn$ 増える．液滴内の化学ポテンシャルは $\\mu=\\mu^*+\\gamma\\dfrac{dA}{dn}=\\mu^*+\\dfrac{2\\gamma V_m}{r}$．これと平衡な蒸気では $RT\\ln\\dfrac{p}{p^*}=\\dfrac{2\\gamma V_m}{r}$．\n\n(2) $\\dfrac{2\\times0.0720\\times18.0\\times10^{-6}}{1.0\\times10^{-9}\\times2478}=1.05$，$p/p^*=\\boldsymbol{2.8}$．\n\n(3) $r^*=\\dfrac{2\\gamma V_m}{RT\\ln S}=\\dfrac{2.59\\times10^{-6}}{2478\\times1.386}=\\boldsymbol{0.75\\,\\mathrm{nm}}$．\n\n(4) $\\dfrac{\\frac43\\pi r^{*3}}{V_m/N_A}=\\dfrac{1.80\\times10^{-27}}{2.99\\times10^{-29}}\\approx\\boldsymbol{60}$ 個．\n\n小さい液滴ほど蒸発しやすいので，ちりやイオンのない空気では大きな過飽和がないと雲ができない（均一核生成の障壁）．同じ考え方でオストワルド熟成（小さな結晶が溶け大きな結晶が育つ）も説明できる．",
   "idea": "曲面の表面張力は液滴内の化学ポテンシャルを $2\\gamma V_m/r$ だけ上げる．臨界核はこれが過飽和と釣り合う大きさ．",
   "tags": "ケルビンの式,表面張力,核生成,化学ポテンシャル",
-  "input": "(1) 記述：μ = μ* + 2γV_m/r と蒸気の μ を等しくおく\n(2) p/p*：≈2.85 (5%)\n(3) r* [nm]：≈0.755 (5%)\n(4) N：≈60 (15%)"
+  "input": "(1) 記述：μ = μ* + 2γV_m/r と蒸気の μ を等しくおく\n(2) p/p*：≈2.85 (5%)\n(3) r* [nm]：≈0.755 (5%)\n(4) N：≈60 (15%)",
+  "technique_main": "th-mu-equal",
+  "technique_support": []
  },
  {
   "tid": "TH05-1",
@@ -357,7 +379,8 @@
   "solution": "(1) $d\\ln\\gamma_1=-2Ax_2\\,dx_1$（$dx_2=-dx_1$）．$d\\ln\\gamma_2=-\\dfrac{x_1}{x_2}d\\ln\\gamma_1=2Ax_1\\,dx_1$．積分して $\\boldsymbol{\\ln\\gamma_2=Ax_1^2}$．\n\n(2) $G^E=RT(x_1Ax_2^2+x_2Ax_1^2)=\\boldsymbol{RTAx_1x_2}$．\n\n(3) $\\dfrac{1}{RT}\\dfrac{\\partial^2\\Delta_{\\mathrm{mix}}G}{\\partial x_1^2}=\\dfrac{1}{x_1}+\\dfrac{1}{x_2}-2A$．$x_1=\\frac12$ で $4-2A=0$ より $\\boldsymbol{A=2}$．$A>2$ で2液相に分かれる．$A=W/RT$（$W$ は相互作用パラメーター）とすると上部臨界溶解温度 $T_c=W/2R$ が出る．",
   "idea": "ギブズ＝デュエムの式で一方の成分の活量係数から他方が決まる．相分離は混合ギブズエネルギーの曲率の符号で判定する．",
   "tags": "ギブズ＝デュエムの式,正則溶液,相分離,臨界溶解温度",
-  "input": "(1) ln γ_2：A x_1^2\n(2) G^E：R T A x_1 x_2\n(3) A：2"
+  "input": "(1) ln γ_2：A x_1^2\n(2) G^E：R T A x_1 x_2\n(3) A：2",
+  "figs": "解説：th-mix-gibbs｜正則溶液の混合ギブズエネルギー"
  },
  {
   "tid": "TH05-5",
@@ -387,7 +410,9 @@
   "solution": "(1) 平衡で $\\mathrm{H_2}$，$\\mathrm{I_2}$ は $1-x$，HI は $2x$．$\\dfrac{(2x)^2}{(1-x)^2}=49$ の両辺の平方根をとると $\\dfrac{2x}{1-x}=7$，$\\boldsymbol{x=\\dfrac79}\\approx0.778\\,\\mathrm{mol}$．\n\n(2) $2x=\\boldsymbol{\\dfrac{14}{9}\\,\\mathrm{mol}}\\approx1.56\\,\\mathrm{mol}$．\n\n大学では $K$ を標準ギブズエネルギー $\\Delta G^\\circ=-RT\\ln K$ と結びつけ，温度による変化（ファントホッフの式）を学ぶ．",
   "idea": "「反応した量」を1つの文字で置き，平衡の物質量を表にして平衡定数の式に入れる．",
   "tags": "平衡定数,平衡組成,化学平衡",
-  "input": "(1) x：7/9\n(2) HI [mol]：14/9"
+  "input": "(1) x：7/9\n(2) HI [mol]：14/9",
+  "technique_main": "eq-ice",
+  "technique_support": []
  },
  {
   "tid": "TH06-2",
@@ -402,7 +427,9 @@
   "solution": "(1) $K=\\exp\\left(-\\dfrac{\\Delta_rG^\\circ}{RT}\\right)=\\exp\\left(-\\dfrac{4730}{8.314\\times298}\\right)=e^{-1.909}=\\boldsymbol{0.148}$．\n\n(2) $\\mathrm{N_2O_4}$ $1\\,\\mathrm{mol}$ のうち $\\alpha$ が解離すると，全体は $1+\\alpha$．分圧は $\\dfrac{1-\\alpha}{1+\\alpha}p$，$\\dfrac{2\\alpha}{1+\\alpha}p$ なので $K=\\dfrac{4\\alpha^2}{1-\\alpha^2}\\dfrac{p}{p^\\circ}$．$p=1\\,\\mathrm{bar}$ で $\\alpha^2=\\dfrac{K}{4+K}$，$\\boldsymbol{\\alpha=0.189}$．\n\n$\\Delta_rG^\\circ>0$ でも反応はまったく進まないわけではない．$\\Delta_rG^\\circ$ は「すべてが標準状態のときの」差で，混合のエントロピーのため平衡はいつも途中にある．",
   "idea": "$K=e^{-\\Delta G^\\circ/RT}$．気体の解離平衡は全圧で表すと解離度の式になる．",
   "tags": "平衡定数,標準ギブズエネルギー,解離度",
-  "input": "(1) K：≈0.148\n(2) α：≈0.189"
+  "input": "(1) K：≈0.148\n(2) α：≈0.189",
+  "technique_main": "eq-dg-k",
+  "technique_support": []
  },
  {
   "tid": "TH06-3",
@@ -417,7 +444,11 @@
   "solution": "(1) $\\ln\\dfrac{K_2}{K_1}=-\\dfrac{\\Delta_rH^\\circ}{R}\\left(\\dfrac{1}{T_2}-\\dfrac{1}{T_1}\\right)=\\dfrac{57200}{8.314}\\times4.985\\times10^{-4}=3.430$．$K_2=0.148\\times30.9=\\boldsymbol{4.58}$．\n\n(2) $\\ln\\dfrac{1}{0.148}=1.909=\\dfrac{57200}{8.314}\\left(\\dfrac{1}{298}-\\dfrac1T\\right)$ より $\\dfrac1T=3.356\\times10^{-3}-2.775\\times10^{-4}$，$\\boldsymbol{T=320\\,\\mathrm K}$．\n\n吸熱反応は高温ほど $K$ が大きい（ル・シャトリエの原理の定量化）．$K=1$ の温度は $\\Delta_rG^\\circ=0$，すなわち $T=\\Delta_rH^\\circ/\\Delta_rS^\\circ$ である．",
   "idea": "$\\ln K$ は $1/T$ に対して傾き $-\\Delta_rH^\\circ/R$ の直線．",
   "tags": "ファントホッフの式,平衡定数,温度依存性,ル・シャトリエの原理",
-  "input": "(1) K：≈4.58\n(2) T [K]：≈320 (0.5%)"
+  "input": "(1) K：≈4.58\n(2) T [K]：≈320 (0.5%)",
+  "technique_main": "th-lnk-invt",
+  "technique_support": [
+   "eq-dg-k"
+  ]
  },
  {
   "tid": "TH06-4",
@@ -432,7 +463,9 @@
   "solution": "(1) $K=\\dfrac{4\\alpha^2p}{1-\\alpha^2}$ を解いて $\\boldsymbol{\\alpha=\\sqrt{\\dfrac{K}{K+4p}}}$．\n\n(2) $\\sqrt{0.148/0.548}=\\boldsymbol{0.520}$．減圧で解離が進む（分子数の増える向き）．\n\n(3) $n$ を大きくすると右辺の分母が大きくなるので，$K$ を保つには $\\alpha\\to\\boldsymbol1$．全圧一定で不活性気体を加えると A と B の分圧が下がり，減圧と同じ効果になる．一方，体積一定で加えた場合は分圧が変わらないので平衡は移動しない．",
   "idea": "平衡の移動は「分圧」で考える．不活性気体の効果は全圧一定か体積一定かで違う．",
   "tags": "化学平衡,ル・シャトリエの原理,解離度,分圧",
-  "input": "(1) α：sqrt(K/(K+4p))\n(2) α：≈0.520\n(3) 1"
+  "input": "(1) α：sqrt(K/(K+4p))\n(2) α：≈0.520\n(3) 1",
+  "technique_main": "eq-ice",
+  "technique_support": []
  },
  {
   "tid": "TH06-5",
@@ -447,6 +480,7 @@
   "solution": "(1) $\\dfrac{dG}{d\\xi}=\\mu_B^\\circ-\\mu_A^\\circ+RT\\ln\\dfrac{\\xi}{1-\\xi}=\\boldsymbol{RT\\ln\\dfrac{\\xi}{K(1-\\xi)}}$．これが反応ギブズエネルギー $\\Delta_rG$ である．\n\n(2) $\\dfrac{dG}{d\\xi}=0$ より $\\boldsymbol{\\xi_{\\mathrm{eq}}=\\dfrac{K}{1+K}}$．$\\xi\\to0,1$ で $dG/d\\xi\\to\\mp\\infty$ なので，$K$ がどんなに大きくても平衡は端に届かない．\n\n(3) $G(0)=\\mu_A^\\circ$．$\\xi_{\\mathrm{eq}}$ を代入して整理すると $G(\\xi_{\\mathrm{eq}})-\\mu_A^\\circ=-\\xi RT\\ln K+RT[(1-\\xi)\\ln(1-\\xi)+\\xi\\ln\\xi]=RT\\ln(1-\\xi_{\\mathrm{eq}})=\\boldsymbol{-RT\\ln(1+K)}$．\n\n(4) $-8.314\\times298\\ln4=\\boldsymbol{-3.43\\times10^3\\,\\mathrm J}$．純粋な B（$\\xi=1$）の $-RT\\ln3=-2.72\\,\\mathrm{kJ}$ より低く，混合のエントロピーで平衡の方が安定であることが数で確かめられる．",
   "idea": "$G(\\xi)$ の傾きが反応ギブズエネルギー．混合項の対数発散のため，平衡は必ず内部にある．",
   "tags": "反応進行度,ギブズエネルギー,化学平衡,混合エントロピー",
-  "input": "(1) R T ln(ξ/(K(1-ξ)))\n(2) ξ：K/(1+K)\n(3) -R T ln(1+K)\n(4) ΔG [J]：≈-3435"
+  "input": "(1) R T ln(ξ/(K(1-ξ)))\n(2) ξ：K/(1+K)\n(3) -R T ln(1+K)\n(4) ΔG [J]：≈-3435",
+  "figs": "解説：th-g-xi｜反応進行度とギブズエネルギー"
  }
 ]

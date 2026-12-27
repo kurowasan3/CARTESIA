@@ -175,6 +175,8 @@
    "format": "lemma-input/1",
    "spec": "(1) K：2e^(-ΔE/(R T))\n(2) K：≈0.431\n(3) ≈0.301"
   },
+  "technique_main": "sm-boltzmann",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "配座異性体",
@@ -273,6 +275,8 @@
    "format": "lemma-input/1",
    "spec": "(1) θ：K p/(1+K p)\n(2) p：(p_0/q_0) e^(-ε/(k_B T))\n(3) q_st：ε+5k_B T/2"
   },
+  "technique_main": "th-mu-equal",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ラングミュアの吸着等温式",

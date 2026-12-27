@@ -12,7 +12,9 @@
   "solution": "(1) $\\int_a^{x}\\dfrac{dx}{x}=-k\\int_0^t dt$ より $\\ln\\dfrac{x}{a}=-kt$．よって $\\boldsymbol{x=ae^{-kt}}$．\n\n(2) $\\dfrac a2=ae^{-kt_{1/2}}$ より $e^{kt_{1/2}}=2$，$\\boldsymbol{t_{1/2}=\\dfrac{\\ln2}{k}}$．半減期は初めの量 $a$ によらない．これが1次反応の目印である．\n\n(3) $t_{1/2}=0.693/0.0231\\,\\mathrm{s^{-1}}=\\boldsymbol{30.0\\,\\mathrm{s}}$．\n\n大学では，この式が反応速度論（積分速度式）や放射性崩壊の出発点になる．",
   "idea": "変数分離で積分すると対数が現れ，指数関数の解になる．半減期が初濃度によらないのは1次の減衰だけの性質．",
   "tags": "変数分離,1次反応,半減期,指数関数",
-  "input": "(1) x：a e^(-k t)\n(2) t_{1/2}：ln(2)/k\n(3) t_{1/2} [s]：≈30.0"
+  "input": "(1) x：a e^(-k t)\n(2) t_{1/2}：ln(2)/k\n(3) t_{1/2} [s]：≈30.0",
+  "technique_main": "kn-rate-law",
+  "technique_support": []
  },
  {
   "tid": "MA01-2",
@@ -57,7 +59,9 @@
   "solution": "(1) 特性方程式 $(\\lambda+k_1)(\\lambda+k_2)-k_1k_2=\\lambda(\\lambda+k_1+k_2)=0$ より $\\boldsymbol{\\lambda=0,\\ -(k_1+k_2)}$．固有値 $0$ は保存量 $x+y=a$ に対応する．\n\n(2) $y=a-x$ を代入すると $\\dfrac{dx}{dt}=-(k_1+k_2)x+k_2a$．平衡値 $x_{\\mathrm{eq}}=\\dfrac{k_2a}{k_1+k_2}$ からのずれ $x-x_{\\mathrm{eq}}$ は $e^{-(k_1+k_2)t}$ で減るので，$x(0)=a$ を使って\n\\[x=\\boldsymbol{\\frac{a\\left(k_2+k_1e^{-(k_1+k_2)t}\\right)}{k_1+k_2}}.\\]\n\n(3) $\\boldsymbol{\\tau=\\dfrac{1}{k_1+k_2}}$．緩和の速さは正逆の速度定数の和で決まる（温度ジャンプ法などの緩和法で $k_1+k_2$ が測れる理由）．平衡定数 $K=k_1/k_2$ と組み合わせると $k_1,k_2$ が個別に求まる．",
   "idea": "線形の反応系は係数行列の固有値で緩和の速さが決まる．固有値0は保存量（全濃度）に対応する．",
   "tags": "固有値,連立微分方程式,可逆反応,緩和法",
-  "input": "(1) {0, -(k_1+k_2)}\n(2) x：a (k_2+k_1 e^(-(k_1+k_2) t))/(k_1+k_2)\n(3) τ：1/(k_1+k_2)"
+  "input": "(1) {0, -(k_1+k_2)}\n(2) x：a (k_2+k_1 e^(-(k_1+k_2) t))/(k_1+k_2)\n(3) τ：1/(k_1+k_2)",
+  "technique_main": "qc-secular",
+  "technique_support": []
  },
  {
   "tid": "MA01-5",
@@ -87,7 +91,9 @@
   "solution": "(1) $\\det\\begin{pmatrix}\\alpha-E&\\beta\\\\ \\beta&\\alpha-E\\end{pmatrix}=(\\alpha-E)^2-\\beta^2=0$ より $\\boldsymbol{E=\\alpha\\pm\\beta}$．$\\beta<0$ なので $\\alpha+\\beta$ の方が低い（結合性軌道）．\n\n(2) $(H-(\\alpha+\\beta)I)\\begin{pmatrix}c_1\\\\ c_2\\end{pmatrix}=0$ より $-\\beta c_1+\\beta c_2=0$，$c_1=c_2$．$2c^2=1$ から $\\boldsymbol{c=1/\\sqrt2}$．2つの p 軌道を同じ符号で足し合わせた形が結合性軌道である．\n\n次は 3 原子以上の共役系（ヒュッケル法）で，同じ計算を $3\\times3$ 以上の行列で行う．",
   "idea": "固有値問題は $\\det(H-EI)=0$ の解．対称な 2 中心系は和と差の組み合わせが固有ベクトルになる．",
   "tags": "固有値,行列式,ヒュッケル法,エチレン",
-  "input": "(1) {α+β, α-β}\n(2) c：1/sqrt(2)"
+  "input": "(1) {α+β, α-β}\n(2) c：1/sqrt(2)",
+  "technique_main": "qc-secular",
+  "technique_support": []
  },
  {
   "tid": "MA02-2",
@@ -102,7 +108,9 @@
   "solution": "(1) 第1行で展開して $x(x^2-1)-1\\cdot(x-0)=x^3-2x=0$．よって $\\boldsymbol{x=0,\\ \\pm\\sqrt2}$．\n\n(2) $E=\\alpha-x\\beta$．$\\beta<0$ なので $x=-\\sqrt2$ のとき最低で $\\boldsymbol{E=\\alpha+\\sqrt2\\beta}$．\n\n(3) 準位は $\\alpha+\\sqrt2\\beta$（2個），$\\alpha$（2個）を占めるので $2(\\alpha+\\sqrt2\\beta)+2\\alpha=\\boldsymbol{4\\alpha+2\\sqrt2\\beta}$．非結合性軌道 $E=\\alpha$ に入る電子はエネルギーを変えない．",
   "idea": "三重対角の行列式は余因子展開で多項式にする．$x=(\\alpha-E)/\\beta$ と置き換えると係数が整数になる．",
   "tags": "行列式,固有値,ヒュッケル法,アリル",
-  "input": "(1) {0, sqrt(2), -sqrt(2)}\n(2) E：α+sqrt(2)β\n(3) E：4α+2sqrt(2)β"
+  "input": "(1) {0, sqrt(2), -sqrt(2)}\n(2) E：α+sqrt(2)β\n(3) E：4α+2sqrt(2)β",
+  "technique_main": "qc-secular",
+  "technique_support": []
  },
  {
   "tid": "MA02-3",
@@ -132,7 +140,9 @@
   "solution": "(1) $(\\varepsilon-E)(-\\varepsilon-E)-V^2=E^2-\\varepsilon^2-V^2=0$ より $\\boldsymbol{E=\\pm\\sqrt{\\varepsilon^2+V^2}}$．\n\n(2) 低い固有値 $E_-=-\\sqrt{\\varepsilon^2+V^2}$ に対し第1行は $-(\\varepsilon-E_-)\\sin\\theta+V\\cos\\theta=0$，すなわち $\\tan\\theta=\\dfrac{V}{\\varepsilon+\\sqrt{\\varepsilon^2+V^2}}$．倍角の公式から $\\tan2\\theta=\\dfrac{V}{\\varepsilon}$．$V=\\varepsilon$ なら $\\tan2\\theta=1$，$\\boldsymbol{\\theta=\\pi/8}$．\n\n(3) $\\cos^2\\dfrac{\\pi}{8}=\\dfrac{1+\\cos(\\pi/4)}{2}=\\boldsymbol{\\dfrac{2+\\sqrt2}{4}}\\approx0.854$．\n\n結合が強い（$V\\gg\\varepsilon$）ほど $\\theta\\to\\pi/4$ で両状態が半々に混ざり，弱いと低い方の状態 $|2\\rangle$ がほぼそのまま残る．分子軌道で「エネルギー差の大きい軌道どうしは混ざりにくい」ことの数式的な理由である．",
   "idea": "2×2 実対称行列は回転（混合角）で対角化でき，$\\tan2\\theta=$（非対角）/（対角の差の半分）．",
   "tags": "対角化,固有ベクトル,混合角,2準位系",
-  "input": "(1) {sqrt(ε^2+V^2), -sqrt(ε^2+V^2)}\n(2) θ：pi/8\n(3) cos^2θ：(2+sqrt(2))/4"
+  "input": "(1) {sqrt(ε^2+V^2), -sqrt(ε^2+V^2)}\n(2) θ：pi/8\n(3) cos^2θ：(2+sqrt(2))/4",
+  "technique_main": "qc-secular",
+  "technique_support": []
  },
  {
   "tid": "MA02-5",
@@ -147,7 +157,9 @@
   "solution": "(1) $(\\alpha-E)^2-(\\beta-Es)^2=0$ より $\\alpha-E=\\pm(\\beta-Es)$．$+$ のとき $\\boldsymbol{E=\\dfrac{\\alpha+\\beta}{1+s}}$，$-$ のとき $\\boldsymbol{E=\\dfrac{\\alpha-\\beta}{1-s}}$．$\\beta<0$ では反結合性軌道の上がり幅の方が結合性軌道の下がり幅より大きい（重なりのある He$_2$ が不安定な理由）．\n\n(2)(3) $S$ の固有ベクトルは $\\frac{1}{\\sqrt2}(1,1)$，$\\frac{1}{\\sqrt2}(1,-1)$，固有値は $1+s,1-s$．$S^{-1/2}=U\\,\\mathrm{diag}\\left((1+s)^{-1/2},(1-s)^{-1/2}\\right)U^{\\mathsf T}$ を計算すると\n\\[S^{-1/2}=\\frac12\\begin{pmatrix}a+b&a-b\\\\ a-b&a+b\\end{pmatrix},\\quad a=\\frac{1}{\\sqrt{1+s}},\\ b=\\frac{1}{\\sqrt{1-s}}.\\]\nよって対角成分 $\\boldsymbol{\\frac12\\left(\\frac{1}{\\sqrt{1+s}}+\\frac{1}{\\sqrt{1-s}}\\right)}$，非対角成分 $\\boldsymbol{\\frac12\\left(\\frac{1}{\\sqrt{1+s}}-\\frac{1}{\\sqrt{1-s}}\\right)}$（負）．\n\n$\\tilde\\chi=\\chi S^{-1/2}$ は元の軌道に最も近い正規直交基底（レーヴディン軌道）で，$H'=S^{-1/2}HS^{-1/2}$ を普通に対角化すれば (1) と同じ固有値が得られる．",
   "idea": "重なりのある基底の固有値問題は $S^{-1/2}$ で普通の固有値問題に直せる．行列関数は固有値に関数を作用させて組み立てる．",
   "tags": "一般化固有値問題,重なり積分,直交化,行列関数",
-  "input": "(1) {(α+β)/(1+s), (α-β)/(1-s)}\n(2) (1/sqrt(1+s)+1/sqrt(1-s))/2\n(3) (1/sqrt(1+s)-1/sqrt(1-s))/2"
+  "input": "(1) {(α+β)/(1+s), (α-β)/(1-s)}\n(2) (1/sqrt(1+s)+1/sqrt(1-s))/2\n(3) (1/sqrt(1+s)-1/sqrt(1-s))/2",
+  "technique_main": "qc-secular",
+  "technique_support": []
  },
  {
   "tid": "MA03-1",
@@ -192,7 +204,8 @@
   "solution": "$\\bar c=2.5$，$\\bar A=1.008/4=0.252$．$S_{cc}=\\sum(c-\\bar c)^2=5$，$S_{cA}=\\sum(c-\\bar c)(A-\\bar A)=(-1.5)(-0.147)+(-0.5)(-0.054)+0.5(0.052)+1.5(0.149)=0.497$．\n\n(1) $m=S_{cA}/S_{cc}=\\boldsymbol{0.0994}$．\n\n(2) $n=\\bar A-m\\bar c=0.252-0.2485=\\boldsymbol{0.0035}$．\n\n(3) $c=(0.250-0.0035)/0.0994=\\boldsymbol{2.48\\,\\mathrm{\\mu mol/L}}$．\n\n検量線は測った濃度範囲の中で使う（内挿）．範囲の外への外挿は直線性が保証されない．",
   "idea": "最小二乗の傾きは $S_{xy}/S_{xx}$，直線は必ず重心 $(\\bar x,\\bar y)$ を通る．",
   "tags": "最小二乗法,検量線,ランベルト＝ベールの法則",
-  "input": "(1) m：≈0.0994\n(2) n：≈0.0035 (10%)\n(3) c [μmol/L]：≈2.48"
+  "input": "(1) m：≈0.0994\n(2) n：≈0.0035 (10%)\n(3) c [μmol/L]：≈2.48",
+  "figs": "解説：ma-calibration｜データと最小2乗直線"
  },
  {
   "tid": "MA03-4",

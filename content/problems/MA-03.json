@@ -176,6 +176,13 @@
    "format": "lemma-input/1",
    "spec": "(1) m：≈0.0994\n(2) n：≈0.0035 (10%)\n(3) c [μmol/L]：≈2.48"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "ma-calibration",
+    "caption": "データと最小2乗直線"
+   }
+  ],
   "methods": [],
   "tags": [
    "最小二乗法",

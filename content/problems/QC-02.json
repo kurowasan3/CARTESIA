@@ -29,6 +29,8 @@
    "format": "lemma-input/1",
    "spec": "(1) λ [nm]：≈122 (1%)\n(2) E [eV]：3.4\n(3) λ [nm]：≈656"
   },
+  "technique_main": "qc-levels-to-light",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "水素原子",
@@ -77,6 +79,13 @@
    "format": "lemma-input/1",
    "spec": "(1) P：4r^2/a^3 e^(-2r/a)\n(2) r：a\n(3) ⟨r⟩：3a/2"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "qc-1s-radial",
+    "caption": "1s 軌道の動径分布（実線）と確率密度（破線）"
+   }
+  ],
   "methods": [],
   "tags": [
    "水素原子",
@@ -372,6 +381,8 @@
    "format": "lemma-input/1",
    "spec": "(1) α：8/(9pi)\n(2) E：-4/(3pi)\n(3) 誤差 [%]：≈15.1\n(4) 記述：ガウス積の定理で多中心積分が速い．カスプと遠方の減衰を再現できないので複数の関数を縮約して使う"
   },
+  "technique_main": "qc-variation",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "変分法",

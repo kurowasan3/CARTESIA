@@ -29,6 +29,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 2\n(2) 5/2 ; 3/2\n(3) 2"
   },
+  "technique_main": "qc-fill",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "分子軌道",
@@ -78,6 +80,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 1 ; 2\n(2) 2 ; 0\n(3) 5/2"
   },
+  "technique_main": "qc-fill",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "分子軌道",
@@ -133,6 +137,8 @@
     "id": "qc-o2-mo"
    }
   ],
+  "technique_main": "qc-fill",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "分子軌道",
@@ -379,6 +385,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 1:1\n(2) (1-λ)/(1+λ)\n(3) λ：1"
   },
+  "technique_main": "qc-variation",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "分子軌道法",

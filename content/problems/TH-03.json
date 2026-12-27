@@ -29,6 +29,8 @@
    "format": "lemma-input/1",
    "spec": "(1) ΔG [kJ/mol]：≈130.4 (0.5%)\n(2) T [K]：≈1110"
   },
+  "technique_main": "th-dg-sign",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ギブズエネルギー",
@@ -127,6 +129,8 @@
    "format": "lemma-input/1",
    "spec": "(1) ΔV [cm^3/mol]：≈-1.92\n(2) p [GPa]：≈1.51 (3%)"
   },
+  "technique_main": "th-mu-equal",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ギブズエネルギー",

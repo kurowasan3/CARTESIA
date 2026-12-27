@@ -18,6 +18,7 @@
 quality.status が "hidden" の問題は出さない。
 """
 import hashlib
+import html
 import json
 import sys
 from pathlib import Path
@@ -182,6 +183,13 @@ def technique_spec(p):
     return p.get('technique_main', MISSING), p.get('technique_support', MISSING)
 
 
+def figure_alt(fid, root=ROOT):
+    """図の代替テキスト（figs/<名前>.svg の <title>。tools/figsrc.py が書く）。無ければ None"""
+    f = root / 'figs' / f'{fid}.svg'
+    m = re.search(r'<title>(.*?)</title>', f.read_text(encoding='utf-8'), re.S) if f.exists() else None
+    return html.unescape(m.group(1)) if m else None
+
+
 def select_techniques(main, support, tags, tag2tech, tname):
     """1問の解法の結びつきを決める。戻り値：(how, 結びつく解法 ID（主が先、補助は書いた順）, 主な解法 ID（0か1個）, 誤りの一覧)
 
@@ -299,7 +307,8 @@ def build(content=ROOT / 'content', out=ROOT / 'data', transition_check=True):
         for im in p.get('images') or []:
             if not (ROOT / 'figs' / f"{im['id']}.svg").exists():
                 missing_figs.append(f"{p['id']}: figs/{im['id']}.svg が無い（python3 tools/figsrc.py で描く）")
-            x = {'p': f"figs/{im['id']}.svg", **({'c': render(im['caption'], {'id': p['id'], 'unknown': unknown})} if im.get('caption') else {})}
+            alt = figure_alt(im['id'])
+            x = {'p': f"figs/{im['id']}.svg", **({'a': alt} if alt else {}), **({'c': render(im['caption'], {'id': p['id'], 'unknown': unknown})} if im.get('caption') else {})}
             b.setdefault('im' if im['at'] == 'q' else 'si', []).append(x)
         # 答えの図：管理表の「答えの図」列（解説の中に描く）
         afgs = p.get('answer_figures')

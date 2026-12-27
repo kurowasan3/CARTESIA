@@ -3,7 +3,7 @@
     python3 tools/figsrc.py            … すべて描き直す
     python3 tools/figsrc.py or-da      … 名前の一部が合うものだけ
 
-図を足すときは，下に @fig('名前') の関数を1つ書く（構造式は Fig.mol に SMILES を渡すだけで描ける）。
+図を足すときは，下に @fig('名前', alt='代替テキスト') の関数を1つ書く（構造式は Fig.mol に SMILES を渡すだけで描ける）。
 """
 import math
 import sys
@@ -13,11 +13,50 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from chemfig import ACC, ACC2, GRID, INK, Fig  # noqa: E402
 
 FIGS = {}
+# v0.3.1 までの図の代替テキスト（新しい図は @fig の alt に書く）
+ALT_OLD = {
+    'in-perovskite': 'ペロブスカイト型構造の単位格子。立方体の頂点に Sr、中心に Ti、6つの面の中心に O がある。',
+    'in-fluorite': 'ホタル石型構造の単位格子。カルシウムイオンが立方体の頂点と面の中心に、フッ化物イオンが8等分した小立方体の中心にある。',
+    'co-cis-trans': '八面体錯体の2つの幾何異性体。trans 形は2つの Cl がコバルトをはさんで向かい合い、cis 形は2つの Cl がとなり合う。',
+    'ec-daniell': '電池の図。左のビーカーは硫酸亜鉛水溶液に亜鉛板、右のビーカーは硫酸銅(II)水溶液に銅板。塩橋でつなぎ、導線の途中に電圧計がある。',
+    'gc-combustion': '元素分析の装置。酸素を流した燃焼管で試料と酸化銅(II)を加熱し、出た気体を塩化カルシウムの管 A、ソーダ石灰の管 B の順に通す。',
+    'an-redox-titration': '滴定の装置。ビュレットに 0.0200 mol/L の二クロム酸カリウム水溶液、三角フラスコに鉄(II)イオンを含む硫酸酸性の水溶液 25.0 mL。',
+    'an-titration-curve': '弱酸を NaOH 水溶液で滴定した曲線。8.0 mL の点が pH 4.20、急に立ち上がる当量点は 16 mL。',
+    'ki-arrhenius': 'ln k を 1/T に対して描いた右下がりの直線。横軸 3.00 で −2.0、3.40 で −6.0 を通る（横軸の単位は 10のマイナス3乗 毎ケルビン）。',
+    'bc-lineweaver': '1/v を 1/[S] に対して描いた右上がりの直線。縦軸の切片が 0.020、横軸の切片が −0.040。',
+    'th-born-haber': '塩化ナトリウムのボルン＝ハーバーサイクル。単位 kJ/mol で、昇華 +107、半分の解離 +122、イオン化 +496、電子付加 −349、格子の解離の逆 −U、生成エンタルピー −411。',
+    'qc-o2-mo': '酸素分子の 2p 由来の分子軌道の準位。下から σ2p が1つ、π2p が2つ、π*2p が2つ、σ*2p が1つ。',
+    'ki-profile': '反応のエネルギー図（単位 kJ/mol）。反応物 R が 0、遷移状態 TS1 が 80、中間体 I が 30、遷移状態 TS2 が 60、生成物 P が −40。',
+    'th-co2-phase': '二酸化炭素の相図。横軸は温度 180〜320 K、縦軸は圧力 0〜90 bar。三重点は 216.6 K・5.18 bar、臨界点は 304.1 K・73.8 bar。融解曲線は右上がり。1.013 bar の水平な破線は三重点より下を通る。',
+    'or-nmr-c4h8o2': '1H NMR スペクトルの模式図。4.12 ppm に 2H の四重線、2.04 ppm に 3H の一重線、1.26 ppm に 3H の三重線。',
+    'or-ir-c3h6o': 'IR スペクトルの模式図。1715 毎センチメートルに非常に強い吸収、3000 付近に弱い吸収、1360 付近と 1220 付近に中くらいの吸収がある。3200〜3600 に幅広い吸収はない。',
+    'or-da': '反応の図。1,3-ブタジエンと無水マレイン酸を加熱すると A が生じる。',
+    'or-da-ans': '付加物 A の構造式。シクロヘキセン環に五員環の酸無水物が縮環している。',
+    'or-propene': 'プロペンの3つの反応の図。HBr を加えると A、過酸化物があるときに HBr を加えると B、BH3 のあと H2O2 と NaOH で処理すると C が生じる。',
+    'or-propene-ans': '生成物の構造式。A は 2-ブロモプロパン、B は 1-ブロモプロパン、C は 1-プロパノール。',
+    'or-elim': '2-ブロモ-2-メチルブタンの2つの脱離反応の図。ナトリウムエトキシドとエタノールで加熱すると A、カリウム tert-ブトキシドと tert-ブチルアルコールで加熱すると B が主に生じる。',
+    'or-elim-ans': '生成物の構造式。A は 2-メチル-2-ブテン、B は 2-メチル-1-ブテン。',
+    'or-fc': 'ベンゼンのフリーデル＝クラフツアシル化と、続く還元の反応の流れ。',
+    'or-fc-ans': 'フリーデル＝クラフツアシル化と還元の生成物の構造式。',
+    'or-grignard': '反応の図。ブロモベンゼンを乾燥エーテル中でマグネシウムと反応させると A、A にアセトンを加え、酸の水溶液で処理すると B が生じる。',
+    'or-grignard-ans': 'A は臭化フェニルマグネシウム、B は 2-フェニル-2-プロパノールの構造式。',
+    'or-aldol': '反応の図。アセトアルデヒド2分子を低温で水酸化ナトリウム水溶液と反応させると A、A を加熱すると水がとれて B になる。',
+    'or-aldol-ans': 'A は 3-ヒドロキシブタナール、B は 2-ブテナールの構造式。',
+    'or-nmr-ans': '酢酸エチルの構造式と、各水素の化学シフトの対応。',
+    'po-polymers': '(a) 高分子 P の繰り返し単位は、CH2 と、メチル基とメトキシカルボニル基の付いた炭素。(b) 高分子 Q の繰り返し単位は、炭素6個のジアミンと炭素6個のジカルボン酸がアミド結合でつながったもの。',
+    'bc-dipeptide': 'アラニンとグリシンがペプチド結合でつながったジペプチドの構造式。',
+    'or-stereo': '(1) 酒石酸と (2) 2-ブロモ-3-クロロブタンの構造式。立体は示していない。',
+}
 
 
-def fig(name):
+ALT = {}
+
+
+def fig(name, alt=None):
+    """alt：図の代替テキスト（読み上げ用）。見えるものだけを書き，問題の図では答えになることを書かない"""
     def deco(fn):
         FIGS[name] = fn
+        ALT[name] = alt or ALT_OLD[name]
         return fn
     return deco
 
@@ -531,13 +570,823 @@ def _():
     return f
 
 
+# ================================================================ 2026-12-27 追加：計算して描く図
+# 曲線は問題の条件（定数・濃度）から計算する。図の中の数値と答えの一致は tests/figure_values_test.py で確かめる
+BAND = '#e3efed'
+SOFT = '#6b7c7a'
+
+
+def bisect(g, lo, hi, n=80):
+    """g(lo) と g(hi) の符号がちがう区間で g=0 の点を求める"""
+    s = g(lo) > 0
+    for _ in range(n):
+        m = (lo + hi) / 2
+        if (g(m) > 0) == s:
+            lo = m
+        else:
+            hi = m
+    return (lo + hi) / 2
+
+
+def curve(T, fn, a, b, n=160):
+    return [T(a + (b - a) * i / n, fn(a + (b - a) * i / n)) for i in range(n + 1)]
+
+
+def weak_acid_pH(V, Ka=1.8e-5, ca0=0.100, Va=25.0, cb0=0.100, Kw=1e-14):
+    """弱酸 Va mL に強塩基を V mL 加えたときの pH（電荷収支を解く。近似なし）"""
+    ca, cb = ca0 * Va / (Va + V), cb0 * V / (Va + V)
+    return bisect(lambda pH: 10 ** -pH + cb - Kw / 10 ** -pH - ca * Ka / (Ka + 10 ** -pH), 0, 14)
+
+
+@fig('an-weak-acid-curve', alt='0.100 mol/L 酢酸 25.0 mL を 0.100 mol/L NaOH で滴定した曲線。滴下前 pH 2.87、12.5 mL で 4.74、当量点 25.0 mL で 8.72。フェノールフタレインの変色域 8.0〜9.8 は急に立ち上がる部分に入り、メチルオレンジの 3.1〜4.4 は入らない。')
+def _():
+    f = Fig(400, 300)
+    T = f.axes(56, 16, 326, 230, (0, 50), (0, 14), xlabel='加えた NaOH 水溶液の体積 [mL]', ylabel='pH', xticks=range(0, 51, 10), yticks=range(0, 15, 2), tick_size=12)
+    for lo, hi, s in ((3.1, 4.4, 'メチルオレンジ'), (8.0, 9.8, 'フェノールフタレイン')):
+        x0, y1 = T(0, hi)
+        f.rect(x0 + 1, y1, 325, T(0, lo)[1] - y1, color='none', fill=BAND, sw=0)
+        f.text(T(49.5, 0)[0], (T(0, lo)[1] + y1) / 2, s, size=12, anchor='end', color=SOFT)
+    f.poly([T(v, weak_acid_pH(v)) for v in [i * 0.1 for i in range(0, 501)]], w=2.4, color=ACC)
+    for v, s, dx, dy, an in ((0, '2.87', 8, 12, 'start'), (12.5, '4.74（半当量点）', -4, -16, 'middle'), (25, '8.72（当量点）', -10, -2, 'end')):
+        x, y = T(v, weak_acid_pH(v))
+        f.dot(x, y, r=4, color=ACC2)
+        f.text(x + dx, y + dy, s, size=13, anchor=an, color=ACC2)
+    return f
+
+
+def phosphate_alpha(pH, pK=(2.15, 7.20, 12.35)):
+    h = 10 ** -pH
+    k1, k2, k3 = (10 ** -p for p in pK)
+    t = [h ** 3, h ** 2 * k1, h * k1 * k2, k1 * k2 * k3]
+    return [x / sum(t) for x in t]
+
+
+@fig('an-phosphate-dist', alt='リン酸の4つの化学種の割合を pH に対して描いた分布曲線。隣り合う化学種の曲線は pH 2.15、7.20、12.35（pKa）で割合 0.5 で交わる。リン酸二水素イオンは pH 4.68、リン酸水素イオンは pH 9.78 の付近で割合が最大になる。')
+def _():
+    f = Fig(400, 300)
+    T = f.axes(56, 34, 326, 205, (0, 14), (0, 1), xlabel='pH', ylabel='割合', xticks=range(0, 15, 2), yticks=[0, 0.5, 1.0], fmt='{:g}', yfmt='{:.1f}', tick_size=12)
+    for k, (c, d) in enumerate(((INK, '6 4'), (ACC, None), (ACC2, None), (INK, None))):
+        f.poly(curve(T, lambda p: phosphate_alpha(p)[k], 0, 14), w=2.2, color=c, dash=d)
+    for x, s, c in ((1.0, 'H_3PO_4', INK), (4.68, 'H_2PO_4^-', ACC), (9.78, 'HPO_4^{2-}', ACC2), (13.3, 'PO_4^{3-}', INK)):
+        f.text(T(x, 0)[0], 20, s, size=13, color=c)
+    for x in (2.15, 7.20, 12.35):
+        f.line(*T(x, 0), *T(x, 0.5), w=1, color=SOFT, dash='3 3')
+        f.dot(*T(x, 0.5), r=3.5)
+        f.text(T(x, 0)[0] + (9 if x < 12 else -9), T(0, 0.5)[1], f'{x:.2f}', size=12.5, anchor='start' if x < 12 else 'end')
+    return f
+
+
+def spin_arrows(f, x, y, n):
+    """準位 (x, y) に電子を n 個（1個なら上向き，2個なら対）"""
+    if n >= 1:
+        f.arrow(x - (5 if n == 2 else 0), y + 12, x - (5 if n == 2 else 0), y - 13, w=1.6, color=ACC2, head=7)
+    if n == 2:
+        f.arrow(x + 5, y - 12, x + 5, y + 13, w=1.6, color=ACC2, head=7)
+
+
+@fig('co-d6-spin', alt='八面体錯体の d6 の電子配置の比較。左の水和鉄(II)イオンは分裂 Δo が小さく、t2g に4個、eg に2個で不対電子は4個。右のヘキサシアニド鉄(II)酸イオンは Δo が大きく、t2g に6個入り不対電子は0個。')
+def _():
+    f = Fig(400, 290)
+    for cx, half, tg, eg, name, note in ((105, 26, (2, 1, 1), (1, 1), '[Fe(H_2O)_6]^{2+}', '高スピン（Δ_o ＜ P）'), (295, 82, (2, 2, 2), (0, 0), '[Fe(CN)_6]^{4-}', '低スピン（Δ_o ＞ P）')):
+        # 重心からの距離は t2g が 0.4，eg が 0.6
+        yt, ye = 135 + 0.8 * half, 135 - 1.2 * half
+        f.line(cx - 70, 135, cx + 70, 135, w=1, color=SOFT, dash='3 3')
+        for k in range(3):
+            x = cx + (k - 1) * 40
+            f.line(x - 14, yt, x + 14, yt, w=2.2)
+            spin_arrows(f, x, yt, tg[k])
+        for k in range(2):
+            x = cx + (k - 0.5) * 40
+            f.line(x - 14, ye, x + 14, ye, w=2.2)
+            spin_arrows(f, x, ye, eg[k])
+        f.text(cx - 80, yt, 't_{2g}', size=13)
+        f.text(cx - 80, ye, 'e_g', size=13)
+        f.arrow(cx + 76, yt, cx + 76, ye, w=1.2, head=6, double=True)
+        f.text(cx + 89, (yt + ye) / 2, 'Δ_o', size=13)
+        f.text(cx, 246, name, size=14)
+        f.text(cx, 270, note, size=13, color=ACC)
+    return f
+
+
+def cfse_hs(n):
+    """高スピン八面体 d^n の CFSE（Δo 単位）"""
+    m = n if n <= 5 else n - 5
+    return round(-0.4 * min(m, 3) + 0.6 * max(m - 3, 0), 10)
+
+
+@fig('co-cfse-hump', alt='高スピン八面体の結晶場安定化の大きさ（−CFSE/Δo）を d 電子数 0〜10 に対して描いた折れ線。d0、d5、d10 で 0、d3 と d8 で最大の 1.2、d4 と d9 で 0.6 となり、二つのこぶができる。')
+def _():
+    f = Fig(400, 270)
+    T = f.axes(60, 20, 322, 195, (0, 10), (0, 1.4), xlabel='d 電子の数', ylabel='−CFSE / Δ_o', xticks=range(0, 11), yticks=[0, 0.4, 0.8, 1.2], yfmt='{:.1f}', tick_size=12)
+    f.poly([T(n, -cfse_hs(n)) for n in range(11)], w=2.2, color=ACC)
+    ion = {0: 'Ca', 2: 'Ti', 3: 'V', 4: 'Cr', 5: 'Mn', 6: 'Fe', 7: 'Co', 8: 'Ni', 9: 'Cu', 10: 'Zn'}
+    for n in range(11):
+        x, y = T(n, -cfse_hs(n))
+        f.dot(x, y, r=4, color=ACC2 if n in (0, 5, 10) else INK)
+        if n in ion:
+            dx, dy = {0: (30, -7), 5: (0, -24), 10: (-30, -7), 3: (0, -14), 8: (0, -14), 4: (16, -8), 9: (16, -8)}.get(n, (-16, -8))
+            f.text(x + dx, y + dy, ion[n], size=13)
+    return f
+
+
+@fig('ec-pourbaix-water', alt='縦軸が電位、横軸が pH の水の安定領域の図。酸素と水の境界線は pH 0 で 1.229 V、水素イオンと水素の境界線は pH 0 で 0 V から、どちらも同じ傾きで下がる平行な直線。pH 7 では 0.815 V と −0.414 V。二本の線の間で水が安定。')
+def _():
+    f = Fig(400, 310)
+    T = f.axes(62, 16, 320, 240, (0, 14), (-1.0, 1.6), xlabel='pH', ylabel='E [V]', xticks=range(0, 15, 2), yticks=[-1.0, -0.5, 0, 0.5, 1.0, 1.5], yfmt='{:.1f}', tick_size=12)
+    o2, h2 = (lambda p: 1.229 - 0.05916 * p), (lambda p: -0.05916 * p)
+    f.poly([T(0, o2(0)), T(14, o2(14)), T(14, h2(14)), T(0, h2(0))], w=0, color='none', fill=BAND, close=True)
+    f.poly([T(0, o2(0)), T(14, o2(14))], w=2.2, color=ACC2)
+    f.poly([T(0, h2(0)), T(14, h2(14))], w=2.2, color=ACC)
+    f.line(*T(7, -1.0), *T(7, o2(7)), w=1, color=SOFT, dash='3 3')
+    for fn, s, c in ((o2, '0.815 V', ACC2), (h2, '−0.414 V', ACC)):
+        x, y = T(7, fn(7))
+        f.dot(x, y, r=4, color=c)
+        f.text(x + 8, y - 13, s, size=13, anchor='start', color=c)
+    f.text(T(10.5, 0)[0], T(0, 1.25)[1], 'O_2（水が酸化される）', size=13)
+    f.text(T(3.6, 0)[0], T(0, 0.45)[1], 'H_2O が安定', size=14, weight='bold')
+    f.text(T(3.6, 0)[0], T(0, -0.72)[1], 'H_2（水が還元される）', size=13)
+    f.arrow(*T(1.2, h2(1.2) + 0.03), *T(1.2, o2(1.2) - 0.03), w=1.2, head=6, double=True)
+    f.text(T(1.4, 0)[0], T(0, 0.75)[1], '1.229 V', size=13, anchor='start')
+    return f
+
+
+def cv_reversible(xi=8.0, dx=0.02):
+    """可逆な1電子系の CV。x=(E−E1/2)F/RT を +xi → −xi → +xi と掃引し，無次元電流 χ=i/(FAc√(FvD/RT)) を返す（還元電流が正）。
+    ∫0^t χ(z)/√(t−z) dz = √π/(1+exp(x(t))) を，区間ごとに一定の電流として解く"""
+    n = int(round(4 * xi / dx))
+    xs, chi = [], []
+    w = [2 * math.sqrt(dx) * (math.sqrt(k + 1) - math.sqrt(k)) for k in range(n)]
+    for j in range(n):
+        t = (j + 1) * dx
+        x = xi - t if t <= 2 * xi else -xi + (t - 2 * xi)
+        rhs = math.sqrt(math.pi) / (1 + math.exp(x))
+        xs.append(x)
+        chi.append((rhs - sum(chi[m] * w[j - m] for m in range(j))) / w[0])
+    return xs, chi
+
+
+@fig('ec-cv', alt='可逆な1電子系のサイクリックボルタモグラムの模式図。横軸は電位、縦軸は電流。負の向きの掃引で還元の山、折り返して正の向きの掃引で酸化の谷が現れ、二つのピーク電位の差を ΔEp、還元のピーク電流を ip と示す。')
+def _():
+    f = Fig(400, 290)
+    xs, chi = cv_reversible(dx=0.05)
+    mV = [x * 25.68 for x in xs]
+    T = f.axes(52, 20, 330, 215, (-210, 210), (-0.42, 0.55), xlabel='E − E_{1/2} [mV]', ylabel='電流（還元を正）', xticks=[-200, -100, 0, 100, 200], tick_size=12)
+    f.line(*T(-210, 0), *T(210, 0), w=1, color=SOFT, dash='3 3')
+    f.poly([T(a, b) for a, b in zip(mV, chi)], w=2.3, color=ACC)
+    h = len(xs) // 2
+    c = max(range(h), key=lambda k: chi[k])
+    a = min(range(h, len(xs)), key=lambda k: chi[k])
+    xc, yc = T(mV[c], chi[c])
+    xa, ya = T(mV[a], chi[a])
+    f.dot(xc, yc, r=4, color=ACC2)
+    f.dot(xa, ya, r=4, color=ACC2)
+    f.arrow(xc, T(0, 0)[1], xc, yc + 4, w=1.3, color=ACC2, head=7, double=True)
+    f.text(xc - 8, (yc + T(0, 0)[1]) / 2, 'i_p', size=14, anchor='end', color=ACC2)
+    yb = T(0, -0.37)[1]
+    f.line(xc, T(0, 0)[1], xc, yb + 6, w=1, color=SOFT, dash='3 3')
+    f.line(xa, ya, xa, yb + 6, w=1, color=SOFT, dash='3 3')
+    f.arrow(xc, yb, xa, yb, w=1.3, color=ACC2, head=6, double=True)
+    f.text(xa + 8, yb, 'ΔE_p', size=14, anchor='start', color=ACC2)
+    k = min(range(h), key=lambda j: abs(mV[j] - 62))
+    f.arrow(*T(mV[k] + 14, chi[k] + 0.09), *T(mV[k] - 24, chi[k] + 0.22), w=1.3, head=7)
+    f.text(*T(118, 0.13), '行き', size=12)
+    k = min(range(h, len(xs)), key=lambda j: abs(mV[j] + 90))
+    f.arrow(*T(mV[k] - 12, chi[k] - 0.05), *T(mV[k] + 22, chi[k] - 0.13), w=1.3, head=7)
+    f.text(*T(-128, -0.10), '帰り', size=12)
+    return f
+
+
+@fig('in-frost-mn', alt='酸性溶液でのマンガンのフロスト図。横軸は酸化数、縦軸は NE°。Mn が 0、Mn2+ が −2.36、MnO2 が 0.10、MnO4− が 5.20 で、Mn2+ が最も低い。')
+def _():
+    f = Fig(400, 310)
+    T = f.axes(58, 16, 324, 240, (0, 7.5), (-3.8, 6), xlabel='酸化数 N', ylabel='NE° [V]', xticks=range(0, 8), yticks=[-2, 0, 2, 4, 6], tick_size=12)
+    f.line(*T(0, 0), *T(7.5, 0), w=1, color=SOFT, dash='3 3')
+    P = [(0, 0, 'Mn'), (2, -2.36, 'Mn^{2+}'), (4, 0.10, 'MnO_2'), (7, 5.20, 'MnO_4^-')]
+    f.poly([T(a, b) for a, b, _s in P], w=2.2, color=ACC)
+    for (a, b, s), (dx, dy, an) in zip(P, ((10, -14, 'start'), (0, 18, 'middle'), (10, 15, 'start'), (-10, -4, 'end'))):
+        x, y = T(a, b)
+        f.dot(x, y, r=4.5, color=ACC2 if a == 2 else INK)
+        f.text(x + dx, y + dy, s, size=14, anchor=an, color=ACC2 if a == 2 else INK)
+    for a, b, s, dx, dy in ((1, -1.18, '傾き −1.18', 12, -6), (3, -1.13, '傾き +1.23', 14, 8), (5.5, 2.65, '傾き +1.70', 14, 8)):
+        x, y = T(a, b)
+        f.text(x + dx, y + dy, s, size=12, anchor='start', color=SOFT)
+    return f
+
+
+@fig('in-ellingham', alt='酸素 1 mol あたりの酸化物生成の標準ギブズエネルギーを温度に対して描いたエリンガム図。一酸化炭素の線は右下がり、酸化鉄(II) の線は右上がりで、約 1012 K で交わる。それより高温では一酸化炭素の線が下になる。')
+def _():
+    f = Fig(400, 310)
+    T = f.axes(68, 16, 314, 240, (400, 1800), (-600, -200), xlabel='T [K]', ylabel='', xticks=range(400, 1801, 400), yticks=[-600, -500, -400, -300, -200], tick_size=12)
+    f.items.append(f'<g transform="translate(14,136) rotate(-90)">')
+    f.text(0, 0, 'ΔG° [kJ/(mol O_2)]', size=13)
+    f.items.append('</g>')
+    co, fe = (lambda t: -221 - 0.179 * t), (lambda t: -544 + 0.140 * t)
+    t0 = 323 / 0.319
+    f.rect(T(t0, 0)[0], 16, T(1800, 0)[0] - T(t0, 0)[0], 240, color='none', fill=BAND, sw=0)
+    f.poly([T(400, co(400)), T(1800, co(1800))], w=2.3, color=ACC2)
+    f.poly([T(400, fe(400)), T(1800, fe(1800))], w=2.3, color=ACC)
+    f.line(*T(t0, -600), *T(t0, co(t0)), w=1, color=SOFT, dash='3 3')
+    f.dot(*T(t0, co(t0)), r=4)
+    f.text(T(t0, 0)[0] - 6, T(0, -585)[1], '1012 K', size=13, anchor='end')
+    f.text(*T(1370, -308), '2Fe + O_2 → 2FeO', size=13, color=ACC)
+    f.text(*T(700, -290), '2C + O_2 → 2CO', size=13, color=ACC2)
+    f.text(*T(1420, -575), 'C が FeO を還元できる', size=13)
+    return f
+
+
+@fig('ki-consecutive', alt='逐次反応 A→B→C の濃度の時間変化。A は単調に減り、中間体 B は 13.9 秒で最大値 0.5 をとってから減り、C ははじめゆっくり、あとで速く増える S 字の曲線になる。')
+def _():
+    f = Fig(400, 290)
+    T = f.axes(56, 16, 326, 215, (0, 80), (0, 1), xlabel='t [s]', ylabel='濃度 / [A]_0', xticks=range(0, 81, 20), yticks=[0, 0.25, 0.5, 0.75, 1.0], tick_size=12)
+    a = lambda t: math.exp(-0.10 * t)
+    b = lambda t: 0.10 / -0.050 * (math.exp(-0.10 * t) - math.exp(-0.050 * t))
+    f.poly(curve(T, a, 0, 80), w=2.2, dash='7 4')
+    f.poly(curve(T, b, 0, 80), w=2.4, color=ACC2)
+    f.poly(curve(T, lambda t: 1 - a(t) - b(t), 0, 80), w=2.2, color=ACC)
+    tm = math.log(2) / 0.050
+    x, y = T(tm, b(tm))
+    f.line(x, y, x, T(0, 0)[1], w=1, color=SOFT, dash='3 3')
+    f.dot(x, y, r=4, color=ACC2)
+    f.text(x - 2, y - 18, '最大（13.9 s，0.50）', size=13, color=ACC2, anchor='start')
+    f.text(*T(6.5, 0.72), 'A', size=15, weight='bold')
+    f.text(*T(36, 0.36), 'B', size=15, weight='bold', color=ACC2)
+    f.text(*T(58, 0.80), 'C', size=15, weight='bold', color=ACC)
+    return f
+
+
+@fig('ki-marcus', alt='マーカス理論の放物線を3つ並べた図。λ は 1.0 eV。ΔG° が −0.5 eV では生成物の放物線が反応物の谷の右側で交わり障壁 0.0625 eV、−1.0 eV では谷の底で交わり障壁なし、−1.5 eV では谷の左側で交わり再び障壁 0.0625 eV ができる。')
+def _():
+    f = Fig(420, 270)
+    for k, (dg, name) in enumerate(((-0.5, '正常領域'), (-1.0, '障壁なし'), (-1.5, '逆転領域'))):
+        x0 = 8 + k * 138
+        X = lambda q: x0 + (q + 0.75) / 2.7 * 128
+        Y = lambda e: 40 + (0.75 - e) / 2.4 * 165
+        lim = lambda c, q: (q - c) ** 2 + (dg if c else 0)
+        for c, col in ((0, INK), (1, ACC)):
+            pts = [(q, lim(c, q)) for q in [-0.75 + i * 0.02 for i in range(136)]]
+            f.poly([(X(q), Y(e)) for q, e in pts if e <= 0.75], w=2.1, color=col)
+        qx = (1 + dg) / 2
+        f.dot(X(qx), Y(qx * qx), r=4.2, color=ACC2)
+        f.line(X(-0.6), Y(0), X(0.6), Y(0), w=1, color=SOFT, dash='3 3')
+        f.text(X(-0.52), Y(-0.12), 'R', size=13, weight='bold')
+        f.text(X(1), Y(dg) + 14, 'P', size=13, weight='bold', color=ACC)
+        f.text(x0 + 64, 20, name, size=14, weight='bold')
+        f.text(x0 + 64, 226, f'ΔG° = −{-dg:.1f} eV', size=13)
+        f.text(x0 + 64, 248, 'ΔG^‡ = ' + f'{qx * qx:.4g} eV', size=13, color=ACC2)
+        if k:
+            f.line(x0 - 5, 12, x0 - 5, 256, w=0.8, color=GRID)
+    return f
+
+
+def chair_atoms(flip=False):
+    """いす形シクロヘキサンの3次元座標（Å）。[(環の炭素, アキシアルの向き, エクアトリアルの向き)]（向きは単位ベクトル）。flip は環反転したもう一方のいす形"""
+    out = []
+    for k in range(6):
+        a, s = math.radians(60 * k), (1 if (k % 2 == 0) != flip else -1)
+        c, d = math.cos(a), math.sin(a)
+        out.append(((1.45 * c, 1.45 * d, 0.25 * s), (0, 0, s), (0.943 * c, 0.943 * d, -0.333 * s)))
+    return out
+
+
+@fig('or-cyclohexane-chair', alt='メチルシクロヘキサンの2つのいす形配座の平衡。左はメチル基がアキシアル（環の面に垂直な向き）で、環の同じ側にあるアキシアル水素2つと近い。右はメチル基がエクアトリアル（環の外側の向き）。')
+def _():
+    f = Fig(460, 220)
+    turn, tilt = math.radians(165), math.radians(17)
+
+    def proj3(p, ox, oy, s=36, tilt=tilt):
+        x, y, z = p
+        u, v = x * math.cos(turn) - y * math.sin(turn), x * math.sin(turn) + y * math.cos(turn)
+        return ox + s * u, oy - s * (z * math.cos(tilt) + v * math.sin(tilt))
+
+    def chair(ox, axial):
+        A = chair_atoms(flip=not axial)   # 環反転：同じ炭素のアキシアルとエクアトリアルが入れ替わる
+        oy = 104
+        view = tilt if axial else -tilt   # 反転したいす形は下から見て，見慣れた形にする
+        def at(p):
+            return proj3(p, ox, oy, tilt=view)
+        f.poly([at(c) for c, _a, _e in A], w=2.3, close=True)
+        for k, (c, ax, eq) in enumerate(A):
+            for d, is_ax in ((ax, True), (eq, False)):
+                me = k == 0 and is_ax == axial
+                L = 1.25 if me else 0.85
+                show = me or k == 0 or (is_ax and k in (2, 4))   # H は置換基のある炭素と，同じ側のアキシアルだけ
+                if not show:
+                    continue
+                near = axial and is_ax and k in (2, 4)
+                e = [c[i] + L * d[i] for i in range(3)]
+                t = [c[i] + (L + (0.42 if me else 0.30)) * d[i] for i in range(3)]
+                col = ACC if me else ACC2 if near else SOFT
+                f.line(*at(c), *at(e), w=2.3 if me else 1.4, color=col)
+                x, y = at(t)
+                f.text(x - (8 if me and not axial else 0), y, 'CH_3' if me else 'H', size=14 if me else 13, color=col, weight='bold' if me else 'normal')
+    chair(100, True)
+    chair(362, False)
+    f.eq_arrow(182, 104, 222)
+    f.text(100, 182, 'アキシアル', size=14)
+    f.text(362, 182, 'エクアトリアル', size=14)
+    f.text(100, 205, '（橙の H と近い）', size=13, color=ACC2)
+    return f
+
+
+@fig('qc-1s-radial', alt='水素原子の 1s 軌道について、動径分布 P(r) と確率密度の形を r/a に対して描いた図。確率密度は原子核の位置で最大で単調に減る。動径分布は 0 から始まり r=a で最大、平均の距離は 1.5a にある。')
+def _():
+    f = Fig(400, 290)
+    T = f.axes(56, 16, 326, 215, (0, 5), (0, 1.05), xlabel='r / a', ylabel='それぞれの最大値で割った値', xticks=range(0, 6), yticks=[0, 0.5, 1.0], yfmt='{:.1f}', tick_size=12)
+    f.poly(curve(T, lambda r: math.exp(-2 * r), 0, 5), w=2.1, dash='7 4')
+    f.poly(curve(T, lambda r: r * r * math.exp(2 - 2 * r), 0, 5), w=2.5, color=ACC)
+    f.line(*T(1, 0), *T(1, 1), w=1, color=SOFT, dash='3 3')
+    f.dot(*T(1, 1), r=4, color=ACC2)
+    y15 = 2.25 * math.exp(-1)
+    f.line(*T(1.5, 0), *T(1.5, y15), w=1, color=SOFT, dash='3 3')
+    f.dot(*T(1.5, y15), r=4, color=ACC2)
+    f.text(T(1, 0)[0] + 10, T(0, 1.0)[1], '最大 r = a', size=13, anchor='start', color=ACC2)
+    f.text(T(1.5, 0)[0] + 10, T(0, y15)[1], '平均 ⟨r⟩ = 3a/2', size=13, anchor='start', color=ACC2)
+    f.text(*T(3.55, 0.27), 'P(r)=4πr^2|ψ|^2', size=14, color=ACC)
+    f.text(*T(0.52, 0.12), '|ψ|^2', size=14)
+    return f
+
+
+@fig('qc-box-levels', alt='長さ L の1次元の箱の中の粒子のエネルギー準位と波動関数。n=1、2、3 の準位が下から順に、間隔を広げながら並ぶ。波動関数は両端の壁で 0 になり、山の数は n 個。')
+def _():
+    f = Fig(400, 310)
+    X = lambda u: 90 + 200 * u
+    Y = lambda e: 262 - e * 24
+    for x in (90, 290):
+        f.line(x, 262, x, 14, w=2.4)
+        for k in range(12):
+            d = -8 if x == 90 else 8
+            f.line(x, 22 + k * 20, x + d, 14 + k * 20, w=1, color=SOFT)
+    f.line(90, 262, 290, 262, w=2.4)
+    for n in (1, 2, 3):
+        y = Y(n * n)
+        f.line(90, y, 290, y, w=1.2, color=SOFT, dash='4 3')
+        f.poly([(X(i / 80), y - 17 * math.sin(n * math.pi * i / 80)) for i in range(81)], w=2.3, color=ACC)
+        f.text(304, y, f'E_{n}（*n* = {n}）', size=14, anchor='start')
+    f.arrow(50, 262, 50, 20, w=1.3)
+    f.items.append('<g transform="translate(32,141) rotate(-90)">')
+    f.text(0, 0, 'エネルギー', size=13)
+    f.items.append('</g>')
+    f.text(90, 281, '0', size=13)
+    f.text(290, 281, '*L*', size=14)
+    f.text(190, 281, '位置 *x*', size=13)
+    return f
+
+
+def butadiene():
+    """ブタジエンのヒュッケル係数 c[k][i] と x の値（E=α−xβ ではなく E=α+εβ の ε）"""
+    c = [[math.sqrt(2 / 5) * math.sin(j * k * math.pi / 5) for j in range(1, 5)] for k in range(1, 5)]
+    return c, [2 * math.cos(k * math.pi / 5) for k in range(1, 5)]
+
+
+@fig('qc-butadiene-mo', alt='1,3-ブタジエンのπ分子軌道4つのエネルギー準位と、各炭素の p 軌道の係数の図。下から α+1.618β、α+0.618β、α−0.618β、α−1.618β。4個の電子は下の2つの軌道に入る。節の数は下から 0、1、2、3。')
+def _():
+    f = Fig(410, 366)
+    c, eps = butadiene()
+    for k in range(4):
+        y = 172 + eps[k] * 82
+        f.line(20, y, 66, y, w=2.4)
+        if k < 2:
+            spin_arrows(f, 43, y, 2)
+        f.text(76, y, f'α {"+" if eps[k] > 0 else "−"} {abs(eps[k]):.3f}β', size=13, anchor='start')
+        xs = [196 + 46 * j for j in range(4)]
+        for j in range(3):
+            f.line(xs[j], y, xs[j + 1], y, w=1.4, color=SOFT)
+        for j in range(4):
+            r = 23 * abs(c[k][j])
+            s = 1 if c[k][j] > 0 else -1
+            f.circle(xs[j], y - s * (r + 1), r, fill=ACC, color=INK, sw=1)
+            f.circle(xs[j], y + s * (r + 1), r, fill='#ffffff', color=INK, sw=1)
+        f.text(364, y, f'節 {k}', size=13, anchor='start')
+    f.arrow(8, 335, 8, 15, w=1.2)
+    f.text(250, 354, 'HOMO は下から2番目，LUMO は3番目', size=12)
+    return f
+
+
+@fig('qc-frost-circle', alt='フロストの円。左はベンゼンで、頂点を下にした正六角形を円に内接させると準位は α+2β、α+β が2つ、α−β が2つ、α−2β となり、6電子が下の3つを満たす。右はシクロブタジエンで、準位は α+2β、α が2つ、α−2β となり、縮重した2つに電子が1個ずつ入る。')
+def _():
+    f = Fig(440, 282)
+    for cx, N, occ, name, labs in ((92, 6, {0: 2, 1: 2, 5: 2}, 'ベンゼン（6電子）', {2: 'α+2β', 1: 'α+β', -1: 'α−β', -2: 'α−2β'}),
+                                   (306, 4, {0: 2, 1: 1, 3: 1}, 'シクロブタジエン（4電子）', {2: 'α+2β', 0: 'α', -2: 'α−2β'})):
+        cy, R = 132, 74
+        P = [(cx + R * math.sin(2 * math.pi * k / N), cy + R * math.cos(2 * math.pi * k / N)) for k in range(N)]
+        f.circle(cx, cy, R, color=GRID, sw=1.4)
+        f.poly(P, w=1.2, color=SOFT, close=True)
+        f.line(cx - R - 12, cy, cx + R + 12, cy, w=1, color=SOFT, dash='3 3')
+        for k, (x, y) in enumerate(P):
+            f.line(x - 13, y, x + 13, y, w=2.6)
+            if occ.get(k):
+                spin_arrows(f, x, y, occ[k])
+        for e, s in labs.items():
+            f.text(cx + R + 17, cy + e * R / 2, s, size=12.5, anchor='start')
+        f.text(cx + 8, 258, name, size=14)
+    return f
+
+
+@fig('sp-morse', alt='モースポテンシャルの図。横軸は核間距離、縦軸はエネルギー。平衡距離で谷になり、右へ行くと解離極限に近づく。谷の底から解離極限までが De、最低の振動準位 v=0 から解離極限までが D0。振動準位の間隔は上ほど狭い。')
+def _():
+    f = Fig(400, 310)
+    X = lambda r: 50 + (r - 0.35) / 2.9 * 330
+    Y = lambda e: 262 - e * 205
+    a = 1.1 * 1.93
+    V = lambda r: (1 - math.exp(-a * (r - 0.741))) ** 2
+    f.line(50, 262 + 18, 380, 262 + 18, w=1.4)
+    f.line(50, 14, 50, 280, w=1.4)
+    pts = [(r, V(r)) for r in [0.35 + i * 0.01 for i in range(291)]]
+    f.poly([(X(r), Y(v)) for r, v in pts if v < 1.18], w=2.5, color=ACC)
+    f.line(50, Y(1), 380, Y(1), w=1.1, color=SOFT, dash='4 3')
+    G = lambda v: (4401 * (v + .5) - 121.3 * (v + .5) ** 2) / (4401 ** 2 / 485.2)
+    for v in range(5):
+        e = G(v)
+        r1, r2 = 0.741 - math.log(1 + math.sqrt(e)) / a, 0.741 - math.log(1 - math.sqrt(e)) / a
+        f.line(X(r1), Y(e), X(r2), Y(e), w=1.5)
+        if v < 3:
+            f.text(X(r2) + 6, Y(e), f'*v* = {v}', size=12, anchor='start')
+    f.text(X(1.02), Y(G(5) + 0.03), '⋮', size=16)
+    f.arrow(X(2.35), Y(0), X(2.35), Y(1), w=1.4, color=ACC2, head=7, double=True)
+    f.text(X(2.35) + 8, Y(0.45), 'D_e', size=15, anchor='start', color=ACC2)
+    f.line(X(1.75), Y(0), X(2.45), Y(0), w=1, color=SOFT, dash='3 3')
+    f.arrow(X(1.9), Y(G(0)), X(1.9), Y(1), w=1.4, color=ACC2, head=7, double=True)
+    f.line(X(1.35), Y(G(0)), X(2.0), Y(G(0)), w=1, color=SOFT, dash='3 3')
+    f.text(X(1.9) - 8, Y(0.6), 'D_0', size=15, anchor='end', color=ACC2)
+    f.text(X(2.75), Y(1) - 13, '解離極限', size=13)
+    f.text(215, 298, '核間距離', size=13)
+    f.items.append('<g transform="translate(30,147) rotate(-90)">')
+    f.text(0, 0, 'エネルギー', size=13)
+    f.items.append('</g>')
+    return f
+
+
+@fig('sp-franck-condon', alt='基底状態と励起状態のポテンシャル曲線の図。励起状態の曲線は核間距離の大きい側へずれている。吸収は基底状態の最低準位から真上の高い振動準位へ、続いて振動緩和で最低振動準位へ落ち、蛍光はそこから真下の基底状態の高い振動準位へ降りる。蛍光の矢印は吸収より短い。')
+def _():
+    f = Fig(400, 330)
+    X = lambda q: 60 + q * 100
+    g, e = (lambda q: 292 - 62 * (q - 1.0) ** 2), (lambda q: 140 - 62 * (q - 1.75) ** 2)
+    for fn, c in ((g, 1.0), (e, 1.75)):
+        f.poly([(X(c - 1.4 + i * 0.035), fn(c - 1.4 + i * 0.035)) for i in range(81)], w=2.3, color=INK if c == 1.0 else ACC)
+        for v in range(4):
+            y0 = fn(c) - 9 - v * 17
+            d = math.sqrt((fn(c) - y0) / 62)
+            f.line(X(c - d), y0, X(c + d), y0, w=1.2, color=SOFT)
+    ya0, yf0 = 292 - 9, 140 - 9
+    yab, yfl = 140 - 9 - 17 * 2, 292 - 9 - 17 * 2
+    f.arrow(X(1.0), ya0, X(1.0), yab, w=2.4, color=ACC2, head=10)
+    f.arrow(X(1.75), yf0, X(1.75), yfl, w=2.4, color=ACC, head=10)
+    f.poly([(X(1.42) + (4 if i % 2 else -4), yab + 3 + i * 5) for i in range(6)], w=1.5)
+    f.arrow(X(1.42), yab + 28, X(1.42), yf0, w=1.5, head=6)
+    f.text(X(1.0) - 8, 205, '吸収', size=14, anchor='end', color=ACC2)
+    f.text(X(1.75) + 9, 205, '蛍光', size=14, anchor='start', color=ACC)
+    f.text(X(2.72), yab + 14, '振動緩和', size=13, anchor='start')
+    f.line(X(1.42) + 8, yab + 14, X(2.68), yab + 14, w=0.9, color=SOFT, dash='2 3')
+    f.text(X(2.2), 262, '基底状態', size=13, anchor='start')
+    f.text(X(1.75), 40, '励起状態', size=13, color=ACC)
+    f.text(200, 318, '核の配置（核間距離など）', size=13)
+    f.arrow(24, 300, 24, 20, w=1.3)
+    f.items.append('<g transform="translate(12,160) rotate(-90)">')
+    f.text(0, 0, 'エネルギー', size=13)
+    f.items.append('</g>')
+    return f
+
+
+@fig('sp-co-rot', alt='298 K の CO の回転準位の占有数を J=0 の占有数で割った棒グラフ。J=0 で 1、J=1 で 2.94、J=7 で最大の約 8.9 になり、その後は減って J=20 では 1 より小さい。')
+def _():
+    f = Fig(400, 280)
+    N = lambda J: (2 * J + 1) * math.exp(-1.93 * J * (J + 1) / 207)
+    T = f.axes(54, 16, 328, 205, (-0.7, 22.7), (0, 10), xlabel='J', ylabel='N_J / N_0', xticks=[0, 5, 7, 10, 15, 20], yticks=[0, 2, 4, 6, 8, 10], tick_size=12)
+    for J in range(23):
+        x, y = T(J, N(J))
+        f.rect(x - 5, y, 10, T(0, 0)[1] - y, color='none', fill=ACC2 if J == 7 else ACC, sw=0)
+    f.text(T(7, 0)[0], T(0, N(7))[1] - 11, '最大', size=13, color=ACC2)
+    f.text(T(12.2, 0)[0], T(0, 8.9)[1], '縮重度 2J+1 で増え，', size=12.5, anchor='start')
+    f.text(T(12.2, 0)[0], T(0, 8.0)[1], 'ボルツマン因子で減る', size=12.5, anchor='start')
+    return f
+
+
+def binodal(A):
+    """正則溶液 ΔG/RT = x ln x + (1-x) ln(1-x) + A x(1-x) の共存組成（小さい方の x）"""
+    return bisect(lambda x: math.log(x / (1 - x)) + A * (1 - 2 * x), 1e-6, 0.5 * (1 - math.sqrt(1 - 2 / A)))   # スピノーダルの組成より外側で探す
+
+
+@fig('th-mix-gibbs', alt='正則溶液のモル混合ギブズエネルギーを組成に対して描いた図。A=0 と A=1 では下に凸の一つの谷、A=2 では中央がほぼ平らになり、A=3 では中央が盛り上がって谷が二つに分かれ、共通接線が組成 0.071 と 0.929 で接する。')
+def _():
+    f = Fig(400, 310)
+    T = f.axes(66, 16, 306, 240, (0, 1), (-0.8, 0.12), xlabel='x_1', ylabel='', xticks=[0, 0.25, 0.5, 0.75, 1], yticks=[-0.6, -0.4, -0.2, 0], yfmt='{:.1f}', tick_size=12)
+    f.items.append('<g transform="translate(16,136) rotate(-90)">')
+    f.text(0, 0, 'Δ_{mix}G / RT', size=13)
+    f.items.append('</g>')
+    f.line(*T(0, 0), *T(1, 0), w=1, color=SOFT, dash='3 3')
+    g = lambda A: (lambda x: (x * math.log(x) + (1 - x) * math.log(1 - x) if 0 < x < 1 else 0) + A * x * (1 - x))
+    for A, c, w, d in ((0, INK, 1.8, '7 4'), (1, INK, 1.8, None), (2, ACC, 2.4, None), (3, ACC2, 2.4, None)):
+        f.poly(curve(T, g(A), 0, 1), w=w, color=c, dash=d)
+        f.text(T(0.5, 0)[0], T(0, g(A)(0.5))[1] + (-11 if A == 3 else 13), f'A = {A}', size=13, color=c)
+    xb = binodal(3)
+    for x in (xb, 1 - xb):
+        f.dot(*T(x, g(3)(x)), r=4, color=ACC2)
+    f.line(*T(xb, g(3)(xb)), *T(1 - xb, g(3)(xb)), w=1.2, color=ACC2, dash='4 3')
+    return f
+
+
+@fig('th-g-xi', alt='理想気体の異性化 A⇌B の系のギブズエネルギーを反応進行度 ξ に対して描いた図。K=3、298 K。混合の項がないと A から B へ直線で下がるが、混合の項のために曲線は ξ=0.75 で最小の −3.43 kJ になり、純粋な B の −2.72 kJ より低い。')
+def _():
+    f = Fig(400, 300)
+    T = f.axes(60, 24, 270, 215, (0, 1), (-4, 0), xlabel='反応進行度 ξ', ylabel='G(ξ) − G(0) [kJ]', xticks=[0, 0.25, 0.5, 0.75, 1], yticks=[-4, -3, -2, -1, 0], tick_size=12)
+    RT = 8.314e-3 * 298
+    lin = lambda x: -x * RT * math.log(3)
+    G = lambda x: lin(x) + RT * (((1 - x) * math.log(1 - x) if x < 1 else 0) + (x * math.log(x) if x > 0 else 0))
+    f.poly([T(0, 0), T(1, lin(1))], w=1.8, dash='7 4')
+    f.poly(curve(T, G, 0, 1), w=2.5, color=ACC)
+    x, y = T(0.75, G(0.75))
+    f.line(x, y, x, T(0, -4)[1], w=1, color=SOFT, dash='3 3')
+    f.dot(x, y, r=4.5, color=ACC2)
+    f.text(x - 14, y + 15, '平衡（傾き 0）−3.43', size=13, color=ACC2)
+    f.dot(*T(0, 0), r=4)
+    f.dot(*T(1, lin(1)), r=4)
+    f.text(T(0, 0)[0] + 9, T(0, 0)[1] - 11, '純粋な A', size=13, anchor='start')
+    f.text(T(1, 0)[0] + 9, T(0, lin(1))[1] - 8, '純粋な B', size=13, anchor='start')
+    f.text(T(1, 0)[0] + 9, T(0, lin(1))[1] + 9, '−2.72', size=13, anchor='start')
+    f.text(*T(0.46, -0.78), '混合の項がないとき', size=12.5, anchor='start')
+    return f
+
+
+@fig('th-carnot-ts', alt='カルノーサイクルの T-S 図。縦軸が温度、横軸がエントロピー。500 K と 300 K の水平な線（等温変化）と、二本の垂直な線（断熱変化）でできた長方形を、右・下・左・上の順に一周する。')
+def _():
+    f = Fig(380, 280)
+    T = f.axes(60, 16, 300, 205, (0, 4), (0, 600), xlabel='S', ylabel='T [K]', xticks=[], yticks=[0, 300, 500], tick_size=13)
+    P = [(1, 500), (3, 500), (3, 300), (1, 300)]
+    f.poly([T(*p) for p in P], w=0, color='none', fill=BAND, close=True)
+    for (a, b), (c, d), s, dx, dy, an in zip(P, P[1:] + P[:1], ('等温膨張', '断熱膨張', '等温圧縮', '断熱圧縮'), (0, 9, 0, -9), (-13, 0, 15, 0), ('middle', 'start', 'middle', 'end')):
+        x1, y1 = T(a, b)
+        x2, y2 = T(c, d)
+        f.line(x1, y1, x2, y2, w=2.3, color=ACC)
+        f.arrow(x1, y1, x1 + (x2 - x1) * 0.58, y1 + (y2 - y1) * 0.58, w=2.3, color=ACC, head=10)
+        f.text((x1 + x2) / 2 + dx, (y1 + y2) / 2 + dy, s, size=13, anchor=an)
+    return f
+
+
+@fig('th-pv-iso-adia', alt='単原子理想気体 1 mol を 298 K、10 L から 20 L まで可逆に膨張させる P-V 図。等温線は 124 kPa まで、断熱線はそれより急に下がり 78 kPa、188 K に着く。曲線の下の面積が気体のした仕事で、断熱の方が小さい。')
+def _():
+    f = Fig(400, 300)
+    T = f.axes(62, 16, 320, 225, (8, 22), (0, 280), xlabel='V [L]', ylabel='p [kPa]', xticks=[10, 15, 20], yticks=[0, 100, 200], tick_size=12)
+    p0 = 8.314 * 298 / 10.0
+    iso, adi = (lambda v: p0 * 10 / v), (lambda v: p0 * (10 / v) ** (5 / 3))
+    f.poly([T(10, 0)] + curve(T, adi, 10, 20) + [T(20, 0)], w=0, color='none', fill=BAND, close=True)
+    f.poly(curve(T, iso, 10, 20), w=2.4, color=ACC2)
+    f.poly(curve(T, adi, 10, 20), w=2.4, color=ACC)
+    f.line(*T(10, 0), *T(10, p0), w=1, color=SOFT, dash='3 3')
+    f.line(*T(20, 0), *T(20, iso(20)), w=1, color=SOFT, dash='3 3')
+    f.dot(*T(10, p0), r=4)
+    f.dot(*T(20, iso(20)), r=4, color=ACC2)
+    f.dot(*T(20, adi(20)), r=4, color=ACC)
+    f.text(T(10, 0)[0] + 9, T(0, p0)[1] - 8, '298 K', size=13, anchor='start')
+    f.text(T(15.2, 0)[0], T(0, iso(15.2))[1] - 16, '等温（298 K のまま）', size=13, anchor='start', color=ACC2)
+    f.text(T(19.6, 0)[0], T(0, adi(20))[1] + 17, '断熱（188 K へ）', size=13, anchor='end', color=ACC)
+    f.text(T(12.8, 0)[0], T(0, 45)[1], '面積＝した仕事', size=13)
+    return f
+
+
+@fig('gt-h2o-symmetry', alt='水分子の対称要素の図。分子は紙面（xz 面）にあり、酸素を通り H−O−H の角を二等分する縦の線が C2 軸（z 軸）。鏡映面は、分子のある面と、それに垂直で C2 軸を含む面の二枚。')
+def _():
+    f = Fig(400, 270)
+    ox, oy = 180, 110
+    # 分子面（紙面）σv(xz)
+    f.rect(70, 34, 220, 180, color=ACC, fill='#f1f8f6', sw=1.3, dash='6 4')
+    # それに垂直な面 σv'(yz)（斜めに見た平行四辺形）
+    f.poly([(ox - 34, 60), (ox + 34, 18), (ox + 34, 196), (ox - 34, 238)], w=1.3, color=ACC2, fill='#fdeee4', close=True, dash='6 4')
+    f.line(ox, 8, ox, 250, w=1.4, dash='9 3 2 3')
+    th = math.radians(104.5 / 2)
+    L = 82
+    for s in (-1, 1):
+        hx, hy = ox + s * L * math.sin(th), oy + L * math.cos(th)
+        f.line(ox, oy, hx, hy, w=3)
+        f.circle(hx, hy, 13, fill='#ffffff', sw=1.4)
+        f.text(hx, hy + 1, 'H', size=14)
+    f.circle(ox, oy, 17, fill='#f6c9bd', sw=1.4)
+    f.text(ox, oy + 1, 'O', size=15)
+    f.text(ox + 8, 256, 'C_2 軸', size=14, anchor='start')
+    f.text(300, 200, 'σ_v（分子面）', size=13, anchor='start', color=ACC)
+    f.line(290, 200, 298, 200, w=1, color=ACC)
+    f.text(228, 16, "σ_v'（分子面に垂直）", size=13, anchor='start', color=ACC2)
+    return f
+
+
+@fig('gt-h2o-modes', alt='水の3つの基準振動の図。対称伸縮（A1）は2本の O−H が同時に伸びる。変角（A1）は2つの H が互いに近づき角が狭くなる。逆対称伸縮（B1）は片方の O−H が伸びるとき他方が縮む。')
+def _():
+    f = Fig(440, 190)
+    th = math.radians(104.5 / 2)
+    for k, (name, mode) in enumerate((('対称伸縮（A_1）', 'ss'), ('変角（A_1）', 'b'), ('逆対称伸縮（B_1）', 'as'))):
+        ox, oy, L = 76 + k * 144, 52, 52
+        for s in (-1, 1):
+            ux, uy = s * math.sin(th), math.cos(th)
+            hx, hy = ox + L * ux, oy + L * uy
+            f.line(ox, oy, hx, hy, w=2.6)
+            if mode == 'b':
+                vx, vy = -s * math.cos(th), math.sin(th)
+                a, b = 11, 36
+            else:
+                sg = 1 if (mode == 'ss' or s > 0) else -1
+                vx, vy = sg * ux, sg * uy
+                a, b = (11, 34) if sg > 0 else (11, 34)
+            f.arrow(hx + a * vx, hy + a * vy, hx + b * vx, hy + b * vy, w=2, color=ACC2, head=8)
+            f.circle(hx, hy, 10, fill='#ffffff', sw=1.4)
+            f.text(hx, hy + 1, 'H', size=12)
+        # O は重心を保つ向きに少し動く
+        if mode == 'as':
+            f.arrow(ox - 13, oy, ox - 30, oy, w=2, color=ACC2, head=7)
+        else:
+            f.arrow(ox, oy - 13, ox, oy - 30, w=2, color=ACC2, head=7)
+        f.circle(ox, oy, 12, fill='#f6c9bd', sw=1.4)
+        f.text(ox, oy + 1, 'O', size=13)
+        f.text(ox, 170, name, size=13)
+    return f
+
+
+@fig('sf-tight-binding', alt='1次元の原子鎖の強結合バンド。縦軸はエネルギー、横軸は波数 ka で −π から π まで。余弦の形で、k=0 で最小の α+2β、両端で最大の α−2β。幅は 4|β|。原子あたり電子1個では ka=−π/2 から π/2 まで、エネルギー α までが埋まる。')
+def _():
+    f = Fig(400, 300)
+    T = f.axes(74, 20, 262, 215, (-math.pi, math.pi), (-2.4, 2.4), xlabel='ka', xticks=[], yticks=[], tick_size=12)
+    E = lambda q: -2 * math.cos(q)
+    f.poly([T(-math.pi / 2, 0)] + curve(T, E, -math.pi / 2, math.pi / 2) + [T(math.pi / 2, 0)], w=0, color='none', fill='#cfe5e1', close=True)
+    f.poly(curve(T, E, -math.pi, math.pi), w=2.2)
+    f.poly(curve(T, E, -math.pi / 2, math.pi / 2), w=3.4, color=ACC)
+    f.line(*T(-math.pi, 0), *T(math.pi, 0), w=1.2, color=ACC2, dash='5 3')
+    for q, s in ((-math.pi, '−π'), (-math.pi / 2, '−π/2'), (0, '0'), (math.pi / 2, 'π/2'), (math.pi, 'π')):
+        x = T(q, 0)[0]
+        f.line(x, 235, x, 239, w=1.2)
+        f.text(x, 249, s, size=13)
+    for e, s in ((-2, 'α+2β'), (0, 'α'), (2, 'α−2β')):
+        f.line(70, T(0, e)[1], 74, T(0, e)[1], w=1.2)
+        f.text(66, T(0, e)[1], s, size=13, anchor='end')
+    f.text(T(0, 0)[0], T(0, -0.75)[1], '電子が入る', size=13)
+    f.text(T(0, 0)[0], T(0, 0.32)[1], 'フェルミ準位', size=13, color=ACC2)
+    x = T(math.pi, 0)[0] + 16
+    f.arrow(x, T(0, -2)[1], x, T(0, 2)[1], w=1.3, head=7, double=True)
+    f.text(x + 7, T(0, 0)[1], '4|β|', size=14, anchor='start')
+    return f
+
+
+@fig('sf-langmuir', alt='ラングミュアの吸着等温線。K=0.50 /kPa。圧力 2.0 kPa で被覆率 0.50、18 kPa で 0.90。低圧では原点を通る直線に近く、高圧では 1 に近づいて飽和する。')
+def _():
+    f = Fig(400, 280)
+    T = f.axes(56, 16, 326, 205, (0, 24), (0, 1.1), xlabel='p [kPa]', ylabel='被覆率 θ', xticks=[0, 2, 6, 12, 18, 24], yticks=[0, 0.5, 0.9, 1.0], tick_size=12, yfmt='{:.1f}')
+    th = lambda p: 0.5 * p / (1 + 0.5 * p)
+    f.line(*T(0, 1), *T(24, 1), w=1, color=SOFT, dash='4 3')
+    f.line(*T(0, 0), *T(2.1, 1.05), w=1.4, dash='6 4')
+    f.poly(curve(T, th, 0, 24, 300), w=2.5, color=ACC)
+    for p in (2, 18):
+        x, y = T(p, th(p))
+        f.line(x, y, x, T(0, 0)[1], w=1, color=SOFT, dash='3 3')
+        f.line(T(0, 0)[0], y, x, y, w=1, color=SOFT, dash='3 3')
+        f.dot(x, y, r=4, color=ACC2)
+    f.text(T(3.2, 0)[0], T(0, 0.30)[1], '低圧の極限 θ ≈ Kp は破線', size=13, anchor='start')
+    f.text(T(5.2, 0)[0], T(0, 0.60)[1], '圧力 9 倍で 0.50 → 0.90', size=13, anchor='start', color=ACC2)
+    return f
+
+
+@fig('bc-hill', alt='酸素飽和度と酸素分圧の曲線。P50 はどちらも 26 Torr。ヒル係数 2.8 の曲線は S 字形で、40 Torr で 0.770、100 Torr で 0.978。ヒル係数 1 の曲線は双曲線で、40 Torr で 0.606、100 Torr で 0.794。')
+def _():
+    f = Fig(400, 300)
+    T = f.axes(56, 16, 326, 225, (0, 110), (0, 1), xlabel='酸素分圧 p [Torr]', ylabel='飽和度 Y', xticks=[0, 26, 40, 60, 80, 100], yticks=[0, 0.25, 0.5, 0.75, 1.0], tick_size=12)
+    Y = lambda n: (lambda p: p ** n / (26 ** n + p ** n))
+    for p, s in ((40, '組織'), (100, '肺')):
+        f.line(*T(p, 0), *T(p, 1), w=1, color=SOFT, dash='3 3')
+        f.text(T(p, 0)[0] + 5, T(0, 0.06)[1], s, size=13, anchor='start')
+    f.poly(curve(T, Y(1), 0, 110), w=2.1, dash='7 4')
+    f.poly(curve(T, Y(2.8), 0, 110), w=2.5, color=ACC)
+    f.dot(*T(26, 0.5), r=4)
+    for n, c in ((2.8, ACC2), (1, INK)):
+        for p in (40, 100):
+            f.dot(*T(p, Y(n)(p)), r=4, color=c)
+    f.text(*T(62, 0.985), 'n = 2.8', size=13, color=ACC)
+    f.text(*T(70, 0.63), 'n = 1', size=13)
+    f.text(T(26, 0)[0] + 5, T(0, 0.42)[1], 'P_{50}', size=13, anchor='start')
+    return f
+
+
+def sn2_ligands(d):
+    """SN2 の図の置換基の位置 {名前: (x, y（上が正）, z（手前が正）)}。d=-1 出発物・+1 生成物"""
+    t = 15 * d
+    return {'C2H5': (t, 38, 0), 'CH3': (t + 14, -24, -30), 'H': (t - 9, -34, 30), ('Br' if d < 0 else 'OH'): (-40 * d, 0, 0)}
+
+
+@fig('or-sn2', alt='(R)-2-ブロモブタンの SN2 反応の図。水酸化物イオンが臭素の反対側から炭素を攻撃し、O−C 結合ができながら C−Br 結合が切れる遷移状態を経て、(S)-2-ブタノールと臭化物イオンになる。三つの置換基は傘が裏返るように反転する。')
+def _():
+    f = Fig(452, 200)
+    # 中心炭素：C2H5 は紙面，H は手前（くさび），CH3 は奥（破線のくさび）。Br は右，OH は左から
+    def wedge(x, y, x2, y2, solid=True):
+        a = math.atan2(y2 - y, x2 - x)
+        nx, ny = -math.sin(a) * 4.5, math.cos(a) * 4.5
+        if solid:
+            f.poly([(x, y), (x2 + nx, y2 + ny), (x2 - nx, y2 - ny)], w=0.8, fill=INK, close=True)
+        else:
+            for i in range(1, 7):
+                t = i / 6
+                f.line(x + (x2 - x) * t + nx * t, y + (y2 - y) * t + ny * t, x + (x2 - x) * t - nx * t, y + (y2 - y) * t - ny * t, w=1.4)
+
+    def center(cx, cy, d):
+        """d=-1：置換基が左へ傾く（出発物），+1：右へ傾く（生成物），0：遷移状態"""
+        L = sn2_ligands(d)
+        for name, lab, (dx, dy) in (('C2H5', 'C_2H_5', (0, -11)), ('H', 'H', (-4, 11)), ('CH3', 'CH_3', (13, 11))):
+            x, y, z = L[name]
+            if z:
+                wedge(cx, cy, cx + x, cy - y, solid=z > 0)
+            else:
+                f.line(cx, cy, cx + x, cy - y, w=1.9)
+            f.text(cx + x + dx, cy - y + dy, lab, size=13)
+    cy = 88
+    f.text(22, cy, 'HO^-', size=15, color=ACC)
+    center(92, cy, -1)
+    f.line(92, cy, 122, cy, w=1.9)
+    f.text(134, cy, 'Br', size=15, color=ACC2)
+    # 電子対の移動：O の非共有電子対 → C，C−Br の結合電子対 → Br
+    f.poly([(28, cy - 11), (44, cy - 32), (66, cy - 30), (84, cy - 9)], w=1.5, color=ACC, smooth=True)
+    f.arrow(80, cy - 14, 86, cy - 6, w=1.5, color=ACC, head=7)
+    f.poly([(107, cy - 3), (111, cy - 20), (126, cy - 22), (133, cy - 13)], w=1.5, color=ACC2, smooth=True)
+    f.arrow(131, cy - 17, 134, cy - 10, w=1.5, color=ACC2, head=7)
+    f.arrow(152, cy, 176, cy)
+    # 遷移状態
+    f.text(202, cy, 'HO', size=14, color=ACC)
+    f.line(215, cy, 238, cy, w=1.8, dash='3 4', color=ACC)
+    center(243, cy, 0)
+    f.line(248, cy, 272, cy, w=1.8, dash='3 4', color=ACC2)
+    f.text(284, cy, 'Br', size=14, color=ACC2)
+    f.poly([(190, 26), (184, 26), (184, 150), (190, 150)], w=1.4)
+    f.poly([(294, 26), (300, 26), (300, 150), (294, 150)], w=1.4)
+    f.text(313, 30, '−  ‡', size=14)
+    f.arrow(308, cy, 330, cy)
+    f.text(346, cy, 'HO', size=14, color=ACC)
+    f.line(358, cy, 380, cy, w=1.9)
+    center(380, cy, 1)
+    f.text(84, 182, '(R)', size=15, weight='bold')
+    f.text(242, 182, '遷移状態', size=13)
+    f.text(382, 182, '(S) ＋ Br^-', size=15, weight='bold')
+    return f
+
+
+@fig('st-three-level', alt='エネルギー 0、ε、2ε の3準位の占有率を3つの温度で比べた図。kBT=0.3ε では基底準位が 0.964、kBT=ε では 0.665、0.245、0.090、kBT=10ε では 0.367、0.332、0.301 とほぼ均等になる。')
+def _():
+    f = Fig(420, 230)
+    for k, t in enumerate((0.3, 1, 10)):
+        x0 = 44 + k * 128
+        w = [math.exp(-j / t) for j in range(3)]
+        q = sum(w)
+        for j in range(3):
+            y = 160 - j * 54
+            f.rect(x0, y - 11, 72 * w[j] / q, 22, color='none', fill=ACC if k != 1 else ACC2, sw=0)
+            f.line(x0, y - 15, x0, y + 15, w=1.4)
+            f.text(x0 + 72 * w[j] / q + 5, y, f'{w[j] / q:.3f}', size=12, anchor='start')
+            if k == 0:
+                f.text(x0 - 8, y, ('0', 'ε', '2ε')[j], size=14, anchor='end')
+        f.text(x0 + 42, 196, f'k_BT = {t if t != 1 else ""}ε', size=14)
+        f.text(x0 + 42, 217, f'q = {q:.3f}', size=13, color=SOFT)
+    f.text(210, 16, '占有率（棒の長さ）', size=13)
+    return f
+
+
+@fig('ma-calibration', alt='吸光度の検量線。濃度 1、2、3、4 μmol/L の測定点と、最小二乗法で当てはめた傾き 0.0994、切片 0.0035 の直線。直線は重心（2.5, 0.252）を通る。吸光度 0.250 を横に読むと濃度 2.48。')
+def _():
+    f = Fig(400, 290)
+    T = f.axes(62, 16, 320, 215, (0, 5), (0, 0.5), xlabel='濃度 c [μmol/L]', ylabel='吸光度 A', xticks=range(0, 6), yticks=[0, 0.1, 0.2, 0.3, 0.4, 0.5], yfmt='{:.1f}', tick_size=12)
+    m, n = 0.0994, 0.0035
+    f.poly([T(1, m + n), T(4, 4 * m + n)], w=2.3, color=ACC)
+    for a, b in ((0, 1), (4, 5)):
+        f.poly([T(a, a * m + n), T(b, b * m + n)], w=1.6, color=ACC, dash='4 4')
+    for c, A in ((1, .105), (2, .198), (3, .304), (4, .401)):
+        f.dot(*T(c, A), r=4.5)
+    xu = (0.250 - n) / m
+    x, y = T(xu, 0.250)
+    f.line(T(0, 0)[0], y, x, y, w=1.2, color=ACC2, dash='4 3')
+    f.arrow(x, y, x, T(0, 0)[1], w=1.2, color=ACC2, head=7)
+    f.text(T(0, 0)[0] + 6, y - 11, 'A = 0.250', size=13, anchor='start', color=ACC2)
+    f.text(x + 7, T(0, 0.03)[1], '2.48', size=13, anchor='start', color=ACC2)
+    f.text(T(2.75, 0)[0], T(0, 0.17)[1], '実線：測った範囲（内挿）', size=12.5, anchor='start')
+    f.text(T(2.75, 0)[0], T(0, 0.13)[1], '破線：範囲の外（外挿）', size=12.5, anchor='start')
+    return f
+
+
+@fig('po-flory', alt='反応率 0.99 の逐次重合の最確分布。横軸は重合度。数の割合は重合度 1 から単調に減り、質量の割合は重合度 100 付近で最大になる。数平均重合度は 100、重量平均重合度は 199。')
+def _():
+    f = Fig(400, 290)
+    T = f.axes(52, 16, 330, 215, (0, 600), (0, 1.08), xlabel='重合度 x', ylabel='割合（最大値を 1 とする）', xticks=[0, 100, 200, 300, 400, 500, 600], yticks=[0, 0.5, 1.0], yfmt='{:.1f}', tick_size=12)
+    p = 0.99
+    xm = -1 / math.log(p)
+    f.poly(curve(T, lambda x: p ** (x - 1), 1, 600), w=2.1, dash='7 4')
+    W = lambda x: x * p ** x / (xm * p ** xm)
+    f.poly(curve(T, W, 1, 600), w=2.5, color=ACC)
+    for x, s, y in ((100, 'x_n = 100', 1.0), (199, 'x_w = 199', 0.8)):
+        f.line(*T(x, 0), *T(x, W(x)), w=1.1, color=ACC2, dash='4 3')
+        f.dot(*T(x, W(x)), r=4, color=ACC2)
+        f.text(T(x, 0)[0] + 9, T(0, W(x))[1] - 9, s, size=13, anchor='start', color=ACC2)
+    f.text(*T(330, 0.62), '質量の割合 ∝ xp^{x−1}', size=13, anchor='start', color=ACC)
+    f.text(*T(207, 0.17), '数の割合 ∝ p^{x−1}', size=13, anchor='start')
+    return f
+
+
 def main():
     want = sys.argv[1:]
     n = 0
     for name, fn in FIGS.items():
         if want and not any(w in name for w in want):
             continue
-        fn().save(name)
+        fn().save(name, ALT[name])
         n += 1
     print(f'{n}枚の図を figs/ に書き出しました')
 

@@ -76,6 +76,13 @@
    "format": "lemma-input/1",
    "spec": "(1) M_n：≈1.13e4\n(2) M_w：≈2.25e4\n(3) 2"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "po-flory",
+    "caption": "最確分布（反応率 0.99）"
+   }
+  ],
   "methods": [],
   "tags": [
    "最確分布",

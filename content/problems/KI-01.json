@@ -28,6 +28,8 @@
    "format": "lemma-input/1",
    "spec": "(1) ≈0.301\n(2) t [s]：≈1151\n(3) 1"
   },
+  "technique_main": "kn-rate-law",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "1次反応",
@@ -76,6 +78,8 @@
    "format": "lemma-input/1",
    "spec": "(1) a/(1+a k t)\n(2) t [s]：100\n(3) [A] [mol/L]：0.050"
   },
+  "technique_main": "kn-rate-law",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "2次反応",
@@ -173,6 +177,8 @@
    "format": "lemma-input/1",
    "spec": "(1) m：2 ; n：1\n(2) k：0.20\n(3) v：9.0e-4"
   },
+  "technique_main": "kn-rate-law",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "初速度法",
@@ -318,6 +324,8 @@
    "format": "lemma-input/1",
    "spec": "(1) ln((2b-a)/b)/((b-a)k)\n(2) t [s]：≈81.1\n(3) ln(2)/(k b)"
   },
+  "technique_main": "kn-rate-law",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "2次反応",
@@ -464,6 +472,8 @@
    "format": "lemma-input/1",
    "spec": "(1) c/(1+((c-b)/b) e^(-k c t))\n(2) c/2\n(3) t：ln((c-b)/b)/(k c)"
   },
+  "technique_main": "kn-rate-law",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "自己触媒",

@@ -77,6 +77,13 @@
    "format": "lemma-input/1",
    "spec": "(1) [cm^-1]：≈4762\n(2) [eV]：≈0.59 (3%)\n(3) 記述：縦の遷移のあと振動緩和・溶媒緩和でエネルギーを失い，発光も基底状態の振動励起準位へ降りる"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "sp-franck-condon",
+    "caption": "吸収と蛍光（模式図）"
+   }
+  ],
   "methods": [],
   "tags": [
    "ストークスシフト",
@@ -269,6 +276,8 @@
    "format": "lemma-input/1",
    "spec": "(1) k_r [s^-1]：≈1.2e8\n(2) k_nr [s^-1]：≈8.0e7\n(3) I_0/I：1.5"
   },
+  "technique_main": "kn-branch",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "蛍光",

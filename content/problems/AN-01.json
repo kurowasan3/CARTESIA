@@ -77,6 +77,8 @@
    "format": "lemma-input/1",
    "spec": "(1) pH：≈2.87 ±0.03abs\n(2) pH：≈4.74 ±0.03abs\n(3) pH：≈4.66 ±0.03abs"
   },
+  "technique_main": "eq-dominant",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "弱酸",
@@ -136,6 +138,8 @@
    "law.henderson-hasselbalch",
    "law.mass-action"
   ],
+  "technique_main": "eq-dominant",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "滴定曲線",
@@ -184,6 +188,15 @@
    "format": "lemma-input/1",
    "spec": "(1) pH：≈2.87 ±0.03abs\n(2) pH：≈4.74 ±0.03abs\n(3) pH：≈8.72 ±0.03abs\n(4) 記述：フェノールフタレイン"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "an-weak-acid-curve",
+    "caption": "滴定曲線"
+   }
+  ],
+  "technique_main": "eq-dominant",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "中和滴定",
@@ -380,6 +393,15 @@
    "format": "lemma-input/1",
    "spec": "(1) pH：≈4.68 ±0.03abs\n(2) pH：≈9.78 ±0.03abs\n(3) ≈1.58"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "an-phosphate-dist",
+    "caption": "リン酸の化学種の割合と pH"
+   }
+  ],
+  "technique_main": "eq-dominant",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "多段階解離",
@@ -478,6 +500,8 @@
    "format": "lemma-input/1",
    "spec": "(1) h：(c+sqrt(c^2+4K_w))/2\n(2) pH：≈6.98 ±0.03abs\n(3) α：≈0.72 (3%)"
   },
+  "technique_main": "eq-dominant",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "電荷収支",

@@ -59,18 +59,25 @@ ok(Array.isArray(CAT.pickReview(st, { size: 5 })), 'pickReview()');
   ok(!sim2 || sim2.id !== sim.id, '類題：除外した問題は選ばない');
 }
 
-// 解法カード（v0.17）：どのカードにも問題が結びつき、前提・関連の参照先がある。問題の8割以上がどれかの解法に結びつく
+// 解法カード（v0.17）：どのカードにも問題が結びつき、前提・関連の参照先がある。
+// Lemma の「60枚以上・問題の8割以上」は受験数学の実数で、タグから自動で結ぶことが前提。CARTESIA は1問ずつ指定して結ぶ（自動なし）ので、
+// 枚数や割合を無理に満たすと解法でない結びつきが増える。代わりに、1枚ごとの条件（主な問題3問以上・すべて明示の指定）と、
+// 今ある量から減らないこと（34枚・主な解法のある問題198問。増えたら上げる）を確かめる
 {
   const T = await CAT.loadTechniques();
-  // CARTESIA：物理の解法カードはまだ作っていない（仕組みだけ）。カードができたら下の検査が働く
-  if (T.list.length === 0) ok(T.byProblem.size === 0, '解法カードはまだない（0枚）');
-  else {
-  ok(T.list.length >= 60, `解法カードが ${T.list.length}枚`);
+  {
+  ok(T.list.length >= 34, `解法カードが ${T.list.length}枚`);
   ok(T.list.every(t => t.ids.length > 0 && t.summary && t.essence && t.when && t.cue), 'どのカードにも問題と説明がある');
   ok(T.list.every(t => [...t.pre, ...t.rel].every(x => T.byId.has(x))), '前提・関連の参照先がある');
   ok(T.list.every(t => t.ids.every((id, i) => i === 0 || CAT.entryById.get(t.ids[i - 1]).lv <= CAT.entryById.get(id).lv)), 'カードの問題はやさしい順');
-  const bank = CAT.ENTRIES.filter(e => e.kind === 'bank').length;
-  ok(T.byProblem.size / bank > 0.8, `解法に結びつく問題 ${T.byProblem.size} / ${bank}`);
+  const thin = T.list.filter(t => t.main.length < 3).map(t => t.id);
+  ok(!thin.length, `どのカードにも、主な解法とする問題が3問以上ある ${thin}`);
+  const mains = T.list.flatMap(t => t.main);
+  ok(new Set(mains).size === mains.length, '主な解法は1問に1つ');
+  ok(mains.length >= 198, `主な解法のある問題 ${mains.length}問（198問から減らない）`);
+  ok([...T.byProblem.keys()].every(id => T.manual.has(id)), '結びつきはすべて明示の指定（タグからの自動は無い）');
+  ok(T.list.every(t => t.caution && t.caution.includes('成り立つ条件') && t.caution.includes('よくある誤り')), 'どのカードの注意点にも、成り立つ条件とよくある誤りがある');
+  ok(T.list.every(t => t.essence.includes('手順') && /の意味|の根拠/.test(t.essence)), 'どのカードの核心にも、手順と意味がある');
   }
 }
 
@@ -116,11 +123,15 @@ ok(Array.isArray(CAT.pickReview(st, { size: 5 })), 'pickReview()');
   }
   ok(T.list.every(t => t.main.every(id => t.ids.includes(id))), '主な解法の問題は結びつく問題に含まれる');
   // 類題：同じ主な解法の問題を優先（解法カードができてから）
-  const e0 = T.list.length ? CAT.ENTRIES.find(e => (T.byProblem.get(e.id) || []).some(x => x.main)) : null;
+  // 同じ分野・難易度差1以内に同じ主な解法の問題がある問題すべてで確かめる（CARTESIA は1分野5〜8問なので、仲間のいない問題もある）
+  const mainOf = (id) => ((T.byProblem.get(id) || []).find(x => x.main) || {}).id;
+  const peers = CAT.ENTRIES.filter(e => mainOf(e.id) && CAT.ENTRIES.some(x => x.id !== e.id && x.f === e.f && Math.abs(x.lv - e.lv) <= 1 && mainOf(x.id) === mainOf(e.id)));
+  const e0 = peers[0];
   if (e0) {
-  const m0 = T.byProblem.get(e0.id).find(x => x.main).id;
+  const m0 = mainOf(e0.id);
   const sim = CAT.similarTo({ problems: {} }, e0.id, [], T.byProblem);
-  ok(sim && (T.byProblem.get(sim.id) || []).some(x => x.id === m0), `類題は同じ解法を共有する（${e0.id} → ${sim && sim.id}）`);
+  const miss = peers.filter(e => { const x = CAT.similarTo({ problems: {} }, e.id, [], T.byProblem); return !x || mainOf(x.id) !== mainOf(e.id); }).map(e => e.id);
+  ok(peers.length >= 100 && !miss.length, `類題は同じ解法を共有する（仲間のいる ${peers.length}問。違うもの ${miss}）`);
   }
 }
 

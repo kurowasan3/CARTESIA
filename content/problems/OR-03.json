@@ -28,6 +28,8 @@
    "format": "lemma-input/1",
    "spec": "(1) ≈1.6e5 (3%)\n(2) ≈1.0e-3 (3%)"
   },
+  "technique_main": "or-acid",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "pKa",
@@ -78,6 +80,8 @@
    "format": "lemma-input/1",
    "spec": "(1) ≈0.58\n(2) 記述：Cl の電子求引（誘起効果）でカルボキシラートが安定化するため\n(3) 記述：誘起効果は σ 結合を通して距離とともに急に弱まるため"
   },
+  "technique_main": "or-acid",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "誘起効果",
@@ -126,6 +130,8 @@
    "format": "lemma-input/1",
    "spec": "(1) pKa：3.42\n(2) pKa：4.47\n(3) pKa：≈7.16 ±0.03abs"
   },
+  "technique_main": "or-lfer",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ハメット則",
@@ -175,6 +181,8 @@
    "format": "lemma-input/1",
    "spec": "(1) ≈4.0e-3 (3%)\n(2) ≈1.0e6\n(3) 記述：N の非共有電子対が芳香族 6π 系の一部で，プロトン化すると芳香族性を失うため"
   },
+  "technique_main": "or-acid",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "アミン",
@@ -224,6 +232,8 @@
    "format": "lemma-input/1",
    "spec": "(1) K：1.0e3\n(2) K：≈5.0e-4 (3%)\n(3) 記述：マロン酸エステルは負電荷が2つのカルボニルに非局在化し強い酸．アセトンは弱いので LDA で完全・不可逆にエノラート化する"
   },
+  "technique_main": "or-acid",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "炭素酸",

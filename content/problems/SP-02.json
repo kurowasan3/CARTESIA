@@ -79,6 +79,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 4\n(2) 3\n(3) 30\n(4) 3"
   },
+  "technique_main": "gt-selection",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "基準振動",
@@ -275,6 +277,13 @@
    "format": "lemma-input/1",
    "spec": "(1) D_e [cm^-1]：≈39920\n(2) D_0 [eV]：≈4.68\n(3) 最大の v：17 ; 準位の数：18"
   },
+  "images": [
+   {
+    "at": "q",
+    "id": "sp-morse",
+    "caption": "モースポテンシャルと振動準位（模式図）"
+   }
+  ],
   "methods": [],
   "tags": [
    "モースポテンシャル",
@@ -325,6 +334,8 @@
    "format": "lemma-input/1",
    "spec": "(1) (18338, 19256)\n(2) ≈0.109\n(3) ≈0.133\n(4) 記述：比はボルツマン因子で温度が測れる．対称中心をもつ分子では g の振動はラマン活性，u は赤外活性で重ならない"
   },
+  "technique_main": "sm-boltzmann",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ラマン散乱",

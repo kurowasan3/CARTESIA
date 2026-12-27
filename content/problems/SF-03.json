@@ -28,6 +28,15 @@
    "format": "lemma-input/1",
    "spec": "(1) θ：0.50\n(2) p [kPa]：18"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "sf-langmuir",
+    "caption": "ラングミュアの吸着等温線"
+   }
+  ],
+  "technique_main": "kn-saturation",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ラングミュアの吸着等温式",
@@ -222,6 +231,10 @@
    "format": "lemma-input/1",
    "spec": "(1) [mol/g]：≈8.92e-4\n(2) S [m^2/g]：≈87.0"
   },
+  "technique_main": null,
+  "technique_support": [
+   "kn-saturation"
+  ],
   "methods": [],
   "tags": [
    "BET法",
@@ -319,6 +332,8 @@
    "format": "lemma-input/1",
    "spec": "(1) ΔH [kJ/mol]：≈-38.0\n(2) 記述：物理吸着"
   },
+  "technique_main": "th-lnk-invt",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "吸着熱",

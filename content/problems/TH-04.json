@@ -29,6 +29,8 @@
    "format": "lemma-input/1",
    "spec": "(1) p [kPa]：≈48.2\n(2) T [K]：≈363 (0.5%)"
   },
+  "technique_main": "th-lnk-invt",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "クラウジウス＝クラペイロンの式",
@@ -327,6 +329,8 @@
    "format": "lemma-input/1",
    "spec": "(1) T [K]：≈195\n(2) ΔH [kJ/mol]：≈31.2\n(3) ΔH [kJ/mol]：≈5.74"
   },
+  "technique_main": "th-lnk-invt",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "三重点",
@@ -377,6 +381,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述：μ = μ* + 2γV_m/r と蒸気の μ を等しくおく\n(2) p/p*：≈2.85 (5%)\n(3) r* [nm]：≈0.755 (5%)\n(4) N：≈60 (15%)"
   },
+  "technique_main": "th-mu-equal",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ケルビンの式",

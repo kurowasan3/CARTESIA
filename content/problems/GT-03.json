@@ -29,6 +29,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 2\n(2) 1"
   },
+  "technique_main": "gt-selection",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "交互禁制律",
@@ -78,6 +80,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 2\n(2) 記述：四面体は対称中心がなく p 軌道が混ざるためラポルテ禁制が緩む\n(3) 記述：d–d 遷移がすべてスピン禁制（かつラポルテ禁制）で非常に弱い"
   },
+  "technique_main": "gt-selection",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ラポルテ則",
@@ -127,6 +131,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 3\n(2) 記述：y\n(3) 記述：禁制"
   },
+  "technique_main": "gt-selection",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "選択律",
@@ -176,6 +182,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 1\n(2) 2\n(3) 記述：熱は同旋的，光は逆旋的\n(4) 記述：シス体"
   },
+  "technique_main": "or-fmo",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ウッドワード＝ホフマン則",

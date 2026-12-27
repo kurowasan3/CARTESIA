@@ -28,6 +28,8 @@
    "format": "lemma-input/1",
    "spec": "(1) β_2：1.0e7\n(2) 1.0\n(3) 記述：空いた配位座が減る統計的効果と，配位子間の反発のため"
   },
+  "technique_main": "eq-add-reactions",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "生成定数",
@@ -124,6 +126,8 @@
    "format": "lemma-input/1",
    "spec": "(1) k_1 k_3 y/(k_2 x+k_3 y)\n(2) k_1\n(3) 記述：会合機構では k_obs は y に比例して増え飽和しない"
   },
+  "technique_main": "kn-ssa",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "配位子置換",

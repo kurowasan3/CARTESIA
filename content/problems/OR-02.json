@@ -28,6 +28,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 2\n(2) 3\n(3) 16"
   },
+  "technique_main": "or-stereo-count",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "不斉炭素",
@@ -130,6 +132,8 @@
     "id": "or-stereo"
    }
   ],
+  "technique_main": "or-stereo-count",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "メソ体",
@@ -178,6 +182,15 @@
    "format": "lemma-input/1",
    "spec": "(1) K：≈19\n(2) ≈0.950\n(3) ≈0.9998 (0.01%)"
   },
+  "images": [
+   {
+    "at": "q",
+    "id": "or-cyclohexane-chair",
+    "caption": "メチルシクロヘキサンの2つのいす形配座"
+   }
+  ],
+  "technique_main": "sm-boltzmann",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "配座解析",
@@ -275,6 +288,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 3\n(2) 3\n(3) 2\n(4) 記述：平面で描くと鏡映面をもつメソ体で，いす形の鏡像配座は環反転で速く入れ替わるため"
   },
+  "technique_main": "or-stereo-count",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "立体異性",
@@ -374,6 +389,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 3\n(2) 9\n(3) 1"
   },
+  "technique_main": "or-stereo-count",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "立体異性体",

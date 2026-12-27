@@ -29,6 +29,8 @@
    "format": "lemma-input/1",
    "spec": "(1) C [g]：≈1.20\n(2) 1:2:1\n(3) n：6"
   },
+  "technique_main": "st-mole-bridge",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "元素分析",
@@ -127,6 +129,8 @@
    "format": "lemma-input/1",
    "spec": "(1) Fe [g]：≈11.2\n(2) 残り [g]：≈4.02\n(3) 収率 [%]：≈85.0"
   },
+  "technique_main": "st-mole-bridge",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "限定試薬",
@@ -181,6 +185,8 @@
     "id": "gc-combustion"
    }
   ],
+  "technique_main": "st-mole-bridge",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "元素分析",
@@ -230,6 +236,8 @@
    "format": "lemma-input/1",
    "spec": "(1) NaHCO3 [%]：≈42.0\n(2) CO2 [mol]：≈0.0160"
   },
+  "technique_main": "st-mole-bridge",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "熱重量",
@@ -280,6 +288,8 @@
    "format": "lemma-input/1",
    "spec": "(1) CH4 [mL]：10\n(2) CO2 [mL]：30\n(3) O2 [mL]：45"
   },
+  "technique_main": "st-mole-bridge",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "アボガドロの法則",
@@ -330,6 +340,8 @@
    "format": "lemma-input/1",
    "spec": "(1) y：≈6.93 (0.5%)\n(2) v：(2y-7)/3\n(3) 割合：≈0.29 (5%)"
   },
+  "technique_main": "st-mole-bridge",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "不定比化合物",

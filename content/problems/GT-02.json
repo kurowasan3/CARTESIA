@@ -29,6 +29,8 @@
    "format": "lemma-input/1",
    "spec": "(3, 1, 3, 1)"
   },
+  "technique_main": "gt-reduce",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "指標",
@@ -79,6 +81,8 @@
    "format": "lemma-input/1",
    "spec": "(1) (2, 0, 2, 0)\n(2) (1, 0, 1, 0)\n(3) 記述：ともに赤外活性（A1 は z，B1 は x と同じ対称性）"
   },
+  "technique_main": "gt-reduce",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "簡約公式",
@@ -128,6 +132,15 @@
    "format": "lemma-input/1",
    "spec": "(1) (3, 1, 3, 2)\n(2) (2, 0, 1, 0)"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "gt-h2o-modes",
+    "caption": "水の3つの基準振動（模式図）"
+   }
+  ],
+  "technique_main": "gt-reduce",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "既約表現",
@@ -177,6 +190,8 @@
    "format": "lemma-input/1",
    "spec": "(1) (12, 0, 2)\n(2) (3, 1, 4)\n(3) (2, 0, 2)\n(4) 4"
   },
+  "technique_main": "gt-reduce",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "既約表現",
@@ -275,6 +290,8 @@
    "format": "lemma-input/1",
    "spec": "(1) (15, 0, -1, -1, 3)\n(2) (1, 0, 1, 1, 3)\n(3) (1, 0, 1, 0, 2)\n(4) 2 ; 4"
   },
+  "technique_main": "gt-reduce",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "既約表現",

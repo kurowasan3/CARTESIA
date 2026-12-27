@@ -319,6 +319,8 @@
    "format": "lemma-input/1",
    "spec": "(1) dr：≈139 (5%)\n(2) de [%]：≈98.6\n(3) de [%]：≈92.4"
   },
+  "technique_main": "sm-boltzmann",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "不斉合成",

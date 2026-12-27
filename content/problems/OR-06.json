@@ -28,6 +28,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 3\n(2) 記述：メタ\n(3) 記述：オルトとパラ"
   },
+  "technique_main": "or-intermediate",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "芳香族求電子置換",
@@ -76,6 +78,8 @@
    "format": "lemma-input/1",
    "spec": "(1) f_o：≈43.5\n(2) f_m：≈3.75\n(3) f_p：≈55.5"
   },
+  "technique_main": "kn-branch",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "部分速度因子",
@@ -182,6 +186,8 @@
    "format": "lemma-input/1",
    "spec": "(1) f_p：≈72 (5%)\n(2) 記述：律速段階で環に大きな正電荷が生じる\n(3) 記述：正（負電荷のマイゼンハイマー錯体を経る）"
   },
+  "technique_main": "or-lfer",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ハメット則",
@@ -231,6 +237,8 @@
    "format": "lemma-input/1",
    "spec": "(1) ≈0.602\n(2) ≈0.0361\n(3) ≈0.361\n(4) ≈27.7"
   },
+  "technique_main": "kn-branch",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "部分速度因子",

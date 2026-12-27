@@ -272,6 +272,13 @@
    "format": "lemma-input/1",
    "spec": "(1) ln γ_2：A x_1^2\n(2) G^E：R T A x_1 x_2\n(3) A：2"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "th-mix-gibbs",
+    "caption": "正則溶液の混合ギブズエネルギー"
+   }
+  ],
   "methods": [],
   "tags": [
    "ギブズ＝デュエムの式",

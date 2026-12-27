@@ -76,6 +76,15 @@
    "format": "lemma-input/1",
    "spec": "(1) {(1+sqrt(5))/2, (sqrt(5)-1)/2}\n(2) E：4α+2sqrt(5)β\n(3) ≈0.472"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "qc-butadiene-mo",
+    "caption": "ブタジエンの $\\pi$ 分子軌道"
+   }
+  ],
+  "technique_main": "qc-secular",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ヒュッケル法",
@@ -125,6 +134,15 @@
    "format": "lemma-input/1",
    "spec": "(1) E：6α+8β\n(2) 2\n(3) E：4α+4β ; 不対電子：2"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "qc-frost-circle",
+    "caption": "環状共役系の準位"
+   }
+  ],
+  "technique_main": "qc-fill",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ヒュッケル法",
@@ -175,6 +193,8 @@
    "format": "lemma-input/1",
    "spec": "(1) p_12：sqrt(2)/2\n(2) q_1：1/2\n(3) q_1：3/2"
   },
+  "technique_main": "qc-fill",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ヒュッケル法",

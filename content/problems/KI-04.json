@@ -76,6 +76,8 @@
    "format": "lemma-input/1",
    "spec": "(1) v：5.0\n(2) v：9.0\n(3) 9"
   },
+  "technique_main": "kn-saturation",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ミカエリス＝メンテンの式",
@@ -124,6 +126,8 @@
    "format": "lemma-input/1",
    "spec": "(1) K_m [mmol/L]：6.0\n(2) v：2.5\n(3) 記述：縦軸切片"
   },
+  "technique_main": "kn-saturation",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "競合阻害",
@@ -172,6 +176,8 @@
    "format": "lemma-input/1",
    "spec": "(1) K_m：(k_r+k_2)/k_1\n(2) K_m [mol/L]：≈1.1e-4 (3%)\n(3) [L/(mol s)]：≈9.1e7 (3%)"
   },
+  "technique_main": "kn-ssa",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ミカエリス＝メンテン機構",
@@ -221,6 +227,8 @@
    "format": "lemma-input/1",
    "spec": "(1) k K_A K_B p_A p_B/(1+K_A p_A+K_B p_B)^2\n(2) p_A：(1+K_B p_B)/K_A\n(3) θ_A：1/2\n(4) 記述：A が表面を覆いすぎて B の吸着サイトがなくなる（自己阻害）"
   },
+  "technique_main": "kn-saturation",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "不均一触媒",

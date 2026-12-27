@@ -126,6 +126,8 @@
    "format": "lemma-input/1",
    "spec": "(1) E：≈-1.070 (0.2%)\n(2) ≈0.0702\n(3) E_corr [kJ/mol]：≈-110"
   },
+  "technique_main": "qc-secular",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "線形変分法",

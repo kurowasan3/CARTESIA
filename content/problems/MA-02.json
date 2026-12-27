@@ -29,6 +29,8 @@
    "format": "lemma-input/1",
    "spec": "(1) {α+β, α-β}\n(2) c：1/sqrt(2)"
   },
+  "technique_main": "qc-secular",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "固有値",
@@ -79,6 +81,8 @@
    "format": "lemma-input/1",
    "spec": "(1) {0, sqrt(2), -sqrt(2)}\n(2) E：α+sqrt(2)β\n(3) E：4α+2sqrt(2)β"
   },
+  "technique_main": "qc-secular",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "行列式",
@@ -228,6 +232,8 @@
    "format": "lemma-input/1",
    "spec": "(1) {sqrt(ε^2+V^2), -sqrt(ε^2+V^2)}\n(2) θ：pi/8\n(3) cos^2θ：(2+sqrt(2))/4"
   },
+  "technique_main": "qc-secular",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "対角化",
@@ -277,6 +283,8 @@
    "format": "lemma-input/1",
    "spec": "(1) {(α+β)/(1+s), (α-β)/(1-s)}\n(2) (1/sqrt(1+s)+1/sqrt(1-s))/2\n(3) (1/sqrt(1+s)-1/sqrt(1-s))/2"
   },
+  "technique_main": "qc-secular",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "一般化固有値問題",

@@ -417,6 +417,8 @@ window.addEventListener('hashchange', route);
 let TECH = null;   // 読みこみ後：{ groups, kinds, list, byId, byProblem, manual }
 // カードの文章：エスケープして **強調** だけ太字に（数式は math() が描く）
 const techText = (s) => esc(s || '').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+// カードの長い説明：手順（①②…）と太字の見出し（式の意味・よくある誤り など）の前で改行する
+const techBlock = (s) => techText(s).replace(/(?=[①-⑨])/g, '<br>').replace(/([。）])<strong>/g, '$1<br><strong>').replace(/^<br>/, '');
 const techName = (id) => { const t = TECH && TECH.byId.get(id); return t ? t.name : id; };
 // 推薦の理由に入れる名前（数式を含む名前は $ を外して読める形に）
 const plainName = (id) => techName(id).replace(/\$([^$]*)\$/g, (_, m) => m.replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '$1/$2').replace(/\\/g, ''));
@@ -474,7 +476,7 @@ function renderTechs(q = '') {
       <a class="back" href="#today">‹ 今日</a>
       <h1>解法から選ぶ</h1>
       <p class="sub">化学の解法・考え方 ${TECH.list.length}枚。カードには考え方の要点・使う場面・注意点と、その解法を使う問題があります。</p>
-      <form class="search" id="tform" role="search"><input id="tq" type="search" placeholder="解法を探す（例：エネルギー保存、次元解析、摂動）" value="${esc(k)}" aria-label="解法を探す"><button class="btn">探す</button></form>
+      <form class="search" id="tform" role="search"><input id="tq" type="search" placeholder="解法を探す（例：平衡、中間体、対称性）" value="${esc(k)}" aria-label="解法を探す"><button class="btn">探す</button></form>
       ${TECH.groups.map(g => {
         const ts = TECH.list.filter(t => t.group === g.id && match(t));
         if (!ts.length) return '';
@@ -526,10 +528,10 @@ function renderTech(id) {
       <h1>${techText(t.name)}</h1>
       <p class="lead">${techText(t.summary)}</p>
       <dl class="tech-dl">
-        <dt>核心</dt><dd>${techText(t.essence)}</dd>
+        <dt>核心</dt><dd>${techBlock(t.essence)}</dd>
         <dt>使う場面</dt><dd>${techText(t.when)}</dd>
         <dt>着眼点</dt><dd>${techText(t.cue)}</dd>
-        ${t.caution ? `<dt>注意点</dt><dd>${techText(t.caution)}</dd>` : ''}
+        ${t.caution ? `<dt>注意点</dt><dd>${techBlock(t.caution)}</dd>` : ''}
       </dl>
       ${t.reviewed ? '' : '<p class="muted small">このカードの説明は、まだ人による確認を受けていません。</p>'}
       ${t.pre.length + t.rec.length + next.length + alt.length + rel.length + withData.length ? `
@@ -1095,7 +1097,7 @@ function answerFigureHTML(list) {
 }
 // 絵の図（figs/*.svg。管理表の「図」列）。白い台紙にのせるので暗い表示でも読める
 function imagesHTML(list) {
-  return list.map(x => `<figure class="qfig"><img src="${esc(x.p)}" alt="${esc(x.c ? x.c.replace(/<[^>]+>/g, '') : '問題の図')}" loading="lazy" decoding="async">${x.c ? `<figcaption class="qhtml">${x.c}</figcaption>` : ''}</figure>`).join('');
+  return list.map(x => `<figure class="qfig"><img src="${esc(x.p)}" alt="${esc(x.a || (x.c ? x.c.replace(/<[^>]+>/g, '') : '問題の図'))}" loading="lazy" decoding="async">${x.c ? `<figcaption class="qhtml">${x.c}</figcaption>` : ''}</figure>`).join('');
 }
 
 function mountAnswerFigures(root) {
@@ -2775,7 +2777,7 @@ function renderSettings() {
   const newCount = state.log.filter(l => l.t > since).length;
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">CARTESIA v0.3（エンジン v${VERSION}）</div>
+      <div class="kicker">CARTESIA v0.3.2（エンジン v${VERSION}）</div>
       <h1>設定</h1>
       ${sync ? '<h2>アカウントと同期</h2><div class="panel" id="acct"></div>' : ''}
       <h2>解答の形式</h2>

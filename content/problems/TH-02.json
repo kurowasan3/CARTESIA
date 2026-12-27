@@ -28,6 +28,13 @@
    "format": "lemma-input/1",
    "spec": "(1) η：0.4\n(2) W [J]：400\n(3) Q [J]：600\n(4) ΔS [J/K]：0"
   },
+  "images": [
+   {
+    "at": "q",
+    "id": "th-carnot-ts",
+    "caption": "カルノーサイクルの温度–エントロピー図"
+   }
+  ],
   "methods": [],
   "tags": [
    "カルノーサイクル",
@@ -126,6 +133,8 @@
    "format": "lemma-input/1",
    "spec": "(1) ΔS [J/K]：≈11.7\n(2) ΔS [J/(K mol)]：≈109"
   },
+  "technique_main": "th-state-path",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "エントロピー",
@@ -175,6 +184,8 @@
    "format": "lemma-input/1",
    "spec": "(1) ΔS [J/K]：≈18.7\n(2) ΔS [J/K]：≈5.76\n(3) 0"
   },
+  "technique_main": "th-state-path",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "混合エントロピー",

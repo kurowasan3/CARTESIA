@@ -12,7 +12,10 @@
   "solution": "(1) $\\Delta E=E_2-E_1=(4-1)\\dfrac{h^2}{8mL^2}=\\boldsymbol{\\dfrac{3h^2}{8mL^2}}$．\n\n(2) $\\Delta E=\\dfrac{3\\times(6.626\\times10^{-34})^2}{8\\times9.109\\times10^{-31}\\times(1.00\\times10^{-9})^2}=1.81\\times10^{-19}\\,\\mathrm J$．$\\lambda=\\dfrac{hc}{\\Delta E}=\\boldsymbol{1.10\\times10^3\\,\\mathrm{nm}}$（赤外）．\n\n(3) $\\Delta E\\propto1/L^2$ なので波長は $L^2$ に比例し $\\boldsymbol4$ 倍．共役が長い色素ほど長波長の光を吸収する（色がつく）理由を，このモデルでおおまかに説明できる．",
   "idea": "閉じ込めが強い（$L$ が小さい）ほど準位の間隔が広がる．間隔は $1/(mL^2)$ に比例する．",
   "tags": "箱の中の粒子,エネルギー準位,吸収スペクトル",
-  "input": "(1) ΔE：3h^2/(8m L^2)\n(2) λ [nm]：≈1099\n(3) 4"
+  "input": "(1) ΔE：3h^2/(8m L^2)\n(2) λ [nm]：≈1099\n(3) 4",
+  "technique_main": "qc-levels-to-light",
+  "technique_support": [],
+  "figs": "問題：qc-box-levels｜箱の中の粒子の準位と波動関数（模式図）"
  },
  {
   "tid": "QC01-2",
@@ -27,7 +30,9 @@
   "solution": "(1) 6個の電子が $n=1,2,3$ に入るので HOMO は $n=3$，LUMO は $n=4$：$\\boldsymbol{(3,4)}$．\n\n(2) $\\Delta E=(16-9)\\dfrac{h^2}{8m_eL^2}$ より $\\lambda=\\dfrac{hc}{\\Delta E}=\\dfrac{8m_ecL^2}{7h}=\\boldsymbol{354\\,\\mathrm{nm}}$（実測 258 nm．結合交替を無視したため長めに出る）．\n\n(3) HOMO は $n=N/2$，$\\Delta E\\propto\\dfrac{N+1}{L^2}$．$L\\propto N$ なら $\\lambda\\propto\\dfrac{N^2}{N+1}\\approx N$：$\\boldsymbol1$ 乗．実際のポリエンは結合交替のため $\\lambda$ が頭打ちになる（パイエルス不安定性）．",
   "idea": "電子を下から詰めて HOMO・LUMO を決める．準位間隔は $(2n+1)$ に比例して広がるが，$1/L^2$ で縮む．",
   "tags": "自由電子モデル,箱の中の粒子,共役ポリエン,HOMO-LUMO",
-  "input": "(1) (3, 4)\n(2) λ [nm]：≈354\n(3) 1"
+  "input": "(1) (3, 4)\n(2) λ [nm]：≈354\n(3) 1",
+  "technique_main": "qc-levels-to-light",
+  "technique_support": []
  },
  {
   "tid": "QC01-3",
@@ -87,7 +92,9 @@
   "solution": "(1) $\\Delta E=13.6(1-\\frac14)=10.2\\,\\mathrm{eV}$，$\\lambda=1240/10.2=\\boldsymbol{122\\,\\mathrm{nm}}$（ライマン $\\alpha$ 線，紫外）．\n\n(2) $0-E_2=\\boldsymbol{3.4\\,\\mathrm{eV}}$．\n\n(3) $\\Delta E=13.6\\left(\\frac14-\\frac19\\right)=1.889\\,\\mathrm{eV}$，$\\lambda=\\boldsymbol{656\\,\\mathrm{nm}}$（バルマー $\\alpha$ 線，赤）．\n\n大学ではシュレーディンガー方程式を解いて同じ $E_n$ を得，さらに軌道の形（$s,p,d$）と量子数 $l,m$ を学ぶ．",
   "idea": "放出される光子のエネルギーは2つの準位の差．$1/n^2$ の差なので，下の準位が同じ系列ほど波長がそろう．",
   "tags": "水素原子,線スペクトル,ボーア模型",
-  "input": "(1) λ [nm]：≈122 (1%)\n(2) E [eV]：3.4\n(3) λ [nm]：≈656"
+  "input": "(1) λ [nm]：≈122 (1%)\n(2) E [eV]：3.4\n(3) λ [nm]：≈656",
+  "technique_main": "qc-levels-to-light",
+  "technique_support": []
  },
  {
   "tid": "QC02-2",
@@ -102,7 +109,8 @@
   "solution": "(1) $P(r)=4\\pi r^2\\cdot\\dfrac{1}{\\pi a^3}e^{-2r/a}=\\boldsymbol{\\dfrac{4r^2}{a^3}e^{-2r/a}}$．\n\n(2) $\\dfrac{d}{dr}(r^2e^{-2r/a})=2r\\left(1-\\dfrac ra\\right)e^{-2r/a}=0$ より $\\boldsymbol{r=a}$（ボーア半径）．$|\\psi|^2$ 自体は原子核の位置で最大だが，球殻の体積 $4\\pi r^2dr$ がかかるため．\n\n(3) $\\langle r\\rangle=\\dfrac{4}{a^3}\\int_0^\\infty r^3e^{-2r/a}dr=\\dfrac{4}{a^3}\\cdot\\dfrac{3!}{(2/a)^4}=\\boldsymbol{\\dfrac{3a}{2}}$．分布が外側に長く尾を引くので，最大の位置より平均が大きい．",
   "idea": "確率密度と動径分布は違う．球殻の体積 $4\\pi r^2$ を掛けるのを忘れない．",
   "tags": "水素原子,動径分布関数,期待値,原子軌道",
-  "input": "(1) P：4r^2/a^3 e^(-2r/a)\n(2) r：a\n(3) ⟨r⟩：3a/2"
+  "input": "(1) P：4r^2/a^3 e^(-2r/a)\n(2) r：a\n(3) ⟨r⟩：3a/2",
+  "figs": "解説：qc-1s-radial｜1s 軌道の動径分布（実線）と確率密度（破線）"
  },
  {
   "tid": "QC02-3",
@@ -147,7 +155,9 @@
   "solution": "(1) $\\dfrac{dE}{d\\alpha}=\\dfrac32-\\sqrt{\\dfrac{2}{\\pi\\alpha}}=0$ より $\\boldsymbol{\\alpha=\\dfrac{8}{9\\pi}}$．\n\n(2) $E_{\\min}=\\dfrac32\\cdot\\dfrac{8}{9\\pi}-2\\sqrt{\\dfrac{16}{9\\pi^2}}=\\dfrac{4}{3\\pi}-\\dfrac{8}{3\\pi}=\\boldsymbol{-\\dfrac{4}{3\\pi}}=-0.424$．変分原理により正確な値より必ず高い．\n\n(3) $(0.5-0.4244)/0.5=\\boldsymbol{15.1\\,\\%}$．\n\n(4) ガウス関数の積は別の中心のガウス関数になる（ガウス積の定理）ので，多中心の2電子積分が解析的に速く計算できる．ただし核の位置でのカスプ（尖り）や遠方の指数減衰を再現できないので，指数の異なる複数のガウス関数を組み合わせる（STO-$n$G，縮約ガウス基底）．",
   "idea": "変分原理：どんな試行関数でもエネルギーの上限を与える．ガウス型は形が悪いが積分が速い．",
   "tags": "変分法,ガウス型関数,基底関数,水素原子",
-  "input": "(1) α：8/(9pi)\n(2) E：-4/(3pi)\n(3) 誤差 [%]：≈15.1\n(4) 記述：ガウス積の定理で多中心積分が速い．カスプと遠方の減衰を再現できないので複数の関数を縮約して使う"
+  "input": "(1) α：8/(9pi)\n(2) E：-4/(3pi)\n(3) 誤差 [%]：≈15.1\n(4) 記述：ガウス積の定理で多中心積分が速い．カスプと遠方の減衰を再現できないので複数の関数を縮約して使う",
+  "technique_main": "qc-variation",
+  "technique_support": []
  },
  {
   "tid": "QC03-1",
@@ -162,7 +172,9 @@
   "solution": "(1) Fe は $[\\mathrm{Ar}]3d^64s^2$．5つの d 軌道に 6 個：1つだけ対になり，不対電子は $\\boldsymbol4$．\n\n(2) $\\mathrm{Fe^{3+}}$ は $[\\mathrm{Ar}]3d^5$：すべて平行スピンで $\\boldsymbol5$．半閉殻で安定．\n\n(3) Cr は $3d^54s^1$ で $\\boldsymbol6$．$3d$ と $4s$ のエネルギーが近く，半閉殻と交換エネルギーの得が勝つ．\n\n不対電子の数は磁化率（磁気モーメント $\\mu=\\sqrt{n(n+2)}\\,\\mu_B$）で測れる．",
   "idea": "d 軌道は5つ．フントの規則で平行に入れてから対にする．陽イオンは 4s から抜ける．",
   "tags": "電子配置,フントの規則,遷移金属,不対電子",
-  "input": "(1) 4\n(2) 5\n(3) 6"
+  "input": "(1) 4\n(2) 5\n(3) 6",
+  "technique_main": "qc-fill",
+  "technique_support": []
  },
  {
   "tid": "QC03-2",
@@ -222,7 +234,9 @@
   "solution": "(1) $-4+\\frac58\\times2=\\boldsymbol{-\\dfrac{11}{4}}=-2.75\\,E_h$．\n\n(2) $\\dfrac{dE}{d\\zeta}=2\\zeta-4+\\frac58=0$ より $\\boldsymbol{\\zeta=\\dfrac{27}{16}}=1.6875$．他方の電子が核電荷を $5/16$ だけ遮蔽する．\n\n(3) $E=\\zeta^2-\\frac{27}{8}\\zeta=-\\zeta^2=\\boldsymbol{-\\left(\\dfrac{27}{16}\\right)^2}=-2.848\\,E_h$（正確な値 $-2.9037$）．\n\n(4) $(2.848-2)\\times27.21=\\boldsymbol{23.1\\,\\mathrm{eV}}$．残る誤差 約 $1.5\\,\\mathrm{eV}$ は，2電子が互いに避け合う「電子相関」を1電子の軌道の積では表せないことによる（ハートリー＝フォック極限でも $-2.8617$）．",
   "idea": "有効核電荷を変分パラメーターにすると遮蔽が自然に出る．軌道の積で表せない残りが電子相関．",
   "tags": "変分法,摂動論,ヘリウム原子,電子相関,遮蔽",
-  "input": "(1) -11/4\n(2) ζ：27/16\n(3) E：-(27/16)^2\n(4) IE [eV]：≈23.1"
+  "input": "(1) -11/4\n(2) ζ：27/16\n(3) E：-(27/16)^2\n(4) IE [eV]：≈23.1",
+  "technique_main": "qc-variation",
+  "technique_support": []
  },
  {
   "tid": "QC04-1",
@@ -237,7 +251,9 @@
   "solution": "(1) 結合性 8 個（$\\sigma_{2s}^2\\sigma_{2p}^2\\pi^4$），反結合性 4 個（$\\sigma_{2s}^{*2}\\pi^{*2}$）で $\\frac12(8-4)=\\boldsymbol2$．\n\n(2) $\\mathrm{O_2^+}$ は $\\pi^*$ から1個抜けて $\\boldsymbol{5/2}$（結合が強く短い），$\\mathrm{O_2^-}$（超酸化物イオン）は1個増えて $\\boldsymbol{3/2}$．\n\n(3) 2つの縮重した $\\pi^*$ 軌道に1個ずつ平行に入るので $\\boldsymbol2$．液体酸素が磁石に引きつけられる（常磁性）ことは，ルイス構造では説明できない分子軌道法の成功例である．",
   "idea": "反結合性軌道に電子を足すと結合が弱まり，取ると強まる．縮重軌道にはフントの規則で入れる．",
   "tags": "分子軌道,結合次数,常磁性,酸素",
-  "input": "(1) 2\n(2) 5/2 ; 3/2\n(3) 2"
+  "input": "(1) 2\n(2) 5/2 ; 3/2\n(3) 2",
+  "technique_main": "qc-fill",
+  "technique_support": []
  },
  {
   "tid": "QC04-2",
@@ -252,7 +268,9 @@
   "solution": "(1) $\\mathrm{B_2}$ の価電子6個：$\\sigma_{2s}^2\\sigma_{2s}^{*2}\\pi^2$．$\\pi$ の2つの軌道に1個ずつ平行に入るので，結合次数 $\\boldsymbol1$，不対電子 $\\boldsymbol2$（常磁性．s-p 混合がなければ $\\sigma_{2p}^2$ で反磁性になるはずで，実験は混合を支持する）．\n\n(2) $\\mathrm{C_2}$ の8個：$\\sigma_{2s}^2\\sigma_{2s}^{*2}\\pi^4$．結合次数 $\\boldsymbol2$，不対電子 $\\boldsymbol0$．\n\n(3) 価電子11個で反結合性 $\\pi^*$ に1個．$\\frac12(8-3)=\\boldsymbol{\\dfrac52}$．NO は不対電子をもつラジカルで，生体内のシグナル分子として働く．",
   "idea": "s-p 混合で $\\sigma_{2p}$ が持ち上がり，B$_2$・C$_2$ の磁性が変わる．",
   "tags": "分子軌道,s-p混合,結合次数,磁性",
-  "input": "(1) 1 ; 2\n(2) 2 ; 0\n(3) 5/2"
+  "input": "(1) 1 ; 2\n(2) 2 ; 0\n(3) 5/2",
+  "technique_main": "qc-fill",
+  "technique_support": []
  },
  {
   "tid": "QC04-3",
@@ -297,7 +315,9 @@
   "solution": "(1) $(a_1+b_1)(a_2+b_2)=(a_1a_2+b_1b_2)+(a_1b_2+b_1a_2)$ なので $\\boldsymbol{1:1}$．核間距離にかかわらずイオン項が半分を占め，解離極限で「$\\mathrm{H^+}+\\mathrm{H^-}$ が半分」という誤った状態になる．\n\n(2) $\\sigma_u\\sigma_u=(a_1a_2+b_1b_2)-(a_1b_2+b_1a_2)$．$\\Psi=(1-\\lambda)(\\text{イオン})+(1+\\lambda)(\\text{共有})$ より $\\boldsymbol{\\dfrac{1-\\lambda}{1+\\lambda}}$．\n\n(3) イオン項が消えるのは $\\boldsymbol{\\lambda=1}$（ハイトラー＝ロンドンの原子価結合法の波動関数）．平衡核間距離では $\\lambda\\approx0.1$ 程度で，イオン項も少し入る方がエネルギーが低い．制限ハートリー＝フォック法が結合の解離を記述できない原因（静的相関）と，多配置の方法（CASSCF など）が必要な理由がここにある．",
   "idea": "MO 法はイオン項を入れすぎ，VB 法は入れなさすぎる．2配置の CI はその中間を変分で選ぶ．",
   "tags": "分子軌道法,原子価結合法,配置間相互作用,電子相関,水素分子",
-  "input": "(1) 1:1\n(2) (1-λ)/(1+λ)\n(3) λ：1"
+  "input": "(1) 1:1\n(2) (1-λ)/(1+λ)\n(3) λ：1",
+  "technique_main": "qc-variation",
+  "technique_support": []
  },
  {
   "tid": "QC05-1",
@@ -327,7 +347,10 @@
   "solution": "(1) $x^2=\\dfrac{3\\pm\\sqrt5}{2}$ より $x=\\pm\\dfrac{1+\\sqrt5}{2},\\ \\pm\\dfrac{\\sqrt5-1}{2}$（$\\pm1.618,\\ \\pm0.618$）．正の解は $\\boldsymbol{1.618,\\ 0.618}$．\n\n(2) $E=\\alpha-x\\beta$ なので低い2準位は $\\alpha+1.618\\beta,\\ \\alpha+0.618\\beta$．4電子で $4\\alpha+2(1.618+0.618)\\beta=\\boldsymbol{4\\alpha+2\\sqrt5\\beta}$（$4\\alpha+4.472\\beta$）．\n\n(3) $4.472\\beta-4\\beta=0.472\\beta$ だけ低い．$\\boldsymbol{0.472}\\,|\\beta|$．中央の C2–C3 結合にも部分的な二重結合性（π結合次数 0.447）が生じる．",
   "idea": "永年方程式は $x^2$ の2次方程式．非局在化エネルギーは孤立した二重結合との差．",
   "tags": "ヒュッケル法,ブタジエン,非局在化エネルギー",
-  "input": "(1) {(1+sqrt(5))/2, (sqrt(5)-1)/2}\n(2) E：4α+2sqrt(5)β\n(3) ≈0.472"
+  "input": "(1) {(1+sqrt(5))/2, (sqrt(5)-1)/2}\n(2) E：4α+2sqrt(5)β\n(3) ≈0.472",
+  "technique_main": "qc-secular",
+  "technique_support": [],
+  "figs": "解説：qc-butadiene-mo｜ブタジエンの $\\pi$ 分子軌道"
  },
  {
   "tid": "QC05-3",
@@ -342,7 +365,10 @@
   "solution": "(1) $k=0$：$\\alpha+2\\beta$，$k=1,5$：$\\alpha+\\beta$（2重縮重），$k=2,4$：$\\alpha-\\beta$，$k=3$：$\\alpha-2\\beta$．6電子で $2(\\alpha+2\\beta)+4(\\alpha+\\beta)=\\boldsymbol{6\\alpha+8\\beta}$．\n\n(2) $\\boldsymbol2\\,|\\beta|$（約 $150\\,\\mathrm{kJ/mol}$ に相当）．\n\n(3) 準位は $\\alpha+2\\beta$，$\\alpha$（2重縮重），$\\alpha-2\\beta$．4電子で $\\boldsymbol{4\\alpha+4\\beta}$：共鳴安定化はゼロ．縮重した非結合性軌道に2個入るので不対電子 $\\boldsymbol2$（実際は長方形にひずんで縮重を解き，一重項になる）．",
   "idea": "環の準位は円に内接する多角形の頂点（フロストの円）．$4n+2$ で閉殻，$4n$ で縮重軌道が半分空く．",
   "tags": "ヒュッケル法,芳香族性,ベンゼン,反芳香族性",
-  "input": "(1) E：6α+8β\n(2) 2\n(3) E：4α+4β ; 不対電子：2"
+  "input": "(1) E：6α+8β\n(2) 2\n(3) E：4α+4β ; 不対電子：2",
+  "technique_main": "qc-fill",
+  "technique_support": [],
+  "figs": "解説：qc-frost-circle｜環状共役系の準位"
  },
  {
   "tid": "QC05-4",
@@ -357,7 +383,9 @@
   "solution": "(1) $p_{12}=2\\cdot\\frac12\\cdot\\frac{1}{\\sqrt2}=\\boldsymbol{\\dfrac{\\sqrt2}{2}}\\approx0.707$．$\\psi_2$ は C2 に係数がないので，アニオンでも同じ値．\n\n(2) $q_1=2\\cdot\\frac14=\\boldsymbol{\\dfrac12}$．正電荷 $+\\frac12$ ずつが両端に分布する（中央の $q_2=1$）．\n\n(3) $q_1=2\\cdot\\frac14+2\\cdot\\frac12=\\boldsymbol{\\dfrac32}$．負電荷 $-\\frac12$ ずつが両端に．アリル系のカチオン・アニオンが末端で求核剤・求電子剤と反応すること，および共鳴構造（電荷が1位と3位を行き来する）の描像と一致する．",
   "idea": "電子密度と結合次数は占有軌道の係数の二乗・積の和．非結合性軌道 $\\psi_2$ は末端だけに広がる．",
   "tags": "ヒュッケル法,電子密度,結合次数,アリル",
-  "input": "(1) p_12：sqrt(2)/2\n(2) q_1：1/2\n(3) q_1：3/2"
+  "input": "(1) p_12：sqrt(2)/2\n(2) q_1：1/2\n(3) q_1：3/2",
+  "technique_main": "qc-fill",
+  "technique_support": []
  },
  {
   "tid": "QC05-5",
@@ -417,7 +445,9 @@
   "solution": "(1) $\\begin{vmatrix}-1.00-E&-0.20\\\\-0.20&-0.50-E\\end{vmatrix}=0$ より $E^2+1.5E+0.46=0$，$E=\\dfrac{-1.5-\\sqrt{0.41}}{2}=\\boldsymbol{-1.070\\,E_h}$．\n\n(2) $-1.00-(-1.0702)=\\boldsymbol{0.0702\\,E_h}$．2準位の混合による安定化 $\\approx H_{12}^2/(H_{22}-H_{11})=0.08$ と同程度（2次摂動の見積もり）．\n\n(3) $E_{\\mathrm{corr}}=-2.9037-(-2.8617)=-0.0420\\,E_h=\\boldsymbol{-110\\,\\mathrm{kJ/mol}}$．全エネルギーの 1.4 % にすぎないが，化学反応のエネルギー（数十〜数百 kJ/mol）と同じ大きさなので無視できない．",
   "idea": "線形変分は永年方程式の最小固有値．相関エネルギーは HF 極限と正確な値の差と定義される．",
   "tags": "線形変分法,永年方程式,電子相関,相関エネルギー",
-  "input": "(1) E：≈-1.070 (0.2%)\n(2) ≈0.0702\n(3) E_corr [kJ/mol]：≈-110"
+  "input": "(1) E：≈-1.070 (0.2%)\n(2) ≈0.0702\n(3) E_corr [kJ/mol]：≈-110",
+  "technique_main": "qc-secular",
+  "technique_support": []
  },
  {
   "tid": "QC06-4",

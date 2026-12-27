@@ -28,6 +28,8 @@
    "format": "lemma-input/1",
    "spec": "(1) [mol]：≈5.18e-8\n(2) 厚さ [μm]：≈13.2"
   },
+  "technique_main": "st-electron-balance",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "電流密度",
@@ -271,6 +273,13 @@
    "format": "lemma-input/1",
    "spec": "(1) i_p [μA]：≈16.6\n(2) 2\n(3) ΔE [mV]：≈57 ±2.5abs\n(4) 記述：電極反応が遅い準可逆系で，広がりから標準速度定数が求まる"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "ec-cv",
+    "caption": "可逆な系のサイクリックボルタモグラム（計算で描いた模式図）"
+   }
+  ],
   "methods": [],
   "tags": [
    "サイクリックボルタンメトリー",

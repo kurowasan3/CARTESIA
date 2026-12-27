@@ -29,6 +29,8 @@
    "format": "lemma-input/1",
    "spec": "(1) x：7/9\n(2) HI [mol]：14/9"
   },
+  "technique_main": "eq-ice",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "平衡定数",
@@ -78,6 +80,8 @@
    "format": "lemma-input/1",
    "spec": "(1) K：≈0.148\n(2) α：≈0.189"
   },
+  "technique_main": "eq-dg-k",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "平衡定数",
@@ -176,6 +180,10 @@
    "format": "lemma-input/1",
    "spec": "(1) K：≈4.58\n(2) T [K]：≈320 (0.5%)"
   },
+  "technique_main": "th-lnk-invt",
+  "technique_support": [
+   "eq-dg-k"
+  ],
   "methods": [],
   "tags": [
    "ファントホッフの式",
@@ -226,6 +234,8 @@
    "format": "lemma-input/1",
    "spec": "(1) α：sqrt(K/(K+4p))\n(2) α：≈0.520\n(3) 1"
   },
+  "technique_main": "eq-ice",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "化学平衡",
@@ -276,6 +286,13 @@
    "format": "lemma-input/1",
    "spec": "(1) R T ln(ξ/(K(1-ξ)))\n(2) ξ：K/(1+K)\n(3) -R T ln(1+K)\n(4) ΔG [J]：≈-3435"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "th-g-xi",
+    "caption": "反応進行度とギブズエネルギー"
+   }
+  ],
   "methods": [],
   "tags": [
    "反応進行度",

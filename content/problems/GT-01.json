@@ -29,6 +29,13 @@
    "format": "lemma-input/1",
    "spec": "(1) 4\n(2) 6\n(3) 8"
   },
+  "images": [
+   {
+    "at": "q",
+    "id": "gt-h2o-symmetry",
+    "caption": "水分子の対称要素"
+   }
+  ],
   "methods": [],
   "tags": [
    "対称操作",

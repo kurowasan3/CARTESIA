@@ -29,6 +29,8 @@
    "format": "lemma-input/1",
    "spec": "(1) x：a e^(-k t)\n(2) t_{1/2}：ln(2)/k\n(3) t_{1/2} [s]：≈30.0"
   },
+  "technique_main": "kn-rate-law",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "変数分離",
@@ -227,6 +229,8 @@
    "format": "lemma-input/1",
    "spec": "(1) {0, -(k_1+k_2)}\n(2) x：a (k_2+k_1 e^(-(k_1+k_2) t))/(k_1+k_2)\n(3) τ：1/(k_1+k_2)"
   },
+  "technique_main": "qc-secular",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "固有値",

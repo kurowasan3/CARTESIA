@@ -28,6 +28,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 2\n(2) 1\n(3) 記述：第三級"
   },
+  "technique_main": "kn-rate-law",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "SN1",
@@ -78,6 +80,15 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述：S\n(2) 記述：平面のカルボカチオンを経てほぼラセミ化（イオン対のため反転体がやや多い）"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-sn2",
+    "caption": "$\\mathrm{S_N2}$ 反応の立体化学"
+   }
+  ],
+  "technique_main": "or-stereo-track",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "SN2",
@@ -185,6 +196,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 0.75\n(2) 記述：増える（かさ高い塩基は C への攻撃が妨げられ H を引き抜きやすい）\n(3) 記述：増える（脱離はエントロピー的に有利で高温ほど効く）"
   },
+  "technique_main": "kn-branch",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "置換と脱離",
@@ -282,6 +295,8 @@
    "format": "lemma-input/1",
    "spec": "(1) ≈3.09e3 (3%)\n(2) 記述：遷移状態でほぼ完全に電荷が分離している（SN1 的）こと\n(3) 記述：小さくなり（0.3 程度），溶媒の求核性が効く"
   },
+  "technique_main": "or-lfer",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "加溶媒分解",
@@ -332,6 +347,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述：H と Cl がアンチペリプラナー（いす形ではトランス・ジアキシアル）\n(2) 記述：Cl がアキシアルの配座が不安定でわずかしかなく，アキシアル H は C2 側だけだから\n(3) 記述：安定配座で Cl がアキシアルで，C2・C4 の両方にアキシアル H があり置換の多い方が主\n(4) 記述：C–H の切断が律速段階で起こる（E2）"
   },
+  "technique_main": "or-stereo-track",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "E2",
