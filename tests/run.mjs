@@ -40,6 +40,7 @@ process.exit(ok ? 0 : 1);`]],
   ['図鑑の検査と逆引き（tools/atlas.py）の単体テスト', py, ['tests/atlas_test.py']],
   ['入力用の答え（読める・正解を入れると正解になる）', 'node', ['tools/check_answers.mjs', 'data']],
   ['選択式の選択肢（content/choices.json）が入力用の答えと合っている', 'node', ['tools/make_choices.mjs', 'content', '--check']],
+  ['選択肢の誤答が不自然でない（ほとんど同じ値・範囲の外・細かすぎる桁・見た目で正解がわかるもの）', 'node', ['tests/choices_quality.test.mjs']],
   // CARTESIA：自動の図（make_figures.mjs）は使わないので、figures.json と問題文の照合はしない（tests/figures.test.mjs が空であることを確かめる）
   ['すべての数式を KaTeX で描画できる', 'node', ['tools/check_katex.cjs']],
   ['自動採点の回帰テスト', 'node', ['tests/answer.test.mjs']],
