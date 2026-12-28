@@ -219,7 +219,7 @@ def _():
 
 @fig('an-redox-titration')
 def _():
-    f = Fig(300, 300)
+    f = Fig(350, 300)
     # ビュレット
     f.rect(130, 10, 22, 170, sw=1.5, fill='#fff7e6')
     f.rect(131, 40, 20, 140, color='none', fill='#f2b37a', sw=0)
