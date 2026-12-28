@@ -379,13 +379,13 @@
    "tex": "イオン結晶の格子エネルギーは $U=\\dfrac{N_AMz_+z_-e^2}{4\\pi\\varepsilon_0r_0}\\left(1-\\dfrac1n\\right)$ で見積もれる（$M$ はマーデルング定数，$n$ はボルン指数）．NaCl では $M=1.7476$，$r_0=281.4\\,\\mathrm{pm}$，$n=8$ とする．$N_A=6.022\\times10^{23}$，$e=1.602\\times10^{-19}\\,\\mathrm C$，$\\varepsilon_0=8.854\\times10^{-12}\\,\\mathrm{F/m}$．\n\\begin{enumerate}\n\\item $U$（kJ/mol）を有効数字3桁で求めよ．\n\\item ボルン＝ハーバーの値 $787\\,\\mathrm{kJ/mol}$ との差の割合（％）を有効数字2桁で求めよ．\n\\item MgO（$z_+z_-=4$，岩塩型，$r_0=210\\,\\mathrm{pm}$，$n=7$）の $U$ は NaCl の何倍か．有効数字2桁で求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $755\\,\\mathrm{kJ/mol}$ \\quad (2) $4.1\\,\\%$ \\quad (3) $5.2$ 倍"
+   "tex": "(1) $755\\,\\mathrm{kJ/mol}$ \\quad (2) $4.1\\,\\%$ \\quad (3) $5.3$ 倍"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\dfrac{6.022\\times10^{23}\\times1.7476\\times(1.602\\times10^{-19})^2}{4\\pi\\times8.854\\times10^{-12}\\times2.814\\times10^{-10}}\\times\\dfrac78=7.55\\times10^5\\,\\mathrm{J/mol}=\\boldsymbol{755\\,\\mathrm{kJ/mol}}$．\n\n(2) $(787-755)/787=\\boldsymbol{4.1\\,\\%}$．イオンモデルがよく成り立つ．AgCl などでは差が大きく，共有結合性の寄与を示す．\n\n(3) $4\\times\\dfrac{281.4}{210}\\times\\dfrac{6/7}{7/8}=\\boldsymbol{5.2}$ 倍（約 3900 kJ/mol）．MgO の融点（2850 °C）が NaCl（801 °C）よりはるかに高いのは，電荷の積と小さな距離のためである．"
+    "tex": "(1) $\\dfrac{6.022\\times10^{23}\\times1.7476\\times(1.602\\times10^{-19})^2}{4\\pi\\times8.854\\times10^{-12}\\times2.814\\times10^{-10}}\\times\\dfrac78=7.55\\times10^5\\,\\mathrm{J/mol}=\\boldsymbol{755\\,\\mathrm{kJ/mol}}$．\n\n(2) $(787-755)/787=\\boldsymbol{4.1\\,\\%}$．イオンモデルがよく成り立つ．AgCl などでは差が大きく，共有結合性の寄与を示す．\n\n(3) $4\\times\\dfrac{281.4}{210}\\times\\dfrac{6/7}{7/8}=\\boldsymbol{5.3}$ 倍（約 3960 kJ/mol）．MgO の融点（2850 °C）が NaCl（801 °C）よりはるかに高いのは，電荷の積と小さな距離のためである．"
    }
   ],
   "idea": {
@@ -393,7 +393,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) U [kJ/mol]：≈755\n(2) [%]：≈4.1 (5%)\n(3) ≈5.2 (3%)"
+   "spec": "(1) U [kJ/mol]：≈755\n(2) [%]：≈4.1 (5%)\n(3) ≈5.3 (3%)"
   },
   "methods": [],
   "tags": [

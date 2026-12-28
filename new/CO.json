@@ -146,7 +146,7 @@
   "minutes": 12,
   "q": "$[\\mathrm{Ti(H_2O)_6}]^{3+}$（$d^1$）は $500\\,\\mathrm{nm}$ に d–d 吸収の極大をもつ．$1\\,\\mathrm{cm^{-1}}=11.96\\,\\mathrm{J/mol}$．\n\\begin{enumerate}\n\\item $\\Delta_o$（$\\mathrm{cm^{-1}}$）を求めよ．\n\\item $\\Delta_o$ を kJ/mol で有効数字3桁で求めよ．\n\\item CFSE（kJ/mol）を有効数字3桁で求めよ．\n\\item この錯体は何色に見えるか．\n\\end{enumerate}",
   "answer": "(1) $2.00\\times10^4\\,\\mathrm{cm^{-1}}$ \\quad (2) $239\\,\\mathrm{kJ/mol}$ \\quad (3) $-95.7\\,\\mathrm{kJ/mol}$ \\quad (4) 赤紫",
-  "solution": "(1) $d^1$ では $t_{2g}\\to e_g$ の遷移がそのまま $\\Delta_o$．$10^7/500=\\boldsymbol{2.00\\times10^4\\,\\mathrm{cm^{-1}}}$．\n\n(2) $20000\\times11.96=\\boldsymbol{239\\,\\mathrm{kJ/mol}}$．\n\n(3) $-0.4\\Delta_o=\\boldsymbol{-95.7\\,\\mathrm{kJ/mol}}$．\n\n(4) 緑〜黄緑を吸収するので，補色の\\textbf{赤紫}．吸収帯が非対称に広いのは，励起状態 $e_g^1$ のヤーン＝テラー効果で分裂しているためである．",
+  "solution": "(1) $d^1$ では $t_{2g}\\to e_g$ の遷移がそのまま $\\Delta_o$．$10^7/500=\\boldsymbol{2.00\\times10^4\\,\\mathrm{cm^{-1}}}$．\n\n(2) $20000\\times11.96=\\boldsymbol{239\\,\\mathrm{kJ/mol}}$．\n\n(3) $-0.4\\Delta_o=\\boldsymbol{-95.7\\,\\mathrm{kJ/mol}}$．\n\n(4) 青緑〜緑（500 nm 付近）を中心に吸収するので，補色の\\textbf{赤紫}．吸収帯が非対称に広いのは，励起状態 $e_g^1$ のヤーン＝テラー効果で分裂しているためである．",
   "idea": "$d^1$ は電子間反発がないので，吸収エネルギーがそのまま $\\Delta_o$．",
   "tags": "結晶場分裂,吸収スペクトル,d-d遷移,補色",
   "input": "(1) Δ_o [cm^-1]：20000\n(2) Δ_o [kJ/mol]：≈239\n(3) CFSE [kJ/mol]：≈-95.7\n(4) 記述：赤紫",
