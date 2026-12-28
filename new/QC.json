@@ -83,7 +83,7 @@
   "minutes": 25,
   "q": "半径 $R$ の円周上を動く質量 $m_e$ の電子の波動関数は $\\psi_m=\\dfrac{1}{\\sqrt{2\\pi}}e^{im\\phi}$（$m=0,\\pm1,\\pm2,\\dots$），エネルギーは $E_m=\\dfrac{m^2\\hbar^2}{2m_eR^2}$ である．ベンゼンの $\\pi$ 電子6個をこの環に入れる．\n\\begin{enumerate}\n\\item $\\psi_m$ が $\\phi\\to\\phi+2\\pi$ で一価であることから $m$ が整数になることを説明し，$m\\neq0$ の準位の縮重度を答えよ．\n\\item 基底状態で電子が占める最も高い準位の $|m|$ を答えよ．\n\\item HOMO→LUMO 遷移のエネルギーを $\\hbar,m_e,R$ で表せ．\n\\item $R=0.139\\,\\mathrm{nm}$ のとき吸収波長（nm）を有効数字3桁で求めよ（$\\hbar=1.0546\\times10^{-34}$，$m_e=9.109\\times10^{-31}$，$h=6.626\\times10^{-34}$，$c=2.998\\times10^8$，SI 単位）．\n\\end{enumerate}",
   "answer": "(1) 縮重度 $2$ \\quad (2) $1$ \\quad (3) $\\dfrac{3\\hbar^2}{2m_eR^2}$ \\quad (4) $210\\,\\mathrm{nm}$",
-  "solution": "(1) $e^{im(\\phi+2\\pi)}=e^{im\\phi}$ には $e^{2\\pi im}=1$，すなわち $m$ が整数であることが必要．$E_m$ は $m^2$ だけで決まるので $\\pm m$ の \\textbf{2重縮重}（右回り・左回り）．\n\n(2) $m=0$ に2個，$m=\\pm1$ に4個で6個．最高は $\\boldsymbol{|m|=1}$．閉殻（$4n+2$ 個）になるのがヒュッケル則の自由電子版である．\n\n(3) $E_2-E_1=(4-1)\\dfrac{\\hbar^2}{2m_eR^2}=\\boldsymbol{\\dfrac{3\\hbar^2}{2m_eR^2}}$．\n\n(4) $\\Delta E=\\dfrac{3\\times(1.0546\\times10^{-34})^2}{2\\times9.109\\times10^{-31}\\times(1.39\\times10^{-10})^2}=9.48\\times10^{-19}\\,\\mathrm J$，$\\lambda=hc/\\Delta E=\\boldsymbol{210\\,\\mathrm{nm}}$（ベンゼンの強い吸収帯 約 $204\\,\\mathrm{nm}$ に近い）．$\\Delta m=\\pm1$ の遷移は環の面内に偏った光で許容になる．",
+  "solution": "(1) $e^{im(\\phi+2\\pi)}=e^{im\\phi}$ には $e^{2\\pi im}=1$，すなわち $m$ が整数であることが必要．$E_m$ は $m^2$ だけで決まるので $\\pm m$ の \\textbf{2重縮重}（右回り・左回り）．\n\n(2) $m=0$ に2個，$m=\\pm1$ に4個で6個．最高は $\\boldsymbol{|m|=1}$．閉殻（$4n+2$ 個）になるのがヒュッケル則の自由電子版である．\n\n(3) $E_2-E_1=(4-1)\\dfrac{\\hbar^2}{2m_eR^2}=\\boldsymbol{\\dfrac{3\\hbar^2}{2m_eR^2}}$．\n\n(4) $\\Delta E=\\dfrac{3\\times(1.0546\\times10^{-34})^2}{2\\times9.109\\times10^{-31}\\times(1.39\\times10^{-10})^2}=9.48\\times10^{-19}\\,\\mathrm J$，$\\lambda=hc/\\Delta E=\\boldsymbol{210\\,\\mathrm{nm}}$．実際のベンゼンでは，電子どうしの反発のためにこの遷移が $184$，$204$，$256\\,\\mathrm{nm}$ 付近の3つの吸収帯に分かれ，許容で特に強いのは $184\\,\\mathrm{nm}$ の帯である．簡単なモデルでも波長の見当はつく．$\\Delta m=\\pm1$ の遷移は環の面内に偏った光で許容になる．",
   "idea": "周期境界条件が量子化をもたらし，$\\pm m$ の縮重が「$4n+2$ で閉殻」という芳香族性の条件になる．",
   "tags": "環の上の粒子,芳香族性,縮重,自由電子モデル",
   "input": "(1) 縮重度：2\n(2) |m|：1\n(3) ΔE：3hbar^2/(2m_e R^2)\n(4) λ [nm]：≈210",
@@ -102,7 +102,7 @@
   "q": "水素原子の電子のエネルギーは $E_n=-\\dfrac{13.6\\,\\mathrm{eV}}{n^2}$（$n=1,2,\\dots$）である．光子のエネルギー $E$（eV）と波長 $\\lambda$（nm）は $\\lambda=\\dfrac{1240}{E}$ で結ばれる．\n\\begin{enumerate}\n\\item $n=2\\to n=1$ の遷移で出る光の波長（nm）を有効数字3桁で求めよ．\n\\item $n=2$ の状態から電子を取り去るのに必要なエネルギー（eV）を求めよ．\n\\item $n=3\\to n=2$ の遷移で出る光の波長（nm）を有効数字3桁で求めよ．\n\\end{enumerate}",
   "answer": "(1) $122\\,\\mathrm{nm}$ \\quad (2) $3.4\\,\\mathrm{eV}$ \\quad (3) $656\\,\\mathrm{nm}$",
   "solution": "(1) $\\Delta E=13.6(1-\\frac14)=10.2\\,\\mathrm{eV}$，$\\lambda=1240/10.2=\\boldsymbol{122\\,\\mathrm{nm}}$（ライマン $\\alpha$ 線，紫外）．\n\n(2) $0-E_2=\\boldsymbol{3.4\\,\\mathrm{eV}}$．\n\n(3) $\\Delta E=13.6\\left(\\frac14-\\frac19\\right)=1.889\\,\\mathrm{eV}$，$\\lambda=\\boldsymbol{656\\,\\mathrm{nm}}$（バルマー $\\alpha$ 線，赤）．\n\n大学ではシュレーディンガー方程式を解いて同じ $E_n$ を得，さらに軌道の形（$s,p,d$）と量子数 $l,m$ を学ぶ．",
-  "idea": "放出される光子のエネルギーは2つの準位の差．$1/n^2$ の差なので，下の準位が同じ系列ほど波長がそろう．",
+  "idea": "放出される光子のエネルギーは2つの準位の差．下の準位が同じ遷移どうしが1つの系列（$n=1$ ならライマン，$n=2$ ならバルマー）をつくる．",
   "tags": "水素原子,線スペクトル,ボーア模型",
   "input": "(1) λ [nm]：≈122 (1%)\n(2) E [eV]：3.4\n(3) λ [nm]：≈656",
   "technique_main": "qc-levels-to-light",
@@ -249,7 +249,7 @@
   "minutes": 25,
   "q": "ヘリウム原子（原子単位）で，電子間反発 $1/r_{12}$ を無視した基底状態は 2 つの $1s$ 電子（核電荷 $Z=2$）で，エネルギーは $-Z^2$ である．$1s$ 軌道 $\\propto e^{-\\zeta r}$ どうしの反発の期待値は $\\langle1/r_{12}\\rangle=\\frac58\\zeta$ である．\n\\begin{enumerate}\n\\item 1次の摂動論によるエネルギー（$\\zeta=Z=2$）を求めよ．\n\\item $\\zeta$ を変分パラメーターにすると $E(\\zeta)=\\zeta^2-2Z\\zeta+\\frac58\\zeta$ となる．最適な $\\zeta$ を求めよ．\n\\item そのときのエネルギー $E$ を求めよ．\n\\item He の第1イオン化エネルギー（$\\mathrm{He^+}$ のエネルギー $-2$ との差，eV）を有効数字3桁で求めよ（$1\\,E_h=27.21\\,\\mathrm{eV}$）．実測は $24.59\\,\\mathrm{eV}$．\n\\end{enumerate}",
   "answer": "(1) $-\\dfrac{11}{4}$ \\quad (2) $\\dfrac{27}{16}$ \\quad (3) $-\\left(\\dfrac{27}{16}\\right)^2$ \\quad (4) $23.1\\,\\mathrm{eV}$",
-  "solution": "(1) $-4+\\frac58\\times2=\\boldsymbol{-\\dfrac{11}{4}}=-2.75\\,E_h$．\n\n(2) $\\dfrac{dE}{d\\zeta}=2\\zeta-4+\\frac58=0$ より $\\boldsymbol{\\zeta=\\dfrac{27}{16}}=1.6875$．他方の電子が核電荷を $5/16$ だけ遮蔽する．\n\n(3) $E=\\zeta^2-\\frac{27}{8}\\zeta=-\\zeta^2=\\boldsymbol{-\\left(\\dfrac{27}{16}\\right)^2}=-2.848\\,E_h$（正確な値 $-2.9037$）．\n\n(4) $(2.848-2)\\times27.21=\\boldsymbol{23.1\\,\\mathrm{eV}}$．残る誤差 約 $1.5\\,\\mathrm{eV}$ は，2電子が互いに避け合う「電子相関」を1電子の軌道の積では表せないことによる（ハートリー＝フォック極限でも $-2.8617$）．",
+  "solution": "(1) $-4+\\frac58\\times2=\\boldsymbol{-\\dfrac{11}{4}}=-2.75\\,E_h$．\n\n(2) $\\dfrac{dE}{d\\zeta}=2\\zeta-4+\\frac58=0$ より $\\boldsymbol{\\zeta=\\dfrac{27}{16}}=1.6875$．他方の電子が核電荷を $5/16$ だけ遮蔽する．\n\n(3) $E=\\zeta^2-\\frac{27}{8}\\zeta=-\\zeta^2=\\boldsymbol{-\\left(\\dfrac{27}{16}\\right)^2}=-2.848\\,E_h$（正確な値 $-2.9037$）．\n\n(4) $(2.848-2)\\times27.21=\\boldsymbol{23.1\\,\\mathrm{eV}}$．残る誤差は約 $1.5\\,\\mathrm{eV}$．このうち約 $0.4\\,\\mathrm{eV}$ は軌道の形を1つの指数関数に限ったためで，軌道を最もよくした極限（ハートリー＝フォック極限，$-2.8617\\,E_h$）では消える．残りの約 $1.1\\,\\mathrm{eV}$ は，2電子が互いに避け合う「電子相関」を1電子の軌道の積では表せないことによる．",
   "idea": "有効核電荷を変分パラメーターにすると遮蔽が自然に出る．軌道の積で表せない残りが電子相関．",
   "tags": "変分法,摂動論,ヘリウム原子,電子相関,遮蔽",
   "input": "(1) -11/4\n(2) ζ：27/16\n(3) E：-(27/16)^2\n(4) IE [eV]：≈23.1",
@@ -305,11 +305,11 @@
   "theme": "異核2原子分子の極性／HF のイオン性",
   "minutes": 12,
   "q": "HF の双極子モーメントは $1.83\\,\\mathrm D$（$1\\,\\mathrm D=3.336\\times10^{-30}\\,\\mathrm{C\\,m}$），結合長は $91.7\\,\\mathrm{pm}$，電気素量は $1.602\\times10^{-19}\\,\\mathrm C$ である．\n\\begin{enumerate}\n\\item 完全なイオン結合 $\\mathrm{H^+F^-}$ だと仮定したときの双極子モーメントに対する実測値の比（イオン性の割合）を有効数字3桁で求めよ．\n\\item ポーリングの電気陰性度の差 $\\Delta\\chi=1.78$ から，経験式 $1-\\exp\\left(-\\dfrac{\\Delta\\chi^2}{4}\\right)$ によるイオン性の割合を有効数字3桁で求めよ．\n\\item HF の結合性分子軌道は H 1s と F 2p のどちらの性格が強いか答えよ．\n\\end{enumerate}",
-  "answer": "(1) $0.415$ \\quad (2) $0.547$ \\quad (3) F 2p",
-  "solution": "(1) $\\dfrac{1.83\\times3.336\\times10^{-30}}{1.602\\times10^{-19}\\times9.17\\times10^{-11}}=\\boldsymbol{0.415}$．\n\n(2) $1-e^{-0.792}=\\boldsymbol{0.547}$．目安の式なので (1) と一致はしない．\n\n(3) 結合性軌道はエネルギーの低い原子軌道（F 2p，約 $-18.6\\,\\mathrm{eV}$；H 1s は $-13.6\\,\\mathrm{eV}$）の性格が強い（\\textbf{F 2p}）．そのため電子密度が F 側に偏る．反結合性軌道は逆に H 1s 性が強い．",
+  "answer": "(1) $0.416$ \\quad (2) $0.547$ \\quad (3) F 2p",
+  "solution": "(1) $\\dfrac{1.83\\times3.336\\times10^{-30}}{1.602\\times10^{-19}\\times9.17\\times10^{-11}}=\\boldsymbol{0.416}$．\n\n(2) $1-e^{-0.792}=\\boldsymbol{0.547}$．目安の式なので (1) と一致はしない．\n\n(3) 結合性軌道はエネルギーの低い原子軌道（F 2p，約 $-18.6\\,\\mathrm{eV}$；H 1s は $-13.6\\,\\mathrm{eV}$）の性格が強い（\\textbf{F 2p}）．そのため電子密度が F 側に偏る．反結合性軌道は逆に H 1s 性が強い．",
   "idea": "異核の結合では，結合性軌道は電気陰性な原子側に，反結合性軌道は電気陽性な原子側に偏る．",
   "tags": "双極子モーメント,電気陰性度,イオン性,異核2原子分子",
-  "input": "(1) 割合：≈0.415\n(2) 割合：≈0.547\n(3) 記述：F 2p（エネルギーの低い軌道の性格が強い）"
+  "input": "(1) 割合：≈0.416\n(2) 割合：≈0.547\n(3) 記述：F 2p（エネルギーの低い軌道の性格が強い）"
  },
  {
   "tid": "QC04-4",
@@ -466,10 +466,10 @@
   "minutes": 12,
   "q": "ハートリー＝フォック計算で，ある分子の HOMO のエネルギーが $\\varepsilon_{\\mathrm{HOMO}}=-0.500\\,E_h$（$1\\,E_h=27.21\\,\\mathrm{eV}$）であった．\n\\begin{enumerate}\n\\item クープマンスの定理によるイオン化エネルギー（eV）を有効数字3桁で求めよ．\n\\item 2電子積分の数は基底関数の数 $n$ の約4乗に比例する．基底関数を2倍にすると何倍になるか．\n\\item クープマンスの定理の値が実測より大きめになることが多い理由を，「軌道緩和」と「電子相関」の語を使って述べよ．\n\\end{enumerate}",
   "answer": "(1) $13.6\\,\\mathrm{eV}$ \\quad (2) $16$ 倍 \\quad (3) 解説参照",
-  "solution": "(1) $IE\\approx-\\varepsilon_{\\mathrm{HOMO}}=0.500\\times27.21=\\boldsymbol{13.6\\,\\mathrm{eV}}$．\n\n(2) $2^4=\\boldsymbol{16}$ 倍．\n\n(3) クープマンスの定理は，電子を1つ取り去っても残りの軌道が変わらないと仮定する．実際には陽イオンで軌道が縮み安定化する（\\textbf{軌道緩和}）ので，IE は小さくなる．一方 HF は\\textbf{電子相関}を無視しており，中性分子の方が電子数が多く相関エネルギーが大きいので，こちらは IE を大きくする向きに働く．2つが部分的に打ち消し合うため，定理はそこそこ良い値を与えることが多い．",
+  "solution": "(1) $IE\\approx-\\varepsilon_{\\mathrm{HOMO}}=0.500\\times27.21=\\boldsymbol{13.6\\,\\mathrm{eV}}$．\n\n(2) $2^4=\\boldsymbol{16}$ 倍．\n\n(3) クープマンスの定理は，電子を1つ取り去っても残りの軌道が変わらないと仮定する．実際には陽イオンで軌道が縮み安定化する（\\textbf{軌道緩和}）ので，IE は小さくなる．一方 HF は\\textbf{電子相関}を無視しており，中性分子の方が電子数が多く相関エネルギーが大きいので，こちらは IE を大きくする向きに働く．2つは部分的に打ち消し合うが，ふつうは軌道緩和の寄与のほうが大きいので，定理の値は実測より少し大きめになる．",
   "idea": "クープマンスの定理は「凍結軌道」の近似．緩和と相関の誤差が逆向きに打ち消し合う．",
   "tags": "クープマンスの定理,イオン化エネルギー,ハートリー＝フォック法,電子相関",
-  "input": "(1) IE [eV]：≈13.6\n(2) 16\n(3) 記述：凍結軌道の仮定で軌道緩和を無視（IE を大きく）し，電子相関の無視（IE を小さく）と部分的に打ち消し合う"
+  "input": "(1) IE [eV]：≈13.6\n(2) 16\n(3) 記述：凍結軌道の仮定で軌道緩和を無視（IE を大きく）し，電子相関の無視（IE を小さく）と部分的に打ち消し合うが，ふつう緩和のほうが大きいので大きめに出る"
  },
  {
   "tid": "QC06-3",
@@ -513,7 +513,7 @@
   "minutes": 25,
   "q": "電子密度を $\\rho_\\lambda(\\boldsymbol r)=\\lambda^3\\rho(\\lambda\\boldsymbol r)$ とスケールすると，電子数は変わらず，分布の大きさだけが $1/\\lambda$ 倍になる．\n\\begin{enumerate}\n\\item LDA の交換エネルギー $E_x[\\rho]=-C_x\\int\\rho^{4/3}d\\boldsymbol r$ について，$E_x[\\rho_\\lambda]=\\lambda^kE_x[\\rho]$ の $k$ を求めよ．\n\\item トーマス＝フェルミの運動エネルギー $T[\\rho]=C_F\\int\\rho^{5/3}d\\boldsymbol r$ の同様の指数 $k$ を求めよ．\n\\item 全エネルギーが $E(\\lambda)=\\lambda^2T-\\lambda V$（$T>0$ は運動エネルギー，$-V<0$ はクーロンエネルギー，ともに $\\lambda=1$ の値）とスケールするとき，$E$ を最小にする $\\lambda$ を求めよ．\n\\item そのときの $E_{\\min}$ を $T,V$ で表せ．\n\\end{enumerate}",
   "answer": "(1) $1$ \\quad (2) $2$ \\quad (3) $\\dfrac{V}{2T}$ \\quad (4) $-\\dfrac{V^2}{4T}$",
-  "solution": "(1) $\\int(\\lambda^3\\rho(\\lambda\\boldsymbol r))^{4/3}d\\boldsymbol r=\\lambda^4\\int\\rho(\\boldsymbol r')^{4/3}\\lambda^{-3}d\\boldsymbol r'$ より $\\boldsymbol{k=1}$．クーロン相互作用と同じスケーリングで，交換は「長さの逆数」の次元をもつ．\n\n(2) $\\lambda^5\\cdot\\lambda^{-3}=\\lambda^2$：$\\boldsymbol{k=2}$．\n\n(3) $\\dfrac{dE}{d\\lambda}=2\\lambda T-V=0$ より $\\boldsymbol{\\lambda=\\dfrac{V}{2T}}$．\n\n(4) $E_{\\min}=\\dfrac{V^2}{4T}-\\dfrac{V^2}{2T}=\\boldsymbol{-\\dfrac{V^2}{4T}}$．このとき運動エネルギー $\\lambda^2T=\\dfrac{V^2}{4T}=-E$，クーロンエネルギー $=-\\dfrac{V^2}{2T}=2E$ でビリアル定理 $2\\langle T\\rangle+\\langle V\\rangle=0$ が成り立つ．厳密な交換相関汎関数もこのスケーリング条件を満たさなければならず，汎関数の設計の指針になる．",
+  "solution": "(1) $\\int(\\lambda^3\\rho(\\lambda\\boldsymbol r))^{4/3}d\\boldsymbol r=\\lambda^4\\int\\rho(\\boldsymbol r')^{4/3}\\lambda^{-3}d\\boldsymbol r'$ より $\\boldsymbol{k=1}$．クーロン相互作用と同じスケーリングで，交換は「長さの逆数」の次元をもつ．\n\n(2) $\\lambda^5\\cdot\\lambda^{-3}=\\lambda^2$：$\\boldsymbol{k=2}$．\n\n(3) $\\dfrac{dE}{d\\lambda}=2\\lambda T-V=0$ より $\\boldsymbol{\\lambda=\\dfrac{V}{2T}}$．\n\n(4) $E_{\\min}=\\dfrac{V^2}{4T}-\\dfrac{V^2}{2T}=\\boldsymbol{-\\dfrac{V^2}{4T}}$．このとき運動エネルギー $\\lambda^2T=\\dfrac{V^2}{4T}=-E$，クーロンエネルギー $=-\\dfrac{V^2}{2T}=2E$ でビリアル定理 $2\\langle T\\rangle+\\langle V\\rangle=0$ が成り立つ．厳密な交換エネルギーも (1) と同じ $E_x[\\rho_\\lambda]=\\lambda E_x[\\rho]$ を満たすので，汎関数の設計の指針になる（相関エネルギーは，このように単純な $\\lambda$ の比例にはならない）．",
   "idea": "密度のスケーリングで各項が $\\lambda$ の何乗で変わるかを見れば，最適化の条件がビリアル定理になる．",
   "tags": "密度汎関数理論,スケーリング,ビリアル定理,局所密度近似",
   "input": "(1) k：1\n(2) k：2\n(3) λ：V/(2T)\n(4) E：-V^2/(4T)"
