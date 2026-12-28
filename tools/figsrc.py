@@ -300,7 +300,7 @@ def _():
     for u in (0.01, 0.02, 0.04, 0.06, 0.08):
         f.dot(*T(u, line(u)), r=4)
     f.dot(*T(-0.04, 0), r=4, color=ACC2)
-    f.text(T(-0.04, 0)[0], T(0, 0)[1] - 16, '−0.040', size=12, color=ACC2)
+    f.text(T(-0.04, 0)[0] + 24, T(0, 0)[1] - 9, '−0.040', size=12, anchor='start', color=ACC2)
     f.dot(*T(0, 0.020), r=4, color=ACC2)
     f.text(x0 + 8, T(0, 0.020)[1] + 14, '0.020', size=12, anchor='start', color=ACC2)
     return f
