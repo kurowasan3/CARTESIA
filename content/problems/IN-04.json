@@ -126,6 +126,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 反応式 MnO4^- + 8H^+ + 5e^- -> Mn^2+ + 4H2O\n(2) 反応式 Cr2O7^2- + 14H^+ + 6e^- -> 2Cr^3+ + 7H2O\n(3) 反応式 H2O2 -> O2 + 2H^+ + 2e^-\n(4) 反応式 2MnO4^- + 5H2O2 + 6H^+ -> 2Mn^2+ + 5O2 + 8H2O"
   },
+  "technique_main": "st-electron-balance",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "半反応式",
@@ -165,7 +167,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $2\\times(-1.18)=\\boldsymbol{-2.36}$．\n\n(2) $-2.36+2\\times1.23=\\boldsymbol{0.10}$．\n\n(3) $0.10+3\\times1.70=\\boldsymbol{5.20}$．\n\n(4) $NE^\\circ$ は $-\\Delta G^\\circ/F$ に比例するので，最も低い点の \\textbf{$\\mathrm{Mn^{2+}}$} が最も安定．$\\mathrm{MnO_4^-}$ は非常に高い位置にあり強い酸化剤である．2点を結んだ線より上にある化学種は不均化しやすく，下にある化学種は均化で生じやすい．"
+    "tex": "(1) $2\\times(-1.18)=\\boldsymbol{-2.36}$．\n\n(2) $-2.36+2\\times1.23=\\boldsymbol{0.10}$．\n\n(3) $0.10+3\\times1.70=\\boldsymbol{5.20}$．\n\n(4) $NE^\\circ$ は，単体からその化学種ができるときの $\\Delta G^\\circ$ を $F$ で割ったものに等しいので，最も低い点の \\textbf{$\\mathrm{Mn^{2+}}$} が最も安定．$\\mathrm{MnO_4^-}$ は非常に高い位置にあり強い酸化剤である．2点を結んだ線より上にある化学種は不均化しやすく，下にある化学種は均化で生じやすい．"
    }
   ],
   "idea": {
@@ -175,6 +177,18 @@
    "format": "lemma-input/1",
    "spec": "(1) -2.36\n(2) 0.10\n(3) 5.20\n(4) 記述：Mn2+"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "in-frost-mn",
+    "caption": "マンガンのフロスト図（酸性）"
+   }
+  ],
+  "atlas": [
+   "con.frost-diagram"
+  ],
+  "technique_main": "eq-dg-k",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "フロスト図",
@@ -225,6 +239,19 @@
    "format": "lemma-input/1",
    "spec": "(1) T [K]：≈1012\n(2) 記述：高温\n(3) 記述：気体の O2 1 mol から CO 2 mol ができ気体の物質量が増えるため ΔS > 0"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "in-ellingham",
+    "caption": "エリンガム図"
+   }
+  ],
+  "atlas": [
+   "con.ellingham",
+   "con.gibbs-energy"
+  ],
+  "technique_main": "th-dg-sign",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "エリンガム図",
@@ -274,6 +301,11 @@
    "format": "lemma-input/1",
    "spec": "(1) ΔH [kJ/mol]：-95\n(2) ΔH [kJ/mol]：-645\n(3) ΔH [kJ/mol]：-455\n(4) 記述：第2イオン化エネルギーの投資を2価陽イオンの大きな格子エンタルピーの増加が上回るため，不均化して MgCl2 になる"
   },
+  "atlas": [
+   "law.born-haber"
+  ],
+  "technique_main": "th-state-path",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ボルン＝ハーバーサイクル",

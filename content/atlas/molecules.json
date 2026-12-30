@@ -1,0 +1,104 @@
+{
+ "schema": "cartesia.atlas/1",
+ "section": "molecules",
+ "name": "分子・化学構造",
+ "desc": "立体異性と配座",
+ "order": 3,
+ "items": [
+  {
+   "id": "con.stereoisomers",
+   "kind": "concept",
+   "name": "立体中心とメソ体",
+   "aliases": [
+    "立体異性体",
+    "不斉炭素",
+    "キラル中心",
+    "メソ体",
+    "エナンチオマー",
+    "ジアステレオマー"
+   ],
+   "field": "OR-02",
+   "summary": "立体中心が n 個あれば、立体異性体は最大で 2ⁿ 個。分子の中に対称面などがあると、鏡像と重なる配置（メソ体）ができ、数は減る。",
+   "tex": "N\\le 2^{\\,n}",
+   "figure": {
+    "id": "or-stereo",
+    "caption": "(1) 酒石酸と (2) 2-ブロモ-3-クロロブタン（立体は示していない）"
+   },
+   "conditions": [
+    {
+     "text": "2ⁿ は、立体中心がそれぞれ独立に2つの配置をとれるときの最大の数"
+    },
+    {
+     "text": "二重結合の E/Z や、環のシス・トランスも、立体中心と同じように数える"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "con.octahedral-isomers"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "立体中心をもつ分子は、必ずキラルである",
+     "right": "メソ体は立体中心をもつが、鏡像と重なるので光学不活性"
+    },
+    {
+     "wrong": "R 体は、いつも偏光を右に回す",
+     "right": "R/S は置換基の優先順位で決めた記号。旋光の向き（＋/−）は測って決める量で、対応は無い"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.cyclohexane-chair",
+   "kind": "concept",
+   "name": "シクロヘキサンのいす形配座",
+   "aliases": [
+    "いす形配座",
+    "アキシアル",
+    "エクアトリアル",
+    "環反転",
+    "A 値"
+   ],
+   "field": "OR-02",
+   "summary": "シクロヘキサンは、ひずみの小さいいす形をとる。環を反転すると、アキシアルとエクアトリアルが入れ替わる。大きな置換基はエクアトリアルの方が安定。",
+   "tex": "\\begin{gathered}K=\\frac{[\\text{エクアトリアル}]}{[\\text{アキシアル}]}=e^{A/RT}\\\\[6pt] (A:\\ \\text{A 値})\\end{gathered}",
+   "figure": {
+    "id": "or-cyclohexane-chair",
+    "caption": "メチルシクロヘキサンの2つのいす形配座"
+   },
+   "conditions": [
+    {
+     "text": "置換基が1つの環での比較。2つ以上あるときは、それぞれの A 値と、置換基どうしの反発を考える"
+    },
+    {
+     "text": "室温では反転が速く、2つの配座は分けて取り出せない"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "law.boltzmann"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "環が反転すると、シス体がトランス体に変わる",
+     "right": "反転で入れ替わるのはアキシアルとエクアトリアルだけ。環の上側にある置換基は上側のままなので、シス・トランスは変わらない"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  }
+ ]
+}

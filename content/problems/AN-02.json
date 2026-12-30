@@ -28,6 +28,11 @@
    "format": "lemma-input/1",
    "spec": "(1) s [mol/L]：≈1.34e-5\n(2) s [mol/L]：≈1.8e-8"
   },
+  "atlas": [
+   "law.mass-action"
+  ],
+  "technique_main": "eq-ice",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "溶解度積",
@@ -77,6 +82,9 @@
    "format": "lemma-input/1",
    "spec": "(1) s [mol/L]：≈6.50e-5\n(2) 記述：Ag2CrO4\n(3) [mol/L]：≈6.1e-3"
   },
+  "atlas": [
+   "law.mass-action"
+  ],
   "methods": [],
   "tags": [
    "溶解度積",
@@ -126,6 +134,11 @@
    "format": "lemma-input/1",
    "spec": "(1) K'：≈1.6e10 (3%)\n(2) pCa：≈6.25 ±0.03abs\n(3) 記述：EDTA がプロトン化して α(Y4−) が小さくなり K' が下がるため"
   },
+  "atlas": [
+   "law.mass-action"
+  ],
+  "technique_main": "eq-add-reactions",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "キレート滴定",
@@ -272,6 +285,11 @@
    "format": "lemma-input/1",
    "spec": "(1) K：≈2.9e-3 (3%)\n(2) s [mol/L]：≈0.048 (3%)\n(3) ≈3.6e3 (4%)"
   },
+  "atlas": [
+   "law.mass-action"
+  ],
+  "technique_main": "eq-add-reactions",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "錯形成",
@@ -311,7 +329,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$K_{sp}=s\\left(\\dfrac{2sK_a}{K_a+[\\mathrm H^+]}\\right)^2$ より $s=s_0\\left(1+\\dfrac{[\\mathrm H^+]}{K_a}\\right)^{2/3}$，$s_0=(K_{sp}/4)^{1/3}$．\n\n(1) $s_0=(3.9\\times10^{-11}/4)^{1/3}=\\boldsymbol{2.1\\times10^{-4}\\,\\mathrm M}$．\n\n(2) $1+10^{-2}/6.8\\times10^{-4}=15.7$，$s=2.14\\times10^{-4}\\times15.7^{2/3}=\\boldsymbol{1.3\\times10^{-3}\\,\\mathrm M}$．\n\n(3) $(1+[\\mathrm H^+]/K_a)^{2/3}=2$ より $1+[\\mathrm H^+]/K_a=2^{3/2}=2.83$，$[\\mathrm H^+]=1.24\\times10^{-3}$，$\\mathrm{pH}=\\boldsymbol{2.91}$．\n\n陰イオンが弱酸の共役塩基である塩は酸に溶けやすくなる．歯のエナメル質（ヒドロキシアパタイト）が酸で溶け，フッ化物（フルオロアパタイト，HF の $\\mathrm pK_a$ がリン酸より低い）で溶けにくくなるのも同じ考え方である．"
+    "tex": "$K_{sp}=s\\left(\\dfrac{2sK_a}{K_a+[\\mathrm H^+]}\\right)^2$ より $s=s_0\\left(1+\\dfrac{[\\mathrm H^+]}{K_a}\\right)^{2/3}$，$s_0=(K_{sp}/4)^{1/3}$．\n\n(1) $s_0=(3.9\\times10^{-11}/4)^{1/3}=\\boldsymbol{2.1\\times10^{-4}\\,\\mathrm M}$．\n\n(2) $1+10^{-2}/6.8\\times10^{-4}=15.7$，$s=2.14\\times10^{-4}\\times15.7^{2/3}=\\boldsymbol{1.3\\times10^{-3}\\,\\mathrm M}$．\n\n(3) $(1+[\\mathrm H^+]/K_a)^{2/3}=2$ より $1+[\\mathrm H^+]/K_a=2^{3/2}=2.83$，$[\\mathrm H^+]=1.24\\times10^{-3}$，$\\mathrm{pH}=\\boldsymbol{2.91}$．\n\n陰イオンが弱酸の共役塩基である塩は酸に溶けやすくなる．歯のエナメル質（ヒドロキシアパタイト）が酸で溶け，フッ化物で溶けにくくなる（フルオロアパタイトになり，$\\mathrm{OH^-}$ がずっと弱い塩基の $\\mathrm F^-$ に置き換わる）のも同じ考え方である．フルオロアパタイトは溶解度積そのものも小さく，これも溶けにくい理由になる．"
    }
   ],
   "idea": {
@@ -369,6 +387,11 @@
    "format": "lemma-input/1",
    "spec": "(1) pH：≈3.39 ±0.03abs\n(2) [Cu2+] [mol/L]：≈1.0e-21\n(3) 記述：S2− 濃度が [H+]^2 に反比例するので，酸性では K_sp の小さい硫化物だけを沈殿させ分離できる"
   },
+  "atlas": [
+   "law.mass-action"
+  ],
+  "technique_main": "eq-add-reactions",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "分別沈殿",

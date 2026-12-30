@@ -29,6 +29,11 @@
    "format": "lemma-input/1",
    "spec": "(1) {α+β, α-β}\n(2) c：1/sqrt(2)"
   },
+  "atlas": [
+   "con.huckel"
+  ],
+  "technique_main": "qc-secular",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "固有値",
@@ -60,7 +65,7 @@
   "unit": "3×3 の行列式と固有値",
   "topic": "アリル系",
   "statement": {
-   "tex": "アリル基（3つの炭素が一直線につながった $\\pi$ 系）の永年行列式は，$x=\\dfrac{\\alpha-E}{\\beta}$ として\n\\[\\begin{vmatrix}x&1&0\\\\ 1&x&1\\\\ 0&1&x\\end{vmatrix}=0\\]\nである（$\\beta<0$）．\n\\begin{enumerate}\n\\item 行列式を展開して $x$ についての方程式を作り，解 $x$ をすべて求めよ．\n\\item 最も低いエネルギー $E$ を $\\alpha,\\beta$ で表せ．\n\\item アリルアニオン（$\\pi$ 電子4個）の全 $\\pi$ 電子エネルギーを $\\alpha,\\beta$ で表せ．\n\\end{enumerate}"
+   "tex": "アリル基（3つの炭素が枝分かれせずに並ぶ $\\pi$ 系）の永年行列式は，$x=\\dfrac{\\alpha-E}{\\beta}$ として\n\\[\\begin{vmatrix}x&1&0\\\\ 1&x&1\\\\ 0&1&x\\end{vmatrix}=0\\]\nである（$\\beta<0$）．\n\\begin{enumerate}\n\\item 行列式を展開して $x$ についての方程式を作り，解 $x$ をすべて求めよ．\n\\item 最も低いエネルギー $E$ を $\\alpha,\\beta$ で表せ．\n\\item アリルアニオン（$\\pi$ 電子4個）の全 $\\pi$ 電子エネルギーを $\\alpha,\\beta$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1) $x=0,\\ \\pm\\sqrt2$ \\quad (2) $E=\\alpha+\\sqrt2\\beta$ \\quad (3) $4\\alpha+2\\sqrt2\\beta$"
@@ -79,6 +84,11 @@
    "format": "lemma-input/1",
    "spec": "(1) {0, sqrt(2), -sqrt(2)}\n(2) E：α+sqrt(2)β\n(3) E：4α+2sqrt(2)β"
   },
+  "atlas": [
+   "con.huckel"
+  ],
+  "technique_main": "qc-secular",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "行列式",
@@ -228,6 +238,8 @@
    "format": "lemma-input/1",
    "spec": "(1) {sqrt(ε^2+V^2), -sqrt(ε^2+V^2)}\n(2) θ：pi/8\n(3) cos^2θ：(2+sqrt(2))/4"
   },
+  "technique_main": "qc-secular",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "対角化",
@@ -277,6 +289,8 @@
    "format": "lemma-input/1",
    "spec": "(1) {(α+β)/(1+s), (α-β)/(1-s)}\n(2) (1/sqrt(1+s)+1/sqrt(1-s))/2\n(3) (1/sqrt(1+s)-1/sqrt(1-s))/2"
   },
+  "technique_main": "qc-secular",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "一般化固有値問題",

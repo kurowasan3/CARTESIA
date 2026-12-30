@@ -55,9 +55,10 @@ for (const k of Object.keys(PERSONAS)) {
   const cc = M.techCandidates(fresh(), [A2, B2, C2], CAT.entryById, now);
   ok(cc.fresh.length === 0, '前提が循環・欠損した解法は「まだ学んでいない解法」に出さない（止まらずに終わる）');
   // 同じ問題が複数の理由に当たる：復習の時期で、要復習の解法の問題でもある
-  const rt = T.list.find(t => t.main.length > 20);
-  if (!rt) ok(T.list.length === 0, '（解法カードがまだ無いので、解法と復習が重なる場合の検査は省く）');
-  else {
+  // Lemma は主な問題が20問を超えるカードを使う。CARTESIA のカードは1枚3〜11問なので、いちばん多いカードを使う（検査の中身は同じ）
+  const rt = T.list.slice().sort((x, y) => y.main.length - x.main.length)[0];
+  ok(rt && rt.main.length >= 5, '主な問題が5問以上の解法カードがある');
+  {
   const s3 = withDue([CAT.entryById.get(rt.main[0])]);
   s3.log.push({ p: rt.main[1], t: now - 86400000 * 2, g: 1 }, { p: rt.main[2], t: now - 86400000 * 2, g: 1 });
   const CX = new Map(T.list.map(t => [t.id, M.makeCtx(t, CAT.entryById, T.byProblem)]));

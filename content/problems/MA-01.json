@@ -29,6 +29,8 @@
    "format": "lemma-input/1",
    "spec": "(1) x：a e^(-k t)\n(2) t_{1/2}：ln(2)/k\n(3) t_{1/2} [s]：≈30.0"
   },
+  "technique_main": "kn-rate-law",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "変数分離",
@@ -227,6 +229,8 @@
    "format": "lemma-input/1",
    "spec": "(1) {0, -(k_1+k_2)}\n(2) x：a (k_2+k_1 e^(-(k_1+k_2) t))/(k_1+k_2)\n(3) τ：1/(k_1+k_2)"
   },
+  "technique_main": "qc-secular",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "固有値",
@@ -277,6 +281,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述：ラグランジアンを p_i で微分して p_i ∝ e^{-βE_i}\n(2) U：ε/(e^(β ε)+1)\n(3) C：k_B (β ε)^2 e^(β ε)/(e^(β ε)+1)^2"
   },
+  "atlas": [
+   "law.boltzmann",
+   "con.entropy"
+  ],
   "methods": [],
   "tags": [
    "ラグランジュの未定乗数法",

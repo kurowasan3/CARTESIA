@@ -28,6 +28,13 @@
    "format": "lemma-input/1",
    "spec": "(1) 3\n(2) 1\n(3) 2"
   },
+  "atlas": [
+   "spec.h-nmr"
+  ],
+  "technique_main": null,
+  "technique_support": [
+   "or-structure"
+  ],
   "methods": [],
   "tags": [
    "NMR",
@@ -76,6 +83,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 5\n(2) 3\n(3) 4"
   },
+  "technique_main": null,
+  "technique_support": [
+   "or-structure"
+  ],
   "methods": [],
   "tags": [
    "13C NMR",
@@ -163,7 +174,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) C（12）と O（16）は偶数の質量で偶数の結合をもち，H（1）は奇数の質量で1本の結合をもつ．N（14）は偶数の質量なのに3本（奇数）の結合をもつので，N が1つ入るごとに H の数（＝質量の偶奇）が1つずれる．分子量が奇数なら N は $\\boldsymbol{奇数}$．\n\n(2) $6-\\dfrac{15}{2}+\\dfrac12+1=\\boldsymbol0$．飽和のアミン（例：トリエチルアミン）．\n\n(3) $7-8+1+1=\\boldsymbol1$．分子量 128 は偶数で，N が2つ（偶数）なので窒素則と合う．環か二重結合が1つある（例：ピペラジンの誘導体）．\n\n窒素則は分子イオンかどうかの判定にも使える．分子イオン（ラジカルカチオン）は偶数の質量なのに，主なフラグメント（偶数電子のイオン）は奇数の質量になる．"
+    "tex": "(1) C（12）と O（16）は偶数の質量で偶数の結合をもち，H（1）は奇数の質量で1本の結合をもつ．N（14）は偶数の質量なのに3本（奇数）の結合をもつので，N が1つ入るごとに H の数（＝質量の偶奇）が1つずれる．分子量が奇数なら N は $\\boldsymbol{奇数}$．\n\n(2) $6-\\dfrac{15}{2}+\\dfrac12+1=\\boldsymbol0$．飽和のアミン（例：トリエチルアミン）．\n\n(3) $7-8+1+1=\\boldsymbol1$．分子量 128 は偶数で，N が2つ（偶数）なので窒素則と合う．環か二重結合が1つある（例：ピペラジンの誘導体）．\n\n窒素則は分子イオンかどうかの判定にも使える．N を含まない化合物では，分子イオン（ラジカルカチオン）は偶数の質量だが，結合が1本切れてできる主なフラグメント（偶数電子のイオン）は奇数の質量になる．"
    }
   ],
   "idea": {
@@ -227,6 +238,11 @@
     "id": "or-ir-c3h6o"
    }
   ],
+  "atlas": [
+   "spec.ir"
+  ],
+  "technique_main": "or-structure",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "IRスペクトル",
@@ -275,6 +291,12 @@
    "format": "lemma-input/1",
    "spec": "(1) 5\n(2) 記述：アセトフェノン\n(3) 記述：C=O がベンゼン環と共役して結合次数が下がるため"
   },
+  "atlas": [
+   "spec.ir",
+   "spec.h-nmr"
+  ],
+  "technique_main": "or-structure",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "構造決定",
@@ -319,12 +341,19 @@
    }
   ],
   "idea": {
-   "tex": "α 開裂はカルボニルの両隣，マクラファティは γ-H の移動と β–γ の切断．抜けるアルケンで異性体を区別．"
+   "tex": "α 開裂はカルボニルの両隣，マクラファティは γ-H の移動と α–β の切断．抜けるアルケンで異性体を区別．"
   },
   "grading": {
    "format": "lemma-input/1",
    "spec": "(1) m/z：58\n(2) m/z：{43, 85}\n(3) m/z：72"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-mclafferty",
+    "caption": "六員環を経る水素の移動と、残るイオン"
+   }
+  ],
   "methods": [],
   "tags": [
    "質量分析",
@@ -432,6 +461,11 @@
     "caption": "X（酢酸エチル）の各 H の化学シフト"
    }
   ],
+  "atlas": [
+   "spec.h-nmr"
+  ],
+  "technique_main": "or-structure",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "1H NMR",
@@ -530,6 +564,11 @@
    "format": "lemma-input/1",
    "spec": "(1) 1\n(2) 記述：酢酸エチル（OCH2 の四重線が δ 4.1 にあり，プロピオン酸メチルなら OCH3 一重線が 3.7）\n(3) 4\n(4) 記述：CH3CO+（アシリウムイオン）"
   },
+  "atlas": [
+   "spec.h-nmr"
+  ],
+  "technique_main": "or-structure",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "構造決定",

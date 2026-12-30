@@ -186,11 +186,13 @@ class Fig:
         self.circle(x, y, r, color=color, fill=color, sw=0)
 
     # ---------------------------------------------------------------- 書き出し
-    def svg(self):
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" width="{self.w}" height="{self.h}">'
+    def svg(self, alt=None):
+        title = f'<title>{html.escape(alt, quote=False)}</title>' if alt else ''
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" width="{self.w}" height="{self.h}">' + title
                 + ''.join(self.items) + '</svg>\n')
 
-    def save(self, fid):
+    def save(self, fid, alt=None):
+        """alt は <title> に入れる（build_app_data.py が読んで，画面の img の代替テキストにする）"""
         OUT.mkdir(exist_ok=True)
-        (OUT / f'{fid}.svg').write_text(self.svg(), encoding='utf-8')
+        (OUT / f'{fid}.svg').write_text(self.svg(alt), encoding='utf-8')
         return fid

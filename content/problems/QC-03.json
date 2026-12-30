@@ -28,6 +28,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 4\n(2) 5\n(3) 6"
   },
+  "technique_main": "qc-fill",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "電子配置",
@@ -313,7 +315,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $-4+\\frac58\\times2=\\boldsymbol{-\\dfrac{11}{4}}=-2.75\\,E_h$．\n\n(2) $\\dfrac{dE}{d\\zeta}=2\\zeta-4+\\frac58=0$ より $\\boldsymbol{\\zeta=\\dfrac{27}{16}}=1.6875$．他方の電子が核電荷を $5/16$ だけ遮蔽する．\n\n(3) $E=\\zeta^2-\\frac{27}{8}\\zeta=-\\zeta^2=\\boldsymbol{-\\left(\\dfrac{27}{16}\\right)^2}=-2.848\\,E_h$（正確な値 $-2.9037$）．\n\n(4) $(2.848-2)\\times27.21=\\boldsymbol{23.1\\,\\mathrm{eV}}$．残る誤差 約 $1.5\\,\\mathrm{eV}$ は，2電子が互いに避け合う「電子相関」を1電子の軌道の積では表せないことによる（ハートリー＝フォック極限でも $-2.8617$）．"
+    "tex": "(1) $-4+\\frac58\\times2=\\boldsymbol{-\\dfrac{11}{4}}=-2.75\\,E_h$．\n\n(2) $\\dfrac{dE}{d\\zeta}=2\\zeta-4+\\frac58=0$ より $\\boldsymbol{\\zeta=\\dfrac{27}{16}}=1.6875$．他方の電子が核電荷を $5/16$ だけ遮蔽する．\n\n(3) $E=\\zeta^2-\\frac{27}{8}\\zeta=-\\zeta^2=\\boldsymbol{-\\left(\\dfrac{27}{16}\\right)^2}=-2.848\\,E_h$（正確な値 $-2.9037$）．\n\n(4) $(2.848-2)\\times27.21=\\boldsymbol{23.1\\,\\mathrm{eV}}$．残る誤差は約 $1.5\\,\\mathrm{eV}$．このうち約 $0.4\\,\\mathrm{eV}$ は軌道の形を1つの指数関数に限ったためで，軌道を最もよくした極限（ハートリー＝フォック極限，$-2.8617\\,E_h$）では消える．残りの約 $1.1\\,\\mathrm{eV}$ は，2電子が互いに避け合う「電子相関」を1電子の軌道の積では表せないことによる．"
    }
   ],
   "idea": {
@@ -323,6 +325,8 @@
    "format": "lemma-input/1",
    "spec": "(1) -11/4\n(2) ζ：27/16\n(3) E：-(27/16)^2\n(4) IE [eV]：≈23.1"
   },
+  "technique_main": "qc-variation",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "変分法",

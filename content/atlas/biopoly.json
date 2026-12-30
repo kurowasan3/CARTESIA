@@ -1,0 +1,194 @@
+{
+ "schema": "cartesia.atlas/1",
+ "section": "biopoly",
+ "name": "生化学・高分子",
+ "desc": "生体分子の結合・高分子の構造と分布",
+ "order": 6,
+ "items": [
+  {
+   "id": "bio.peptide-bond",
+   "kind": "biomolecule",
+   "name": "ペプチド結合",
+   "aliases": [
+    "アミド結合",
+    "ジペプチド",
+    "ペプチド"
+   ],
+   "field": "BC-01",
+   "summary": "アミノ酸のカルボキシ基と、別のアミノ酸のアミノ基から水が取れてできるアミド結合。共鳴のために C–N 結合が二重結合の性質をもち、まわりの原子が1つの平面に並ぶ。",
+   "tex": "\\begin{gathered}\\mathrm{{-}COOH+H_2N{-}}\\\\ \\longrightarrow\\mathrm{{-}CO{-}NH{-}+H_2O}\\end{gathered}",
+   "figure": {
+    "id": "bc-dipeptide",
+    "caption": "ジペプチドの例"
+   },
+   "conditions": [
+    {
+     "text": "n 個のアミノ酸の鎖では n−1 個（環状なら n 個）"
+    },
+    {
+     "text": "中性の水の中では、加水分解は熱力学的には有利だが、とても遅い"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {},
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "アミド結合の窒素は、アミンと同じように塩基性である",
+     "right": "非共有電子対がカルボニル基と共鳴しているので、塩基性はとても弱い"
+    },
+    {
+     "wrong": "ペプチド結合のまわりは、自由に回転できる",
+     "right": "C–N は二重結合の性質をもつので回りにくい。主鎖で回れるのは、α 炭素の両側の結合（φ と ψ）"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.cooperative-binding",
+   "kind": "concept",
+   "name": "協同的結合とヒルの式",
+   "aliases": [
+    "協同性",
+    "ヒルの式",
+    "ヒル係数",
+    "ヘモグロビン",
+    "アロステリック"
+   ],
+   "field": "BC-02",
+   "summary": "1か所に結合すると、ほかの部位の結合しやすさが変わる現象。結合が強まる向き（正の協同性）なら曲線は S 字になり、狭い濃度の範囲で結合と放出を切り替えられる。",
+   "tex": "\\theta=\\frac{p^{\\,n}}{P_{50}^{\\,n}+p^{\\,n}}",
+   "figure": {
+    "id": "bc-hill",
+    "caption": "酸素飽和度の曲線。ヒル係数 2.8 と 1 の比較（計算で描いた）"
+   },
+   "conditions": [
+    {
+     "text": "ヒルの式は、結合の途中の状態を省いた経験的な式。飽和度が 0 や 1 に近い所では合わない"
+    },
+    {
+     "text": "ヒル係数 n は、協同性の強さの目安"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "law.langmuir"
+    ]
+   },
+   "calc": [],
+   "sim": [
+    "sim.preset.hill"
+   ],
+   "misconceptions": [
+    {
+     "wrong": "ヒル係数は、結合部位の数である",
+     "right": "部位の数は上限で、ふつうはそれより小さい。ヘモグロビンは部位が4つあるが、n は約 2.8"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.repeat-unit",
+   "kind": "concept",
+   "name": "高分子の繰り返し単位と単量体",
+   "aliases": [
+    "繰り返し単位",
+    "付加重合",
+    "縮合重合",
+    "単量体",
+    "重合度"
+   ],
+   "field": "PO-01",
+   "summary": "高分子の構造は、繰り返し単位で表す。主鎖が炭素だけなら付加重合、主鎖にエステルやアミドがあれば縮合重合でできたものが多く、結合を切り戻せば単量体が分かる。",
+   "tex": "\\begin{gathered}\\bar X_n=\\frac{\\bar M_n}{M_0}\\\\[6pt] (M_0:\\ \\text{構造単位の平均のモル質量})\\end{gathered}",
+   "figure": {
+    "id": "po-polymers",
+    "caption": "2つの高分子の繰り返し単位"
+   },
+   "conditions": [
+    {
+     "text": "2種類の単量体からできる縮合系の高分子では、構造単位を単量体の残基で数えるか、繰り返し単位で数えるかを確かめる（2倍違う）"
+    },
+    {
+     "text": "アミドやエステルが主鎖にあっても、環状の単量体の開環重合でできるものもある（ナイロン6など）"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {
+    "related": [
+     "con.most-probable-distribution",
+     "bio.peptide-bond"
+    ]
+   },
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "高分子の1本1本は、どれも同じ長さである",
+     "right": "合成高分子には長さの分布があり、分子量は平均で表す"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  },
+  {
+   "id": "con.most-probable-distribution",
+   "kind": "concept",
+   "name": "逐次重合の最確分布",
+   "aliases": [
+    "最確分布",
+    "フローリー分布",
+    "カロザースの式",
+    "数平均",
+    "重量平均",
+    "分散度"
+   ],
+   "field": "PO-02",
+   "summary": "2官能性の単量体を逐次重合したときの、重合度の分布。どの官能基も同じ確率 p で反応しているとすると、鎖の長さの分布と平均が p だけで決まる。",
+   "tex": "\\begin{gathered}N_x\\propto(1-p)\\,p^{x-1}\\\\[6pt] \\bar X_n=\\frac1{1-p}\\\\[6pt] \\bar X_w=\\frac{1+p}{1-p}\\end{gathered}",
+   "figure": {
+    "id": "po-flory",
+    "caption": "反応率 0.99 の例（それぞれの最大を 1 とした、計算で描いた）"
+   },
+   "conditions": [
+    {
+     "text": "官能基の反応しやすさが、鎖の長さによらない"
+    },
+    {
+     "text": "2種類の官能基の数がちょうど等しく、環ができない"
+    },
+    {
+     "text": "反応率が 1 に近いと、分散度 X_w/X_n は 2 に近づく"
+    }
+   ],
+   "derivation": [],
+   "facts": {},
+   "links": {},
+   "calc": [],
+   "sim": [],
+   "misconceptions": [
+    {
+     "wrong": "反応率 95 % なら、十分に長い高分子ができている",
+     "right": "数平均重合度は 1/(1−0.95) = 20 しかない。長くするには、99 % を超える反応率が要る"
+    },
+    {
+     "wrong": "いちばん本数の多い鎖は、平均の長さの鎖である",
+     "right": "本数でいちばん多いのは、いつも単量体。質量で見ると、平均の近くに山ができる"
+    }
+   ],
+   "cards": "auto",
+   "reviewed": false,
+   "sources": []
+  }
+ ]
+}

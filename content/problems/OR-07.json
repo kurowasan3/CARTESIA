@@ -28,6 +28,11 @@
    "format": "lemma-input/1",
    "spec": "(1) ≈0.9995 (0.01%)\n(2) ≈1.4e-3\n(3) 記述：アルキル基の電子供与でカルボニルが安定化し，付加体では立体的に混み合うため"
   },
+  "atlas": [
+   "law.mass-action"
+  ],
+  "technique_main": "or-nu-e",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "カルボニル",
@@ -77,6 +82,11 @@
    "format": "lemma-input/1",
    "spec": "(1) 4\n(2) 記述：ベンズアルデヒドは α 水素がなくエノラートにならず，求電子性も高いため"
   },
+  "atlas": [
+   "rx.aldol"
+  ],
+  "technique_main": "or-nu-e",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "アルドール反応",
@@ -184,6 +194,11 @@
     "id": "or-grignard-ans"
    }
   ],
+  "atlas": [
+   "rx.grignard"
+  ],
+  "technique_main": "or-nu-e",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "グリニャール反応",
@@ -240,8 +255,18 @@
    {
     "at": "s",
     "id": "or-aldol-ans"
+   },
+   {
+    "at": "s",
+    "id": "or-aldol-mech",
+    "caption": "A ができる機構"
    }
   ],
+  "atlas": [
+   "rx.aldol"
+  ],
+  "technique_main": "or-nu-e",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "アルドール反応",
@@ -280,7 +305,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 酢酸エチル（\\texttt{CCOC(C)=O}）．\n\n(2) $\\mathrm{CH_3COOH+C_2H_5OH\\rightleftarrows CH_3COOC_2H_5+H_2O}$（分子式では $\\mathrm{C_2H_4O_2+C_2H_6O\\rightleftarrows C_4H_8O_2+H_2O}$）．\n\n(3) エステルを $x\\,\\mathrm{mol}$ とすると，体積は約分されて\n\\[K=\\frac{x^2}{(1.0-x)^2}=4.0\\quad\\Longrightarrow\\quad\\frac{x}{1.0-x}=2.0,\\qquad x=\\boldsymbol{\\frac23\\,\\mathrm{mol}}\\]\n\n硫酸は触媒（カルボニル O をプロトン化して求電子性を上げる）であり，脱水剤として水を除くことで平衡を右にずらす役目もある．$\\mathrm{^{18}O}$ で標識したエタノールを使うと $\\mathrm{^{18}O}$ はエステルに入り，水には入らない（酸の OH が抜ける）．"
+    "tex": "(1) 酢酸エチル（\\texttt{CCOC(C)=O}）．\n\n(2) $\\mathrm{CH_3COOH+C_2H_5OH\\rightleftarrows CH_3COOC_2H_5+H_2O}$（分子式では $\\mathrm{C_2H_4O_2+C_2H_6O\\rightleftarrows C_4H_8O_2+H_2O}$）．\n\n(3) エステルを $x\\,\\mathrm{mol}$ とすると，体積は約分されて\n\\[K=\\frac{x^2}{(1.0-x)^2}=4.0\\quad\\Longrightarrow\\quad\\frac{x}{1.0-x}=2.0,\\qquad x=\\boldsymbol{\\frac23\\,\\mathrm{mol}}\\]\n\n硫酸は触媒（カルボニル O をプロトン化して求電子性を上げる）であり，平衡定数は変えない．多量に使うと，水を取り込んで平衡を右にずらす働きもする（この問題は少量なので考えない）．$\\mathrm{^{18}O}$ で標識したエタノールを使うと $\\mathrm{^{18}O}$ はエステルに入り，水には入らない（酸の OH が抜ける）．"
    }
   ],
   "idea": {
@@ -290,6 +315,11 @@
    "format": "lemma-input/1",
    "spec": "(1) エステル：構造式 CCOC(C)=O\n(2) 反応式 CH3COOH + C2H5OH <=> CH3COOC2H5 + H2O\n(3) エステル [mol]：2/3"
   },
+  "atlas": [
+   "law.mass-action"
+  ],
+  "technique_main": "eq-ice",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "エステル化",
@@ -319,7 +349,7 @@
   "theme": "ケト–エノール互変異性",
   "topic": "ケト–エノール互変異性",
   "statement": {
-   "tex": "\\begin{enumerate}\n\\item 2,4-ペンタンジオンのエノール化の平衡定数 $K=[\\text{エノール}]/[\\text{ケト}]$ が非極性溶媒中で $4.0$ である．エノールの割合を求めよ．\n\\item アセトンでは $K\\approx6\\times10^{-9}$ である．2,4-ペンタンジオンのエノールが特に安定な理由を2つ述べよ．\n\\item 水中では 2,4-ペンタンジオンのエノールの割合が下がる理由を述べよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n\\item 2,4-ペンタンジオンのエノール化の平衡定数 $K=[\\text{エノール}]/[\\text{ケト}]$ が，ある有機溶媒中で $4.0$ である．エノールの割合を求めよ．\n\\item アセトンでは $K\\approx6\\times10^{-9}$ である．2,4-ペンタンジオンのエノールが特に安定な理由を2つ述べよ．\n\\item 水中では 2,4-ペンタンジオンのエノールの割合が下がる理由を述べよ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1) $0.80$ \\quad (2)(3) 解説参照"
@@ -338,6 +368,13 @@
    "format": "lemma-input/1",
    "spec": "(1) 0.80\n(2) 記述：C=C と C=O の共役，および分子内水素結合（6 員環）\n(3) 記述：水との分子間水素結合が分子内水素結合と競合し，極性の高いケト形が溶媒和で安定化されるため"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-enol-chelate",
+    "caption": "エノール形の共役と分子内水素結合"
+   }
+  ],
   "methods": [],
   "tags": [
    "ケト-エノール互変異性",
@@ -387,6 +424,18 @@
    "format": "lemma-input/1",
    "spec": "(1) 2\n(2) [g]：≈19.8\n(3) 記述：中間体のケトンの方がエステルより求電子性が高く，すぐ2分子目と反応するため"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-grignard-ester",
+    "caption": "2分子のグリニャール試薬の付加"
+   }
+  ],
+  "atlas": [
+   "rx.grignard"
+  ],
+  "technique_main": "or-nu-e",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "グリニャール反応",
@@ -436,6 +485,13 @@
    "format": "lemma-input/1",
    "spec": "(1) ≈89 (5%)\n(2) 記述：律速段階で負電荷が生じる（OH− の付加による四面体中間体の生成）\n(3) 記述：四面体中間体（可逆に生成）\n(4) 記述：エタノール（アシル–酸素結合が切れる）"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-ester-hydrolysis",
+    "caption": "四面体中間体を経る加水分解"
+   }
+  ],
   "methods": [],
   "tags": [
    "エステル加水分解",

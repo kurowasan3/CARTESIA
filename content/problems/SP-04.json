@@ -28,6 +28,9 @@
    "format": "lemma-input/1",
    "spec": "(1) δ [ppm]：7.30\n(2) [Hz]：4380\n(3) 記述：周波数差は磁場に比例するので，比で表すと装置によらない"
   },
+  "atlas": [
+   "spec.h-nmr"
+  ],
   "methods": [],
   "tags": [
    "NMR",
@@ -123,6 +126,13 @@
    "format": "lemma-input/1",
    "spec": "(1) 1:3:3:1\n(2) 7\n(3) 12"
   },
+  "atlas": [
+   "spec.h-nmr"
+  ],
+  "technique_main": null,
+  "technique_support": [
+   "or-structure"
+  ],
   "methods": [],
   "tags": [
    "NMR",
@@ -171,6 +181,11 @@
    "format": "lemma-input/1",
    "spec": "(1) ν [MHz]：≈400\n(2) ν [MHz]：≈100.7 (1%)\n(3) ΔN/N：≈3.2e-5 (3%)"
   },
+  "atlas": [
+   "law.boltzmann"
+  ],
+  "technique_main": "sm-boltzmann",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "NMR",
@@ -251,7 +266,7 @@
   "unit": "動的 NMR",
   "topic": "合体温度から回転障壁",
   "statement": {
-   "tex": "$N,N$-ジメチルホルムアミドの2つのメチル基は，C–N 結合の回転が遅いと別々のシグナル（$400\\,\\mathrm{MHz}$ で $\\Delta\\nu=50.0\\,\\mathrm{Hz}$ 離れる）を与え，昇温すると $T_c=330\\,\\mathrm K$ で1本に合体した．合体点での交換速度定数は $k_c=\\dfrac{\\pi\\Delta\\nu}{\\sqrt2}$ である．$k_B=1.381\\times10^{-23}\\,\\mathrm{J/K}$，$h=6.626\\times10^{-34}\\,\\mathrm{J\\,s}$，$R=8.314$ とする．\n\\begin{enumerate}\n\\item $k_c$（$\\mathrm{s^{-1}}$）を有効数字3桁で求めよ．\n\\item アイリングの式 $k=\\dfrac{k_BT}{h}e^{-\\Delta G^\\ddagger/RT}$ から $\\Delta G^\\ddagger$（kJ/mol）を有効数字3桁で求めよ．\n\\item 同じ試料を $600\\,\\mathrm{MHz}$ の装置で測ると，合体温度は高くなるか低くなるか．理由とともに答えよ．\n\\end{enumerate}"
+   "tex": "ある $N,N$-ジメチルアミドの窒素につく2つのメチル基は，C–N 結合の回転が遅いと別々のシグナル（$400\\,\\mathrm{MHz}$ で $\\Delta\\nu=50.0\\,\\mathrm{Hz}$ 離れる）を与え，昇温すると $T_c=330\\,\\mathrm K$ で1本に合体した．合体点での交換速度定数は $k_c=\\dfrac{\\pi\\Delta\\nu}{\\sqrt2}$ である．$k_B=1.381\\times10^{-23}\\,\\mathrm{J/K}$，$h=6.626\\times10^{-34}\\,\\mathrm{J\\,s}$，$R=8.314$ とする．\n\\begin{enumerate}\n\\item $k_c$（$\\mathrm{s^{-1}}$）を有効数字3桁で求めよ．\n\\item アイリングの式 $k=\\dfrac{k_BT}{h}e^{-\\Delta G^\\ddagger/RT}$ から $\\Delta G^\\ddagger$（kJ/mol）を有効数字3桁で求めよ．\n\\item 同じ試料を $600\\,\\mathrm{MHz}$ の装置で測ると，合体温度は高くなるか低くなるか．理由とともに答えよ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1) $111\\,\\mathrm{s^{-1}}$ \\quad (2) $68.2\\,\\mathrm{kJ/mol}$ \\quad (3) 高くなる"
@@ -260,7 +275,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $k_c=\\pi\\times50.0/\\sqrt2=\\boldsymbol{111\\,\\mathrm{s^{-1}}}$．\n\n(2) $\\Delta G^\\ddagger=RT\\ln\\dfrac{k_BT}{hk_c}=8.314\\times330\\ln\\dfrac{6.88\\times10^{12}}{111}=\\boldsymbol{68.2\\,\\mathrm{kJ/mol}}$．アミドの C–N 結合が共鳴で部分的な二重結合性をもつため，回転障壁が大きい．\n\n(3) 600 MHz では $\\Delta\\nu$ が $1.5$ 倍の $75\\,\\mathrm{Hz}$ になり，合体に必要な $k_c$ も 1.5 倍になる．同じ障壁でより速い交換が必要なので，合体温度は\\textbf{高くなる}．NMR は「$\\Delta\\nu$ 程度の速さ（$10^{1}$〜$10^{3}\\,\\mathrm{s^{-1}}$）の化学交換」を測る時計である．"
+    "tex": "(1) $k_c=\\pi\\times50.0/\\sqrt2=\\boldsymbol{111\\,\\mathrm{s^{-1}}}$．\n\n(2) $\\Delta G^\\ddagger=RT\\ln\\dfrac{k_BT}{hk_c}=8.314\\times330\\ln\\dfrac{6.88\\times10^{12}}{111}=\\boldsymbol{68.2\\,\\mathrm{kJ/mol}}$．アミドの C–N 結合が共鳴で部分的な二重結合性をもつため，回転障壁が大きい．$N,N$-ジメチルホルムアミドでは約 $88\\,\\mathrm{kJ/mol}$ とさらに大きく，合体させるには $100\\,^\\circ\\mathrm C$ を超える温度が要る．\n\n(3) 600 MHz では $\\Delta\\nu$ が $1.5$ 倍の $75\\,\\mathrm{Hz}$ になり，合体に必要な $k_c$ も 1.5 倍になる．同じ障壁でより速い交換が必要なので，合体温度は\\textbf{高くなる}．NMR は「$\\Delta\\nu$ 程度の速さ（$10^{1}$〜$10^{3}\\,\\mathrm{s^{-1}}$）の化学交換」を測る時計である．"
    }
   ],
   "idea": {

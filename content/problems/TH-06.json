@@ -29,6 +29,11 @@
    "format": "lemma-input/1",
    "spec": "(1) x：7/9\n(2) HI [mol]：14/9"
   },
+  "atlas": [
+   "law.mass-action"
+  ],
+  "technique_main": "eq-ice",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "平衡定数",
@@ -78,6 +83,12 @@
    "format": "lemma-input/1",
    "spec": "(1) K：≈0.148\n(2) α：≈0.189"
   },
+  "atlas": [
+   "law.mass-action",
+   "law.dg-k"
+  ],
+  "technique_main": "eq-dg-k",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "平衡定数",
@@ -160,13 +171,13 @@
    "tex": "$\\mathrm{N_2O_4}\\rightleftharpoons2\\mathrm{NO_2}$ の $298\\,\\mathrm K$ での平衡定数は $K=0.148$，標準反応エンタルピーは $\\Delta_rH^\\circ=57.2\\,\\mathrm{kJ/mol}$（温度によらない）である．$R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$．\n\\begin{enumerate}\n\\item $350\\,\\mathrm K$ の平衡定数を有効数字3桁で求めよ．\n\\item $K=1$ となる温度（K）を有効数字3桁で求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $4.58$ \\quad (2) $320\\,\\mathrm{K}$"
+   "tex": "(1) $4.57$ \\quad (2) $325\\,\\mathrm{K}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\ln\\dfrac{K_2}{K_1}=-\\dfrac{\\Delta_rH^\\circ}{R}\\left(\\dfrac{1}{T_2}-\\dfrac{1}{T_1}\\right)=\\dfrac{57200}{8.314}\\times4.985\\times10^{-4}=3.430$．$K_2=0.148\\times30.9=\\boldsymbol{4.58}$．\n\n(2) $\\ln\\dfrac{1}{0.148}=1.909=\\dfrac{57200}{8.314}\\left(\\dfrac{1}{298}-\\dfrac1T\\right)$ より $\\dfrac1T=3.356\\times10^{-3}-2.775\\times10^{-4}$，$\\boldsymbol{T=320\\,\\mathrm K}$．\n\n吸熱反応は高温ほど $K$ が大きい（ル・シャトリエの原理の定量化）．$K=1$ の温度は $\\Delta_rG^\\circ=0$，すなわち $T=\\Delta_rH^\\circ/\\Delta_rS^\\circ$ である．"
+    "tex": "(1) $\\ln\\dfrac{K_2}{K_1}=-\\dfrac{\\Delta_rH^\\circ}{R}\\left(\\dfrac{1}{T_2}-\\dfrac{1}{T_1}\\right)=\\dfrac{57200}{8.314}\\times4.985\\times10^{-4}=3.430$．$K_2=0.148\\times30.9=\\boldsymbol{4.57}$．\n\n(2) $\\ln\\dfrac{1}{0.148}=1.911=\\dfrac{57200}{8.314}\\left(\\dfrac{1}{298}-\\dfrac1T\\right)$ より $\\dfrac1T=3.356\\times10^{-3}-2.777\\times10^{-4}=3.078\\times10^{-3}\\,\\mathrm{K^{-1}}$，$\\boldsymbol{T=325\\,\\mathrm K}$．\n\n吸熱反応は高温ほど $K$ が大きい（ル・シャトリエの原理の定量化）．$K=1$ の温度は $\\Delta_rG^\\circ=0$，すなわち $T=\\Delta_rH^\\circ/\\Delta_rS^\\circ$ である．"
    }
   ],
   "idea": {
@@ -174,8 +185,15 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) K：≈4.58\n(2) T [K]：≈320 (0.5%)"
+   "spec": "(1) K：≈4.57\n(2) T [K]：≈325 (0.5%)"
   },
+  "atlas": [
+   "law.van-t-hoff"
+  ],
+  "technique_main": "th-lnk-invt",
+  "technique_support": [
+   "eq-dg-k"
+  ],
   "methods": [],
   "tags": [
    "ファントホッフの式",
@@ -226,6 +244,11 @@
    "format": "lemma-input/1",
    "spec": "(1) α：sqrt(K/(K+4p))\n(2) α：≈0.520\n(3) 1"
   },
+  "atlas": [
+   "law.mass-action"
+  ],
+  "technique_main": "eq-ice",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "化学平衡",
@@ -276,6 +299,17 @@
    "format": "lemma-input/1",
    "spec": "(1) R T ln(ξ/(K(1-ξ)))\n(2) ξ：K/(1+K)\n(3) -R T ln(1+K)\n(4) ΔG [J]：≈-3435"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "th-g-xi",
+    "caption": "反応進行度とギブズエネルギー"
+   }
+  ],
+  "atlas": [
+   "con.reaction-extent",
+   "con.gibbs-energy"
+  ],
   "methods": [],
   "tags": [
    "反応進行度",

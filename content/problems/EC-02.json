@@ -28,6 +28,13 @@
    "format": "lemma-input/1",
    "spec": "(1) E [V]：1.10\n(2) ΔG [kJ/mol]：≈-212"
   },
+  "atlas": [
+   "con.galvanic-cell",
+   "con.gibbs-energy",
+   "law.dg-k"
+  ],
+  "technique_main": "eq-dg-k",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "標準電極電位",
@@ -78,6 +85,12 @@
    "format": "lemma-input/1",
    "spec": "(1) E [V]：≈1.04 ±0.01abs\n(2) ≈1.5e37 (10%)"
   },
+  "atlas": [
+   "con.galvanic-cell",
+   "law.nernst"
+  ],
+  "technique_main": "ec-nernst",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ネルンストの式",
@@ -126,6 +139,11 @@
    "format": "lemma-input/1",
    "spec": "(1) E [V]：0.620\n(2) K：≈9.1e20 (5%)\n(3) 記述：E° は電子1 mol あたりの量（示強性）で，ΔG° と n が同じ倍率で変わるから"
   },
+  "atlas": [
+   "law.dg-k"
+  ],
+  "technique_main": "eq-dg-k",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "標準電極電位",
@@ -270,6 +288,12 @@
    "format": "lemma-input/1",
    "spec": "(1) E [V]：≈-0.041 ±0.003abs\n(2) E [V]：0.368\n(3) K：≈1.66e6 (5%)"
   },
+  "atlas": [
+   "con.frost-diagram",
+   "law.dg-k"
+  ],
+  "technique_main": "eq-dg-k",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ラティマー図",
@@ -318,6 +342,19 @@
    "format": "lemma-input/1",
    "spec": "(1) E [V]：≈0.815 ±0.003abs\n(2) E [V]：≈-0.414 ±0.003abs\n(3) 傾き [V/pH]：≈-0.1775\n(4) 記述：O2/H2O と H+/H2 の電位がどちらも −0.0592 V/pH で動き差が一定だから"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "ec-pourbaix-water",
+    "caption": "水の電位–pH 図"
+   }
+  ],
+  "atlas": [
+   "con.pourbaix",
+   "law.nernst"
+  ],
+  "technique_main": "ec-nernst",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "プールベ図",

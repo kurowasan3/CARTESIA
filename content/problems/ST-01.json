@@ -28,6 +28,11 @@
    "format": "lemma-input/1",
    "spec": "(1) ≈0.617\n(2) ≈1.85\n(3) 3"
   },
+  "atlas": [
+   "law.boltzmann"
+  ],
+  "technique_main": "sm-boltzmann",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ボルツマン分布",
@@ -76,6 +81,18 @@
    "format": "lemma-input/1",
    "spec": "(1) q：1+x+x^2\n(2) ⟨E⟩：ε(x+2x^2)/(1+x+x^2)\n(3) ≈0.665"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "st-three-level",
+    "caption": "準位の占有と温度"
+   }
+  ],
+  "atlas": [
+   "law.boltzmann"
+  ],
+  "technique_main": "sm-boltzmann",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "分配関数",
@@ -174,6 +191,11 @@
    "format": "lemma-input/1",
    "spec": "(1) q：≈1.55\n(2) ≈0.645\n(3) ≈0.550"
   },
+  "atlas": [
+   "law.boltzmann"
+  ],
+  "technique_main": "sm-boltzmann",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "分配関数",
@@ -214,7 +236,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\Lambda=\\dfrac{6.626\\times10^{-34}}{\\sqrt{2\\pi\\times6.634\\times10^{-26}\\times1.381\\times10^{-23}\\times298.15}}=1.60\\times10^{-11}\\,\\mathrm m=\\boldsymbol{16.0\\,\\mathrm{pm}}$．\n\n(2) $V_m=RT/p=0.02479\\,\\mathrm{m^3}$，$\\dfrac{V_m}{N_A\\Lambda^3}=1.007\\times10^7$，$\\ln=16.12$．$S_m=8.314\\times18.62=\\boldsymbol{154.8\\,\\mathrm{J\\,K^{-1}mol^{-1}}}$（熱測定の値 154.8 と一致）．\n\n(3) $V_m$ が $1/10$ になるので $\\Delta S=-R\\ln10=\\boldsymbol{-19.1\\,\\mathrm{J\\,K^{-1}mol^{-1}}}$．\n\n$V_m/(N_A\\Lambda^3)\\gg1$ は「1分子あたりの体積が量子力学的な波の広がりより十分大きい」ことを表し，古典統計が使える条件である．"
+    "tex": "(1) $\\Lambda=\\dfrac{6.626\\times10^{-34}}{\\sqrt{2\\pi\\times6.634\\times10^{-26}\\times1.381\\times10^{-23}\\times298.15}}=1.60\\times10^{-11}\\,\\mathrm m=\\boldsymbol{16.0\\,\\mathrm{pm}}$．\n\n(2) $V_m=RT/p=0.02479\\,\\mathrm{m^3}$，$\\dfrac{V_m}{N_A\\Lambda^3}=1.006\\times10^7$，$\\ln=16.12$．$S_m=8.314\\times18.62=\\boldsymbol{154.8\\,\\mathrm{J\\,K^{-1}mol^{-1}}}$（熱測定の値 154.8 と一致）．\n\n(3) $V_m$ が $1/10$ になるので $\\Delta S=-R\\ln10=\\boldsymbol{-19.1\\,\\mathrm{J\\,K^{-1}mol^{-1}}}$．\n\n$V_m/(N_A\\Lambda^3)\\gg1$ は「1分子あたりの体積が量子力学的な波の広がりより十分大きい」ことを表し，古典統計が使える条件である．"
    }
   ],
   "idea": {
@@ -224,6 +246,9 @@
    "format": "lemma-input/1",
    "spec": "(1) Λ [pm]：≈16.0\n(2) S [J/(K mol)]：≈154.8 (0.5%)\n(3) ΔS [J/(K mol)]：≈-19.1"
   },
+  "atlas": [
+   "con.entropy"
+  ],
   "methods": [],
   "tags": [
    "サッカー＝テトロードの式",

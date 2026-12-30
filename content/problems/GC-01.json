@@ -29,6 +29,11 @@
    "format": "lemma-input/1",
    "spec": "(1) C [g]：≈1.20\n(2) 1:2:1\n(3) n：6"
   },
+  "atlas": [
+   "con.elemental-analysis"
+  ],
+  "technique_main": "st-mole-bridge",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "元素分析",
@@ -127,6 +132,8 @@
    "format": "lemma-input/1",
    "spec": "(1) Fe [g]：≈11.2\n(2) 残り [g]：≈4.02\n(3) 収率 [%]：≈85.0"
   },
+  "technique_main": "st-mole-bridge",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "限定試薬",
@@ -181,6 +188,11 @@
     "id": "gc-combustion"
    }
   ],
+  "atlas": [
+   "con.elemental-analysis"
+  ],
+  "technique_main": "st-mole-bridge",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "元素分析",
@@ -214,13 +226,13 @@
    "tex": "$\\mathrm{NaHCO_3}$ と $\\mathrm{Na_2CO_3}$ の混合物 $2.00\\,\\mathrm g$ を十分に加熱すると，$2\\mathrm{NaHCO_3}\\longrightarrow\\mathrm{Na_2CO_3}+\\mathrm{H_2O}+\\mathrm{CO_2}$ が完全に進み，質量が $0.310\\,\\mathrm g$ 減った．モル質量は $\\mathrm{NaHCO_3}$ $84.01$，$\\mathrm{Na_2CO_3}$ $105.99$，$\\mathrm{H_2O}$ $18.02$，$\\mathrm{CO_2}$ $44.01\\,\\mathrm{g/mol}$ とする．\n\\begin{enumerate}\n\\item 混合物中の $\\mathrm{NaHCO_3}$ の質量パーセントを有効数字3桁で求めよ．\n\\item 加熱後の残留物をすべて塩酸と反応させたとき，発生する $\\mathrm{CO_2}$ の物質量（mol）を有効数字3桁で求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $42.0\\,\\%$ \\quad (2) $0.0160\\,\\mathrm{mol}$"
+   "tex": "(1) $42.0\\,\\%$ \\quad (2) $0.0159\\,\\mathrm{mol}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\mathrm{NaHCO_3}$ 2 mol あたり $\\mathrm{H_2O}+\\mathrm{CO_2}=62.03\\,\\mathrm g$ が抜ける．$n(\\mathrm{NaHCO_3})=2\\times0.310/62.03=9.995\\times10^{-3}\\,\\mathrm{mol}$，質量 $0.8397\\,\\mathrm g$．よって $\\boldsymbol{42.0\\,\\%}$．\n\n(2) 元の $\\mathrm{Na_2CO_3}$ は $(2.00-0.840)/105.99=1.095\\times10^{-2}\\,\\mathrm{mol}$，加熱で生じた分は $4.998\\times10^{-3}\\,\\mathrm{mol}$．合計 $1.594\\times10^{-2}\\,\\mathrm{mol}$ の $\\mathrm{Na_2CO_3}$ から同じ物質量の $\\mathrm{CO_2}$ が出るので $\\boldsymbol{0.0160\\,\\mathrm{mol}}$（残留物の質量 $1.690\\,\\mathrm g$ から直接求めてもよい）．"
+    "tex": "(1) $\\mathrm{NaHCO_3}$ 2 mol あたり $\\mathrm{H_2O}+\\mathrm{CO_2}=62.03\\,\\mathrm g$ が抜ける．$n(\\mathrm{NaHCO_3})=2\\times0.310/62.03=9.995\\times10^{-3}\\,\\mathrm{mol}$，質量 $0.8397\\,\\mathrm g$．よって $\\boldsymbol{42.0\\,\\%}$．\n\n(2) 元の $\\mathrm{Na_2CO_3}$ は $(2.00-0.840)/105.99=1.095\\times10^{-2}\\,\\mathrm{mol}$，加熱で生じた分は $4.998\\times10^{-3}\\,\\mathrm{mol}$．合計 $1.594\\times10^{-2}\\,\\mathrm{mol}$ の $\\mathrm{Na_2CO_3}$ から同じ物質量の $\\mathrm{CO_2}$ が出るので $\\boldsymbol{0.0159\\,\\mathrm{mol}}$（残留物の質量 $1.690\\,\\mathrm g$ から直接求めてもよい）．"
    }
   ],
   "idea": {
@@ -228,8 +240,10 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) NaHCO3 [%]：≈42.0\n(2) CO2 [mol]：≈0.0160"
+   "spec": "(1) NaHCO3 [%]：≈42.0\n(2) CO2 [mol]：≈0.0159"
   },
+  "technique_main": "st-mole-bridge",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "熱重量",
@@ -280,6 +294,8 @@
    "format": "lemma-input/1",
    "spec": "(1) CH4 [mL]：10\n(2) CO2 [mL]：30\n(3) O2 [mL]：45"
   },
+  "technique_main": "st-mole-bridge",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "アボガドロの法則",
@@ -330,6 +346,8 @@
    "format": "lemma-input/1",
    "spec": "(1) y：≈6.93 (0.5%)\n(2) v：(2y-7)/3\n(3) 割合：≈0.29 (5%)"
   },
+  "technique_main": "st-mole-bridge",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "不定比化合物",

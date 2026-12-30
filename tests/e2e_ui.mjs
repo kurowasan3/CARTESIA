@@ -147,6 +147,21 @@ try {
     await check('テーマ', '.segment.theme button');
     await ctx.close();
   }
+  // 問題の図：文字が図の枠（viewBox）からはみ出して切れていない（字形の差のため 4 までは許す）
+  {
+    const page = await browser.newPage({ viewport: { width: 900, height: 900 } });
+    const figs = fs.readdirSync(path.join(dir, 'figs')).filter(f => f.endsWith('.svg'));
+    for (const f of figs) {
+      await page.setContent(fs.readFileSync(path.join(dir, 'figs', f), 'utf8'));
+      const out = await page.evaluate(() => {
+        const s = document.querySelector('svg'), R = s.getBoundingClientRect(), k = s.viewBox.baseVal.width / R.width;
+        return [...s.querySelectorAll('text')].map(t => { const q = t.getBoundingClientRect(); return [t.textContent, Math.max(q.right - R.right, R.left - q.left, q.bottom - R.bottom, R.top - q.top) * k]; }).filter(x => x[1] > 4);
+      });
+      for (const [t, d] of out) bad(`figs/${f}：「${t}」が枠から ${d.toFixed(0)} はみ出す`);
+    }
+    console.log(`図の文字のはみ出し：${figs.length}枚を測った`);
+    await page.close();
+  }
 } finally {
   await browser.close(); srv.close();
 }

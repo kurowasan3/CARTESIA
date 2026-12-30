@@ -175,6 +175,11 @@
    "format": "lemma-input/1",
    "spec": "(1) K：2e^(-ΔE/(R T))\n(2) K：≈0.431\n(3) ≈0.301"
   },
+  "atlas": [
+   "law.boltzmann"
+  ],
+  "technique_main": "sm-boltzmann",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "配座異性体",
@@ -218,7 +223,7 @@
    }
   ],
   "idea": {
-   "tex": "各振動子の寄与は2準位以上の量子化の結果，$k_BT\\ll h\\nu$ で凍結する．"
+   "tex": "振動子の準位はとびとびなので，$k_BT\\ll h\\nu$ では励起できず，熱容量への寄与が凍結する．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -273,6 +278,12 @@
    "format": "lemma-input/1",
    "spec": "(1) θ：K p/(1+K p)\n(2) p：(p_0/q_0) e^(-ε/(k_B T))\n(3) q_st：ε+5k_B T/2"
   },
+  "atlas": [
+   "law.langmuir",
+   "con.chemical-potential"
+  ],
+  "technique_main": "th-mu-equal",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ラングミュアの吸着等温式",

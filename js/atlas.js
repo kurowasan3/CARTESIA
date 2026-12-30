@@ -36,8 +36,10 @@ export const atlasData = () => A;
 export const linksData = () => L;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// 解法カードの ID には接頭辞が無いものがある（eq-ice など）ので、索引（links.json の techniques）でも見分ける
+const isTech = (id) => id.startsWith('tech.') || !!(L && L.techniques && L.techniques[id]);
 const hrefOf = (id) => /^calc\.|^sim\./.test(id) ? `#tools=${id.startsWith('calc.') ? 'calc' : 'sim'}/${encodeURIComponent(id)}`
-  : id.startsWith('tech.') ? `#tech=${encodeURIComponent(id)}` : /^[A-Z]{2,3}-\d{2}-\d{3}$/.test(id) ? `#ids=${encodeURIComponent(id)}` : `#atlas=${encodeURIComponent(id)}`;
+  : isTech(id) ? `#tech=${encodeURIComponent(id)}` : /^[A-Z]{2,3}-\d{2}-\d{3}$/.test(id) ? `#ids=${encodeURIComponent(id)}` : `#atlas=${encodeURIComponent(id)}`;
 
 // 問題の学習状態：要復習（復習の時期が来た）・未着手・解いた
 export function problemStatus(state, pid, now = Date.now()) {
@@ -49,12 +51,12 @@ const STATUS_ORDER = { due: 0, new: 1, done: 2 };
 const STATUS_NAME = { due: '要復習', new: '未着手', done: '解いた' };
 
 // ---------------------------------------------------------------- 関連（種類ごとの一覧を作る。画面に依らない）
-// kind：'problem' | 'atlas' | 'calc' | 'sim'。戻り値：{ seeds, auto, groups: [{ key, title, items: [{ id, name, sub?, status? }] }] }
+// kind：'problem' | 'atlas' | 'calc' | 'sim'。戻り値：{ seeds, groups: [{ key, title, items: [{ id, name, sub?, status? }] }] }
 export function relatedGroups(kind, id, { state = null, techName = null, max = 3, now = Date.now() } = {}) {
   if (!A || !L) return null;
   const node = (i) => L.nodes[i] || {};
-  let seeds = [], auto = false;
-  if (kind === 'problem') { const p = L.problems[id]; seeds = p ? p.a : []; auto = !!(p && p.auto); }
+  let seeds = [];
+  if (kind === 'problem') { const p = L.problems[id]; seeds = p ? p.a : []; }
   else if (kind === 'atlas') seeds = A.items[id] ? [id] : [];
   else seeds = node(id).atlas || [];
   const seen = new Set([id, ...(kind === 'atlas' ? [] : seeds)]);
@@ -66,7 +68,7 @@ export function relatedGroups(kind, id, { state = null, techName = null, max = 3
   const itemOf = (i) => {
     if (A.items[i]) return { id: i, name: A.items[i].name, sub: KIND_NAME[A.items[i].kind] || '' };
     if (A.tools[i]) return { id: i, name: A.tools[i].name, sub: A.tools[i].kind === 'calc' ? '計算' : 'シミュレーター' };
-    if (i.startsWith('tech.')) return { id: i, name: techName ? techName(i) : i, sub: '解法カード' };
+    if (isTech(i)) return { id: i, name: techName ? techName(i) : i, sub: '解法カード' };
     const e = entryById.get(i);
     return { id: i, name: e && e.th ? e.th.replace(/<[^>]+>/g, '') : i, sub: i };
   };
@@ -84,7 +86,7 @@ export function relatedGroups(kind, id, { state = null, techName = null, max = 3
   push('techniques', '解法カード', collect(['techniques']));
   push('calc', '計算', collect(['calc']));
   push('sim', 'シミュレーター', collect(['sim']));
-  return { seeds, auto, groups };
+  return { seeds, groups };
 }
 
 // ---------------------------------------------------------------- 関連パネル（どの画面でも同じ部品）
@@ -93,7 +95,7 @@ export const relatedSlot = (kind, id) => `<aside class="rel-panel" data-rk="${es
 export function relatedHTML(r) {
   const n = r.groups.reduce((s, g) => s + g.items.length, 0);
   return `<details class="rel"><summary><span>関連</span><span class="muted small">${n}件</span></summary><div class="rel-body">
-    ${r.groups.map(g => `<div class="rel-group" data-g="${g.key}"><h3>${esc(g.title)}${g.key === 'seeds' && r.auto ? '<span class="muted small" title="問題のタグから自動で結びつけたもの">（自動）</span>' : ''}</h3>
+    ${r.groups.map(g => `<div class="rel-group" data-g="${g.key}"><h3>${esc(g.title)}</h3>
       ${g.items.map(x => `<a class="rel-row" href="${hrefOf(x.id)}"><span class="rel-name">${esc(x.name)}</span>${x.status ? `<span class="chip rel-st st-${x.status}">${STATUS_NAME[x.status]}</span>` : `<span class="muted small">${esc(x.sub || '')}</span>`}</a>`).join('')}
       ${g.more ? (g.all ? `<a class="rel-more small" href="#ids=${encodeURIComponent(g.all.slice(0, 30).join(','))}">ほか ${g.more}問もまとめて解く ›</a>` : `<span class="muted small rel-more">ほか ${g.more}件</span>`) : ''}
     </div>`).join('')}</div></details>`;
@@ -104,6 +106,7 @@ export async function mountRelated(root, ctx = {}) {
   const slots = [...root.querySelectorAll('.rel-panel[data-rk]')].filter(s => !s.dataset.done);
   if (!slots.length) return;
   try { await loadAtlas(); } catch { return; }   // 読めなければ出さない（オフラインで未取得など）
+  if (ctx.loadTech) await ctx.loadTech().catch(() => {});   // 解法カードの名前（読めなければ ID のまま出す）
   for (const s of slots) {
     if (!s.isConnected) continue;
     s.dataset.done = '1';
@@ -163,9 +166,13 @@ export function searchAtlas(q) {
   return Object.values(A.items).map(it => [score(it), it]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 }
 
+// 式を描かない欄（要約・条件・導出・誤解・図の一言）の V_max・Δ_rG・e^(−kt) を、下付き・上付きで見せる
+const SUB = (s) => s.replace(/Δ_(vap|mix|[a-zA-Z])/g, 'Δ<sub>$1</sub>').replace(/([A-Za-zμν)])_([A-Za-z]+)/g, '$1<sub>$2</sub>');
+export const plainMath = (s) => SUB(esc(s).replace(/\^(?:\{([^}]*)\}|\(([^)]*)\)|([A-Za-zγ]))/g, (_, a, b, c) => `<sup>${a || b || c}</sup>`));
+
 function itemRow(it) {
   const n = (L.nodes[it.id] || {}).problems?.length || 0;
-  return `<a class="atlas-row" href="#atlas=${encodeURIComponent(it.id)}"><span class="atlas-row__body"><span class="atlas-row__title">${esc(it.name)}<span class="chip plain atlas-kind">${esc(KIND_NAME[it.kind] || '')}</span></span><span class="atlas-row__desc">${esc(it.summary)}</span></span><span class="muted small">${n ? `${n}問` : ''} ›</span></a>`;
+  return `<a class="atlas-row" href="#atlas=${encodeURIComponent(it.id)}"><span class="atlas-row__body"><span class="atlas-row__title">${esc(it.name)}<span class="chip plain atlas-kind">${esc(KIND_NAME[it.kind] || '')}</span></span><span class="atlas-row__desc">${plainMath(it.summary)}</span></span><span class="muted small">${n ? `${n}問` : ''} ›</span></a>`;
 }
 
 function renderHome(view, ctx, q) {
@@ -206,12 +213,13 @@ function renderItem(view, ctx, id) {
       <div class="kicker">${esc(secName)}・${esc(KIND_NAME[it.kind] || '')}</div>
       <h1>${esc(it.name)}</h1>
       ${it.aliases && it.aliases.length ? `<p class="muted small atlas-aliases">別名：${it.aliases.map(esc).join('、')}</p>` : ''}
-      <p class="atlas-summary">${esc(it.summary)}</p>
+      <p class="atlas-summary">${plainMath(it.summary)}</p>
       ${it.tex ? `<div class="atlas-tex" id="atex"></div>` : ''}
-      ${it.conditions && it.conditions.length ? `<h2>成り立つ条件</h2><ul class="atlas-cond">${it.conditions.map(c => `<li>${esc(c.text)}</li>`).join('')}</ul>` : ''}
-      ${der.length ? `<h2>導出</h2><ol class="atlas-der" id="ader">${der.map((d, i) => `<li ${i ? 'hidden' : ''}><span>${esc(d.step)}</span>${d.why ? `<span class="muted small atlas-why">根拠：${link(d.why)}</span>` : ''}</li>`).join('')}</ol>
+      ${it.figure ? `<figure class="qfig"><img src="figs/${esc(it.figure.id)}.svg" alt="${esc(it.figure.alt)}" loading="lazy" decoding="async"><figcaption>${plainMath(it.figure.caption)}</figcaption></figure>` : ''}
+      ${it.conditions && it.conditions.length ? `<h2>成り立つ条件</h2><ul class="atlas-cond">${it.conditions.map(c => `<li>${plainMath(c.text)}</li>`).join('')}</ul>` : ''}
+      ${der.length ? `<h2>導出</h2><ol class="atlas-der" id="ader">${der.map((d, i) => `<li ${i ? 'hidden' : ''}><span>${plainMath(d.step)}</span>${d.why ? `<span class="muted small atlas-why">根拠：${link(d.why)}</span>` : ''}</li>`).join('')}</ol>
         ${der.length > 1 ? `<div class="btn-row"><button class="btn small" id="dnext">次の段を開く（1 / ${der.length}）</button><button class="btn ghost small" id="dall">すべて開く</button></div>` : ''}` : ''}
-      ${it.misconceptions && it.misconceptions.length ? `<h2>よくある誤解</h2><div class="atlas-mis">${it.misconceptions.map(m => `<div class="atlas-mis__row"><p><b class="mis-x" aria-label="誤り">×</b> ${esc(m.wrong)}</p><p class="muted"><b class="mis-o" aria-label="正しくは">○</b> ${esc(m.right)}</p></div>`).join('')}</div>` : ''}
+      ${it.misconceptions && it.misconceptions.length ? `<h2>よくある誤解</h2><div class="atlas-mis">${it.misconceptions.map(m => `<div class="atlas-mis__row"><p><b class="mis-x" aria-label="誤り">×</b> ${plainMath(m.wrong)}</p><p class="muted"><b class="mis-o" aria-label="正しくは">○</b> ${plainMath(m.right)}</p></div>`).join('')}</div>` : ''}
       <p class="muted small atlas-src">${it.reviewed ? '' : '内容の確認を受けていません。'}${it.sources && it.sources.length ? `参考：${it.sources.map(esc).join('、')}` : ''}</p>
     </div>
     ${relatedSlot('atlas', id)}`;

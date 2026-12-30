@@ -9,11 +9,10 @@
    旧「解法」列〈v0.29.1 から読まない〉・解法の列が無いのに content に明示の指定がある）を確かめる。
 3. 書き出したデータ全体：主は1問に1つまで・主は結びつき（ids）に含まれる・nomain／manual が content の指定と一致・
    全問が規則どおり（指定のある問題は指定どおり、無い問題はタグから自動）・指定に誤りが無い・旧形式の techniques が無い。
-4. 判定の記録（link_review.csv）：「誤り」で外した問題はそのカードの主に戻らない、「正しい」「新しく主に」「保留」は主のまま。
-5. 管理表で指定した問題の照合（spec_check.csv）：期待する主・補助とアプリのデータ、content の指定と管理表のコピーの値。
-6. タグの無いカードは指定した問題にだけ結びつく。circle-tangent は誤分類の3問に付かず、v0.29.0 の3問には補助として付く。
+4. カードはすべてタグなしで、指定した問題にだけ結びつく。new/ の指定とアプリのデータが同じ。代表の10問は期待値をここに直接書く。
+   （Lemma 版にあった、受験数学の判定記録 docs/audit/2026-11-*/…csv との照合と circle-tangent の確認は、このリポジトリに
+   その記録も問題も無いので外した。同じ役目を、new/ との全問照合と代表の期待値が受け持つ）
 """
-import csv
 import json
 import shutil
 import sys
@@ -25,9 +24,6 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 from build_app_data import MISSING, NO_MAIN, NO_SUPPORT, select_techniques, spec_errors, technique_spec  # noqa: E402
 
-REVIEWS = ['docs/audit/2026-11-23/techlinks/link_review.csv', 'docs/audit/2026-11-24/tangent/link_review.csv']
-SPECS = ['docs/audit/2026-11-24/spec-nomain/spec_check.csv', 'docs/audit/2026-11-24/circle-tangent/spec_check.csv',
-         'docs/audit/2026-11-24/technique-split/spec_check.csv']
 bad = []
 
 
@@ -58,8 +54,7 @@ expect(spec_errors({'techniques': ['X']}, tn), '旧形式の techniques が誤�
 
 # 予約語をカードの名前に使ったら検査で誤り（一時フォルダでカードの名前を変えて確かめる）
 import audit_techniques as AT  # noqa: E402
-HAS_CARDS = bool(json.loads((ROOT / 'content/techniques.json').read_text()).get('techniques'))
-for word in ((NO_MAIN, NO_SUPPORT) if HAS_CARDS else ()):   # CARTESIA：解法カードがまだ無いときは省く
+for word in (NO_MAIN, NO_SUPPORT):
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
         (d / 'content').mkdir(); (d / 'data').mkdir()
@@ -140,13 +135,6 @@ if openpyxl:
     got, err = import_rows([], [('T-1',)], existing=[{'id': 'T-9'}])
     expect(err is None and got == {'T-1': {}}, f'解法の列が無く明示の指定も無いときの取り込みが止まった：{err}')
 
-# CARTESIA：解法カードがまだ0枚のあいだは、受験数学版の記録（docs/audit の判定・照合）に依る 3〜6 を省く
-if not HAS_CARDS:
-    for b in bad:
-        print('✗', b)
-    print('解法カード 0枚：主・補助の決め方と管理表の取り込みだけ確かめました' + ('（OK）' if not bad else f'（{len(bad)}件合わない）'))
-    sys.exit(1 if bad else 0)
-
 # 3. 書き出したデータ全体の整合
 data = json.loads((ROOT / 'data/techniques.json').read_text())
 index = {e['id']: e for e in json.loads((ROOT / 'data/index.json').read_text())['problems']}
@@ -191,46 +179,7 @@ for i, p in probs.items():
     expect(sorted(linked.get(i, [])) == sorted(ms), f'{i}: 結びつく解法が規則と違う')
     n_auto += how == 'auto'
 
-# 4. 判定の記録
-n = 0
-for rel in REVIEWS:
-    for r in csv.DictReader(open(ROOT / rel, encoding='utf-8-sig')):
-        n += 1
-        got = (main.get(r['問題ID']) or [None])[0]
-        how = r.get('対応', '外した')
-        if r['判定'] == '誤り' and how.startswith('外した'):
-            expect(got != r['解法ID'], f'{r["問題ID"]} が「{r["解法"]}」の主な解法に戻っている（{r["根拠"]}）')
-        if r['判定'] in ('正しい', '新しく主に', '保留'):
-            expect(got == r['解法ID'], f'{r["問題ID"]} の主な解法が「{r["解法"]}」でなくなった（今は {got}。判定：{r["判定"]}）')
-
-
-# 5. 管理表で指定した問題の照合（v0.28.x の記録は旧「解法」列の値、v0.29.0 の記録は新しい2列の値）
-def legacy_of(p):
-    m, s = technique_spec(p)
-    return [NO_MAIN] if m is None else [m, *(s if s is not MISSING else [])]
-
-
-k, recorded = 0, set()
-for rel in SPECS:
-    for r in csv.DictReader(open(ROOT / rel, encoding='utf-8-sig')):
-        k += 1
-        i = r['問題ID']
-        recorded.add(i)
-        want = r['期待する主な解法ID'] if r['期待する主な解法ID'] != 'なし' else None
-        sup = sorted(x for x in r['期待する補助解法ID'].split('、') if x)
-        expect((main.get(i) or [None])[0] == want, f'{i}: 主な解法が {main.get(i)}（期待 {want}。{rel}）')
-        expect(sorted(x for x in linked.get(i, []) if x != want) == sup, f'{i}: 補助の解法が {linked.get(i)}（期待 {sup}。{rel}）')
-        p = probs.get(i, {})
-        if '主な解法列' in r:
-            m, s = technique_spec(p)
-            expect(r['主な解法列'] == (NO_MAIN if m is None else m) and r['補助の解法列'] == ('、'.join(s) if s else NO_SUPPORT),
-                   f'{i}: content の指定が管理表のコピー（{rel}）と違う')
-        else:
-            col = next(v for c, v in r.items() if c.startswith('管理表の解法列'))
-            expect(legacy_of(p) == col.split('、'), f'{i}: content の指定が旧「解法」列の記録（{rel}）と同じ意味でない')
-expect(recorded == explicit, f'明示の指定のある問題 {len(explicit)}問と spec_check.csv の問題 {len(recorded)}問が合わない')
-
-# 6. タグの無い解法カードと circle-tangent
+# 4. タグの無い解法カード：指定した問題にだけ結びつく
 for t in cards:
     if t.get('tags'):
         continue
@@ -239,21 +188,25 @@ for t in cards:
     dc = next((c for c in data['techniques'] if c['id'] == t['id']), None)
     expect(dc is not None, f'解法カード {t["id"]} が data/techniques.json に無い（再ビルドが必要）')
     expect(dc is None or set(dc['ids']) == named, f'タグの無い {t["id"]} の結びつきが「主な解法」「補助の解法」の指定と違う')
-ct = next((t for t in cards if t['id'] == 'circle-tangent'), None)
-expect(ct is not None, '解法カード circle-tangent が無い')
-if ct:
-    expect(ct['name'] == '円の接線と半径（垂直・接線の長さ）' and ct['group'] == 'geo' and ct['kind'] == 'theorem', 'circle-tangent の名前・分類・種類が違う')
-    expect(ct.get('tags') == [] and not ct.get('weak'), 'circle-tangent のタグ・weak は空（タグで自動に結びつけない）')
-    expect(all(str(ct.get(f, '')).strip() for f in ('summary', 'essence', 'when', 'cue', 'caution')), 'circle-tangent の必須項目が空')
-    for i in ('III-INT-216', 'A-GEO-094', 'II-GEO-010'):
-        expect('circle-tangent' not in linked.get(i, []), f'{i} に circle-tangent が結びついている（誤分類）')
-# v0.29.0：主なしのまま、circle-tangent だけを補助に（誤りだった「接線」は外す）。期待はここに直接書く
-for i in ('A-GEO-017', 'I-TRI-081', 'II-GEO-254'):
-    expect(not main.get(i) and sorted(linked.get(i, [])) == ['circle-tangent'], f'{i}: 主なし・補助 circle-tangent だけのはず（今は主 {main.get(i)}・{linked.get(i)}）')
-    expect(i in data.get('nomain', []) and i in data['manual'], f'{i}: 明示の「主な解法なし」として記録されていない')
+
+# CARTESIA：カードはすべてタグなしで、1問ずつ指定して結ぶ。new/ の指定がそのままアプリのデータになっている
+for t in cards:
+    expect(t.get('tags') == [] and not t.get('weak'), f'{t["id"]}: タグで自動に結びつけない（tags・weak は空にする）')
+src = {p['id']: p for f in (ROOT / 'new').glob('*.json') for p in json.loads(f.read_text(encoding='utf-8'))}
+expect({i for i, p in src.items() if 'technique_main' in p or 'technique_support' in p} == explicit, 'new/ で指定した問題と、公開中の問題の明示の指定が合わない')
+n = 0
+for i in explicit:
+    m, sup = src[i].get('technique_main'), src[i].get('technique_support') or []
+    expect(main.get(i, []) == ([m] if m else []), f'{i}: 主な解法が {main.get(i)}（new/ の指定は {m}）')
+    expect(sorted(x for x in linked.get(i, []) if x != m) == sorted(sup), f'{i}: 補助の解法が {linked.get(i)}（new/ の指定は {sup}）')
+    n += 1
+# 化学として取り違えやすい結びつきの期待値をここに直接書く（new/ を直しても、理由なく変えない）
+for i, want in {'TH-04-001': 'th-lnk-invt', 'EC-02-001': 'eq-dg-k', 'EC-02-002': 'ec-nernst', 'AN-01-003': 'eq-dominant', 'KI-02-001': 'kn-branch',
+                'KI-02-003': 'kn-ssa', 'KI-04-002': 'kn-saturation', 'OR-09-005': 'sm-boltzmann', 'GT-03-001': 'gt-selection', 'OR-04-002': 'or-stereo-track'}.items():
+    expect(main.get(i) == [want], f'{i}: 主な解法が {main.get(i)}（期待 {want}）')
 
 for b in bad:
     print('✗', b)
-print(f'判定の記録 {n}件・指定の照合 {k}行（明示の指定 {len(explicit)}問：うち主な解法なし {len(data.get("nomain", []))}）・自動 {n_auto}問・'
+print(f'new/ の指定との照合 {n}問（明示の指定 {len(explicit)}問：うち主な解法なし {len(data.get("nomain", []))}）・自動 {n_auto}問・'
       + ('OK' if not bad else f'{len(bad)}件合わない'))
 sys.exit(1 if bad else 0)

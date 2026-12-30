@@ -12,7 +12,10 @@
   "solution": "(1) $5-1=\\boldsymbol4$．\n\n(2) $20^3=\\boldsymbol{8000}$．100 残基のタンパク質なら $20^{100}$ 通りで，配列の多様性は天文学的．\n\n(3) A＝T＝30 %，残り 40 % を G＝C が等分して $\\boldsymbol{20\\,\\%}$（シャルガフの規則）．",
   "idea": "DNA の2本鎖では A=T，G=C．ペプチド結合は残基数より1少ない．",
   "tags": "ペプチド結合,DNA,シャルガフの規則",
-  "input": "(1) 4\n(2) 8000\n(3) G [%]：20"
+  "input": "(1) 4\n(2) 8000\n(3) G [%]：20",
+  "atlas": [
+   "bio.peptide-bond"
+  ]
  },
  {
   "tid": "BC01-2",
@@ -27,7 +30,12 @@
   "solution": "(1) 双性イオン（$+$1 と $-$1）の両側の $\\mathrm pK_a$：$(2.34+9.60)/2=\\boldsymbol{5.97}$．\n\n(2) リシンは塩基性の側鎖をもつ．全体が 0 になるのは2つのアミノ基の一方が中性になったとき：$(8.95+10.53)/2=\\boldsymbol{9.74}$．\n\n(3) 酸性の側鎖をもつ．$(1.88+3.65)/2=\\boldsymbol{2.77}$．\n\n電気泳動（等電点電気泳動）は pI の違いでタンパク質を分離する．",
   "idea": "電荷 0 の化学種ができる2つの解離段階の $\\mathrm pK_a$ の平均が pI．",
   "tags": "等電点,アミノ酸,pKa",
-  "input": "(1) pI：5.97\n(2) pI：9.74\n(3) pI：≈2.77 ±0.03abs"
+  "input": "(1) pI：5.97\n(2) pI：9.74\n(3) pI：≈2.77 ±0.03abs",
+  "technique_main": "eq-dominant",
+  "technique_support": [],
+  "atlas": [
+   "con.species-distribution"
+  ]
  },
  {
   "tid": "BC01-3",
@@ -57,7 +65,13 @@
   "solution": "(1) $300\\times\\dfrac{20}{330}=\\boldsymbol{18.2\\,\\mathrm{kJ/mol}}$．\n\n(2) $K=e^{-18200/(8.314\\times310)}=8.6\\times10^{-4}$，割合 $K/(1+K)=\\boldsymbol{8.6\\times10^{-4}}$．\n\n(3) 変性は多数の弱い相互作用（水素結合・疎水性相互作用）が協同的に一度に壊れる過程で，$\\Delta H$ が非常に大きい．ファントホッフの式 $d\\ln K/dT=\\Delta H/RT^2$ により，$K$ がわずかな温度変化で何桁も変わるため．タンパク質の安定性は大きな $\\Delta H$ と $T\\Delta S$ の差として 20〜60 kJ/mol 程度しかない（周辺的な安定性）．",
   "idea": "大きなエンタルピーと大きなエントロピーの小さな差が安定性．協同性が転移を鋭くする．",
   "tags": "タンパク質の変性,2状態モデル,ファントホッフの式,協同性",
-  "input": "(1) ΔG [kJ/mol]：≈18.2\n(2) ≈8.6e-4 (5%)\n(3) 記述：多数の相互作用が協同的に壊れ ΔH が大きいので，K が温度で急に変わるため"
+  "input": "(1) ΔG [kJ/mol]：≈18.2\n(2) ≈8.6e-4 (5%)\n(3) 記述：多数の相互作用が協同的に壊れ ΔH が大きいので，K が温度で急に変わるため",
+  "technique_main": "th-dg-sign",
+  "technique_support": [],
+  "atlas": [
+   "con.gibbs-energy",
+   "law.van-t-hoff"
+  ]
  },
  {
   "tid": "BC01-5",
@@ -102,7 +116,12 @@
   "solution": "(1) $\\dfrac{1.0\\times10^{-4}}{1.0\\times10^{-8}}=\\boldsymbol{1.0\\times10^4\\,\\mathrm{s^{-1}}}$．酵素1分子が毎秒 1 万個の基質を変換する．\n\n(2) $1/k_{\\mathrm{cat}}=1.0\\times10^{-4}\\,\\mathrm s=\\boldsymbol{100\\,\\mu\\mathrm s}$．炭酸脱水酵素（$10^6\\,\\mathrm{s^{-1}}$）のように非常に速い酵素から，リブロース二リン酸カルボキシラーゼ（約 $3\\,\\mathrm{s^{-1}}$）のように遅い酵素まである．",
   "idea": "$k_{\\mathrm{cat}}$ は飽和条件で酵素1分子が1秒に回る回数．",
   "tags": "代謝回転数,酵素反応,kcat",
-  "input": "(1) k_cat [s^-1]：1.0e4\n(2) [μs]：100"
+  "input": "(1) k_cat [s^-1]：1.0e4\n(2) [μs]：100",
+  "technique_main": "kn-saturation",
+  "technique_support": [],
+  "atlas": [
+   "law.michaelis-menten"
+  ]
  },
  {
   "tid": "BC02-3",
@@ -117,7 +136,12 @@
   "solution": "2式 $5.0(K_m+1.0)=V_{\\max}$，$8.0(K_m+4.0)=4.0V_{\\max}$ を連立する．第2式に第1式を代入して $8K_m+32=20K_m+20$，$12K_m=12$．\n\n(1) $\\boldsymbol{K_m=1.0\\,\\mathrm{mmol/L}}$．\n\n(2) $V_{\\max}=5.0\\times2.0=\\boldsymbol{10}$．\n\nラインウィーバー＝バークの両逆数プロットでは，2点 $(1/[\\mathrm S],1/v)=(1.0,0.20),(0.25,0.125)$ を結ぶ直線の切片が $1/V_{\\max}=0.10$，傾きが $K_m/V_{\\max}=0.10$ になる．",
   "idea": "2つの未知数には2つの測定点．両逆数にすると直線になる．",
   "tags": "ミカエリス＝メンテンの式,Km,Vmax,ラインウィーバー＝バークプロット",
-  "input": "(1) K_m [mmol/L]：1.0\n(2) V_max：10"
+  "input": "(1) K_m [mmol/L]：1.0\n(2) V_max：10",
+  "technique_main": "kn-saturation",
+  "technique_support": [],
+  "atlas": [
+   "law.michaelis-menten"
+  ]
  },
  {
   "tid": "BC02-4",
@@ -132,7 +156,13 @@
   "solution": "(1) $\\dfrac{1}{1+(26/100)^{2.8}}=\\boldsymbol{0.978}$．\n\n(2) $\\dfrac{1}{1+(26/40)^{2.8}}=\\boldsymbol{0.770}$．\n\n(3) $0.978-0.770=\\boldsymbol{0.21}$．\n\n(4) $n=1$ なら $Y(100)=0.794$，$Y(40)=0.606$ で差は 0.19，また肺で十分に飽和しない．運動時（組織 20 Torr）では差が $n=2.8$ で約 0.65，$n=1$ で約 0.36 と大きく開く．協同性（シグモイド型の曲線）により，狭い分圧の範囲で「結合」と「放出」が切り替わり，効率よく酸素を運べる．",
   "idea": "ヒル係数が大きいほど曲線が急になり，2つの分圧の間で大きな量を受け渡せる．",
   "tags": "ヒルの式,協同性,ヘモグロビン,アロステリック",
-  "input": "(1) Y：≈0.978\n(2) Y：≈0.770\n(3) ≈0.21 (5%)\n(4) 記述：n=1 では肺と組織の差が小さい．協同性により狭い分圧範囲で結合と放出が切り替わる"
+  "input": "(1) Y：≈0.978\n(2) Y：≈0.770\n(3) ≈0.21 (5%)\n(4) 記述：n=1 では肺と組織の差が小さい．協同性により狭い分圧範囲で結合と放出が切り替わる",
+  "technique_main": "kn-saturation",
+  "technique_support": [],
+  "figs": "解説：bc-hill｜ヒルの式の曲線",
+  "atlas": [
+   "con.cooperative-binding"
+  ]
  },
  {
   "tid": "BC02-5",
@@ -177,7 +207,12 @@
   "solution": "(1) $\\dfrac{(5.0\\times10^{-4})(5.0\\times10^{-3})}{5.0\\times10^{-3}}=\\boldsymbol{5.0\\times10^{-4}}$．\n\n(2) $\\Delta G=-30.5+8.314\\times310\\times10^{-3}\\ln(5.0\\times10^{-4})=-30.5-19.6=\\boldsymbol{-50.1\\,\\mathrm{kJ/mol}}$．\n\n細胞は ATP を平衡から遠く離れた高い濃度に保つことで，標準値よりずっと大きな駆動力を得ている．",
   "idea": "実際の駆動力は $\\Delta G^{\\circ\\prime}$ ではなく濃度を入れた $\\Delta G$．平衡から離れているほど大きい．",
   "tags": "ATP,ギブズエネルギー,反応商,生体エネルギー",
-  "input": "(1) Q：5.0e-4\n(2) ΔG [kJ/mol]：≈-50.1"
+  "input": "(1) Q：5.0e-4\n(2) ΔG [kJ/mol]：≈-50.1",
+  "technique_main": "eq-dg-k",
+  "technique_support": [],
+  "atlas": [
+   "con.gibbs-energy"
+  ]
  },
  {
   "tid": "BC03-3",
@@ -192,7 +227,14 @@
   "solution": "(1) $13.8-30.5=\\boldsymbol{-16.7\\,\\mathrm{kJ/mol}}$．\n\n(2) $K=e^{16700/(8.314\\times310)}=\\boldsymbol{6.5\\times10^2}$．\n\n(3) $\\dfrac{[\\mathrm{G6P}][\\mathrm{ADP}]}{[\\mathrm{Glc}][\\mathrm{ATP}]}=K$ より $[\\mathrm{G6P}]/[\\mathrm{Glc}]=6.5\\times10^2\\times10=\\boldsymbol{6.5\\times10^3}$．単独では起こらない反応も，ATP の加水分解と1つの酵素の上で共役させることで進められる．",
   "idea": "共役させた反応の $\\Delta G^\\circ$ は足し算，平衡定数は掛け算．",
   "tags": "共役反応,ATP,平衡定数,ヘキソキナーゼ",
-  "input": "(1) ΔG [kJ/mol]：-16.7\n(2) K：≈6.5e2 (5%)\n(3) ≈6.5e3 (5%)"
+  "input": "(1) ΔG [kJ/mol]：-16.7\n(2) K：≈6.5e2 (5%)\n(3) ≈6.5e3 (5%)",
+  "technique_main": "eq-dg-k",
+  "technique_support": [
+   "eq-add-reactions"
+  ],
+  "atlas": [
+   "law.dg-k"
+  ]
  },
  {
   "tid": "BC03-4",
@@ -207,7 +249,12 @@
   "solution": "(1) $0.816-(-0.320)=\\boldsymbol{1.136\\,\\mathrm V}$．\n\n(2) $-2\\times96485\\times1.136=\\boldsymbol{-219\\,\\mathrm{kJ/mol}}$．\n\n(3) $2.5\\times50/219=\\boldsymbol{57\\,\\%}$．電子は電位の低い複合体から高い複合体へ段階的に渡され，その間に放出されるエネルギーでプロトンを膜の外へくみ出す（化学浸透説）．",
   "idea": "電子伝達系は電位の坂を下る電子の流れ．$\\Delta G=-nF\\Delta E$．",
   "tags": "電子伝達系,酸化還元電位,酸化的リン酸化",
-  "input": "(1) ΔE [V]：1.136\n(2) ΔG [kJ/mol]：≈-219\n(3) [%]：≈57 (3%)"
+  "input": "(1) ΔE [V]：1.136\n(2) ΔG [kJ/mol]：≈-219\n(3) [%]：≈57 (3%)",
+  "technique_main": "eq-dg-k",
+  "technique_support": [],
+  "atlas": [
+   "law.dg-k"
+  ]
  },
  {
   "tid": "BC03-5",
@@ -222,6 +269,8 @@
   "solution": "(1) $150+61.5\\times0.75=\\boldsymbol{196\\,\\mathrm{mV}}$．電気的な成分と濃度差の成分の和．\n\n(2) $F\\Delta p=96485\\times0.196=\\boldsymbol{18.9\\,\\mathrm{kJ/mol}}$．\n\n(3) $50/18.9=2.6$ なので最低 $\\boldsymbol3$ 個．実際の ATP 合成酵素では，c リングのサブユニット数（哺乳類で 8）で1回転あたり 8 個のプロトンが 3 個の ATP をつくり（2.7 個/ATP），さらに ATP・ADP・リン酸の輸送に 1 個使われる．回転する分子モーターとして，化学エネルギーと電気化学ポテンシャルを相互変換している．",
   "idea": "膜を隔てたプロトンの電気化学ポテンシャル差が ATP 合成の駆動力．",
   "tags": "プロトン駆動力,化学浸透説,ATP合成酵素,膜電位",
-  "input": "(1) Δp [mV]：≈196 ±2abs\n(2) [kJ/mol]：≈18.9\n(3) 3"
+  "input": "(1) Δp [mV]：≈196 ±2abs\n(2) [kJ/mol]：≈18.9\n(3) 3",
+  "technique_main": "th-mu-equal",
+  "technique_support": []
  }
 ]

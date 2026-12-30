@@ -29,6 +29,12 @@
    "format": "lemma-input/1",
    "spec": "(3, 1, 3, 1)"
   },
+  "atlas": [
+   "con.normal-modes",
+   "pg.C2v"
+  ],
+  "technique_main": "gt-reduce",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "指標",
@@ -79,6 +85,12 @@
    "format": "lemma-input/1",
    "spec": "(1) (2, 0, 2, 0)\n(2) (1, 0, 1, 0)\n(3) 記述：ともに赤外活性（A1 は z，B1 は x と同じ対称性）"
   },
+  "atlas": [
+   "con.normal-modes",
+   "pg.C2v"
+  ],
+  "technique_main": "gt-reduce",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "簡約公式",
@@ -109,7 +121,7 @@
   "theme": "水の全変位の分解と基準振動",
   "topic": "水の全変位の分解と基準振動",
   "statement": {
-   "tex": "前問と同じ $C_{2v}$ の指標表と配置（分子は $xz$ 面内）を用いる．$3N$ 個の変位の表現の指標は $\\Gamma_{3N}=(9,-1,3,1)$ である．並進は $x,y,z$（$B_1,B_2,A_1$），回転 $R_x,R_y,R_z$ は $B_2,B_1,A_2$ に属する．\n\\begin{enumerate}\n\\item $\\Gamma_{3N}$ を分解したときの $(n_{A_1},n_{A_2},n_{B_1},n_{B_2})$ を答えよ．\n\\item 基準振動の表現の $(n_{A_1},n_{A_2},n_{B_1},n_{B_2})$ を答えよ．\n\\end{enumerate}"
+   "tex": "水分子（点群 $C_{2v}$）が $xz$ 面内にあり，$z$ 軸が $C_2$ 軸である．指標表（操作の順は $E,\\ C_2,\\ \\sigma_v(xz),\\ \\sigma_v'(yz)$）は\n\\[A_1:(1,1,1,1),\\quad A_2:(1,1,-1,-1),\\quad B_1:(1,-1,1,-1),\\quad B_2:(1,-1,-1,1)\\]\nである．$3N$ 個の変位の表現の指標は $\\Gamma_{3N}=(9,-1,3,1)$ である．並進は $x,y,z$（$B_1,B_2,A_1$），回転 $R_x,R_y,R_z$ は $B_2,B_1,A_2$ に属する．\n\\begin{enumerate}\n\\item $\\Gamma_{3N}$ を分解したときの $(n_{A_1},n_{A_2},n_{B_1},n_{B_2})$ を答えよ．\n\\item 基準振動の表現の $(n_{A_1},n_{A_2},n_{B_1},n_{B_2})$ を答えよ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1) $(3,1,3,2)$ \\quad (2) $(2,0,1,0)$"
@@ -128,6 +140,19 @@
    "format": "lemma-input/1",
    "spec": "(1) (3, 1, 3, 2)\n(2) (2, 0, 1, 0)"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "gt-h2o-modes",
+    "caption": "水の3つの基準振動（模式図）"
+   }
+  ],
+  "atlas": [
+   "con.normal-modes",
+   "pg.C2v"
+  ],
+  "technique_main": "gt-reduce",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "既約表現",
@@ -177,6 +202,11 @@
    "format": "lemma-input/1",
    "spec": "(1) (12, 0, 2)\n(2) (3, 1, 4)\n(3) (2, 0, 2)\n(4) 4"
   },
+  "atlas": [
+   "con.normal-modes"
+  ],
+  "technique_main": "gt-reduce",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "既約表現",
@@ -275,6 +305,11 @@
    "format": "lemma-input/1",
    "spec": "(1) (15, 0, -1, -1, 3)\n(2) (1, 0, 1, 1, 3)\n(3) (1, 0, 1, 0, 2)\n(4) 2 ; 4"
   },
+  "atlas": [
+   "con.normal-modes"
+  ],
+  "technique_main": "gt-reduce",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "既約表現",

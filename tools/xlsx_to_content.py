@@ -173,7 +173,7 @@ ATLAS_ID = re.compile(r'^(con|law|mol|rx|mech|spec|xtal|pg|poly|bio)\.[A-Za-z0-9
 
 def parse_atlas(raw):
     """「図鑑」列：この問題が扱う図鑑の項目の ID を読点・カンマ・空白・改行区切りで（書いた順を保つ）。
-    空欄なら None（タグから自動で結ぶ）。ID が図鑑にあるかは build_app_data.py（tools/atlas.py）が調べる"""
+    空欄なら None（図鑑に結ばない）。ID が図鑑にあるかは build_app_data.py（tools/atlas.py）が調べる"""
     if raw is None or not str(raw).strip():
         return None
     out = []

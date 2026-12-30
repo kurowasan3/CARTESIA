@@ -24,10 +24,15 @@
   "minutes": 12,
   "q": "酢酸の $K_a=1.8\\times10^{-5}$（$\\mathrm pK_a=4.74$）とする．\n\\begin{enumerate}\n\\item $0.10\\,\\mathrm{mol/L}$ 酢酸の pH を有効数字3桁で求めよ（$[\\mathrm H^+]=\\sqrt{K_ac}$ で近似）．\n\\item 酢酸と酢酸ナトリウムを $0.10\\,\\mathrm{mol/L}$ ずつ含む緩衝液の pH を求めよ．\n\\item (2) の緩衝液 $1.0\\,\\mathrm L$ に HCl を $0.010\\,\\mathrm{mol}$ 加えたときの pH を有効数字3桁で求めよ（体積変化は無視）．\n\\end{enumerate}",
   "answer": "(1) $2.87$ \\quad (2) $4.74$ \\quad (3) $4.66$",
-  "solution": "(1) $[\\mathrm H^+]=\\sqrt{1.8\\times10^{-6}}=1.34\\times10^{-3}$，$\\mathrm{pH}=\\boldsymbol{2.87}$（電離度 1.3 % なので近似は妥当）．\n\n(2) ヘンダーソン＝ハッセルバルヒの式 $\\mathrm{pH}=\\mathrm pK_a+\\log\\dfrac{[\\mathrm{A^-}]}{[\\mathrm{HA}]}$ より $\\boldsymbol{4.74}$．\n\n(3) $\\mathrm{A^-}$ が $0.090$，HA が $0.110$ になり $\\mathrm{pH}=4.74+\\log\\dfrac{0.090}{0.110}=\\boldsymbol{4.66}$．同じ量の HCl を純水に入れると pH は 7 から 2 まで変わるのに，緩衝液では 0.09 しか変わらない．",
+  "solution": "(1) $[\\mathrm H^+]=\\sqrt{1.8\\times10^{-6}}=1.34\\times10^{-3}$，$\\mathrm{pH}=\\boldsymbol{2.87}$（電離度 1.3 % なので近似は妥当）．\n\n(2) ヘンダーソン＝ハッセルバルヒの式 $\\mathrm{pH}=\\mathrm pK_a+\\log\\dfrac{[\\mathrm{A^-}]}{[\\mathrm{HA}]}$ より $\\boldsymbol{4.74}$．\n\n(3) $\\mathrm{A^-}$ が $0.090$，HA が $0.110$ になり $\\mathrm{pH}=4.745+\\log\\dfrac{0.090}{0.110}=4.745-0.087=\\boldsymbol{4.66}$（途中の計算では $\\mathrm pK_a$ を1けた多くとる）．同じ量の HCl を純水に入れると pH は 7 から 2 まで変わるのに，緩衝液では 0.09 しか変わらない．",
   "idea": "弱酸の pH は $\\sqrt{K_ac}$，緩衝液は比 $[\\mathrm{A^-}]/[\\mathrm{HA}]$ で決まる．",
   "tags": "弱酸,緩衝液,ヘンダーソン＝ハッセルバルヒの式,pH",
-  "input": "(1) pH：≈2.87 ±0.03abs\n(2) pH：≈4.74 ±0.03abs\n(3) pH：≈4.66 ±0.03abs"
+  "input": "(1) pH：≈2.87 ±0.03abs\n(2) pH：≈4.74 ±0.03abs\n(3) pH：≈4.66 ±0.03abs",
+  "technique_main": "eq-dominant",
+  "technique_support": [],
+  "atlas": [
+   "law.henderson-hasselbalch"
+  ]
  },
  {
   "tid": "AN01-3",
@@ -42,7 +47,14 @@
   "solution": "(1) $\\sqrt{1.8\\times10^{-6}}=1.34\\times10^{-3}$，$\\boldsymbol{2.87}$．\n\n(2) 半当量点で $[\\mathrm{HA}]=[\\mathrm{A^-}]$，$\\mathrm{pH}=\\mathrm pK_a=\\boldsymbol{4.74}$．滴定曲線から $\\mathrm pK_a$ を読む方法である．\n\n(3) 体積 $50.0\\,\\mathrm{mL}$ に $\\mathrm{A^-}$ が $0.0500\\,\\mathrm{mol/L}$．$K_b=K_w/K_a=5.6\\times10^{-10}$，$[\\mathrm{OH^-}]=\\sqrt{K_bc}=5.27\\times10^{-6}$，$\\mathrm{pOH}=5.28$，$\\mathrm{pH}=\\boldsymbol{8.72}$．\n\n(4) 当量点が塩基性側にあるので\\textbf{フェノールフタレイン}．",
   "idea": "半当量点では pH＝p$K_a$．当量点は共役塩基の加水分解で塩基性になる．",
   "tags": "中和滴定,滴定曲線,弱酸,指示薬",
-  "input": "(1) pH：≈2.87 ±0.03abs\n(2) pH：≈4.74 ±0.03abs\n(3) pH：≈8.72 ±0.03abs\n(4) 記述：フェノールフタレイン"
+  "input": "(1) pH：≈2.87 ±0.03abs\n(2) pH：≈4.74 ±0.03abs\n(3) pH：≈8.72 ±0.03abs\n(4) 記述：フェノールフタレイン",
+  "technique_main": "eq-dominant",
+  "technique_support": [],
+  "figs": "解説：an-weak-acid-curve｜滴定曲線",
+  "atlas": [
+   "con.titration-curve",
+   "law.henderson-hasselbalch"
+  ]
  },
  {
   "tid": "AN01-4",
@@ -57,7 +69,14 @@
   "solution": "(1) $\\mathrm{H_2PO_4^-}$ は酸としても塩基としても働く．主な平衡 $2\\mathrm{H_2PO_4^-}\\rightleftharpoons\\mathrm{H_3PO_4}+\\mathrm{HPO_4^{2-}}$ で $[\\mathrm{H_3PO_4}]\\approx[\\mathrm{HPO_4^{2-}}]$ とおくと $[\\mathrm H^+]^2=K_{a1}K_{a2}$．$\\mathrm{pH}=\\boldsymbol{4.68}$（濃度によらない）．\n\n(2) $(7.20+12.35)/2=\\boldsymbol{9.78}$．\n\n(3) $10^{7.40-7.20}=\\boldsymbol{1.58}$．生体内（血液・細胞内）の緩衝に $\\mathrm{H_2PO_4^-/HPO_4^{2-}}$ が使われるのは，$\\mathrm pK_{a2}$ が生理的 pH に近いからである．",
   "idea": "両性物質の pH は隣の2つの $\\mathrm pK_a$ の平均．緩衝液は pH が $\\mathrm pK_a$ に近い組を選ぶ．",
   "tags": "多段階解離,リン酸,両性物質,緩衝液",
-  "input": "(1) pH：≈4.68 ±0.03abs\n(2) pH：≈9.78 ±0.03abs\n(3) ≈1.58"
+  "input": "(1) pH：≈4.68 ±0.03abs\n(2) pH：≈9.78 ±0.03abs\n(3) ≈1.58",
+  "technique_main": "eq-dominant",
+  "technique_support": [],
+  "figs": "解説：an-phosphate-dist｜リン酸の化学種の割合と pH",
+  "atlas": [
+   "con.species-distribution",
+   "law.henderson-hasselbalch"
+  ]
  },
  {
   "tid": "AN01-5",
@@ -72,7 +91,9 @@
   "solution": "(1) $[\\mathrm{OH^-}]=K_w/h$ を代入して $h^2-ch-K_w=0$，$\\boldsymbol{h=\\dfrac{c+\\sqrt{c^2+4K_w}}{2}}$．\n\n(2) $h=\\dfrac{10^{-8}+\\sqrt{10^{-16}+4\\times10^{-14}}}{2}=1.05\\times10^{-7}$，$\\mathrm{pH}=\\boldsymbol{6.98}$．「pH 8」にはならず，水の電離がほとんどを占める．\n\n(3) 3次方程式を数値的に解くと $h=7.16\\times10^{-6}$（pH 5.15）．$\\alpha=\\boldsymbol{0.72}$．$\\sqrt{K_ac}$ の近似（$1.3\\times10^{-5}$ で $c$ を超える）は破綻する．弱酸も十分薄めるとほとんど電離する（オストワルドの希釈律）．近似式は「何を無視したか」を確かめてから使う．",
   "idea": "質量収支・電荷収支・平衡定数を連立すれば近似なしの式が出る．近似の前提を確認する習慣が大切．",
   "tags": "電荷収支,pH,水の電離,弱酸,近似の妥当性",
-  "input": "(1) h：(c+sqrt(c^2+4K_w))/2\n(2) pH：≈6.98 ±0.03abs\n(3) α：≈0.72 (3%)"
+  "input": "(1) h：(c+sqrt(c^2+4K_w))/2\n(2) pH：≈6.98 ±0.03abs\n(3) α：≈0.72 (3%)",
+  "technique_main": "eq-dominant",
+  "technique_support": []
  },
  {
   "tid": "AN02-1",
@@ -87,7 +108,12 @@
   "solution": "(1) $s^2=1.8\\times10^{-10}$，$s=\\boldsymbol{1.34\\times10^{-5}\\,\\mathrm{mol/L}}$．\n\n(2) $[\\mathrm{Cl^-}]\\approx0.010$ なので $s=[\\mathrm{Ag^+}]=\\dfrac{1.8\\times10^{-10}}{0.010}=\\boldsymbol{1.8\\times10^{-8}\\,\\mathrm{mol/L}}$．共通イオンにより約 1/700 に減る（共通イオン効果）．沈殿で定量するときに，沈殿剤を少し過剰に加える理由である．",
   "idea": "溶解度積は積が一定．共通イオンが多いと相手のイオンは減る．",
   "tags": "溶解度積,共通イオン効果,沈殿",
-  "input": "(1) s [mol/L]：≈1.34e-5\n(2) s [mol/L]：≈1.8e-8"
+  "input": "(1) s [mol/L]：≈1.34e-5\n(2) s [mol/L]：≈1.8e-8",
+  "technique_main": "eq-ice",
+  "technique_support": [],
+  "atlas": [
+   "law.mass-action"
+  ]
  },
  {
   "tid": "AN02-2",
@@ -102,7 +128,10 @@
   "solution": "(1) $[\\mathrm{Ag^+}]=2s$，$[\\mathrm{CrO_4^{2-}}]=s$ で $4s^3=1.1\\times10^{-12}$，$s=\\boldsymbol{6.50\\times10^{-5}\\,\\mathrm{mol/L}}$．\n\n(2) $K_{sp}$ は小さいのに，溶解度は \\textbf{$\\mathrm{Ag_2CrO_4}$} の方が大きい．組成の違う塩の $K_{sp}$ を直接比べてはいけない．\n\n(3) $[\\mathrm{Ag^+}]=1.34\\times10^{-5}$，$[\\mathrm{CrO_4^{2-}}]=\\dfrac{1.1\\times10^{-12}}{(1.34\\times10^{-5})^2}=\\boldsymbol{6.1\\times10^{-3}\\,\\mathrm{mol/L}}$．実際には黄色が濃すぎて色が見にくいので，これより少なめに加え，わずかな過剰滴下を補正する．",
   "idea": "溶解度は $K_{sp}$ と組成から計算して比べる．沈殿の順序を利用するのが沈殿滴定の指示薬．",
   "tags": "溶解度積,沈殿滴定,モール法,クロム酸銀",
-  "input": "(1) s [mol/L]：≈6.50e-5\n(2) 記述：Ag2CrO4\n(3) [mol/L]：≈6.1e-3"
+  "input": "(1) s [mol/L]：≈6.50e-5\n(2) 記述：Ag2CrO4\n(3) [mol/L]：≈6.1e-3",
+  "atlas": [
+   "law.mass-action"
+  ]
  },
  {
   "tid": "AN02-3",
@@ -117,7 +146,12 @@
   "solution": "(1) $0.36\\times4.47\\times10^{10}=\\boldsymbol{1.6\\times10^{10}}$．\n\n(2) 当量点では $[\\mathrm{Ca^{2+}}]=[\\mathrm Y']=x$ で $\\dfrac{0.0050}{x^2}=K_f'$，$x=5.6\\times10^{-7}$，$\\mathrm{pCa}=\\boldsymbol{6.25}$．\n\n(3) 低い pH では EDTA がプロトン化して $\\alpha_{\\mathrm{Y^{4-}}}$ が急に小さくなり，$K_f'$ が下がる．当量点付近の $\\mathrm{pCa}$ の跳びが小さくなり終点が見えにくい．Ca の滴定を pH 10 のアンモニア緩衝液で行うのはこのためで，逆に pH を選べば金属を選択的に滴定できる．",
   "idea": "副反応（プロトン化など）を割合 $\\alpha$ でまとめて，その条件で有効な平衡定数を使う．",
   "tags": "キレート滴定,EDTA,条件生成定数,錯形成",
-  "input": "(1) K'：≈1.6e10 (3%)\n(2) pCa：≈6.25 ±0.03abs\n(3) 記述：EDTA がプロトン化して α(Y4−) が小さくなり K' が下がるため"
+  "input": "(1) K'：≈1.6e10 (3%)\n(2) pCa：≈6.25 ±0.03abs\n(3) 記述：EDTA がプロトン化して α(Y4−) が小さくなり K' が下がるため",
+  "technique_main": "eq-add-reactions",
+  "technique_support": [],
+  "atlas": [
+   "law.mass-action"
+  ]
  },
  {
   "tid": "AN02-4",
@@ -132,7 +166,12 @@
   "solution": "(1) $K=K_{sp}\\beta_2=\\boldsymbol{2.9\\times10^{-3}}$．\n\n(2) 溶解度を $s$ とすると $[\\mathrm{Ag(NH_3)_2^+}]=[\\mathrm{Cl^-}]=s$，$[\\mathrm{NH_3}]=1.0-2s$．$\\dfrac{s}{1.0-2s}=\\sqrt{2.88\\times10^{-3}}=0.0537$，$s=\\boldsymbol{0.048\\,\\mathrm{mol/L}}$．\n\n(3) $0.048/1.34\\times10^{-5}=\\boldsymbol{3.6\\times10^3}$ 倍．AgBr・AgI は $K_{sp}$ が小さいので同じアンモニア水にはほとんど溶けず，ハロゲン化物イオンの分離と確認に使える．",
   "idea": "溶解と錯形成を足し合わせた反応の平衡定数は積．錯形成で遊離の金属イオンが減ると，さらに溶ける．",
   "tags": "錯形成,溶解度,溶解度積,全生成定数",
-  "input": "(1) K：≈2.9e-3 (3%)\n(2) s [mol/L]：≈0.048 (3%)\n(3) ≈3.6e3 (4%)"
+  "input": "(1) K：≈2.9e-3 (3%)\n(2) s [mol/L]：≈0.048 (3%)\n(3) ≈3.6e3 (4%)",
+  "technique_main": "eq-add-reactions",
+  "technique_support": [],
+  "atlas": [
+   "law.mass-action"
+  ]
  },
  {
   "tid": "AN02-5",
@@ -147,7 +186,12 @@
   "solution": "(1) FeS が沈殿しない条件 $[\\mathrm{S^{2-}}]<\\dfrac{6.0\\times10^{-18}}{0.010}=6.0\\times10^{-16}$．$[\\mathrm H^+]^2>\\dfrac{1.0\\times10^{-22}}{6.0\\times10^{-16}}$，$[\\mathrm H^+]>4.08\\times10^{-4}$，$\\mathrm{pH}<\\boldsymbol{3.39}$．\n\n(2) $[\\mathrm{Cu^{2+}}]=\\dfrac{6.0\\times10^{-37}}{6.0\\times10^{-16}}=\\boldsymbol{1.0\\times10^{-21}\\,\\mathrm{mol/L}}$：事実上すべて沈殿．\n\n(3) 弱酸 $\\mathrm{H_2S}$ の $[\\mathrm{S^{2-}}]$ は $[\\mathrm H^+]^2$ に反比例するので，pH で $\\mathrm{S^{2-}}$ の濃度を何けたも調節できる．酸性では $K_{sp}$ の非常に小さい硫化物（Cu，Pb，Cd など）だけが沈殿し，FeS・ZnS などは中性〜塩基性で沈殿する．これにより金属イオンを族に分けられる．",
   "idea": "弱酸の陰イオン濃度は pH で調節できる．$K_{sp}$ の大きな差を pH の窓として使う．",
   "tags": "分別沈殿,溶解度積,硫化物,定性分析",
-  "input": "(1) pH：≈3.39 ±0.03abs\n(2) [Cu2+] [mol/L]：≈1.0e-21\n(3) 記述：S2− 濃度が [H+]^2 に反比例するので，酸性では K_sp の小さい硫化物だけを沈殿させ分離できる"
+  "input": "(1) pH：≈3.39 ±0.03abs\n(2) [Cu2+] [mol/L]：≈1.0e-21\n(3) 記述：S2− 濃度が [H+]^2 に反比例するので，酸性では K_sp の小さい硫化物だけを沈殿させ分離できる",
+  "technique_main": "eq-add-reactions",
+  "technique_support": [],
+  "atlas": [
+   "law.mass-action"
+  ]
  },
  {
   "tid": "AN03-1",
@@ -162,7 +206,12 @@
   "solution": "(1) $0.134/134.0=\\boldsymbol{1.00\\times10^{-3}\\,\\mathrm{mol}}$．\n\n(2) $\\mathrm{MnO_4^-}$ は $\\frac25\\times1.00\\times10^{-3}=4.00\\times10^{-4}\\,\\mathrm{mol}$．$\\dfrac{4.00\\times10^{-4}}{0.0200\\,\\mathrm L}=\\boldsymbol{0.0200\\,\\mathrm{mol/L}}$．\n\n$\\mathrm{MnO_4^-}$ は自身の赤紫色が指示薬の役をする．$\\mathrm{KMnO_4}$ は光や有機物で分解するので，使う前に一次標準物質（シュウ酸ナトリウム）で濃度を決め直す（標定）．",
   "idea": "酸化還元滴定も物質量の比は反応式の係数（＝電子のやりとり）で決まる．",
   "tags": "酸化還元滴定,過マンガン酸カリウム,標定",
-  "input": "(1) [mol]：1.00e-3\n(2) c [mol/L]：≈0.0200"
+  "input": "(1) [mol]：1.00e-3\n(2) c [mol/L]：≈0.0200",
+  "technique_main": "st-electron-balance",
+  "technique_support": [],
+  "atlas": [
+   "con.redox-titration"
+  ]
  },
  {
   "tid": "AN03-2",
@@ -177,7 +226,12 @@
   "solution": "(1) $2\\mathrm{Cu}\\to\\mathrm I_2\\to2\\mathrm{S_2O_3^{2-}}$ なので $\\boldsymbol{1:1}$．\n\n(2) $2.50\\times10^{-3}\\,\\mathrm{mol}\\times63.55=0.159\\,\\mathrm g$，$\\boldsymbol{31.8\\,\\%}$．\n\n$\\mathrm{I_2}$ を経由して間接的に滴定するのがヨウ素滴定（ヨードメトリー）の特徴で，デンプンを指示薬に使う．CuI が沈殿するので $\\mathrm{Cu^{2+}/Cu^+}$ の電位が上がり，$\\mathrm I^-$ を酸化できるようになる．",
   "idea": "中間の物質（$\\mathrm I_2$）を介した物質量の比を順にたどる．",
   "tags": "ヨウ素滴定,酸化還元滴定,チオ硫酸ナトリウム",
-  "input": "(1) 1:1\n(2) Cu [%]：≈31.8"
+  "input": "(1) 1:1\n(2) Cu [%]：≈31.8",
+  "technique_main": "st-electron-balance",
+  "technique_support": [],
+  "atlas": [
+   "con.redox-titration"
+  ]
  },
  {
   "tid": "AN03-3",
@@ -192,7 +246,13 @@
   "solution": "(1) $[\\mathrm{Fe^{3+}}]=[\\mathrm{Fe^{2+}}]$ なので $E=E^{\\circ\\prime}_{\\mathrm{Fe}}=\\boldsymbol{0.68\\,\\mathrm V}$．\n\n(2) 当量点では $[\\mathrm{Fe^{3+}}]=[\\mathrm{Ce^{3+}}]$，$[\\mathrm{Fe^{2+}}]=[\\mathrm{Ce^{4+}}]$．2つのネルンストの式を足すと対数項が消え $2E=0.68+1.44$，$\\boldsymbol{E=1.06\\,\\mathrm V}$．\n\n(3) $[\\mathrm{Ce^{4+}}]=[\\mathrm{Ce^{3+}}]$ で $\\boldsymbol{1.44\\,\\mathrm V}$．当量点の前後で電位が 0.7 V 以上跳ぶので，酸化還元指示薬（フェロインなど，変色電位約 1.1 V）で終点がわかる．",
   "idea": "当量点の前は滴定される側，後は滴定剤側の電位．当量点は両者の（電子数で重みをつけた）平均．",
   "tags": "酸化還元滴定,滴定曲線,ネルンストの式,当量点",
-  "input": "(1) E [V]：0.68\n(2) E [V]：1.06\n(3) E [V]：1.44"
+  "input": "(1) E [V]：0.68\n(2) E [V]：1.06\n(3) E [V]：1.44",
+  "technique_main": "ec-nernst",
+  "technique_support": [],
+  "atlas": [
+   "con.redox-titration",
+   "law.nernst"
+  ]
  },
  {
   "tid": "AN03-4",
@@ -207,7 +267,12 @@
   "solution": "(1) 空試験との差 $3.50\\,\\mathrm{mL}$ の $\\mathrm{Fe^{2+}}$ に相当する酸化剤が有機物に使われた．$3.50\\times10^{-3}\\times0.0250=\\boldsymbol{8.75\\times10^{-5}\\,\\mathrm{mol}}$（電子）．\n\n(2) $\\mathrm{O_2}$ に換算して $8.75\\times10^{-5}/4=2.19\\times10^{-5}\\,\\mathrm{mol}=0.700\\,\\mathrm{mg}$．$20.0\\,\\mathrm{mL}$ 中なので $\\boldsymbol{35.0\\,\\mathrm{mg/L}}$．\n\n二クロム酸の濃度を正確に知らなくても，空試験との差だけで結果が出る（逆滴定と空試験の利点）．",
   "idea": "逆滴定では，空試験との差が試料で使われた量．電子の物質量にそろえて換算する．",
   "tags": "逆滴定,COD,二クロム酸,空試験",
-  "input": "(1) [mol]：≈8.75e-5\n(2) COD [mg/L]：≈35.0"
+  "input": "(1) [mol]：≈8.75e-5\n(2) COD [mg/L]：≈35.0",
+  "technique_main": "st-electron-balance",
+  "technique_support": [],
+  "atlas": [
+   "con.redox-titration"
+  ]
  },
  {
   "tid": "AN03-5",
@@ -222,7 +287,13 @@
   "solution": "(3) Fe：$E=E_1-0.0592\\log\\dfrac{[\\mathrm{Fe^{2+}}]}{[\\mathrm{Fe^{3+}}]}$．Mn：$5E=5E_2-0.0592\\log\\dfrac{[\\mathrm{Mn^{2+}}]}{[\\mathrm{MnO_4^-}][\\mathrm H^+]^8}$．当量点では $[\\mathrm{Fe^{3+}}]=5[\\mathrm{Mn^{2+}}]$，$[\\mathrm{Fe^{2+}}]=5[\\mathrm{MnO_4^-}]$ なので，2式を足すと濃度の比の対数が消え，$6E=E_1+5E_2+8\\times0.0592\\log[\\mathrm H^+]$ が残る．\n\n(1) $\\dfrac{0.68+5\\times1.51}{6}=\\boldsymbol{1.37\\,\\mathrm V}$．\n\n(2) $1.372-0.079=\\boldsymbol{1.29\\,\\mathrm V}$．\n\n電子数の違う反応では当量点が電子数で重みづけた平均になり，強酸性ほど高い．滴定曲線は当量点に対して非対称になる．",
   "idea": "2つのネルンストの式を電子数をそろえて足すと，当量点の条件で濃度比が消える．",
   "tags": "酸化還元滴定,当量点,ネルンストの式,過マンガン酸",
-  "input": "(1) E [V]：≈1.37 ±0.01abs\n(2) E [V]：≈1.29 ±0.01abs\n(3) 記述：2つのネルンストの式を電子数で重みづけて足すと当量点では濃度比の対数が消える"
+  "input": "(1) E [V]：≈1.37 ±0.01abs\n(2) E [V]：≈1.29 ±0.01abs\n(3) 記述：2つのネルンストの式を電子数で重みづけて足すと当量点では濃度比の対数が消える",
+  "technique_main": "ec-nernst",
+  "technique_support": [],
+  "atlas": [
+   "con.redox-titration",
+   "law.nernst"
+  ]
  },
  {
   "tid": "AN04-1",
@@ -267,7 +338,10 @@
   "solution": "(1) 試料の濃度を $x$ とすると，添加後の濃度は $\\dfrac{10.0x+0.100\\times1000}{10.1}$．信号の比から $\\dfrac{0.400}{0.240}=\\dfrac{10.0x+100}{10.1x}$，$16.83x=10.0x+100$，$\\boldsymbol{x=14.6\\,\\mathrm{mg/L}}$．\n\n(2) 共存物質（マトリックス）が信号の大きさ（感度）を変える試料．試料そのものに標準を加えるので，マトリックスの影響が検量の側にも同じように入り，打ち消される．ただし信号と濃度が比例することが前提である．",
   "idea": "試料の中で感度を測り直すので，マトリックスによる感度の変化が打ち消される．",
   "tags": "標準添加法,マトリックス効果,定量分析",
-  "input": "(1) x [mg/L]：≈14.6\n(2) 記述：共存物質（マトリックス）が感度を変える試料"
+  "input": "(1) x [mg/L]：≈14.6\n(2) 記述：共存物質（マトリックス）が感度を変える試料",
+  "atlas": [
+   "con.calibration-curve"
+  ]
  },
  {
   "tid": "AN04-4",
@@ -282,7 +356,10 @@
   "solution": "(1) $3\\times0.0020/0.0500=\\boldsymbol{0.120\\,\\mathrm{ppm}}$．これ以上の信号なら「ある」と言える（偽陽性の確率が小さい）．\n\n(2) $\\boldsymbol{0.400\\,\\mathrm{ppm}}$．この値以上で，相対誤差 約 10 % の定量ができる．\n\n(3) 平均の標準偏差は $1/\\sqrt4$ なので $\\boldsymbol{0.0600\\,\\mathrm{ppm}}$．感度を上げるか雑音を下げるかが，検出限界を下げる2つの方法である．",
   "idea": "検出限界は雑音（空試験のばらつき）と感度の比．",
   "tags": "検出限界,定量限界,標準偏差,感度",
-  "input": "(1) LOD [ppm]：≈0.120\n(2) LOQ [ppm]：≈0.400\n(3) LOD [ppm]：≈0.0600"
+  "input": "(1) LOD [ppm]：≈0.120\n(2) LOQ [ppm]：≈0.400\n(3) LOD [ppm]：≈0.0600",
+  "atlas": [
+   "con.calibration-curve"
+  ]
  },
  {
   "tid": "AN04-5",
@@ -293,10 +370,10 @@
   "theme": "高分解能質量分析と同位体パターン",
   "minutes": 22,
   "q": "精密質量は $\\mathrm{^{12}C}$ $12.0000$，$\\mathrm{^1H}$ $1.00783$，$\\mathrm{^{14}N}$ $14.0031$，$\\mathrm{^{16}O}$ $15.9949$ である．$\\mathrm{CO}$ は $27.9949$，$\\mathrm{N_2}$ は $28.0061$，$\\mathrm{C_2H_4}$ は $28.0313$ である．\n\\begin{enumerate}\n\\item CO と $\\mathrm{N_2}$ を分離するのに必要な分解能 $R=m/\\Delta m$ を有効数字2桁で求めよ（$m=28$）．\n\\item $\\mathrm{N_2}$ と $\\mathrm{C_2H_4}$ を分離するのに必要な分解能を有効数字2桁で求めよ．\n\\item $\\mathrm{^{13}C}$ の天然存在比を 1.07 % とするとき，炭素を 20 個含む分子の M+1 ピークの M ピークに対する相対強度（％）を有効数字3桁で求めよ（他の元素の寄与は無視）．\n\\end{enumerate}",
-  "answer": "(1) $2.5\\times10^3$ \\quad (2) $1.1\\times10^3$ \\quad (3) $21.4\\,\\%$",
-  "solution": "(1) $\\Delta m=0.0112$，$R=28/0.0112=\\boldsymbol{2.5\\times10^3}$．\n\n(2) $\\Delta m=0.0252$，$R=\\boldsymbol{1.1\\times10^3}$．\n\n(3) $\\mathrm{^{13}C}$ を1個含む確率は，M に対しておよそ $20\\times\\dfrac{1.07}{100}$（正確には $20\\times\\dfrac{0.0107}{0.9893}=21.6\\,\\%$ だが，問題の近似で）$\\boldsymbol{21.4\\,\\%}$．M+1 の強さから炭素数の見当がつく．\n\n整数の質量（ノミナル質量）が同じでも，精密質量は元素組成で違う（質量欠損）．分解能が $10^4$〜$10^5$ の装置では，精密質量から分子式を一意に決められることが多い．",
+  "answer": "(1) $2.5\\times10^3$ \\quad (2) $1.1\\times10^3$ \\quad (3) $21.6\\,\\%$",
+  "solution": "(1) $\\Delta m=0.0112$，$R=28/0.0112=\\boldsymbol{2.5\\times10^3}$．\n\n(2) $\\Delta m=0.0252$，$R=\\boldsymbol{1.1\\times10^3}$．\n\n(3) 20個のうち1個だけが $\\mathrm{^{13}C}$ の確率と，すべて $\\mathrm{^{12}C}$ の確率の比で，$\\dfrac{20\\times0.0107\\times0.9893^{19}}{0.9893^{20}}=20\\times\\dfrac{0.0107}{0.9893}=\\boldsymbol{21.6\\,\\%}$（炭素1個あたり約 1.1 % と覚えてよい）．M+1 の強さから炭素数の見当がつく．\n\n整数の質量（ノミナル質量）が同じでも，精密質量は元素組成で違う（質量欠損）．分解能が $10^4$〜$10^5$ の装置では，精密質量から分子式を一意に決められることが多い．",
   "idea": "精密質量の差を分ける分解能が必要．同位体ピークの強度比は組成の手がかり．",
   "tags": "質量分析,分解能,精密質量,同位体パターン",
-  "input": "(1) R：≈2500 (3%)\n(2) R：≈1111 (3%)\n(3) M+1 [%]：≈21.4"
+  "input": "(1) R：≈2500 (3%)\n(2) R：≈1111 (3%)\n(3) M+1 [%]：≈21.6"
  }
 ]

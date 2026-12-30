@@ -29,6 +29,8 @@
    "format": "lemma-input/1",
    "spec": "(1) n [mol]：≈0.0373\n(2) Cu [g]：≈1.19"
   },
+  "technique_main": "st-electron-balance",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ファラデーの法則",
@@ -82,6 +84,9 @@
     "id": "ec-daniell"
    }
   ],
+  "atlas": [
+   "con.galvanic-cell"
+  ],
   "methods": [],
   "tags": [
    "ダニエル電池",
@@ -130,6 +135,8 @@
    "format": "lemma-input/1",
    "spec": "(1) H2 [L]：≈0.418\n(2) O2 [L]：≈0.209"
   },
+  "technique_main": "st-electron-balance",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ファラデーの法則",
@@ -177,6 +184,12 @@
    "format": "lemma-input/1",
    "spec": "(1) ΔS [J/(K mol)]：≈-77.2\n(2) ΔH [kJ/mol]：≈-235\n(3) q [kJ]：≈23.0"
   },
+  "atlas": [
+   "con.entropy",
+   "con.gibbs-energy"
+  ],
+  "technique_main": "eq-dg-k",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "起電力",
@@ -322,6 +335,11 @@
    "format": "lemma-input/1",
    "spec": "(1) E [V]：≈0.118 ±0.003abs\n(2) E [mV]：≈-89.0 ±0.5abs"
   },
+  "atlas": [
+   "law.nernst"
+  ],
+  "technique_main": "ec-nernst",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "濃淡電池",
@@ -371,6 +389,13 @@
    "format": "lemma-input/1",
    "spec": "(1) E [V]：≈1.229 ±0.003abs\n(2) ≈0.830\n(3) E [V]：≈1.481 ±0.003abs\n(4) ≈0.47 (3%)"
   },
+  "atlas": [
+   "con.gibbs-energy"
+  ],
+  "technique_main": null,
+  "technique_support": [
+   "eq-dg-k"
+  ],
   "methods": [],
   "tags": [
    "燃料電池",

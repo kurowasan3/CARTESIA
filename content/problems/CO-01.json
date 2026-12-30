@@ -70,7 +70,7 @@
    }
   ],
   "idea": {
-   "tex": "配位子の書く順番は陰イオン性の配位子が先（記号のアルファベット順）．幾何異性は「向かい合うか，となり合うか」で数える．"
+   "tex": "化学式では，配位子を電荷によらず記号のアルファベット順に書く（$\\mathrm{Cl}$ は $\\mathrm{N}$ より先）．幾何異性は「向かい合うか，となり合うか」で数える．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -83,6 +83,11 @@
     "caption": "$\\mathrm{[CoCl_2(NH_3)_4]^+}$ の2つの幾何異性体"
    }
   ],
+  "atlas": [
+   "con.octahedral-isomers"
+  ],
+  "technique_main": "or-stereo-count",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "錯体の命名",
@@ -131,6 +136,11 @@
    "format": "lemma-input/1",
    "spec": "(1) 2\n(2) 2\n(3) 3"
   },
+  "atlas": [
+   "con.octahedral-isomers"
+  ],
+  "technique_main": "or-stereo-count",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "幾何異性",
@@ -181,6 +191,11 @@
    "format": "lemma-input/1",
    "spec": "(1) 5\n(2) 1\n(3) 3"
   },
+  "atlas": [
+   "con.octahedral-isomers"
+  ],
+  "technique_main": "or-stereo-count",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "幾何異性",
@@ -230,6 +245,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 18\n(2) 17\n(3) 18"
   },
+  "technique_main": "in-electron-count",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "18電子則",
@@ -278,6 +295,12 @@
    "format": "lemma-input/1",
    "spec": "(1) 9.67\n(2) ΔG [kJ/mol]：≈-55.2\n(3) ΔS [J/(K mol)]：≈145\n(4) 記述：放出される単座配位子の分だけ粒子数が増えエントロピーが増す（実効濃度の効果）"
   },
+  "atlas": [
+   "con.entropy",
+   "con.gibbs-energy"
+  ],
+  "technique_main": "th-dg-sign",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "キレート効果",

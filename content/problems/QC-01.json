@@ -29,6 +29,18 @@
    "format": "lemma-input/1",
    "spec": "(1) ΔE：3h^2/(8m L^2)\n(2) λ [nm]：≈1099\n(3) 4"
   },
+  "images": [
+   {
+    "at": "q",
+    "id": "qc-box-levels",
+    "caption": "箱の中の粒子の準位と波動関数（模式図）"
+   }
+  ],
+  "atlas": [
+   "con.particle-in-box"
+  ],
+  "technique_main": "qc-levels-to-light",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "箱の中の粒子",
@@ -78,6 +90,11 @@
    "format": "lemma-input/1",
    "spec": "(1) (3, 4)\n(2) λ [nm]：≈354\n(3) 1"
   },
+  "atlas": [
+   "con.particle-in-box"
+  ],
+  "technique_main": "qc-levels-to-light",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "自由電子モデル",
@@ -118,7 +135,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $E_{K1}-E_{K2}=h(\\nu_1-\\nu_2)=hc\\left(\\dfrac1{\\lambda_1}-\\dfrac1{\\lambda_2}\\right)$．$0.826\\,\\mathrm{eV}=1.323\\times10^{-19}\\,\\mathrm J$，$c(1/\\lambda_1-1/\\lambda_2)=1.999\\times10^{14}\\,\\mathrm{s^{-1}}$ より $h=\\boldsymbol{6.62\\times10^{-34}\\,\\mathrm{J\\,s}}$．仕事関数を知らなくても，傾きから $h$ が出る（ミリカンの実験）．\n\n(2) $\\phi=hc/\\lambda_1-E_{K1}=4.960-2.659=\\boldsymbol{2.30\\,\\mathrm{eV}}$．\n\n(3) $\\lambda_0=hc/\\phi=\\boldsymbol{539\\,\\mathrm{nm}}$．これより長い波長の光は，どれほど強くても電子を飛び出させない．\n\n光の強さを変えると飛び出す電子の数が変わり，エネルギーは変わらない．エネルギーは振動数だけで決まることが，光が粒子（光子）としてエネルギーを運ぶ証拠になった．"
+    "tex": "(1) $E_{K1}-E_{K2}=h(\\nu_1-\\nu_2)=hc\\left(\\dfrac1{\\lambda_1}-\\dfrac1{\\lambda_2}\\right)$．$0.826\\,\\mathrm{eV}=1.323\\times10^{-19}\\,\\mathrm J$，$c(1/\\lambda_1-1/\\lambda_2)=1.999\\times10^{14}\\,\\mathrm{s^{-1}}$ より $h=\\boldsymbol{6.62\\times10^{-34}\\,\\mathrm{J\\,s}}$．仕事関数を知らなくても，傾きから $h$ が出る（ミリカンの実験）．\n\n(2) $\\phi=hc/\\lambda_1-E_{K1}=4.956-2.659=\\boldsymbol{2.30\\,\\mathrm{eV}}$．\n\n(3) $\\lambda_0=hc/\\phi=\\boldsymbol{539\\,\\mathrm{nm}}$．これより長い波長の光は，どれほど強くても電子を飛び出させない．\n\n光の強さを変えると飛び出す電子の数が変わり，エネルギーは変わらない．エネルギーは振動数だけで決まることが，光が粒子（光子）としてエネルギーを運ぶ証拠になった．"
    }
   ],
   "idea": {
@@ -266,7 +283,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $P_1=\\dfrac14-\\dfrac{1}{2\\pi}=\\boldsymbol{0.0908}$．基底状態の確率密度は中央に集まるので，端の区間では古典的な値 $0.25$ よりずっと小さい．\n\n(2) $\\sin(3\\pi/2)=-1$ より $P_3=\\dfrac14+\\dfrac{1}{6\\pi}=\\boldsymbol{0.303}$．$n=3$ では $x=L/6$ に腹があり，その腹がまるごと区間に入るので $1/4$ を超える．\n\n(3) $n$ が奇数のとき $|\\sin(n\\pi/2)|=1$ なので $|P_n-1/4|=\\dfrac{1}{2n\\pi}<0.01$，すなわち $n>15.9$．奇数で最小のものは $\\boldsymbol{17}$．\n\nなお $n$ が偶数なら $\\sin(n\\pi/2)=0$ で $P_n$ はちょうど $1/4$ になる（節が $x=L/4$ にそろう）．$n\\to\\infty$ で確率が古典的な一様分布に近づくことを対応原理という．"
+    "tex": "(1) $P_1=\\dfrac14-\\dfrac{1}{2\\pi}=\\boldsymbol{0.0908}$．基底状態の確率密度は中央に集まるので，端の区間では古典的な値 $0.25$ よりずっと小さい．\n\n(2) $\\sin(3\\pi/2)=-1$ より $P_3=\\dfrac14+\\dfrac{1}{6\\pi}=\\boldsymbol{0.303}$．$n=3$ では $x=L/6$ に腹があり，左端の山（$0\\le x\\le L/3$）の大部分が区間に入るので $1/4$ を超える．\n\n(3) $n$ が奇数のとき $|\\sin(n\\pi/2)|=1$ なので $|P_n-1/4|=\\dfrac{1}{2n\\pi}<0.01$，すなわち $n>15.9$．奇数で最小のものは $\\boldsymbol{17}$．\n\nなお $n$ が偶数なら $\\sin(n\\pi/2)=0$ で $P_n$ はちょうど $1/4$ になる（$x=L/4$ が確率密度の節か山の頂上にあたる）．$n\\to\\infty$ で確率が古典的な一様分布に近づくことを対応原理という．"
    }
   ],
   "idea": {
@@ -364,7 +381,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\lambda=\\dfrac{h}{\\sqrt{2meV}}$ より $V=\\dfrac{h^2}{2me\\lambda^2}=\\boldsymbol{37.6\\,\\mathrm V}$．わずかな電圧で十分で，電子顕微鏡（数百 kV）では波長はさらに2桁短い．\n\n(2) $v=\\dfrac{h}{m\\lambda}=\\dfrac{6.626\\times10^{-34}}{1.675\\times10^{-27}\\times2.00\\times10^{-10}}=\\boldsymbol{1.98\\times10^3\\,\\mathrm{m/s}}$．\n\n(3) $T=\\dfrac{mv^2}{3k_B}=\\boldsymbol{158\\,\\mathrm K}$．室温より冷たい「熱中性子」がちょうど結晶の回折に使える波長を持つ．\n\n中性子は電荷を持たず原子核と相互作用するので，X 線では見えにくい水素の位置や磁気構造を決められる．同じ波長でも粒子の種類で見えるものが違う．"
+    "tex": "(1) $\\lambda=\\dfrac{h}{\\sqrt{2meV}}$ より $V=\\dfrac{h^2}{2me\\lambda^2}=\\boldsymbol{37.6\\,\\mathrm V}$．わずかな電圧で十分で，電子顕微鏡（数百 kV）では波長はさらに2桁短い．\n\n(2) $v=\\dfrac{h}{m\\lambda}=\\dfrac{6.626\\times10^{-34}}{1.675\\times10^{-27}\\times2.00\\times10^{-10}}=\\boldsymbol{1.98\\times10^3\\,\\mathrm{m/s}}$．\n\n(3) $T=\\dfrac{mv^2}{3k_B}=\\boldsymbol{158\\,\\mathrm K}$．室温程度の「熱中性子」の波長も約 $0.15\\,\\mathrm{nm}$ で，結晶の回折にちょうど使える．\n\n中性子は電荷を持たず原子核と相互作用するので，X 線では見えにくい水素の位置や磁気構造を決められる．同じ波長でも粒子の種類で見えるものが違う．"
    }
   ],
   "idea": {
@@ -423,6 +440,9 @@
    "format": "lemma-input/1",
    "spec": "(1) Δp：hbar/(2σ)\n(2) Δp：pi hbar/L\n(3) ≈0.568"
   },
+  "atlas": [
+   "con.particle-in-box"
+  ],
   "methods": [],
   "tags": [
    "不確定性関係",
@@ -457,13 +477,13 @@
    "tex": "高さが粒子のエネルギーより $1.0\\,\\mathrm{eV}$ 高く，幅 $a=0.10\\,\\mathrm{nm}$ の障壁を通り抜ける確率を $T\\approx e^{-2\\kappa a}$，$\\kappa=\\sqrt{2m(V-E)}/\\hbar$ で見積もる．$\\hbar=1.055\\times10^{-34}\\,\\mathrm{J\\,s}$，$1\\,\\mathrm{eV}=1.602\\times10^{-19}\\,\\mathrm J$，質量は電子 $9.109\\times10^{-31}$，陽子 $1.673\\times10^{-27}$，重陽子 $3.344\\times10^{-27}\\,\\mathrm{kg}$．\n\\begin{enumerate}\n\\item 電子の $T$ を有効数字2桁で求めよ．\n\\item 陽子の $2\\kappa a$ を有効数字3桁で求め，$T$ を有効数字2桁で求めよ．\n\\item 陽子と重陽子の透過確率の比（陽子/重陽子）の常用対数を有効数字2桁で求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $0.36$ \\quad (2) $43.9$，$8.5\\times10^{-20}$ \\quad (3) $7.9$"
+   "tex": "(1) $0.36$ \\quad (2) $43.9$，$8.7\\times10^{-20}$ \\quad (3) $7.9$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\kappa=\\sqrt{2(9.109\\times10^{-31})(1.602\\times10^{-19})}/\\hbar=5.12\\times10^9\\,\\mathrm{m^{-1}}$，$2\\kappa a=1.02$，$T=e^{-1.02}=\\boldsymbol{0.36}$．電子は原子の大きさの障壁を容易に通り抜ける．\n\n(2) $\\kappa$ は $\\sqrt{m}$ に比例し，$\\sqrt{1836}=42.9$ 倍．$2\\kappa a=\\boldsymbol{43.9}$，$T=\\boldsymbol{8.5\\times10^{-20}}$．\n\n(3) 重陽子では $2\\kappa a=62.1$．比は $e^{62.1-43.9}=e^{18.2}$，$\\log_{10}=18.2/2.303=\\boldsymbol{7.9}$．\n\nトンネル効果は質量に指数関数的に敏感なので，H と D の速度論的同位体効果が古典的な上限（約7）を大きく超えるとき，水素のトンネルが関わっている証拠とされる（酵素の水素移動反応など）．"
+    "tex": "(1) $\\kappa=\\sqrt{2(9.109\\times10^{-31})(1.602\\times10^{-19})}/\\hbar=5.12\\times10^9\\,\\mathrm{m^{-1}}$，$2\\kappa a=1.02$，$T=e^{-1.02}=\\boldsymbol{0.36}$．電子は原子の大きさの障壁を容易に通り抜ける．\n\n(2) $\\kappa$ は $\\sqrt{m}$ に比例し，$\\sqrt{1836}=42.9$ 倍．$2\\kappa a=\\boldsymbol{43.9}$，$T=e^{-43.89}=\\boldsymbol{8.7\\times10^{-20}}$（指数の丸めが効くので，途中は1けた多くとる）．\n\n(3) 重陽子では $2\\kappa a=62.1$．比は $e^{62.1-43.9}=e^{18.2}$，$\\log_{10}=18.2/2.303=\\boldsymbol{7.9}$．\n\nトンネル効果は質量に指数関数的に敏感なので，H と D の速度論的同位体効果が古典的な上限（約7）を大きく超えるとき，水素のトンネルが関わっている証拠とされる（酵素の水素移動反応など）．"
    }
   ],
   "idea": {
@@ -471,7 +491,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) T：≈0.36\n(2) 2κa：≈43.9 ; T：≈8.5e-20 (10%)\n(3) ≈7.9"
+   "spec": "(1) T：≈0.36\n(2) 2κa：≈43.9 ; T：≈8.7e-20 (10%)\n(3) ≈7.9"
   },
   "methods": [],
   "tags": [
@@ -512,7 +532,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $e^{im(\\phi+2\\pi)}=e^{im\\phi}$ には $e^{2\\pi im}=1$，すなわち $m$ が整数であることが必要．$E_m$ は $m^2$ だけで決まるので $\\pm m$ の \\textbf{2重縮重}（右回り・左回り）．\n\n(2) $m=0$ に2個，$m=\\pm1$ に4個で6個．最高は $\\boldsymbol{|m|=1}$．閉殻（$4n+2$ 個）になるのがヒュッケル則の自由電子版である．\n\n(3) $E_2-E_1=(4-1)\\dfrac{\\hbar^2}{2m_eR^2}=\\boldsymbol{\\dfrac{3\\hbar^2}{2m_eR^2}}$．\n\n(4) $\\Delta E=\\dfrac{3\\times(1.0546\\times10^{-34})^2}{2\\times9.109\\times10^{-31}\\times(1.39\\times10^{-10})^2}=9.48\\times10^{-19}\\,\\mathrm J$，$\\lambda=hc/\\Delta E=\\boldsymbol{210\\,\\mathrm{nm}}$（ベンゼンの強い吸収帯 約 $204\\,\\mathrm{nm}$ に近い）．$\\Delta m=\\pm1$ の遷移は環の面内に偏った光で許容になる．"
+    "tex": "(1) $e^{im(\\phi+2\\pi)}=e^{im\\phi}$ には $e^{2\\pi im}=1$，すなわち $m$ が整数であることが必要．$E_m$ は $m^2$ だけで決まるので $\\pm m$ の \\textbf{2重縮重}（右回り・左回り）．\n\n(2) $m=0$ に2個，$m=\\pm1$ に4個で6個．最高は $\\boldsymbol{|m|=1}$．閉殻（$4n+2$ 個）になるのがヒュッケル則の自由電子版である．\n\n(3) $E_2-E_1=(4-1)\\dfrac{\\hbar^2}{2m_eR^2}=\\boldsymbol{\\dfrac{3\\hbar^2}{2m_eR^2}}$．\n\n(4) $\\Delta E=\\dfrac{3\\times(1.0546\\times10^{-34})^2}{2\\times9.109\\times10^{-31}\\times(1.39\\times10^{-10})^2}=9.48\\times10^{-19}\\,\\mathrm J$，$\\lambda=hc/\\Delta E=\\boldsymbol{210\\,\\mathrm{nm}}$．実際のベンゼンでは，電子どうしの反発のためにこの遷移が $184$，$204$，$256\\,\\mathrm{nm}$ 付近の3つの吸収帯に分かれ，許容で特に強いのは $184\\,\\mathrm{nm}$ の帯である．簡単なモデルでも波長の見当はつく．$\\Delta m=\\pm1$ の遷移は環の面内に偏った光で許容になる．"
    }
   ],
   "idea": {
@@ -522,6 +542,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 縮重度：2\n(2) |m|：1\n(3) ΔE：3hbar^2/(2m_e R^2)\n(4) λ [nm]：≈210"
   },
+  "atlas": [
+   "con.particle-in-box"
+  ],
   "methods": [],
   "tags": [
    "環の上の粒子",

@@ -28,6 +28,9 @@
    "format": "lemma-input/1",
    "spec": "(1) 4\n(2) 8000\n(3) G [%]：20"
   },
+  "atlas": [
+   "bio.peptide-bond"
+  ],
   "methods": [],
   "tags": [
    "ペプチド結合",
@@ -82,6 +85,9 @@
     "id": "bc-dipeptide"
    }
   ],
+  "atlas": [
+   "bio.peptide-bond"
+  ],
   "methods": [],
   "tags": [
    "ペプチド結合",
@@ -130,6 +136,11 @@
    "format": "lemma-input/1",
    "spec": "(1) pI：5.97\n(2) pI：9.74\n(3) pI：≈2.77 ±0.03abs"
   },
+  "atlas": [
+   "con.species-distribution"
+  ],
+  "technique_main": "eq-dominant",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "等電点",
@@ -312,7 +323,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "切れる候補は K2，R4，K7，R9 の後ろ．R4 の次は P5 なので切れない．\n\n(1) A–K ｜ G–R–P–L–K ｜ W–R ｜ S の $\\boldsymbol4$ 断片．\n\n(2) G–R–P–L–K の $\\boldsymbol5$ 残基．\n\n(3) R4 の後ろも切れて $\\boldsymbol5$ 断片．\n\nタンパク質を質量分析で同定するとき，トリプシン消化でできるペプチドの質量の組（ペプチドマスフィンガープリント）をデータベースと照合する．断片の C 末端が必ず K か R になるので，配列の解析がしやすい．"
+    "tex": "切れる候補は K2，R4，K7，R9 の後ろ．R4 の次は P5 なので切れない．\n\n(1) A–K ｜ G–R–P–L–K ｜ W–R ｜ S の $\\boldsymbol4$ 断片．\n\n(2) G–R–P–L–K の $\\boldsymbol5$ 残基．\n\n(3) R4 の後ろも切れて $\\boldsymbol5$ 断片．\n\nタンパク質を質量分析で同定するとき，トリプシン消化でできるペプチドの質量の組（ペプチドマスフィンガープリント）をデータベースと照合する．もとのタンパク質の C 末端を含む断片（この例では S）を除けば，断片の C 末端が必ず K か R になるので，配列の解析がしやすい．"
    }
   ],
   "idea": {
@@ -659,6 +670,12 @@
    "format": "lemma-input/1",
    "spec": "(1) ΔG [kJ/mol]：≈18.2\n(2) ≈8.6e-4 (5%)\n(3) 記述：多数の相互作用が協同的に壊れ ΔH が大きいので，K が温度で急に変わるため"
   },
+  "atlas": [
+   "con.gibbs-energy",
+   "law.van-t-hoff"
+  ],
+  "technique_main": "th-dg-sign",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "タンパク質の変性",
@@ -698,7 +715,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\Delta G_{\\mathrm{unf}}=0$ のとき半分が変性：$C_m=25.0/5.0=\\boldsymbol{5.0\\,\\mathrm M}$．\n\n(2) $\\Delta G=25.0-20.0=5.0\\,\\mathrm{kJ/mol}$，$K_{\\mathrm{unf}}=e^{-5.0/2.48}=0.133$．折りたたまれた割合 $\\dfrac1{1+K}=\\boldsymbol{0.88}$．\n\n(3) $\\Delta G=-5.0$，$K=7.52$，割合 $\\boldsymbol{0.118}$．\n\n$C_m$ の前後わずか $\\pm1\\,\\mathrm M$ で大部分が変性する（協同的な転移）．測定できるのは転移の付近だけなので，水中の安定性 $\\Delta G_{\\mathrm{H_2O}}$ は直線を $[\\mathrm D]=0$ まで外挿して求める（線形外挿法）．$m$ は変性で溶媒に露出する表面積に比例する．"
+    "tex": "(1) $\\Delta G_{\\mathrm{unf}}=0$ のとき半分が変性：$C_m=25.0/5.0=\\boldsymbol{5.0\\,\\mathrm M}$．\n\n(2) $\\Delta G=25.0-20.0=5.0\\,\\mathrm{kJ/mol}$，$K_{\\mathrm{unf}}=e^{-5.0/2.48}=0.133$．折りたたまれた割合 $\\dfrac1{1+K}=\\boldsymbol{0.88}$．\n\n(3) $\\Delta G=-5.0$，$K=7.51$，割合 $\\boldsymbol{0.118}$．\n\n$C_m$ の前後わずか $\\pm1\\,\\mathrm M$ で大部分が変性する（協同的な転移）．測定できるのは転移の付近だけなので，水中の安定性 $\\Delta G_{\\mathrm{H_2O}}$ は直線を $[\\mathrm D]=0$ まで外挿して求める（線形外挿法）．$m$ は変性で溶媒に露出する表面積に比例する．"
    }
   ],
   "idea": {

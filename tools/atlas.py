@@ -2,6 +2,7 @@
 """図鑑（content/atlas/*.json）と計算・シミュレーターの台帳（content/tools.json）の読み込み・検査・逆引き。
 
     python3 tools/atlas.py                 検査（Schema・ID の重複と接頭辞・参照先・前提の循環・ID の台帳・ツールの開き先）
+    python3 tools/atlas.py --candidates    図鑑の指定が無い問題と、タグが一致する項目の一覧（候補。人が中身を見て new/*.json の atlas に書く）
     python3 tools/atlas.py --write-golden  ID の台帳 tests/golden/atlas.txt に今の ID を足す（消えた ID は残す）
 
 build_app_data.py は build() から load()・check()・links() を呼び、data/atlas.json と data/links.json を書く。
@@ -10,6 +11,7 @@ build_app_data.py は build() から load()・check()・links() を呼び、data
   con. 概念   law. 法則・式   mol. 分子   rx. 反応   mech. 反応機構   spec. 分光の特徴   xtal. 結晶構造の型
   pg. 点群   poly. 高分子   bio. 生体分子   tech. 解法カード   calc. 計算   sim. シミュレーター   問題は今の ID（OR-08-006 など）
 """
+import html
 import json
 import re
 import sys
@@ -28,6 +30,13 @@ KIND_PREFIX = {'concept': 'con', 'law': 'law', 'molecule': 'mol', 'reaction': 'r
                'crystal': 'xtal', 'pointgroup': 'pg', 'polymer': 'poly', 'biomolecule': 'bio'}
 LINK_KINDS = ('requires', 'uses', 'related', 'contrasts', 'example')
 PROBLEM_ID = re.compile(r'^[A-Z]{2,3}-[0-9]{2}-[0-9]{3}$')
+
+
+def figure_alt(fid, root=ROOT):
+    """図の代替テキスト（figs/<名前>.svg の <title>。tools/figsrc.py が書く）。無ければ None"""
+    f = root / 'figs' / f'{fid}.svg'
+    m = re.search(r'<title>(.*?)</title>', f.read_text(encoding='utf-8'), re.S) if f.exists() else None
+    return html.unescape(m.group(1)) if m else None
 
 
 def load(content=ROOT / 'content'):
@@ -154,6 +163,8 @@ def check(A, problems=None, techniques=None, fields=None, root=ROOT):
             for r in it.get(k, []):
                 if r not in tools or tools[r]['kind'] != k:
                     errs.append(f'{w}: {k} の {r} が tools.json にありません')
+        if it.get('figure') and not (root / 'figs' / f'{it["figure"]["id"]}.svg').exists():
+            errs.append(f'{w}: 図 figs/{it["figure"]["id"]}.svg がありません')
         for d in it.get('derivation', []):
             why = d.get('why')
             if why and why not in ids and not (PROBLEM_ID.match(why) and (problems is None or why in problems)):
@@ -195,7 +206,8 @@ def tag_index(A, cmap):
 
 
 def infer(tags, tidx):
-    """問題（解法カード）のタグから図鑑 ID を推定（タグの並び順、重複なし）"""
+    """タグから図鑑 ID の候補を出す（タグの並び順、重複なし）。広いタグ（pKa・平衡定数など）は、その法則を使わない問題も拾うので、
+    問題の結びつきには使わない（v0.3.3。候補の一覧 --candidates だけ）"""
     out = []
     for t in tags or []:
         for i in tidx.get(TG.norm(t), []):
@@ -209,7 +221,7 @@ def links(A, problems, techniques=None, version='', cmap=None):
     戻り値：(links.json の dict, atlas.json の dict)"""
     items, tools = A['items'], A['tools']
     tidx = tag_index(A, cmap or {})
-    nodes = {i: {k: [] for k in ('problems', 'auto', 'techniques', 'calc', 'sim', 'requires', 'requiredBy', 'uses', 'usedBy',
+    nodes = {i: {k: [] for k in ('problems', 'techniques', 'calc', 'sim', 'requires', 'requiredBy', 'uses', 'usedBy',
                                  'related', 'contrasts', 'example', 'exampleOf')} for i in items}
     for t in tools:
         nodes[t] = {'atlas': []}
@@ -233,18 +245,15 @@ def links(A, problems, techniques=None, version='', cmap=None):
     by_problem = {}
     lv = {p['id']: p.get('lv', 0) for p in problems}
     for p in problems:
-        explicit = p.get('atlas')
-        ids = list(explicit) if explicit else infer(p.get('tg', []), tidx)
+        ids = list(p.get('atlas') or [])    # 明示の指定だけ（タグからの自動はしない）
         if not ids:
             continue
-        by_problem[p['id']] = {'a': ids, **({} if explicit else {'auto': 1})}
+        by_problem[p['id']] = {'a': ids}
         for i in ids:
             add(i, 'problems', p['id'])
-            if not explicit:
-                add(i, 'auto', p['id'])
     by_tech = {}
     for t in techniques or []:
-        ids = list(t.get('atlas') or infer([TG.to_canonical(x, cmap or {}) for x in t.get('tags', [])], tidx))
+        ids = list(t.get('atlas') or [])
         if ids:
             by_tech[t['id']] = ids
             for i in ids:
@@ -252,7 +261,6 @@ def links(A, problems, techniques=None, version='', cmap=None):
     for n in nodes.values():
         if 'problems' in n:
             n['problems'].sort(key=lambda x: (lv.get(x, 0), x))
-            n['auto'].sort(key=lambda x: (lv.get(x, 0), x))
     # 空の配列は書かない（ファイルを小さく）
     nodes = {i: {k: v for k, v in n.items() if v} for i, n in nodes.items()}
     L = {'dataVersion': version, 'format': 'cartesia.links/1', 'nodes': nodes, 'problems': by_problem, 'techniques': by_tech}
@@ -265,6 +273,8 @@ def links(A, problems, techniques=None, version='', cmap=None):
             if k.startswith('_') or k in ('status', 'review'):
                 continue
             out[k] = Q.expert_reviewed(it, 'atlas') if k == 'reviewed' else v
+        if out.get('figure'):
+            out['figure'] = {**out['figure'], 'alt': figure_alt(out['figure']['id']) or ''}
         if 'review' in it and 'reviewed' not in it:
             keys = list(out)
             pos = keys.index('sources') if 'sources' in keys else len(keys)
@@ -302,6 +312,18 @@ def main():
     import build_app_data as BA
     tax, _, problems, _ = BA.load_content(content)
     pmap = {p['id']: p.get('atlas') for p in problems}
+    if '--candidates' in argv:
+        cmap = TG.canonical_map(TG.load(content))
+        tidx, n = tag_index(A, cmap), 0
+        for p in problems:
+            if p.get('atlas') or p['quality']['status'] != 'published':
+                continue
+            c = infer([TG.to_canonical(t, cmap) for t in p.get('tags', [])], tidx)
+            if c:
+                n += 1
+                print(p['id'], p['theme'], '→', '、'.join(c))
+        print(f'候補のある問題 {n}問（中身を見て、使うものだけを new/*.json の atlas に書く）')
+        return
     tpath = content / 'techniques.json'
     techs = json.loads(tpath.read_text(encoding='utf-8'))['techniques'] if tpath.exists() else []
     errs = schema_errors(A) + check(A, pmap, {t['id']: t.get('atlas') for t in techs}, {f['key'] for f in tax['fields']}) + golden_errors(A)

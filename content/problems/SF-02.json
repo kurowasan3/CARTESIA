@@ -28,6 +28,8 @@
    "format": "lemma-input/1",
    "spec": "(1) λ [nm]：≈1107\n(2) λ [nm]：≈365\n(3) 記述：3.1 eV 以上"
   },
+  "technique_main": "qc-levels-to-light",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "バンドギャップ",
@@ -76,6 +78,10 @@
    "format": "lemma-input/1",
    "spec": "(1) ≈1.4e-4 (5%)\n(2) 記述：電子と正孔が対で生じ np = n_i^2 ∝ e^{−E_g/k_BT} の平方根をとるため"
   },
+  "technique_main": null,
+  "technique_support": [
+   "th-lnk-invt"
+  ],
   "methods": [],
   "tags": [
    "真性半導体",
@@ -259,7 +265,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $(3\\pi^2\\times2.65\\times10^{28})^{2/3}=8.53\\times10^{19}\\,\\mathrm{m^{-2}}$．$E_F=\\dfrac{(1.0546\\times10^{-34})^2}{2\\times9.109\\times10^{-31}}\\times8.53\\times10^{19}=5.19\\times10^{-19}\\,\\mathrm J=\\boldsymbol{3.24\\,\\mathrm{eV}}$．\n\n(2) $3.24/8.617\\times10^{-5}=\\boldsymbol{3.8\\times10^4\\,\\mathrm K}$．\n\n(3) パウリの原理で電子はエネルギーの低い状態から詰まっており，熱で励起できるのはフェルミ面から $k_BT$ 程度の範囲の電子だけ（割合 $\\sim T/T_F\\approx1\\,\\%$）．そのため電子比熱は $\\gamma T$ と小さく，低温でだけ格子比熱（$T^3$）と区別して観測される．"
+    "tex": "(1) $(3\\pi^2\\times2.65\\times10^{28})^{2/3}=8.51\\times10^{19}\\,\\mathrm{m^{-2}}$．$E_F=\\dfrac{(1.0546\\times10^{-34})^2}{2\\times9.109\\times10^{-31}}\\times8.51\\times10^{19}=5.19\\times10^{-19}\\,\\mathrm J=\\boldsymbol{3.24\\,\\mathrm{eV}}$．\n\n(2) $3.24/8.617\\times10^{-5}=\\boldsymbol{3.8\\times10^4\\,\\mathrm K}$．\n\n(3) パウリの原理で電子はエネルギーの低い状態から詰まっており，熱で励起できるのはフェルミ面から $k_BT$ 程度の範囲の電子だけ（割合 $\\sim T/T_F\\approx1\\,\\%$）．そのため電子比熱は $\\gamma T$ と小さく，低温でだけ格子比熱（$T^3$）と区別して観測される．"
    }
   ],
   "idea": {
@@ -318,6 +324,16 @@
    "format": "lemma-input/1",
    "spec": "(1) -4β\n(2) m*：-hbar^2/(2β a^2)\n(3) ≈0.42 (3%)\n(4) 記述：金属（バンドが半分だけ埋まる．ただし1次元ではパイエルス転移で絶縁体になりうる）"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "sf-tight-binding",
+    "caption": "1次元の強結合バンド"
+   }
+  ],
+  "atlas": [
+   "con.tight-binding"
+  ],
   "methods": [],
   "tags": [
    "強結合近似",

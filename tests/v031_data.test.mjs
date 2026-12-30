@@ -86,4 +86,10 @@ for (const f of fs.readdirSync('content/problems').filter(f => f.endsWith('.json
   ok(ch && ch.f.length === 4, 'SP-02-004 の選択肢の欄の数', ch && ch.f.length);
 }
 
+// ---- C-4 版の表示：設定画面と sw.js が同じ版
+{
+  const sw = fs.readFileSync('sw.js', 'utf8').match(/const VERSION = 'cartesia-(v[\d.]+)'/), app = fs.readFileSync('js/app.js', 'utf8').match(/CARTESIA (v[\d.]+)（エンジン/);
+  ok(sw && app && sw[1] === app[1], '設定画面の版と sw.js の版が違う', app && app[1], sw && sw[1]);
+}
+
 console.log(`v031_data.test: ${passed} 件 OK${process.exitCode ? '（失敗あり）' : ''}`);

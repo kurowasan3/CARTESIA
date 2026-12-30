@@ -29,6 +29,11 @@
    "format": "lemma-input/1",
    "spec": "(1) 2\n(2) 5/2 ; 3/2\n(3) 2"
   },
+  "atlas": [
+   "con.mo-diatomic"
+  ],
+  "technique_main": "qc-fill",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "分子軌道",
@@ -78,6 +83,11 @@
    "format": "lemma-input/1",
    "spec": "(1) 1 ; 2\n(2) 2 ; 0\n(3) 5/2"
   },
+  "atlas": [
+   "con.mo-diatomic"
+  ],
+  "technique_main": "qc-fill",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "分子軌道",
@@ -133,6 +143,11 @@
     "id": "qc-o2-mo"
    }
   ],
+  "atlas": [
+   "con.mo-diatomic"
+  ],
+  "technique_main": "qc-fill",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "分子軌道",
@@ -166,13 +181,13 @@
    "tex": "HF の双極子モーメントは $1.83\\,\\mathrm D$（$1\\,\\mathrm D=3.336\\times10^{-30}\\,\\mathrm{C\\,m}$），結合長は $91.7\\,\\mathrm{pm}$，電気素量は $1.602\\times10^{-19}\\,\\mathrm C$ である．\n\\begin{enumerate}\n\\item 完全なイオン結合 $\\mathrm{H^+F^-}$ だと仮定したときの双極子モーメントに対する実測値の比（イオン性の割合）を有効数字3桁で求めよ．\n\\item ポーリングの電気陰性度の差 $\\Delta\\chi=1.78$ から，経験式 $1-\\exp\\left(-\\dfrac{\\Delta\\chi^2}{4}\\right)$ によるイオン性の割合を有効数字3桁で求めよ．\n\\item HF の結合性分子軌道は H 1s と F 2p のどちらの性格が強いか答えよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $0.415$ \\quad (2) $0.547$ \\quad (3) F 2p"
+   "tex": "(1) $0.416$ \\quad (2) $0.547$ \\quad (3) F 2p"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\dfrac{1.83\\times3.336\\times10^{-30}}{1.602\\times10^{-19}\\times9.17\\times10^{-11}}=\\boldsymbol{0.415}$．\n\n(2) $1-e^{-0.792}=\\boldsymbol{0.547}$．目安の式なので (1) と一致はしない．\n\n(3) 結合性軌道はエネルギーの低い原子軌道（F 2p，約 $-18.6\\,\\mathrm{eV}$；H 1s は $-13.6\\,\\mathrm{eV}$）の性格が強い（\\textbf{F 2p}）．そのため電子密度が F 側に偏る．反結合性軌道は逆に H 1s 性が強い．"
+    "tex": "(1) $\\dfrac{1.83\\times3.336\\times10^{-30}}{1.602\\times10^{-19}\\times9.17\\times10^{-11}}=\\boldsymbol{0.416}$．\n\n(2) $1-e^{-0.792}=\\boldsymbol{0.547}$．目安の式なので (1) と一致はしない．\n\n(3) 結合性軌道はエネルギーの低い原子軌道（F 2p，約 $-18.6\\,\\mathrm{eV}$；H 1s は $-13.6\\,\\mathrm{eV}$）の性格が強い（\\textbf{F 2p}）．そのため電子密度が F 側に偏る．反結合性軌道は逆に H 1s 性が強い．"
    }
   ],
   "idea": {
@@ -180,7 +195,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 割合：≈0.415\n(2) 割合：≈0.547\n(3) 記述：F 2p（エネルギーの低い軌道の性格が強い）"
+   "spec": "(1) 割合：≈0.416\n(2) 割合：≈0.547\n(3) 記述：F 2p（エネルギーの低い軌道の性格が強い）"
   },
   "methods": [],
   "tags": [
@@ -379,6 +394,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 1:1\n(2) (1-λ)/(1+λ)\n(3) λ：1"
   },
+  "technique_main": "qc-variation",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "分子軌道法",

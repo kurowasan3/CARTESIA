@@ -28,6 +28,15 @@
    "format": "lemma-input/1",
    "spec": "(1) 3\n(2) 記述：メタ\n(3) 記述：オルトとパラ"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-sigma-complex",
+    "caption": "攻撃の位置と σ 錯体の共鳴構造"
+   }
+  ],
+  "technique_main": "or-intermediate",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "芳香族求電子置換",
@@ -66,7 +75,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$f=(\\text{相対速度})\\times(\\text{その位置の割合})\\times\\dfrac{6}{\\text{その位置の数}}$．\n\n(1) $25\\times0.58\\times3=\\boldsymbol{43.5}$．\n\n(2) $25\\times0.05\\times3=\\boldsymbol{3.75}$．メタも少し活性化されている（誘起効果）．\n\n(3) $25\\times0.37\\times6=\\boldsymbol{55.5}$．位置あたりではパラが最も活性．オルトはメチル基の立体障害のため，2位置あってもパラより不利．"
+    "tex": "$f=(\\text{相対速度})\\times(\\text{その位置の割合})\\times\\dfrac{6}{\\text{その位置の数}}$．\n\n(1) $25\\times0.58\\times3=\\boldsymbol{43.5}$．\n\n(2) $25\\times0.05\\times3=\\boldsymbol{3.75}$．メタも少し活性化されている（誘起効果）．\n\n(3) $25\\times0.37\\times6=\\boldsymbol{55.5}$．1位置あたりではパラが最も活性で，オルトはメチル基の立体障害のため少し低い．それでもオルトは2位置あるので，生成物の量はオルト体（58 %）がパラ体（37 %）より多い．"
    }
   ],
   "idea": {
@@ -76,6 +85,8 @@
    "format": "lemma-input/1",
    "spec": "(1) f_o：≈43.5\n(2) f_m：≈3.75\n(3) f_p：≈55.5"
   },
+  "technique_main": "kn-branch",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "部分速度因子",
@@ -114,7 +125,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\mathrm{AlCl_3}$ が塩化アセチルから $\\mathrm{Cl^-}$ を引き抜いてアシリウムイオン $\\mathrm{CH_3C{\\equiv}O^+}$ をつくり，これがベンゼンを攻撃する（芳香族求電子置換）：A はアセトフェノン（\\texttt{CC(=O)c1ccccc1}）．\n\n(2) クレメンゼン還元でカルボニル基が $\\mathrm{CH_2}$ になる：B はエチルベンゼン（\\texttt{CCc1ccccc1}）．\n\nエチルベンゼンを直接つくろうとクロロエタンでアルキル化すると，生成物のほうが反応しやすく多置換体が混ざる．アシル化はアシル基が環を不活性化するので1置換で止まり，そのあと還元すればきれいにアルキルベンゼンが得られる．"
+    "tex": "(1) $\\mathrm{AlCl_3}$ が塩化アセチルから $\\mathrm{Cl^-}$ を引き抜いてアシリウムイオン $\\mathrm{CH_3C{\\equiv}O^+}$ をつくり，ベンゼンの π 電子がこれを攻撃する（芳香族求電子置換）：A はアセトフェノン（\\texttt{CC(=O)c1ccccc1}）．\n\n(2) クレメンゼン還元でカルボニル基が $\\mathrm{CH_2}$ になる：B はエチルベンゼン（\\texttt{CCc1ccccc1}）．\n\nエチルベンゼンを直接つくろうとクロロエタンでアルキル化すると，生成物のほうが反応しやすく多置換体が混ざる．アシル化はアシル基が環を不活性化するので1置換で止まり，そのあと還元すればきれいにアルキルベンゼンが得られる．"
    }
   ],
   "idea": {
@@ -132,7 +143,15 @@
    {
     "at": "s",
     "id": "or-fc-ans"
+   },
+   {
+    "at": "s",
+    "id": "or-fc-mech",
+    "caption": "アシル化の機構"
    }
+  ],
+  "atlas": [
+   "rx.friedel-crafts-acylation"
   ],
   "methods": [],
   "tags": [
@@ -182,6 +201,8 @@
    "format": "lemma-input/1",
    "spec": "(1) f_p：≈72 (5%)\n(2) 記述：律速段階で環に大きな正電荷が生じる\n(3) 記述：正（負電荷のマイゼンハイマー錯体を経る）"
   },
+  "technique_main": "or-lfer",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ハメット則",
@@ -231,6 +252,8 @@
    "format": "lemma-input/1",
    "spec": "(1) ≈0.602\n(2) ≈0.0361\n(3) ≈0.361\n(4) ≈27.7"
   },
+  "technique_main": "kn-branch",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "部分速度因子",
@@ -279,6 +302,13 @@
    "format": "lemma-input/1",
    "spec": "(1) 1/2\n(2) 記述：オルト（隣の炭素）\n(3) 記述：C1 と C2 が等価なベンザインに NH2− がどちらにも等しく付加するから\n(4) 記述：m-トルイジンと p-トルイジンの混合物"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-benzyne",
+    "caption": "ベンザインを経る反応"
+   }
+  ],
   "methods": [],
   "tags": [
    "ベンザイン",

@@ -29,6 +29,8 @@
    "format": "lemma-input/1",
    "spec": "(1) ΔH [kJ/mol]：-890.3\n(2) 熱 [kJ]：≈444 (3%)"
   },
+  "technique_main": "th-state-path",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ヘスの法則",
@@ -77,6 +79,16 @@
    "format": "lemma-input/1",
    "spec": "(1) w [J]：≈-1717\n(2) T [K]：≈188\n(3) w [J]：≈-1375"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "th-pv-iso-adia",
+    "caption": "等温膨張と断熱膨張"
+   }
+  ],
+  "atlas": [
+   "con.isothermal-adiabatic"
+  ],
   "methods": [],
   "tags": [
    "第1法則",
@@ -132,6 +144,11 @@
     "id": "th-born-haber"
    }
   ],
+  "atlas": [
+   "law.born-haber"
+  ],
+  "technique_main": "th-state-path",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "ボルン＝ハーバーサイクル",
@@ -229,6 +246,8 @@
    "format": "lemma-input/1",
    "spec": "(1) ΔC_p：≈-45.46 (0.5%)\n(2) ΔH [kJ/mol]：≈-101.4 (0.5%)\n(3) ΔU [kJ/mol]：≈-87.2 (1%)"
   },
+  "technique_main": "th-state-path",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "キルヒホッフの法則",
@@ -424,6 +443,8 @@
    "format": "lemma-input/1",
    "spec": "(1) C [kJ/K]：≈10.13 (0.5%)\n(2) ΔU [kJ/mol]：≈-5151 (0.2%)\n(3) ΔH [kJ/mol]：≈-5156 (0.2%)\n(4) ΔH_f [kJ/mol]：≈78 (10%)"
   },
+  "technique_main": "th-state-path",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "熱量測定",

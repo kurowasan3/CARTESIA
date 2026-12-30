@@ -110,13 +110,13 @@
    "tex": "並進の分配関数は $q_{\\mathrm{trans}}=\\dfrac{V}{\\Lambda^3}$，$\\Lambda=\\dfrac{h}{\\sqrt{2\\pi mk_BT}}$ である．$\\mathrm{N_2}$（分子の質量 $4.652\\times10^{-26}\\,\\mathrm{kg}$），$T=298.15\\,\\mathrm K$，$h=6.626\\times10^{-34}$，$k_B=1.381\\times10^{-23}$（SI）とする．\n\\begin{enumerate}\n\\item $\\Lambda$（pm）を有効数字3桁で求めよ．\n\\item $V=1.00\\,\\mathrm L$ での $q_{\\mathrm{trans}}$ を有効数字3桁で求めよ．\n\\item 温度を2倍にすると $q_{\\mathrm{trans}}$ は何倍になるか．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $19.1\\,\\mathrm{pm}$ \\quad (2) $1.43\\times10^{29}$ \\quad (3) $2\\sqrt2$ 倍"
+   "tex": "(1) $19.1\\,\\mathrm{pm}$ \\quad (2) $1.44\\times10^{29}$ \\quad (3) $2\\sqrt2$ 倍"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\Lambda=\\dfrac{6.626\\times10^{-34}}{\\sqrt{2\\pi\\times4.652\\times10^{-26}\\times1.381\\times10^{-23}\\times298.15}}=\\boldsymbol{19.1\\,\\mathrm{pm}}$．\n\n(2) $\\dfrac{1.00\\times10^{-3}}{(1.91\\times10^{-11})^3}=\\boldsymbol{1.43\\times10^{29}}$．分子の数（$2.5\\times10^{22}$ 個/L）よりはるかに多くの状態があり，1状態に2分子以上が入ることはまずない（古典統計の条件）．\n\n(3) $\\Lambda\\propto T^{-1/2}$ より $q\\propto T^{3/2}$：$\\boldsymbol{2\\sqrt2}$ 倍．"
+    "tex": "(1) $\\Lambda=\\dfrac{6.626\\times10^{-34}}{\\sqrt{2\\pi\\times4.652\\times10^{-26}\\times1.381\\times10^{-23}\\times298.15}}=\\boldsymbol{19.1\\,\\mathrm{pm}}$．\n\n(2) $\\dfrac{1.00\\times10^{-3}}{(1.910\\times10^{-11})^3}=\\boldsymbol{1.44\\times10^{29}}$．分子の数（$2.5\\times10^{22}$ 個/L）よりはるかに多くの状態があり，1状態に2分子以上が入ることはまずない（古典統計の条件）．\n\n(3) $\\Lambda\\propto T^{-1/2}$ より $q\\propto T^{3/2}$：$\\boldsymbol{2\\sqrt2}$ 倍．"
    }
   ],
   "idea": {
@@ -124,7 +124,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) Λ [pm]：≈19.1\n(2) q：≈1.43e29\n(3) 2sqrt(2)"
+   "spec": "(1) Λ [pm]：≈19.1\n(2) q：≈1.44e29\n(3) 2sqrt(2)"
   },
   "methods": [],
   "tags": [
@@ -164,7 +164,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $q_{\\mathrm{el}}=2+2e^{-121/207.1}=2+1.116=\\boldsymbol{3.12}$．\n\n(2) $1.116/3.116=\\boldsymbol{0.358}$．\n\n(3) $\\boldsymbol2$（基底状態の縮重度）．低い励起電子状態をもつ分子は，この2準位のために熱容量に山（ショットキー型）を示し，NO の熱容量は約 $75\\,\\mathrm K$ 付近で異常を示す．多くの分子では電子励起は数万 $\\mathrm{cm^{-1}}$ 上なので $q_{\\mathrm{el}}=g_0$ とおける．"
+    "tex": "(1) $q_{\\mathrm{el}}=2+2e^{-121/207.1}=2+1.115=\\boldsymbol{3.12}$．\n\n(2) $1.115/3.115=\\boldsymbol{0.358}$．\n\n(3) $\\boldsymbol2$（基底状態の縮重度）．低い励起電子状態をもつ分子は，この2準位のために熱容量に山（ショットキー型）を示し，NO の熱容量は約 $75\\,\\mathrm K$ 付近で異常を示す．多くの分子では電子励起は数万 $\\mathrm{cm^{-1}}$ 上なので $q_{\\mathrm{el}}=g_0$ とおける．"
    }
   ],
   "idea": {
@@ -174,6 +174,11 @@
    "format": "lemma-input/1",
    "spec": "(1) q：≈3.12\n(2) ≈0.358\n(3) 2"
   },
+  "atlas": [
+   "law.boltzmann"
+  ],
+  "technique_main": "sm-boltzmann",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "電子の分配関数",
