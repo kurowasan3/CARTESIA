@@ -501,3 +501,30 @@
 
 - 非表示の問題：OR-05-007（エポキシドの開環）、OR-05-008（速度支配と熱力学支配）、OR-09-007（ホフマン・クルチウス転位）、OR-10-009（マクラファティ転位）
 - 公開の問題：OR-05-004（エンド則）、OR-08-005（コープ転位のいす形）、OR-07-003（エノールの分子内水素結合）
+
+## 第16回（2026-12-30）　図鑑の図 10枚（全65項目に図が付いた）
+
+図の無かった物理化学の10項目に、計算で描いた自作の図を1枚ずつ付けた。問題・答え・図鑑の文章・ID は変えていない。10枚は図鑑だけで使い、問題には付けていない。
+
+| 項目 | 図 | 図で分かること |
+|---|---|---|
+| con.entropy | `th-entropy-water` | 転移の温度での跳び ΔH/T |
+| con.gibbs-energy | `th-gibbs-melting` | ΔH と TΔS の差で ΔG の符号が変わる |
+| con.chemical-potential | `th-mu-phases` | いちばん低い線の相が安定（模式図） |
+| law.mass-action | `th-equilibrium-q` | どこから始めても同じ K に着く |
+| law.dg-k | `th-dg-lnk` | 5.7 kJ/mol ごとに K が10倍 |
+| law.gibbs-helmholtz | `th-gibbs-helmholtz` | G の傾きは −S、G/T の傾きは H |
+| law.van-t-hoff | `th-vant-hoff` | 発熱と吸熱で傾きが逆 |
+| law.clausius-clapeyron | `th-clausius-clapeyron` | 蒸発エンタルピーと傾き、標準沸点 |
+| con.steady-state | `ki-steady-state` | 誘導期間を除いて近似が合う |
+| law.nernst | `ec-nernst` | 1桁で 59 mV と 30 mV |
+
+- 使った定数（水の転移・熱容量、アンモニア合成、N₂O₄ の解離、エーテルの蒸発）は AI の知識による代表的な値で、資料とは照合していない。`tools/figsrc.py` にまとめてある。温度によらず一定とした
+- `tests/figure_values_test.py` に追加：曲線を描く関数がそれぞれの項目の式を満たすこと（差分で微分して確かめる）、図鑑の全項目に図があること。「問題に付いていない図は不可」の検査は、図鑑で使う図も使用中と数えるようにした（どこにも使わない図は今も不合格）
+- 画面の目視：幅375pxの明るい画面と暗い画面で5項目ずつ。実機では見ていない
+- テスト：`run`・`e2e` 256件・`e2e_ui`・`e2e_dist` 17件・`e2e_modes` がすべて合格
+- 図鑑の `reviewed` は false のまま
+
+### 人の確認が必要なこと（追加）
+
+- 上の10枚の定数と、`th-mu-phases` の模式図

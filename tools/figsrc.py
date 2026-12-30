@@ -1841,6 +1841,256 @@ def _():
     return f
 
 
+# ================================================================ 2026-12-30 追加：図鑑だけで使う図（問題には付けない）
+# 式と，下の定数から計算して描く。定数は教科書や便覧に載る代表的な値（温度によらず一定とした）
+R_GAS = 8.314
+WATER = {'Tf': 273.15, 'Tb': 373.15, 'Hf': 6010.0, 'Hv': 40700.0, 'Cs': 37.0, 'Cl': 75.3, 'Cg': 36.0}   # J/mol，J/(K mol)
+AMMONIA = {'H': -92.2e3, 'S': -198.8}    # N2 + 3H2 → 2NH3（298 K の標準値，式どおりの 1 mol あたり）
+N2O4 = {'H': 57.2e3, 'S': 175.8}         # N2O4 → 2NO2
+VAPOR = {'水': (40.7e3, 373.15), 'ジエチルエーテル': (26.5e3, 307.7)}   # 蒸発エンタルピー，標準沸点（1.013 bar）
+
+
+def water_entropy(T, T0=200.0):
+    """1.013 bar の水のエントロピー（T0 を 0 とする）。転移の温度では高温側の値"""
+    w = WATER
+    s = w['Cs'] * math.log(min(T, w['Tf']) / T0)
+    if T >= w['Tf']:
+        s += w['Hf'] / w['Tf'] + w['Cl'] * math.log(min(T, w['Tb']) / w['Tf'])
+    if T >= w['Tb']:
+        s += w['Hv'] / w['Tb'] + w['Cg'] * math.log(T / w['Tb'])
+    return s
+
+
+def dG(rx, T):
+    """反応の標準ギブズエネルギー（J/mol）"""
+    return rx['H'] - T * rx['S']
+
+
+def lnK(rx, T):
+    return -dG(rx, T) / (R_GAS * T)
+
+
+def vapor_p(name, T):
+    """クラウジウス＝クラペイロンの式による蒸気圧（bar）"""
+    h, tb = VAPOR[name]
+    return 1.013 * math.exp(-h / R_GAS * (1 / T - 1 / tb))
+
+
+def quotient(b0, t, kf=0.30, kr=0.10):
+    """A⇌B の反応商 [B]/[A]。はじめの B の割合 b0"""
+    b = kf / (kf + kr) + (b0 - kf / (kf + kr)) * math.exp(-(kf + kr) * t)
+    return b / (1 - b)
+
+
+def chain_abc(t, k1=1.0, k2=10.0):
+    """A→I→P の厳密な解と，定常状態近似の [I]"""
+    a = math.exp(-k1 * t)
+    i = k1 / (k2 - k1) * (a - math.exp(-k2 * t))
+    return a, i, 1 - a - i, k1 / k2 * a
+
+
+def nernst_shift(logq, n, T=298.15):
+    """E − E°（mV）"""
+    return -R_GAS * T * math.log(10) / (n * 96485) * logq * 1000
+
+
+@fig('th-entropy-water', alt='1.013 bar の水のエントロピーを温度に対して描いた図。200 K を 0 とする。氷、水、水蒸気のどの範囲でも温度とともにゆるやかに増え、273 K の融解で 22、373 K の蒸発で 109 J/(K mol) だけ垂直に跳び上がる。')
+def _():
+    f = Fig(420, 290)
+    T = f.axes(64, 18, 326, 214, (200, 450), (0, 200), xlabel='温度 [K]', ylabel='S − S(200 K) [J/(K mol)]', xticks=range(200, 451, 50), yticks=range(0, 201, 50), tick_size=12)
+    w, e = WATER, 1e-9
+    for a, b in ((200, w['Tf'] - e), (w['Tf'], w['Tb'] - e), (w['Tb'], 450)):
+        f.poly(curve(T, water_entropy, a, b, 60), w=2.6, color=ACC)
+    for t, h, lab, dx, up in ((w['Tf'], w['Hf'], '融解', 9, 4), (w['Tb'], w['Hv'], '蒸発', -10, 0)):
+        lo, hi = T(t, water_entropy(t - e)), T(t, water_entropy(t))
+        f.line(*lo, *hi, w=2.2, color=ACC2, dash='5 4')
+        f.text(lo[0] + dx, (lo[1] + hi[1]) / 2 + up, f'{lab} ＋{h / t:.0f}', size=13, color=ACC2, anchor='start' if dx > 0 else 'end')
+    f.text(*T(232, 22), '氷', size=14, weight='bold')
+    f.text(*T(318, 60), '水', size=14, weight='bold')
+    f.text(*T(414, 186), '水蒸気', size=14, weight='bold')
+    return f
+
+
+@fig('th-gibbs-melting', alt='氷の融解の ΔH、TΔS、ΔG を温度に対して描いた図。ΔH は 6.01 kJ/mol で一定、TΔS は温度に比例して増え、273 K で ΔH と等しくなる。その差の ΔG は 273 K より低い温度で正、273 K で 0、高い温度で負になる。')
+def _():
+    f = Fig(420, 292)
+    w = WATER
+    ds = w['Hf'] / w['Tf']
+    T = f.axes(56, 18, 300, 216, (200, 350), (-2, 8), xlabel='温度 [K]', ylabel='[kJ/mol]', xticks=(200, 250, 300, 350), yticks=range(-2, 9, 2), tick_size=12)
+    f.line(*T(200, 0), *T(350, 0), w=1, color=SOFT)
+    f.line(*T(w['Tf'], -2), *T(w['Tf'], 8), w=1, color=SOFT, dash='3 3')
+    f.line(*T(200, w['Hf'] / 1e3), *T(350, w['Hf'] / 1e3), w=2)
+    f.line(*T(200, 200 * ds / 1e3), *T(350, 350 * ds / 1e3), w=2, dash='7 4')
+    f.line(*T(200, (w['Hf'] - 200 * ds) / 1e3), *T(350, (w['Hf'] - 350 * ds) / 1e3), w=2.6, color=ACC)
+    f.dot(*T(w['Tf'], 0), r=4.5, color=ACC2)
+    f.text(T(350, 0)[0] + 7, T(0, w['Hf'] / 1e3)[1], 'Δ*H*', size=14, anchor='start')
+    f.text(T(350, 0)[0] + 7, T(0, 350 * ds / 1e3)[1], '*T*Δ*S*', size=14, anchor='start')
+    f.text(T(350, 0)[0] + 7, T(0, (w['Hf'] - 350 * ds) / 1e3)[1], 'Δ*G*', size=14, anchor='start', color=ACC)
+    f.text(*T(236, 2.9), '氷が安定', size=13)
+    f.text(*T(236, 2.3), 'Δ*G* > 0', size=12.5, color=ACC)
+    f.text(*T(314, 2.9), '水が安定', size=13)
+    f.text(*T(314, 2.3), 'Δ*G* < 0', size=12.5, color=ACC)
+    f.text(T(w['Tf'], 0)[0] + 7, T(0, -1.5)[1], '273 K', size=13, color=ACC2, anchor='start')
+    return f
+
+
+MU = {'固体': (1.0, 0.0), '液体': (1.9, -0.36), '気体': (4.2, -2.08)}   # 模式図の化学ポテンシャル：−(傾き)·x − 切片（x は 0〜1 の温度）
+
+
+def mu(phase, x):
+    s, c = MU[phase]
+    return -s * x - c
+
+
+@fig('th-mu-phases', alt='一定の圧力で、固体、液体、気体の化学ポテンシャルを温度に対して描いた模式図。どれも右下がりの直線で、傾きは固体、液体、気体の順に急になる。固体と液体の線が交わる点が融点、液体と気体の線が交わる点が沸点で、いちばん低い線の相が安定。')
+def _():
+    f = Fig(420, 286)
+    T = f.axes(44, 20, 320, 216, (0, 1), (-2.45, 0.35), xlabel='温度', ylabel='')
+    f.text(24, 20, 'μ', size=16, italic=True)
+    xm = (MU['固体'][1] - MU['液体'][1]) / (MU['液体'][0] - MU['固体'][0])
+    xb = (MU['液体'][1] - MU['気体'][1]) / (MU['気体'][0] - MU['液体'][0])
+    for ph, a, b, c in (('固体', 0, xm, INK), ('液体', xm, xb, ACC), ('気体', xb, 0.985, ACC2)):
+        lo = max(0, (-0.35 - MU[ph][1]) / MU[ph][0])
+        hi = min(1, (2.45 - MU[ph][1]) / MU[ph][0])
+        f.line(*T(lo, mu(ph, lo)), *T(hi, mu(ph, hi)), w=1.4, color=c, dash='5 4')
+        f.line(*T(a, mu(ph, a)), *T(min(b, hi), mu(ph, min(b, hi))), w=3, color=c)
+    for x, ph, lab in ((xm, '固体', '融点'), (xb, '液体', '沸点')):
+        p = T(x, mu(ph, x))
+        f.line(*p, p[0], T(0, -2.45)[1], w=1, color=SOFT, dash='3 3')
+        f.dot(*p, r=4)
+        f.text(p[0] - 6, T(0, -2.3)[1], lab, size=13, anchor='end')
+    f.text(*T(0.12, -0.36), '固体', size=14, weight='bold')
+    f.text(*T(0.52, -0.92), '液体', size=14, weight='bold', color=ACC)
+    f.text(*T(0.90, -2.18), '気体', size=14, weight='bold', color=ACC2)
+    f.text(372, 30, '太線：安定な相', size=12.5, anchor='end')
+    return f
+
+
+@fig('th-equilibrium-q', alt='可逆反応 A⇌B の反応商 [B]/[A] の時間変化。平衡定数は 3。はじめに A だけの場合は 0 から増え、1 から始めると 1 から増え、9 から始めると減り、どれも同じ値 3 に近づく。')
+def _():
+    f = Fig(420, 286)
+    T = f.axes(52, 16, 336, 214, (0, 15), (0, 9), xlabel='時間（任意の単位）', ylabel='*Q* = [B]/[A]', xticks=(0, 5, 10, 15), yticks=(0, 1, 3, 5, 7, 9), tick_size=12)
+    f.line(*T(0, 3), *T(15, 3), w=1.3, color=ACC2, dash='6 4')
+    for b0, c in ((0.0, INK), (0.5, ACC), (0.9, '#3b5b92')):
+        f.poly(curve(T, lambda t: quotient(b0, t), 0, 15), w=2.4, color=c)
+        f.dot(*T(0, quotient(b0, 0)), r=4, color=c)
+    f.text(*T(14.9, 3.55), '*K* = 3', size=14, color=ACC2, anchor='end')
+    f.text(*T(2.6, 7.3), 'B が多い状態から：*Q* > *K* なので B が減る', size=12.5, anchor='start', color='#3b5b92')
+    f.text(*T(0.3, 2.52), '[A] = [B] から', size=12, anchor='start', color=ACC)
+    f.text(*T(4.4, 0.6), 'A だけから：*Q* < *K* なので B が増える', size=12.5, anchor='start')
+    return f
+
+
+@fig('th-dg-lnk', alt='298 K での標準反応ギブズエネルギーと平衡定数の常用対数の関係。右下がりの直線で、ΔG° が 0 のとき K は 1。ΔG° が 5.7 kJ/mol 小さくなるごとに K は 10 倍になる。ΔG° が正でも K は 0 にはならない。')
+def _():
+    f = Fig(420, 290)
+    T = f.axes(60, 18, 330, 214, (-40, 40), (-8, 8), xlabel='Δ_rG° [kJ/mol]', ylabel='log_{10} *K*', xticks=range(-40, 41, 20), yticks=range(-8, 9, 4), tick_size=12)
+    g = lambda x: -x * 1e3 / (R_GAS * 298.15 * math.log(10))
+    f.line(*T(-40, 0), *T(40, 0), w=1, color=SOFT)
+    f.line(*T(0, -8), *T(0, 8), w=1, color=SOFT)
+    f.line(*T(-40, g(-40)), *T(40, g(40)), w=2.6, color=ACC)
+    f.dot(*T(0, 0), r=4.5, color=ACC2)
+    f.text(*T(2, 1.1), 'Δ_rG° = 0 で *K* = 1', size=13, color=ACC2, anchor='start')
+    a, b = -22.8, -22.8 + R_GAS * 298.15 * math.log(10) / 1e3   # 5.7 kJ/mol の段
+    f.poly([T(a, g(a)), T(a, g(b)), T(b, g(b))], w=1.5)
+    f.text(T(a, 0)[0] - 6, T(0, (g(a) + g(b)) / 2)[1], '10 倍', size=12.5, anchor='end')
+    f.text((T(a, 0)[0] + T(b, 0)[0]) / 2, T(0, g(b))[1] + 13, '5.7', size=12.5)
+    f.text(*T(-38, -5.4), '生成物が多い（*K* > 1）', size=12.5, anchor='start')
+    f.text(*T(38, 5.4), '反応物が多い（*K* < 1）', size=12.5, anchor='end')
+    return f
+
+
+@fig('th-gibbs-helmholtz', alt='アンモニア合成を例に、左は標準反応ギブズエネルギーを温度に対して、右はそれを温度で割った値を温度の逆数に対して描いた図。どちらも直線で、左の傾きは −ΔS°、右の傾きは ΔH° になる。')
+def _():
+    f = Fig(456, 270)
+    rx = AMMONIA
+    T = f.axes(58, 40, 150, 170, (300, 600), (-40, 40), xlabel='*T* [K]', ylabel='', xticks=(300, 450, 600), yticks=(-40, -20, 0, 20, 40), tick_size=11)
+    f.line(*T(300, 0), *T(600, 0), w=1, color=SOFT)
+    f.line(*T(300, dG(rx, 300) / 1e3), *T(600, dG(rx, 600) / 1e3), w=2.5, color=ACC)
+    f.text(133, 18, 'Δ*G*° [kJ/mol]', size=13)
+    f.text(128, 58, '傾き −Δ*S*°', size=13, color=ACC2)
+    U = f.axes(292, 40, 150, 170, (1.6, 3.4), (-120, 80), xlabel='1000 / *T* [K^{−1}]', ylabel='', xticks=(2.0, 2.5, 3.0), yticks=(-120, -80, -40, 0, 40, 80), fmt='{:.1f}', yfmt='{:g}', tick_size=11)
+    f.line(*U(1.6, 0), *U(3.4, 0), w=1, color=SOFT)
+    h = lambda u: dG(rx, 1000 / u) * u / 1000
+    f.line(*U(1000 / 600, h(1000 / 600)), *U(1000 / 300, h(1000 / 300)), w=2.5, color=ACC)
+    f.text(367, 18, 'Δ*G*° / *T* [J/(K mol)]', size=13)
+    f.text(392, 74, '傾き Δ*H*°', size=13, color=ACC2)
+    f.text(392, 92, '（発熱なので負）', size=12, color=ACC2)
+    return f
+
+
+@fig('th-vant-hoff', alt='平衡定数の自然対数を温度の逆数に対して描いた図。発熱反応のアンモニア合成は右上がりの直線、吸熱反応の四酸化二窒素の解離は右下がりの直線。横軸は左へ行くほど高温で、高温にすると発熱反応の K は小さく、吸熱反応の K は大きくなる。')
+def _():
+    f = Fig(420, 296)
+    T = f.axes(52, 34, 340, 206, (2.0, 3.6), (-5, 20), xlabel='1000 / *T* [K^{−1}]', ylabel='ln *K*', xticks=(2.0, 2.4, 2.8, 3.2, 3.6), yticks=(-5, 0, 5, 10, 15, 20), fmt='{:.1f}', yfmt='{:g}', tick_size=12)
+    f.line(*T(2.0, 0), *T(3.6, 0), w=1, color=SOFT)
+    for rx, c in ((AMMONIA, ACC2), (N2O4, ACC)):
+        f.line(*T(2.0, lnK(rx, 500)), *T(3.6, lnK(rx, 1000 / 3.6)), w=2.6, color=c)
+    f.text(*T(2.98, 15.4), '発熱（Δ*H*° < 0）', size=13, color=ACC2, anchor='end')
+    f.text(*T(2.98, 13.4), 'N_2 + 3H_2 → 2NH_3', size=12.5, color=ACC2, anchor='end')
+    f.text(*T(2.98, 5.6), '吸熱（Δ*H*° > 0）', size=13, color=ACC, anchor='start')
+    f.text(*T(2.98, 3.6), 'N_2O_4 → 2NO_2', size=12.5, color=ACC, anchor='start')
+    f.arrow(130, 16, 62, 16, w=1.4)
+    f.text(138, 16, '高温', size=12.5, anchor='start')
+    f.arrow(314, 16, 382, 16, w=1.4)
+    f.text(306, 16, '低温', size=12.5, anchor='end')
+    return f
+
+
+@fig('th-clausius-clapeyron', alt='水とジエチルエーテルの蒸気圧の自然対数を温度の逆数に対して描いた図。どちらも右下がりの直線で、蒸発エンタルピーの大きい水の方が傾きが急。1.013 bar の水平な線と交わる温度が標準沸点で、水は 373 K、エーテルは 308 K。')
+def _():
+    f = Fig(420, 290)
+    T = f.axes(52, 18, 340, 216, (2.5, 3.6), (-5, 2), xlabel='1000 / *T* [K^{−1}]', ylabel='ln (*p* / bar)', xticks=(2.6, 2.8, 3.0, 3.2, 3.4, 3.6), yticks=range(-5, 3), fmt='{:.1f}', yfmt='{:g}', tick_size=12)
+    y0 = math.log(1.013)
+    f.line(*T(2.5, y0), *T(3.6, y0), w=1.2, color=SOFT, dash='5 4')
+    f.text(*T(3.59, 0.36), '1.013 bar', size=12.5, color=SOFT, anchor='end')
+    for name, c, a, b in (('水', ACC, 2.5, 3.6), ('ジエチルエーテル', ACC2, 2.69, 3.6)):
+        g = lambda u: math.log(vapor_p(name, 1000 / u))
+        f.line(*T(a, g(a)), *T(b, g(b)), w=2.6, color=c)
+        f.dot(*T(1000 / VAPOR[name][1], y0), r=4.5, color=c)
+    f.text(*T(2.70, -0.75), '373 K', size=13, color=ACC, anchor='end')
+    f.text(*T(3.27, 0.62), '308 K', size=13, color=ACC2)
+    f.text(*T(2.90, -2.5), '水（40.7 kJ/mol）', size=13, color=ACC, anchor='end')
+    f.text(*T(2.84, 1.6), 'エーテル（26.5 kJ/mol）', size=13, color=ACC2, anchor='start')
+    return f
+
+
+@fig('ki-steady-state', alt='A→I→P の濃度の時間変化。k2 は k1 の 10 倍。A は減り、P は増え、中間体 I は少ないままゆっくり減る。定常状態近似で求めた I の破線は、はじめの短い誘導期間を除いて厳密な曲線とほぼ重なる。')
+def _():
+    f = Fig(420, 290)
+    T = f.axes(56, 16, 334, 216, (0, 4), (0, 1), xlabel='*k*_1 *t*', ylabel='濃度 / [A]_0', xticks=range(5), yticks=(0, 0.25, 0.5, 0.75, 1.0), tick_size=12)
+    x0, y1 = T(0, 0)
+    f.rect(x0, T(0, 1)[1], T(0.4, 0)[0] - x0, y1 - T(0, 1)[1], color='none', fill=BAND, sw=0)
+    f.poly(curve(T, lambda t: chain_abc(t)[0], 0, 4), w=2.2)
+    f.poly(curve(T, lambda t: chain_abc(t)[2], 0, 4), w=2.2, color=ACC)
+    f.poly(curve(T, lambda t: chain_abc(t)[1], 0, 4, 320), w=2.6, color=ACC2)
+    f.poly(curve(T, lambda t: chain_abc(t)[3], 0, 4), w=1.6, dash='5 4')
+    f.text(*T(1.05, 0.44), 'A', size=15, weight='bold')
+    f.text(*T(2.2, 0.80), 'P', size=15, weight='bold', color=ACC)
+    f.text(*T(1.62, 0.085), 'I', size=15, weight='bold', color=ACC2)
+    f.text(*T(3.95, 0.16), '破線：定常状態近似の [I]', size=12.5, anchor='end')
+    f.text(*T(0.46, 0.95), '誘導期間', size=12.5, anchor='start', color=SOFT)
+    return f
+
+
+@fig('ec-nernst', alt='25 °C での電位の標準値からのずれを、反応商の常用対数に対して描いた図。Q=1 でずれは 0。右下がりの直線で、Q が 10 倍になるごとに、電子1個の反応では 59 mV、2個の反応では 30 mV 下がる。')
+def _():
+    f = Fig(420, 290)
+    T = f.axes(64, 18, 320, 214, (-3, 3), (-200, 200), xlabel='log_{10} *Q*', ylabel='*E* − *E*° [mV]', xticks=range(-3, 4), yticks=range(-200, 201, 100), tick_size=12)
+    f.line(*T(-3, 0), *T(3, 0), w=1, color=SOFT)
+    f.line(*T(0, -200), *T(0, 200), w=1, color=SOFT)
+    for n, c in ((1, ACC2), (2, ACC)):
+        f.line(*T(-3, nernst_shift(-3, n)), *T(3, nernst_shift(3, n)), w=2.6, color=c)
+    f.dot(*T(0, 0), r=4.5)
+    f.text(*T(0.15, 28), '*Q* = 1 で *E* = *E*°', size=13, anchor='start')
+    f.text(*T(-2.1, 168), '*n* = 1', size=14, color=ACC2, anchor='start')
+    f.text(*T(-2.7, 42), '*n* = 2', size=14, color=ACC, anchor='start')
+    f.text(*T(0.3, 176), '*Q* が 10 倍になるごとに', size=12.5, anchor='start')
+    f.text(*T(0.3, 146), '*n* = 1 で 59 mV 下がる', size=12.5, anchor='start', color=ACC2)
+    f.text(*T(0.3, 116), '*n* = 2 で 30 mV 下がる', size=12.5, anchor='start', color=ACC)
+    return f
+
+
 def main():
     want = sys.argv[1:]
     n = 0

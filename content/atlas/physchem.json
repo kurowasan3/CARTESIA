@@ -15,6 +15,10 @@
    "field": "TH-02",
    "summary": "可逆過程で系が受け取る熱を温度で割って足し合わせた状態量。孤立系では減らない（第2法則）。",
    "tex": "dS=\\frac{\\delta q_{\\text{rev}}}{T}",
+   "figure": {
+    "id": "th-entropy-water",
+    "caption": "1.013 bar の水の例。転移の跳びは ΔH/T（熱容量を一定として計算で描いた）"
+   },
    "conditions": [
     {
      "text": "定義に使う熱は可逆過程の熱（実際の過程が不可逆でも、同じ始点と終点を結ぶ可逆過程で計算する）"
@@ -55,6 +59,10 @@
    "field": "TH-03",
    "summary": "一定の温度と圧力のもとで、過程が自発的に進むかを系の量だけで判定できる状態量。自発変化では減る。",
    "tex": "G=H-TS",
+   "figure": {
+    "id": "th-gibbs-melting",
+    "caption": "氷の融解の例（ΔH と ΔS を一定として計算で描いた）"
+   },
    "conditions": [
     {
      "text": "自発性の判定（ΔG<0）は温度と圧力が一定で、膨張以外の仕事をしないとき"
@@ -108,6 +116,10 @@
    "field": "TH-03",
    "summary": "成分 1 mol あたりのギブズエネルギー。物質は化学ポテンシャルの高い相・状態から低い方へ移り、等しくなったところで平衡になる。",
    "tex": "\\mu_i=\\left(\\frac{\\partial G}{\\partial n_i}\\right)_{T,p,n_{j\\neq i}}",
+   "figure": {
+    "id": "th-mu-phases",
+    "caption": "純物質の3つの相の化学ポテンシャルと温度（圧力一定の模式図）"
+   },
    "conditions": [
     {
      "text": "理想気体・理想溶液では μ=μ°+RT ln a の a を分圧・モル分率で置き換えられる（実在系では活量を使う）"
@@ -151,6 +163,10 @@
    "field": "TH-06",
    "summary": "平衡では、生成物の活量の積と反応物の活量の積の比（係数を指数に）が温度だけで決まる定数になる。",
    "tex": "K=\\prod_i a_i^{\\nu_i}",
+   "figure": {
+    "id": "th-equilibrium-q",
+    "caption": "A⇌B、K = 3 の例。どこから始めても同じ K に着く（計算で描いた）"
+   },
    "conditions": [
     {
      "text": "活量を濃度・分圧で置き換えるのは理想的な場合（希薄溶液・低圧）"
@@ -210,6 +226,10 @@
    "field": "TH-06",
    "summary": "標準反応ギブズエネルギーが負に大きいほど平衡定数は大きい。熱力学データから平衡の位置を計算できる。",
    "tex": "\\Delta_r G^\\circ=-RT\\ln K",
+   "figure": {
+    "id": "th-dg-lnk",
+    "caption": "298 K での関係（計算で描いた）"
+   },
    "conditions": [
     {
      "text": "K は標準状態の取り方（1 bar・1 mol/L）に合わせた無次元の量"
@@ -268,6 +288,10 @@
    "field": "TH-03",
    "summary": "G/T の温度微分がエンタルピーで決まる。平衡定数の温度依存の出発点。",
    "tex": "\\left(\\frac{\\partial (G/T)}{\\partial T}\\right)_p=-\\frac{H}{T^2}",
+   "figure": {
+    "id": "th-gibbs-helmholtz",
+    "caption": "アンモニア合成の例（ΔH° と ΔS° を一定として計算で描いた）"
+   },
    "conditions": [
     {
      "text": "圧力一定"
@@ -321,6 +345,10 @@
    "field": "TH-06",
    "summary": "平衡定数の対数は 1/T に対してほぼ直線で、傾きが −Δ_rH°/R。吸熱反応では温度を上げると K が大きくなる。",
    "tex": "\\frac{d\\ln K}{dT}=\\frac{\\Delta_r H^\\circ}{RT^2}",
+   "figure": {
+    "id": "th-vant-hoff",
+    "caption": "発熱反応と吸熱反応の比較（ΔH° を一定として計算で描いた）"
+   },
    "conditions": [
     {
      "text": "積分形 ln(K₂/K₁) = −(Δ_rH°/R)(1/T₂ − 1/T₁) は Δ_rH° が温度によらないとき",
@@ -382,6 +410,10 @@
    "field": "TH-04",
    "summary": "蒸気圧の対数は 1/T に対してほぼ直線で、傾きが −Δ_vapH/R。",
    "tex": "\\frac{d\\ln p}{dT}=\\frac{\\Delta_{\\text{vap}}H}{RT^2}",
+   "figure": {
+    "id": "th-clausius-clapeyron",
+    "caption": "水とジエチルエーテルの例（蒸発エンタルピーを一定として計算で描いた）"
+   },
    "conditions": [
     {
      "text": "気体を理想気体とみなす"
@@ -485,6 +517,10 @@
    "field": "KI-02",
    "summary": "反応性の高い中間体の濃度がほぼ一定とみなして（d[I]/dt ≈ 0）、多段階反応の速度式を導く近似。",
    "tex": "\\frac{d[\\mathrm{I}]}{dt}\\approx 0",
+   "figure": {
+    "id": "ki-steady-state",
+    "caption": "A→I→P で k₂ = 10k₁ の例（計算で描いた）"
+   },
    "conditions": [
     {
      "text": "中間体の濃度が反応物・生成物より十分小さい（中間体が生成するより速く消費される）"
@@ -585,6 +621,10 @@
    "field": "EC-02",
    "summary": "電極電位（起電力）は、標準の値から反応商の対数に比例してずれる。",
    "tex": "E=E^\\circ-\\frac{RT}{nF}\\ln Q",
+   "figure": {
+    "id": "ec-nernst",
+    "caption": "25 °C での電位のずれと反応商（計算で描いた）"
+   },
    "conditions": [
     {
      "text": "活量を濃度で置き換えるのは希薄なとき"

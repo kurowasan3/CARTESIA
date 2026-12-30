@@ -122,16 +122,46 @@ ok(F.beta_axial(F.menthyl(True)) == [2, 4] and F.beta_axial(F.menthyl(False)) ==
 flip = {'a': 'e', 'e': 'a'}   # 環反転した塩化メンチルを戻すと Cl・CH3・iPr がすべてエクアトリアル
 ok(all(v['a'] == 'H' for v in ({k: s[flip[k]] for k in s} for s in F.menthyl(False).values())), '塩化メンチルの安定な配座')
 
+# 2c. 図鑑だけで使う図：曲線を描く関数が，その項目の式を満たす（微分は差分で求める）
+W, hh = F.WATER, 1e-3
+near(F.water_entropy(W['Tf']) - F.water_entropy(W['Tf'] - 1e-9), W['Hf'] / W['Tf'], 1e-3, '融解エントロピー')
+near(F.water_entropy(W['Tb']) - F.water_entropy(W['Tb'] - 1e-9), W['Hv'] / W['Tb'], 1e-3, '蒸発エントロピー')
+near((F.water_entropy(300 + hh) - F.water_entropy(300 - hh)) / (2 * hh) * 300, W['Cl'], 1e-3, 'T dS/dT = Cp')
+for rx, lab in ((F.AMMONIA, 'アンモニア合成'), (F.N2O4, 'N2O4 の解離')):
+    for t in (300, 450):
+        dif = lambda g: (g(t + hh) - g(t - hh)) / (2 * hh)
+        near(dif(lambda x: F.dG(rx, x)), -rx['S'], 1e-4, f'{lab}：∂G/∂T = −S')
+        near(dif(lambda x: F.dG(rx, x) / x) * -t * t, rx['H'], 1, f'{lab}：ギブズ＝ヘルムホルツの式')
+        near(dif(lambda x: F.lnK(rx, x)) * F.R_GAS * t * t, rx['H'], 1, f'{lab}：ファントホッフの式')
+for name, (hv, tb) in F.VAPOR.items():
+    near(F.vapor_p(name, tb), 1.013, 1e-9, f'{name}の標準沸点')
+    near((math.log(F.vapor_p(name, 300 + hh)) - math.log(F.vapor_p(name, 300 - hh))) / (2 * hh) * F.R_GAS * 9e4, hv, 1, f'{name}：クラウジウス＝クラペイロンの式')
+for b0 in (0, 0.5, 0.9):
+    near(F.quotient(b0, 60), 3, 1e-6, f'はじめの B が {b0} のときの平衡')
+for t in (0.5, 1, 3):
+    a, i, p_, ss = F.chain_abc(t)
+    near((F.chain_abc(t + hh)[1] - F.chain_abc(t - hh)[1]) / (2 * hh), a - 10 * i, 1e-5, '中間体の速度式')
+    ok(abs(ss / i - 1) < 0.13, f'定常状態近似と厳密解の差 {ss / i - 1:.3f}')
+near(F.nernst_shift(1, 1), -59.16, 0.01, 'ネルンストの式 n=1')
+near(F.nernst_shift(1, 2), -29.58, 0.01, 'ネルンストの式 n=2')
+sl = [F.MU[k][0] for k in ('固体', '液体', '気体')]
+ok(0 < sl[0] < sl[1] < sl[2], '化学ポテンシャルの傾き（モルエントロピー）は 固体＜液体＜気体')
+for x, st in ((0.2, '固体'), (0.55, '液体'), (0.9, '気体')):
+    ok(min(F.MU, key=lambda k: F.mu(k, x)) == st, f'x={x} で安定な相は {st}')
+
 # 4. 代替テキストと図のファイル
 for name in F.FIGS:
     alt = figure_alt(name)
     ok(alt and len(alt) >= 12, f'{name}: 代替テキストが無いか短すぎる')
     ok(alt == F.ALT[name], f'{name}: figs/ の <title> と figsrc.py の alt が違う → python3 tools/figsrc.py {name}')
 used = {im['id'] for p in P.values() for im in p.get('images') or []}
+atlas = [x for f in (ROOT / 'content/atlas').glob('*.json') for x in json.loads(f.read_text(encoding='utf-8'))['items']]
+ok(all(x.get('figure') for x in atlas), f'図の無い図鑑の項目 {[x["id"] for x in atlas if not x.get("figure")]}')
+used |= {x['figure']['id'] for x in atlas if x.get('figure')}
 ok(used <= set(F.FIGS), f'figsrc.py に無い図を使っている {sorted(used - set(F.FIGS))}')
 files = {f.stem for f in (ROOT / 'figs').glob('*.svg')}
 ok(files == set(F.FIGS), f'figs/ と figsrc.py の図の名前が違う {sorted(files ^ set(F.FIGS))}')
-ok(files == used, f'どの問題にも付いていない図 {sorted(files - used)}')
+ok(files == used, f'どの問題にも図鑑にも付いていない図 {sorted(files - used)}')
 
 for b in bad:
     print('✗', b)
