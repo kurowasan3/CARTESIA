@@ -528,3 +528,30 @@
 ### 人の確認が必要なこと（追加）
 
 - 上の10枚の定数と、`th-mu-phases` の模式図
+
+## 第17回（2026-12-30）　図鑑の図に使った定数の照合
+
+第16回の10枚に使った定数を、ウェブの資料のページにある値と比べた。氷の熱容量だけを直し、ほかは変えていない。問題・答え・図鑑の文章も変えていない。
+
+| 定数 | 図の値 | 資料の値 | 結果 | 資料 |
+|---|---|---|---|---|
+| 水の融点・沸点 | 273.15 K・373.15 K | 273.15 K・373.13 K | 一致 | [Wikipedia: Properties of water](https://en.wikipedia.org/wiki/Properties_of_water) |
+| 水の融解エンタルピー | 6.01 kJ/mol | 6.01 | 一致 | [Wikipedia: Water (data page)](https://en.wikipedia.org/wiki/Water_%28data_page%29) |
+| 水の蒸発エンタルピー（沸点） | 40.7 kJ/mol | 40.68・40.65 | 一致 | [Wikipedia: Water (data page)](https://en.wikipedia.org/wiki/Water_%28data_page%29)・[Enthalpy of vaporization](https://en.wikipedia.org/wiki/Enthalpy_of_vaporization) |
+| 氷の熱容量 | 37.0 J/(K mol) | 200〜273 K の平均 32.8（表から計算） | **直した → 32.8** | [Engineering ToolBox: Ice](https://www.engineeringtoolbox.com/ice-thermal-properties-d_576.html)・[Wikipedia: Water (data page)](https://en.wikipedia.org/wiki/Water_%28data_page%29) |
+| 水の熱容量 | 75.3 J/(K mol) | 75.3（25 °C） | 一致 | [Wikipedia: Water (data page)](https://en.wikipedia.org/wiki/Water_%28data_page%29) |
+| 水蒸気の熱容量 | 36.0 J/(K mol) | 36.5（100 °C）・36.1（200 °C） | 一致 | [Wikipedia: Water (data page)](https://en.wikipedia.org/wiki/Water_%28data_page%29) |
+| アンモニア合成の ΔH° | −92.2 kJ/mol | −91.9（NIST）・−91.8（OpenStax）・−92.28（Wikipedia） | 資料の幅の中 | [NIST WebBook: NH₃](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664417&Units=SI&Mask=1)・[OpenStax: 熱力学データ](https://openstax.org/books/chemistry-2e/pages/g-standard-thermodynamic-properties-for-selected-substances)・[Haber process](https://en.wikipedia.org/wiki/Haber_process) |
+| アンモニア合成の ΔS° | −198.8 J/(K mol) | −198.1（標準エントロピーから計算） | 0.4 % の差 | [NIST WebBook: NH₃](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664417&Units=SI&Mask=1)・[OpenStax: 熱力学データ](https://openstax.org/books/chemistry-2e/pages/g-standard-thermodynamic-properties-for-selected-substances) |
+| N₂O₄ → 2NO₂ の ΔH° | 57.2 kJ/mol | 57.12（NIST）・55.3（OpenStax） | NIST と一致 | [NIST WebBook: NO₂](https://webbook.nist.gov/cgi/cbook.cgi?ID=C10102440&Units=SI&Mask=1)・[N₂O₄](https://webbook.nist.gov/cgi/cbook.cgi?ID=C10544726&Units=SI&Mask=1) |
+| N₂O₄ → 2NO₂ の ΔS° | 175.8 J/(K mol) | 175.7（NIST）・175.8（OpenStax） | 一致 | [NIST WebBook: NO₂](https://webbook.nist.gov/cgi/cbook.cgi?ID=C10102440&Units=SI&Mask=1)・[N₂O₄](https://webbook.nist.gov/cgi/cbook.cgi?ID=C10544726&Units=SI&Mask=1) |
+| エーテルの蒸発エンタルピー（沸点） | 26.5 kJ/mol | 26.52（307.6 K） | 一致 | [NIST WebBook: ジエチルエーテル](https://webbook.nist.gov/cgi/cbook.cgi?ID=C60297&Units=SI&Mask=4) |
+| エーテルの沸点 | 307.7 K | 307.7 ± 0.4 K | 一致 | [NIST WebBook: ジエチルエーテル](https://webbook.nist.gov/cgi/cbook.cgi?ID=C60297&Units=SI&Mask=4) |
+| 気体定数・ファラデー定数 | 8.314・96485 | 8.314 462…・96 485.33… | 一致 | [NIST: R](https://physics.nist.gov/cgi-bin/cuu/Value?r)・[F](https://physics.nist.gov/cgi-bin/cuu/Value?f) |
+
+- 氷：37 は融点近くの値だった。図の範囲の平均に直すと、融点までの増え方が 11.5 → 10.2 J/(K mol) になる（`th-entropy-water` の1枚だけ。形はほとんど変わらない）
+- アンモニア合成：NIST の値にしても、298 K の ln K は 13.28 → 13.24、ΔG° = 0 の温度は 464 K のままで、図では見分けがつかない
+- N₂O₄：NIST の値にしても、298 K の ln K は −1.93 → −1.91
+- 仮の値で描いた図（照合の対象なし）：`th-mu-phases`（模式図）、`th-equilibrium-q`（K = 3）、`ki-steady-state`（k₂ = 10k₁）。`th-dg-lnk` と `ec-nernst` は R と F だけで決まる
+- 照合も AI によるもので、人の確認ではない。図鑑の `reviewed` は false のまま
+- テスト：`run`・`e2e` 256件・`e2e_ui`・`e2e_dist` 17件・`e2e_modes` がすべて合格
