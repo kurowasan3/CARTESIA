@@ -3,7 +3,8 @@
 
 1. 曲線を描く関数の値が，その図を付けた問題の「入力用の答え」と一致する
 2. 立体の図：SN2 の図の置換基の位置から CIP 順位で R/S を計算する。いす形の座標から結合の向きを確かめる
-3. すべての図に代替テキストがある（figs/*.svg の <title> と figsrc.py が同じ）。content で使う図がある
+3. 反応機構の図：原子・電荷の数と，臭素付加・E2 の立体が答えと合う
+4. すべての図に代替テキストがある（figs/*.svg の <title> と figsrc.py が同じ）。content で使う図がある
 """
 import json
 import math
@@ -100,7 +101,28 @@ for k in range(6):
             ang = math.degrees(math.acos(dot(u, w) / math.hypot(*u) / math.hypot(*w)))
             ok(104 < ang < 115, f'いす形の結合角 {ang:.1f}°')
 
-# 3. 代替テキストと図のファイル
+# 2b. 反応機構の図：描くと，反応の前後の原子・電荷の数と原子価が確かめられる（合わなければ例外で止まる）
+MECH = ['or-hbr-markov', 'or-bromonium', 'or-methyl-shift', 'or-hydroboration', 'or-sigma-complex', 'or-fc-mech', 'or-benzyne', 'or-aldol-mech',
+        'or-ester-hydrolysis', 'or-grignard-ester', 'or-pinacol', 'or-e2-menthyl']
+for name in MECH:
+    try:
+        now = F.FIGS[name]().svg(F.ALT[name])
+        ok(now == (ROOT / 'figs' / f'{name}.svg').read_text(encoding='utf-8'), f'{name}: figs/ が古い → python3 tools/figsrc.py {name}')
+    except ValueError as e:
+        ok(False, f'{name}: {e}')
+try:
+    F.balance('検査の確かめ', [F.chem('HBr')], [F.chem('Br^-')])
+    ok(False, 'balance が，合わない反応を見逃す')
+except ValueError:
+    ok(True, '')
+iso = {k: {F.BR_ADD[k, h] for h in (2, 3)} for k in ('cis', 'trans')}
+ok(iso['cis'] == {('R', 'R'), ('S', 'S')} and len(iso['cis']) == spec('OR-05-002', 1)[0], f'cis-2-ブテンの生成物 {iso["cis"]}')
+ok(iso['trans'] == {('R', 'S'), ('S', 'R')} and spec('OR-05-002', 2)[0] == 1, f'trans-2-ブテンの生成物（メソ） {iso["trans"]}')
+ok(F.beta_axial(F.menthyl(True)) == [2, 4] and F.beta_axial(F.menthyl(False)) == [2], 'メンチルの反対向きのアキシアル H')
+flip = {'a': 'e', 'e': 'a'}   # 環反転した塩化メンチルを戻すと Cl・CH3・iPr がすべてエクアトリアル
+ok(all(v['a'] == 'H' for v in ({k: s[flip[k]] for k in s} for s in F.menthyl(False).values())), '塩化メンチルの安定な配座')
+
+# 4. 代替テキストと図のファイル
 for name in F.FIGS:
     alt = figure_alt(name)
     ok(alt and len(alt) >= 12, f'{name}: 代替テキストが無いか短すぎる')

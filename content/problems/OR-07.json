@@ -255,6 +255,11 @@
    {
     "at": "s",
     "id": "or-aldol-ans"
+   },
+   {
+    "at": "s",
+    "id": "or-aldol-mech",
+    "caption": "A ができる機構"
    }
   ],
   "atlas": [
@@ -412,6 +417,13 @@
    "format": "lemma-input/1",
    "spec": "(1) 2\n(2) [g]：≈19.8\n(3) 記述：中間体のケトンの方がエステルより求電子性が高く，すぐ2分子目と反応するため"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-grignard-ester",
+    "caption": "2分子のグリニャール試薬の付加"
+   }
+  ],
   "atlas": [
    "rx.grignard"
   ],
@@ -466,6 +478,13 @@
    "format": "lemma-input/1",
    "spec": "(1) ≈89 (5%)\n(2) 記述：律速段階で負電荷が生じる（OH− の付加による四面体中間体の生成）\n(3) 記述：四面体中間体（可逆に生成）\n(4) 記述：エタノール（アシル–酸素結合が切れる）"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-ester-hydrolysis",
+    "caption": "四面体中間体を経る加水分解"
+   }
+  ],
   "methods": [],
   "tags": [
    "エステル加水分解",

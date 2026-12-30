@@ -28,6 +28,13 @@
    "format": "lemma-input/1",
    "spec": "(1) 2\n(2) 1"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-hbr-markov",
+    "caption": "過酸化物の有無と中間体"
+   }
+  ],
   "atlas": [
    "rx.alkene-addition"
   ],
@@ -82,6 +89,13 @@
    "format": "lemma-input/1",
    "spec": "(1) 2\n(2) 1\n(3) 記述：光学不活性（メソ体）"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-bromonium",
+    "caption": "ブロモニウムイオンの反対側からの攻撃"
+   }
+  ],
   "technique_main": "or-stereo-track",
   "technique_support": [],
   "methods": [],
@@ -196,6 +210,13 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述：C2\n(2) 記述：trans\n(3) 2"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-hydroboration",
+    "caption": "シン付加と立体保持の酸化"
+   }
+  ],
   "atlas": [
    "rx.alkene-addition"
   ],
@@ -402,6 +423,13 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述：メチル基\n(2) (2, 3)\n(3) k_r/k_c：≈4.9 (3%)"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-methyl-shift",
+    "caption": "1,2-メチル転位と塩化物イオンの捕捉"
+   }
+  ],
   "atlas": [
    "rx.alkene-addition"
   ],

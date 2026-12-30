@@ -375,7 +375,7 @@
   "idea": "アシル化 → 還元は，アルキル化の多置換・転位を避けるための定番の2段階．",
   "tags": "フリーデル＝クラフツ反応,芳香族求電子置換,クレメンゼン還元",
   "input": "(1) A：構造式 CC(=O)c1ccccc1\n(2) B：構造式 CCc1ccccc1",
-  "figs": "問題：or-fc\n解説：or-fc-ans",
+  "figs": "問題：or-fc\n解説：or-fc-ans\n解説：or-fc-mech｜アシル化の機構",
   "atlas": [
    "rx.friedel-crafts-acylation"
   ]
@@ -415,7 +415,7 @@
   "idea": "エノラート（α 炭素の求核剤）がカルボニルを攻撃する．脱水で α,β-不飽和カルボニルになる．",
   "tags": "アルドール反応,エノラート,アルドール縮合",
   "input": "(1) A：構造式 CC(O)CC=O\n(2) B：構造式 CC=CC=O",
-  "figs": "問題：or-aldol\n解説：or-aldol-ans",
+  "figs": "問題：or-aldol\n解説：or-aldol-ans\n解説：or-aldol-mech｜A ができる機構",
   "technique_main": "or-nu-e",
   "technique_support": [],
   "atlas": [

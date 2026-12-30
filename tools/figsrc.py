@@ -11,6 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from chemfig import ACC, ACC2, GRID, INK, Fig  # noqa: E402
+from mechsk import balance, chem, push, ring, sk, word  # noqa: E402
 
 FIGS = {}
 # v0.3.1 までの図の代替テキスト（新しい図は @fig の alt に書く）
@@ -1377,6 +1378,466 @@ def _():
         f.text(T(x, 0)[0] + 9, T(0, W(x))[1] - 9, s, size=13, anchor='start', color=ACC2)
     f.text(*T(330, 0.62), '質量の割合 ∝ xp^{x−1}', size=13, anchor='start', color=ACC)
     f.text(*T(207, 0.17), '数の割合 ∝ p^{x−1}', size=13, anchor='start')
+    return f
+
+
+# ================================================================ 2026-12-30 追加：有機の反応機構
+# 緑の曲がった矢印は電子対の移動。反応の前後の原子と電荷の数は描くときに確かめる（tools/mechsk.py の balance）
+@fig('or-hbr-markov', alt='プロペンへの臭化水素の付加の2つの道筋。上は過酸化物がない場合で、二重結合が水素を受け取って第二級カルボカチオンになり、臭化物イオンが結合して 2-ブロモプロパンになる。下は過酸化物がある場合で、臭素ラジカルが先に端の炭素に付いて第二級ラジカルになり、1-ブロモプロパンになる。')
+def _():
+    f = Fig(452, 282)
+
+    def propene(y):
+        return sk(f, 34, y, {1: (0, 0, 'H_2C', 'e'), 2: (36, 0, 'CH'), 3: (76, 0, 'CH_3', 's')}, [(1, 2, 2), (2, 3)])
+    y = 84
+    f.text(10, 16, '過酸化物なし（イオンの反応）', size=13, anchor='start', weight='bold')
+    a = propene(y)
+    hb = sk(f, 34, y - 34, {1: (0, 0, 'H'), 2: (34, 0, 'Br')}, [(1, 2)], color={2: ACC2})
+    push(f, (52, y - 6), (37, y - 25), 9)
+    push(f, (50, y - 38), (64, y - 41), 8, color=ACC2)
+    f.arrow(142, y, 170, y)
+    c = sk(f, 196, y, {1: (0, 0, 'H_3C', 'e'), 2: (32, 0, 'CH^+'), 3: (76, 0, 'CH_3', 's')}, [(1, 2), (2, 3)])
+    br = word(f, 230, y - 38, 'Br^-', color=ACC2)
+    push(f, (222, y - 30), (224, y - 11), 8, color=ACC2)
+    f.arrow(304, y, 332, y)
+    d = sk(f, 360, y, {1: (0, 0, 'H_3C', 'e'), 2: (28, 0, 'CH'), 3: (60, 0, 'CH_3', 's'), 4: (28, -32, 'Br')}, [(1, 2), (2, 3), (2, 4)], color={4: ACC2})
+    balance('HBr の付加 1', [a, hb], [c, br])
+    balance('HBr の付加 2', [c, br], [d])
+    f.text(230, y + 26, '第二級カチオン', size=12.5)
+    f.text(390, y + 26, '2-ブロモプロパン', size=12.5)
+    f.line(10, 132, 442, 132, w=0.8, color=GRID)
+    y = 214
+    f.text(10, 152, '過酸化物あり（ラジカルの反応）', size=13, anchor='start', weight='bold')
+    a = propene(y)
+    b0 = sk(f, 34, y - 30, {1: (0, 0, 'Br')}, [], rad=(1,), color={1: ACC2})
+    f.arrow(142, y, 170, y)
+    r = sk(f, 216, y, {1: (0, 0, 'BrCH_2', 'e'), 2: (28, 0, 'CH'), 3: (60, 0, 'CH_3', 's')}, [(1, 2), (2, 3)], rad=(2,))
+    f.arrow(306, y, 342, y, label='HBr', size=12.5)
+    hbr = chem('HBr')
+    e = sk(f, 390, y, {1: (0, 0, 'BrCH_2', 'e'), 2: (27, 0, 'CH_2', 's'), 3: (27, 32, 'CH_3', 's')}, [(1, 2), (2, 3)])
+    b1 = sk(f, 328, y + 20, {1: (0, 0, 'Br')}, [], rad=(1,), color={1: ACC2}, size=12.5)
+    f.text(312, y + 20, '−', size=13)
+    balance('ラジカル付加 1', [a, b0], [r])
+    balance('ラジカル付加 2', [r, hbr], [e, b1])
+    f.text(230, y + 26, '第二級ラジカル', size=12.5)
+    f.text(390, y + 56, '1-ブロモプロパン', size=12.5)
+    return f
+
+
+BR_ADD = {}   # ブロモニウムイオンから生じる 2,3-ジブロモブタンの立体（(cis・trans, 攻撃された炭素) → (C2, C3) の R/S）
+
+
+def br_center(left, br_up, me_front):
+    """2,3-ジブロモブタンの C2（left）・C3 の置換基の向き（x 右・y 上・z 手前）。Br が上なら残りの2つは下向き"""
+    s, t = (-1 if left else 1), (-1 if br_up else 1)
+    z = 1 if me_front else -1
+    return {'Br': (0, -t, 0), 'C': (-s, 0, 0), 'CH3': (0.6 * s, 0.5 * t, 0.8 * z), 'H': (0.6 * s, 0.5 * t, -0.8 * z)}
+
+
+def chirality(L, rank):
+    """置換基の向きと順位（高い順）から R/S。x 右・y 上・z 手前"""
+    a, b, c = (L[k] for k in rank[:3])
+    det = (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]))
+    return 'S' if det > 0 else 'R'
+
+
+@fig('or-bromonium', alt='ブロモニウムイオンへの臭化物イオンの攻撃の図。三員環の反対側から C2 または C3 が攻撃され、2つの臭素は互いに反対側に付く。cis-2-ブテンからは (2R,3R) と (2S,3S) が等しい量でき、trans-2-ブテンからはどちらを攻撃してもメソ体 (2R,3S) になる。')
+def _():
+    f = Fig(472, 372)
+
+    def arms(x, y, left, down, front):
+        """メチル基と H を1つの炭素に付ける。手前はくさび，奥は破線"""
+        s, t = (-1 if left else 1), (1 if down else -1)
+        me = (x + 24 * s, y + 13 * t) if front else (x + 11 * s, y + 25 * t)
+        h = (x + 11 * s, y + 25 * t) if front else (x + 24 * s, y + 13 * t)
+        return me, h
+
+    def draw(ox, oy, sides, br, cation):
+        """sides：C2・C3 のメチル基が手前か。br：C2・C3 の Br が上か（cation では三員環）"""
+        at, bo = {2: (0, 0, None), 3: (36, 0, None)}, [(2, 3)]
+        if cation:
+            at['b'] = (18, -34, 'Br^+')
+            bo += [(2, 'b'), (3, 'b')]
+        for c, x, left, front, up in ((2, 0, True, sides[0], br[0]), (3, 36, False, sides[1], br[1])):
+            me, h = arms(x, 0, left, up, front)
+            at[f'm{c}'] = (me[0], me[1] + (0 if front else 5 if up else -5), *(('H_3C', 'e') if left else ('CH_3', 's')))
+            at[f'h{c}'] = (*h, 'H')
+            bo += [(c, f'm{c}', 'w' if front else 'h'), (c, f'h{c}', 'h' if front else 'w')]
+            if not cation:
+                at[f'b{c}'] = (x, -32 if up else 32, 'Br')
+                bo.append((c, f'b{c}'))
+        return sk(f, ox, oy, at, bo, color={'b': ACC2, 'b2': ACC2, 'b3': ACC2})
+    for kind, oy, name in (('cis', 70, 'cis-2-ブテンから'), ('trans', 252, 'trans-2-ブテンから')):
+        front = (True, kind == 'cis')
+        f.text(10, oy - 56, name, size=13.5, anchor='start', weight='bold')
+        ion = draw(62, oy, front, (True, True), True)
+        nu = word(f, 80, oy + 62, 'Br^-', color=ACC2)
+        push(f, (74, oy + 53), (66, oy + 8), -5)
+        push(f, (86, oy + 53), (94, oy + 8), 5)
+        f.text(60, oy + 44, 'a', size=13, italic=True, color=ACC)
+        f.text(100, oy + 44, 'b', size=13, italic=True, color=ACC)
+        f.arrow(150, oy, 186, oy)
+        for i, (hit, ox) in enumerate(((2, 230), (3, 386))):
+            up = (hit != 2, hit != 3)
+            pr = draw(ox, oy, front, up, False)
+            balance('臭素の付加', [ion, nu], [pr])
+            rs = tuple(chirality(br_center(j == 0, up[j], front[j]), ('Br', 'C', 'CH3', 'H')) for j in (0, 1))
+            BR_ADD[kind, hit] = rs
+            f.text(ox + 18, oy + 66, f'{"ab"[i]}：(2{rs[0]},3{rs[1]})', size=13)
+        f.text(326, oy + 66, '＋' if kind == 'cis' else '＝', size=16)
+        f.text(326, oy + 90, '鏡像異性体が 1:1（ラセミ体）' if kind == 'cis' else '同じ物質（メソ体）', size=13, color=ACC)
+    f.line(10, 178, 462, 178, w=0.8, color=GRID)
+    return f
+
+
+@fig('or-methyl-shift', alt='3,3-ジメチル-1-ブテンに水素イオンが付いてできる第二級カルボカチオンの図。隣の炭素のメチル基が電子対ごと移ると第三級カルボカチオンになる。第二級のまま塩化物イオンが結合すると 3-クロロ-2,2-ジメチルブタン、転位のあとに結合すると 2-クロロ-2,3-ジメチルブタンになる。')
+def _():
+    f = Fig(440, 268)
+    y = 62
+
+    def neo(ox, oy, right, bonds, col=None):
+        """H3C–CH(…)–C(…) の骨格"""
+        return sk(f, ox, oy, {1: (0, 0, 'H_3C', 'e'), **right}, bonds, color=col)
+    a = neo(36, y, {2: (34, 0, 'CH^+'), 3: (76, 0, 'C'), 4: (76, -36, 'CH_3', 's'), 5: (76, 36, 'CH_3', 's'), 6: (110, 0, 'CH_3', 's')},
+            [(1, 2), (2, 3), (3, 4), (3, 5), (3, 6)], {4: ACC})
+    push(f, (108, y - 22), (72, y - 11), -11)
+    f.arrow(180, y, 246, y, label='転位', below='*k*_r')
+    b = neo(286, y, {2: (34, 0, 'CH'), 4: (34, -36, 'CH_3', 's'), 3: (72, 0, 'C^+', 's'), 5: (72, 36, 'CH_3', 's'), 6: (112, 0, 'CH_3', 's')},
+            [(1, 2), (2, 4), (2, 3), (3, 5), (3, 6)], {4: ACC})
+    f.text(66, y - 44, '第二級', size=13, weight='bold')
+    f.text(396, y - 44, '第三級（安定）', size=13, weight='bold')
+    balance('メチル転位', [a], [b])
+    cl = word(f, 40, 128, 'Cl^-', color=ACC2)
+    f.arrow(66, 104, 66, 156)
+    f.text(82, 130, '*k*_c', size=13, anchor='start')
+    cl2 = word(f, 330, 128, 'Cl^-', color=ACC2)
+    f.arrow(358, 116, 358, 156)
+    y = 204
+    c = neo(36, y, {2: (30, 0, 'CH'), 7: (30, -34, 'Cl'), 3: (68, 0, 'C'), 4: (68, -34, 'CH_3', 's'), 5: (68, 34, 'CH_3', 's'), 6: (102, 0, 'CH_3', 's')},
+            [(1, 2), (2, 7), (2, 3), (3, 4), (3, 5), (3, 6)], {4: ACC, 7: ACC2})
+    d = neo(286, y, {2: (34, 0, 'CH'), 4: (34, 34, 'CH_3', 's'), 3: (72, 0, 'C'), 7: (72, -34, 'Cl'), 5: (72, 34, 'CH_3', 's'), 6: (106, 0, 'CH_3', 's')},
+            [(1, 2), (2, 4), (2, 3), (3, 7), (3, 5), (3, 6)], {4: ACC, 7: ACC2})
+    balance('第二級の捕捉', [a, cl], [c])
+    balance('第三級の捕捉', [b, cl2], [d])
+    f.text(96, 258, '3-クロロ-2,2-ジメチルブタン', size=12.5)
+    f.text(346, 258, '2-クロロ-2,3-ジメチルブタン', size=12.5)
+    return f
+
+
+@fig('or-hydroboration', alt='1-メチルシクロヘキセンのヒドロホウ素化と酸化の図。ホウ素と水素が環の同じ面（手前）から同時に付き、ホウ素は C2、水素は C1 に付く。メチル基は奥を向く。酸化で、ホウ素が立体を保ったまま OH に置き換わり、OH とメチル基は trans になる。')
+def _():
+    f = Fig(456, 196)
+    R = ring(27, start=-30)   # 0：右上（C1），1：右下（C2）
+    cy = 84
+
+    def ringat(ox, extra, bonds, dbl=False, col=None):
+        at = {k: (x, y, None) for k, (x, y) in R.items()}
+        at.update(extra)
+        return sk(f, ox, cy, at, [(k, (k + 1) % 6, 2 if dbl and k == 0 else 1) for k in range(6)] + bonds, color=col)
+    x0, y0, x1, y1 = *R[0], *R[1]
+    # 遷移状態：C1・C2・B・H の四員環（点線）。原子価には数えないので，左の物質として釣り合いを見る
+    a = ringat(44, {'m': (x0 + 4, y0 - 32, 'CH_3', 's'), 'h': (x0 + 34, y0 + 1, 'H'), 'b': (x1 + 42, y1 + 1, 'BH_2', 's')},
+               [(0, 'm'), (0, 'h', 'p'), (1, 'b', 'p'), ('h', 'b')], dbl=True, col={'h': ACC, 'b': ACC2})
+    f.text(44 + x0 - 11, cy + y0 + 5, '1', size=11, color=SOFT)
+    f.text(44 + x1 - 11, cy + y1 - 4, '2', size=11, color=SOFT)
+    f.arrow(152, cy, 180, cy)
+    b = ringat(222, {'m': (x0 + 8, y0 - 32, 'CH_3', 's'), 'h': (x0 + 28, y0 - 6, 'H'), 'b': (x1 + 24, y1 + 14, 'BH_2', 's')},
+               [(0, 'm', 'h'), (0, 'h', 'w'), (1, 'b', 'w')], col={'h': ACC, 'b': ACC2})
+    balance('シン付加', [a], [b])
+    f.arrow(296, cy, 350, cy, label='H_2O_2', below='NaOH', size=12.5)
+    ringat(386, {'m': (x0 + 4, y0 - 32, 'CH_3', 'm'), 'h': (x0 + 28, y0 - 6, 'H'), 'b': (x1 + 14, y1 + 26, 'OH', 's')},
+           [(0, 'm', 'h'), (0, 'h', 'w'), (1, 'b', 'w')], col={'h': ACC, 'b': ACC2})
+    f.text(72, 160, '同じ面から付く', size=13)
+    f.text(236, 160, 'H と B は cis', size=13)
+    f.text(390, 160, 'CH_3 と OH は trans', size=12.5)
+    f.text(228, 184, '（鏡像異性体の一方だけを描いた）', size=12, color=SOFT)
+    return f
+
+
+def arenium(f, ox, oy, sub, lab, plus, bad=None):
+    """σ 錯体の共鳴構造。0 番（上）に NO2 と H，sub 番に置換基 lab，plus 番に正電荷"""
+    R = ring(25)
+    at = {k: (x, y, None) for k, (x, y) in R.items()}
+    at['n'], at['h'] = (-15, -50, 'O_2N', 'e'), (15, -50, 'H', 's')
+    u = R[sub]
+    at['s'] = (u[0] * 2.0, u[1] * 2.0, lab, 's' if u[0] > 1 else 'm')
+    dbl = {1: [(2, 3), (4, 5)], 3: [(1, 2), (4, 5)], 5: [(1, 2), (3, 4)]}[plus]
+    bo = [(k, (k + 1) % 6, 2 if (k, (k + 1) % 6) in dbl else 1) for k in range(6)]
+    p = R[plus]
+    k = 0.52   # ＋は環の内側に書く（置換基と重ならない）
+    return sk(f, ox, oy, at, bo + [(0, 'n'), (0, 'h'), (sub, 's')], charge={plus: (1, p[0] * k - p[0], p[1] * k - p[1])},
+              color={'n': ACC, 's': ACC2 if plus == sub else INK})
+
+
+@fig('or-sigma-complex', alt='芳香族ニトロ化の中間体（シグマ錯体）の共鳴構造を3つずつ並べた図。ニトロベンゼンのパラ位への攻撃では、正電荷がニトロ基の付いた炭素に来る不利な構造が1つある。メタ位への攻撃では、正電荷はニトロ基の付いた炭素に来ない。トルエンのパラ位への攻撃では、正電荷がメチル基の付いた炭素に来て安定になる構造が1つある。')
+def _():
+    f = Fig(440, 470)
+    rows = (('ニトロベンゼンのパラ位を攻撃', 3, 'NO_2', '不利（＋が NO_2 の隣）'), ('ニトロベンゼンのメタ位を攻撃', 2, 'NO_2', None), ('トルエンのパラ位を攻撃', 3, 'CH_3', '有利（＋を CH_3 が支える）'))
+    for r, (name, sub, lab, note) in enumerate(rows):
+        top = 156 * r
+        f.text(10, top + 16, name, size=13.5, anchor='start', weight='bold')
+        S = []
+        for i, plus in enumerate((1, 3, 5)):
+            ox, oy = 80 + 140 * i, top + 86
+            if plus == sub:
+                f.rect(ox - 52, oy - 62, 104, 124, color=ACC2 if lab == 'NO_2' else ACC, sw=1.2, r=8, dash='4 4')
+            S.append(arenium(f, ox, oy, sub, lab, plus))
+            if i:
+                f.arrow(ox - 84, oy, ox - 56, oy, double=True, head=7, w=1.4)
+                balance('共鳴', [S[0]], [S[i]])
+        if note:
+            f.text(430, top + 16, note, size=12.5, anchor='end', color=ACC2 if lab == 'NO_2' else ACC)
+        else:
+            f.text(430, top + 16, '＋は NO_2 の付いた炭素に来ない', size=12.5, anchor='end', color=ACC)
+        if r:
+            f.line(10, top, 430, top, w=0.8, color=GRID)
+    return f
+
+
+@fig('or-fc-mech', alt='フリーデル＝クラフツアシル化の機構の図。塩化アルミニウムが塩化アセチルから塩化物イオンを引き抜いてアシリウムイオンができる。ベンゼンの π 電子がその炭素を攻撃してシグマ錯体になり、水素イオンがとれてアセトフェノンになる。')
+def _():
+    f = Fig(440, 262)
+    y = 48
+    a = sk(f, 34, y, {1: (0, 0, 'H_3C', 'e'), 2: (28, 0, None), 3: (28, -30, 'O'), 4: (56, 0, 'Cl', 's')}, [(1, 2), (2, 3, 2), (2, 4)], color={4: ACC2})
+    f.text(120, y, '+', size=17)
+    al = word(f, 152, y, 'AlCl_3')
+    push(f, (97, y - 9), (134, y - 9), 12, color=ACC2)
+    f.arrow(188, y, 226, y)
+    b = sk(f, 262, y, {1: (0, 0, 'H_3C', 'e'), 2: (32, 0, 'C'), 3: (66, 0, 'O^+', 's')}, [(1, 2), (2, 3, 3)])
+    f.text(362, y, '+', size=17)
+    c = word(f, 402, y, 'AlCl_4^-', color=ACC2)
+    balance('アシリウムイオン', [a, al], [b, c])
+    f.text(296, y + 26, 'アシリウムイオン', size=12.5)
+    f.line(10, 92, 430, 92, w=0.8, color=GRID)
+    y, R = 182, ring(26)
+    ben = sk(f, 44, y, {k: (*p, None) for k, p in R.items()}, [(k, (k + 1) % 6, 2 - k % 2) for k in range(6)])
+    ac = sk(f, 92, y - 58, {1: (56, 0, 'CH_3', 's'), 2: (24, 0, 'C'), 3: (-12, 0, 'O^+', 'e')}, [(1, 2), (2, 3, 3)])
+    push(f, (58, y - 22), (112, y - 49), -14)
+    f.arrow(140, y, 172, y)
+    s = sk(f, 222, y, {**{k: (*p, None) for k, p in R.items()}, 'h': (-19, -48, 'H'), 'c': (20, -44, None), 'o': (20, -74, 'O'), 'm': (46, -34, 'CH_3', 's')},
+           [(0, 1), (1, 2), (2, 3, 2), (3, 4), (4, 5, 2), (5, 0), (0, 'h'), (0, 'c'), ('c', 'o', 2), ('c', 'm')], charge={1: (1, -10, 6)}, color={'h': ACC2})
+    balance('π 電子の攻撃', [ben, ac], [s])
+    push(f, (211, y - 38), (231, y - 17), -9, color=ACC2)
+    f.arrow(284, y, 334, y, label='−H^+', size=12.5)
+    p = sk(f, 376, y, {**{k: (*q, None) for k, q in R.items()}, 'c': (0, -54, None), 'o': (-26, -68, 'O'), 'm': (24, -68, 'CH_3', 's')},
+           [(k, (k + 1) % 6, 2 - k % 2) for k in range(6)] + [(0, 'c'), ('c', 'o', 2), ('c', 'm')])
+    balance('脱プロトン', [s], [p, chem('H^+')])
+    f.text(222, 236, 'σ 錯体', size=12.5)
+    f.text(376, 236, 'アセトフェノン', size=12.5)
+    return f
+
+
+@fig('or-benzyne', alt='標識したクロロベンゼンとアミドイオンの反応の図。アミドイオンが塩素の隣の水素を引き抜き、塩化物イオンがとれてベンザインになる。ベンザインの三重結合の2つの炭素は同じように攻撃され、アミノ基が標識炭素に付いたアニリンと、隣の炭素に付いたアニリンが 50 % ずつできる。')
+def _():
+    f = Fig(452, 238)
+    R = ring(27, start=-30)   # 0：右上（標識した C1），1：右下（C2）
+
+    def arene(ox, oy, extra, bonds, yne=False, col=None):
+        at = {k: (*p, None) for k, p in R.items()}
+        at.update(extra)
+        o = {0: 3 if yne else 2, 2: 2, 4: 2}
+        m = sk(f, ox, oy, at, [(k, (k + 1) % 6, o.get(k, 1)) for k in range(6)] + bonds, color=col)
+        f.dot(ox + R[0][0], oy + R[0][1], r=4.6, color=ACC2)
+        return m
+    y = 100
+    (x0, y0), (x1, y1) = R[0], R[1]
+    a = arene(44, y, {'x': (x0 + 25, y0 - 15, 'Cl', 's'), 'h': (x1 + 25, y1 + 15, 'H')}, [(0, 'x'), (1, 'h')])
+    n = word(f, 118, y + 62, 'NH_2^-', color=ACC)
+    push(f, (108, y + 53), (102, y + 33), 6)
+    push(f, (44 + x1 + 11, y + y1 + 6), (44 + x1 - 2, y + 2), -12)
+    push(f, (44 + x0 + 12, y + y0 - 7), (44 + x0 + 30, y + y0 - 24), 9)
+    f.arrow(130, y, 178, y)
+    f.text(152, y - 32, '−Cl^-', size=12.5)
+    f.text(152, y - 14, '−NH_3', size=12.5)
+    b = arene(222, y, {}, [], yne=True)
+    balance('ベンザイン', [a, n], [b, chem('Cl^-'), chem('NH_3')])
+    f.text(222, y + 48, 'ベンザイン', size=13)
+    f.arrow(268, y - 14, 322, y - 38)
+    f.arrow(268, y + 14, 322, y + 40)
+    f.text(284, y - 42, 'NH_2^-, H^+', size=12)
+    f.text(284, y + 46, 'NH_2^-, H^+', size=12)
+    c = arene(362, y - 46, {'n': (x0 + 26, y0 - 9, 'NH_2', 's')}, [(0, 'n')], col={'n': ACC})
+    d = arene(362, y + 58, {'n': (x1 + 26, y1 + 9, 'NH_2', 's')}, [(1, 'n')], col={'n': ACC})
+    for z in (c, d):
+        balance('付加', [b, chem('NH_2^-'), chem('H^+')], [z])
+    f.text(434, y - 34, '50 %', size=13, anchor='end')
+    f.text(434, y + 46, '50 %', size=13, anchor='end')
+    f.dot(20, 222, r=4.6, color=ACC2)
+    f.text(30, 222, '＝ ^{14}C で標識した炭素', size=12.5, anchor='start')
+    return f
+
+
+@fig('or-aldol-mech', alt='アセトアルデヒドのアルドール反応の機構の図。水酸化物イオンが α 水素を引き抜いてエノラートができる。エノラートの炭素がもう1分子のカルボニル炭素を攻撃してアルコキシドになり、水から水素イオンを受け取って 3-ヒドロキシブタナールになる。')
+def _():
+    f = Fig(452, 274)
+    y = 62
+    oh = word(f, 24, y - 34, 'HO^-', color=ACC)
+    a = sk(f, 40, y, {1: (0, 0, 'H'), 2: (30, 0, 'CH_2', 's'), 3: (68, 0, 'C'), 4: (68, -34, 'O'), 5: (96, 0, 'H')}, [(1, 2), (2, 3), (3, 4, 2), (3, 5)])
+    push(f, (24, y - 25), (34, y - 8), -7)
+    push(f, (54, y - 4), (91, y - 5), 13)
+    push(f, (114, y - 18), (118, y - 34), -9)
+    f.arrow(156, y, 204, y, label='−H_2O', size=12.5)
+    e1 = sk(f, 236, y, {2: (0, 0, 'H_2C', 'e'), 3: (30, 0, 'C'), 4: (30, -34, 'O^-', 's'), 5: (58, 0, 'H')}, [(2, 3, 2), (3, 4), (3, 5)])
+    f.arrow(310, y, 338, y, double=True, head=7, w=1.4)
+    e2 = sk(f, 382, y, {2: (0, 0, 'H_2C^{−}', 'e'), 3: (28, 0, 'C'), 4: (28, -34, 'O'), 5: (54, 0, 'H')}, [(2, 3), (3, 4, 2), (3, 5)])
+    balance('エノラート', [oh, a], [e1, chem('H_2O')])
+    balance('エノラートの共鳴', [e1], [e2])
+    f.text(324, y + 28, 'エノラート（共鳴）', size=12.5)
+    f.line(10, 112, 442, 112, w=0.8, color=GRID)
+    y = 196
+    al = sk(f, 34, y, {1: (0, 0, 'H_3C', 'e'), 2: (28, 0, 'C'), 3: (28, -34, 'O'), 4: (28, 30, 'H')}, [(1, 2), (2, 3, 2), (2, 4)])
+    en = sk(f, 110, y, {2: (0, 0, '^{−}CH_2', 's'), 3: (46, 0, 'CHO', 's')}, [(2, 3)])
+    push(f, (106, y - 9), (71, y - 6), -13)
+    push(f, (59, y - 17), (54, y - 33), 9)
+    f.arrow(192, y, 216, y)
+    ak = sk(f, 248, y, {1: (0, 0, 'H_3C', 'e'), 2: (28, 0, 'CH'), 3: (28, -34, 'O^-', 's'), 4: (56, 0, 'CH_2', 's'), 5: (56, 32, 'CHO', 's')}, [(1, 2), (2, 3), (2, 4), (4, 5)])
+    balance('C–C 結合', [al, en], [ak])
+    f.arrow(334, y, 374, y, label='H_2O', below='−OH^-', size=12)
+    pr = sk(f, 398, y, {1: (0, 0, 'H_3C', 'e'), 2: (22, 0, 'CH', 's'), 3: (22, -34, 'OH', 's'), 4: (22, 32, 'CH_2', 's'), 5: (22, 58, 'CHO', 's')}, [(1, 2), (2, 3), (2, 4), (4, 5)], color={3: ACC})
+    balance('プロトン化', [ak, chem('H_2O')], [pr, chem('OH^-')])
+    f.text(270, y + 54, 'アルコキシド', size=12.5)
+    f.text(384, y + 44, 'A', size=15, weight='bold')
+    return f
+
+
+@fig('or-ester-hydrolysis', alt='エステルの塩基性加水分解の機構の図。水酸化物イオンがカルボニル炭素に付加して四面体中間体ができ、エトキシドイオンが抜けてカルボン酸になり、最後にカルボン酸イオンとエタノールになる。切れるのはカルボニル炭素と酸素の間の結合で、エトキシ基の酸素はエタノールに残る。')
+def _():
+    f = Fig(440, 262)
+    y = 66
+    oh = word(f, 66, y + 48, 'HO^-', color=ACC)
+    a = sk(f, 26, y, {1: (0, 0, 'Ar'), 2: (36, 0, 'C'), 3: (36, -36, 'O'), 4: (66, 0, 'O'), 5: (92, 0, 'C_2H_5', 's')}, [(1, 2), (2, 3, 2), (2, 4), (4, 5)], color={4: ACC2})
+    push(f, (62, y + 39), (60, y + 9), 8)
+    push(f, (67, y - 18), (72, y - 36), -9)
+    f.eq_arrow(168, y, 206, label='遅い', size=12.5)
+    t = sk(f, 246, y, {1: (0, 0, 'Ar'), 2: (36, 0, 'C'), 3: (36, -36, 'O^-', 's'), 6: (36, 36, 'OH', 's'), 4: (66, 0, 'O'), 5: (92, 0, 'C_2H_5', 's')},
+           [(1, 2), (2, 3), (2, 6), (2, 4), (4, 5)], color={4: ACC2, 6: ACC})
+    push(f, (277, y - 32), (279, y - 12), -9)
+    push(f, (297, y - 3), (313, y - 9), 11, color=ACC2)
+    balance('付加', [oh, a], [t])
+    f.text(290, y + 60, '四面体中間体', size=13)
+    f.poly([(228, y - 48), (222, y - 48), (222, y + 46), (228, y + 46)], w=1.3)
+    f.poly([(378, y - 48), (384, y - 48), (384, y + 46), (378, y + 46)], w=1.3)
+    f.line(10, 142, 430, 142, w=0.8, color=GRID)
+    y = 218
+    f.arrow(14, y, 40, y)
+    b = sk(f, 60, y, {1: (0, 0, 'Ar'), 2: (34, 0, 'C'), 3: (34, -34, 'O'), 6: (64, 0, 'OH', 's')}, [(1, 2), (2, 3, 2), (2, 6)], color={6: ACC})
+    f.text(156, y, '+', size=17)
+    g = sk(f, 182, y, {4: (0, 0, '^{−}O', 'e'), 5: (24, 0, 'C_2H_5', 's')}, [(4, 5)], color={4: ACC2})
+    balance('脱離', [t], [b, g])
+    f.arrow(244, y, 272, y)
+    c = sk(f, 286, y, {1: (0, 0, 'ArCOO^-', 's')}, [])
+    f.text(350, y, '+', size=17)
+    e = sk(f, 380, y, {4: (0, 0, 'HO', 'e'), 5: (24, 0, 'C_2H_5', 's')}, [(4, 5)], color={4: ACC2})
+    balance('プロトンの移動', [b, g], [c, e])
+    f.text(10, 162, 'エトキシ基の O は C_2H_5 に付いたまま抜ける', size=12.5, anchor='start', color=ACC2)
+    return f
+
+
+@fig('or-grignard-ester', alt='酢酸エチルと臭化フェニルマグネシウムの反応の図。1分子目のフェニル基が付加した四面体中間体からエトキシ基が抜けてアセトフェノンになる。アセトフェノンにすぐ2分子目が付加し、酸で処理すると 1,1-ジフェニルエタノールになる。')
+def _():
+    f = Fig(440, 262)
+    y = 62
+    g1 = word(f, 46, y + 44, 'PhMgBr', color=ACC)
+    a = sk(f, 34, y, {1: (0, 0, 'H_3C', 'e'), 2: (28, 0, 'C'), 3: (28, -34, 'O'), 4: (56, 0, 'OC_2H_5', 's')}, [(1, 2), (2, 3, 2), (2, 4)], color={4: ACC2})
+    push(f, (43, y + 35), (59, y + 9), -8)
+    f.arrow(140, y, 172, y, below='1分子目', size=12)
+    t = sk(f, 202, y, {1: (0, 0, 'H_3C', 'e'), 2: (28, 0, 'C'), 3: (28, -34, 'OMgBr', 's'), 5: (28, 34, 'Ph', 's'), 4: (56, 0, 'OC_2H_5', 's')},
+           [(1, 2), (2, 3), (2, 5), (2, 4)], color={4: ACC2, 5: ACC})
+    balance('1回目の付加', [a, g1], [t])
+    push(f, (244, y - 4), (261, y - 8), 9, color=ACC2)
+    f.arrow(310, y, 356, y, below='−C_2H_5OMgBr', size=12)
+    k = sk(f, 390, y, {1: (0, 0, 'H_3C', 'e'), 2: (26, 0, 'C'), 3: (26, -34, 'O'), 5: (26, 34, 'Ph', 's')}, [(1, 2), (2, 3, 2), (2, 5)], color={5: ACC})
+    balance('脱離', [t], [k, chem('C_2H_5OMgBr')])
+    f.text(434, y + 56, 'アセトフェノン', size=12.5, anchor='end')
+    f.line(10, 134, 430, 134, w=0.8, color=GRID)
+    y = 200
+    f.text(10, 152, 'エステルより反応しやすいので、すぐ2分子目が付く', size=12.5, anchor='start', color=ACC)
+    f.arrow(14, y, 80, y, label='PhMgBr', below='2分子目', size=12)
+    u = sk(f, 118, y, {1: (0, 0, 'H_3C', 'e'), 2: (28, 0, 'C'), 3: (28, -30, 'OMgBr', 's'), 5: (28, 32, 'Ph', 's'), 6: (56, 0, 'Ph', 's')}, [(1, 2), (2, 3), (2, 5), (2, 6)], color={5: ACC, 6: ACC})
+    balance('2回目の付加', [k, g1], [u])
+    f.arrow(206, y, 262, y, label='H_3O^+', size=12.5)
+    sk(f, 300, y, {1: (0, 0, 'H_3C', 'e'), 2: (28, 0, 'C'), 3: (28, -30, 'OH', 's'), 5: (28, 32, 'Ph', 's'), 6: (56, 0, 'Ph', 's')}, [(1, 2), (2, 3), (2, 5), (2, 6)], color={5: ACC, 6: ACC})
+    f.text(344, 252, '1,1-ジフェニルエタノール', size=12.5)
+    return f
+
+
+@fig('or-pinacol', alt='ピナコール転位の機構の図。プロトン化した OH が水として抜けて第三級カルボカチオンができる。隣の炭素のメチル基が電子対ごと移り、正電荷を酸素が支えるオキソカルベニウムイオンになる。水素イオンがとれて 3,3-ジメチル-2-ブタノン（ピナコロン）になる。')
+def _():
+    f = Fig(440, 284)
+    y = 64
+
+    def six(ox, oy, L, Rr, extra, bonds, col=None):
+        at = {1: (0, 0, 'H_3C', 'e'), 2: (30, 0, L), 3: (30, 34, 'CH_3', 's'), 4: (74, 0, Rr), 5: (106, 0, 'CH_3', 's')}
+        at.update(extra)
+        return sk(f, ox, oy, at, [(1, 2), (2, 3), (2, 4), (4, 5)] + bonds, color=col)
+    a = six(38, y, 'C', 'C', {6: (30, -34, 'OH_2^+', 's'), 7: (74, 34, 'CH_3', 's'), 8: (74, -34, 'OH', 's')}, [(2, 6), (4, 7), (4, 8)], {6: ACC2, 7: ACC})
+    push(f, (62, y - 17), (62, y - 36), 10, color=ACC2)
+    f.arrow(182, y, 234, y, label='−H_2O', size=12.5)
+    b = six(270, y, 'C^+', 'C', {7: (74, 34, 'CH_3', 's'), 8: (74, -34, 'OH', 's')}, [(4, 7), (4, 8)], {7: ACC})
+    balance('脱水', [a], [b, chem('H_2O')])
+    push(f, (342, y + 20), (308, y + 10), 9)
+    f.text(330, y + 66, '第三級カチオン', size=12.5)
+    f.line(10, 146, 430, 146, w=0.8, color=GRID)
+    y = 212
+    f.arrow(10, y, 54, y, label='メチル基', below='が移る', size=11.5)
+    c = six(94, y, 'C', 'C', {7: (30, -34, 'CH_3', 's'), 8: (74, -34, 'OH^+', 's')}, [(2, 7), (4, 8, 2)], {7: ACC})
+    balance('転位', [b], [c])
+    f.arrow(234, y, 272, y, label='−H^+', size=12.5)
+    d = six(306, y, 'C', 'C', {7: (30, -34, 'CH_3', 's'), 8: (74, -34, 'O')}, [(2, 7), (4, 8, 2)], {7: ACC})
+    balance('脱プロトン', [c], [d, chem('H^+')])
+    f.text(142, 270, 'オキソカルベニウムイオン', size=12.5)
+    f.text(362, 270, 'ピナコロン', size=12.5)
+    return f
+
+
+def menthyl(neo):
+    """塩化メンチル（環反転した配座）・塩化ネオメンチル（安定な配座）の置換基。{炭素番号: {'a': アキシアル, 'e': エクアトリアル}}"""
+    if neo:
+        return {1: {'a': 'H', 'e': 'CH_3'}, 2: {'a': 'H', 'e': 'H'}, 3: {'a': 'Cl', 'e': 'H'}, 4: {'a': 'H', 'e': 'iPr'}}
+    return {1: {'a': 'CH_3', 'e': 'H'}, 2: {'a': 'H', 'e': 'H'}, 3: {'a': 'Cl', 'e': 'H'}, 4: {'a': 'iPr', 'e': 'H'}}
+
+
+def beta_axial(sub):
+    """アキシアルの Cl（C3）とアンチペリプラナーな H をもつ隣の炭素"""
+    return [c for c in (2, 4) if sub[3]['a'] == 'Cl' and sub[c]['a'] == 'H']
+
+
+@fig('or-e2-menthyl', alt='塩化ネオメンチルと塩化メンチルの E2 脱離の配座の図。ネオメンチルは安定な配座で塩素がアキシアルにあり、C2 と C4 の両方に反対向きのアキシアル水素がある。メンチルは環反転して塩素、メチル基、イソプロピル基がすべてアキシアルになった不安定な配座で反応し、反対向きのアキシアル水素は C2 にしかない。')
+def _():
+    f = Fig(456, 284)
+    turn, tilt = math.radians(-75), math.radians(17)
+    at3 = {3: 0, 2: 5, 1: 4, 4: 1}   # 炭素番号 → chair_atoms の番号（C3 は偶数なのでアキシアルが上向き）
+    A = chair_atoms()
+
+    def proj3(p, ox, oy, s=37):
+        x, y, z = p
+        u, v = x * math.cos(turn) - y * math.sin(turn), x * math.sin(turn) + y * math.cos(turn)
+        return ox + s * u, oy - s * (z * math.cos(tilt) + v * math.sin(tilt))
+    for neo, ox, name in ((True, 108, '塩化ネオメンチル'), (False, 344, '塩化メンチル')):
+        sub, oy = menthyl(neo), 118
+        ok = beta_axial(sub)
+        f.poly([proj3(c, ox, oy) for c, _a, _e in A], w=2.2, close=True)
+        for c, k in at3.items():
+            p, ax, eq = A[k]
+            for kind, d in (('a', ax), ('e', eq)):
+                lab = sub[c][kind]
+                if lab == 'H' and not (kind == 'a' and c in (2, 4)) and not (c == 4 and kind == 'e' and not neo):
+                    continue
+                use = lab == 'Cl' or (kind == 'a' and c in ok)
+                col = ACC2 if lab == 'Cl' else ACC if use else SOFT if lab == 'H' else INK
+                e = proj3([p[i] + 0.85 * d[i] for i in range(3)], ox, oy)
+                t = proj3([p[i] + 1.18 * d[i] for i in range(3)], ox, oy)
+                f.line(*proj3(p, ox, oy), *e, w=2.2 if use else 1.5, color=col)
+                f.text(t[0], t[1], lab, size=13, color=col, weight='bold' if use else 'normal')
+        for c, k in at3.items():
+            x, y = proj3([q * 0.72 for q in A[k][0]], ox, oy)
+            f.text(x, y, str(c), size=10.5, color=SOFT)
+        f.text(ox, 18, name, size=14, weight='bold')
+        f.text(ox, 206, '安定な配座のまま（速い）' if neo else '環反転した不安定な配座（遅い）', size=12.5)
+        f.text(ox, 226, 'C2 と C4 の H が使える' if ok == [2, 4] else 'C2 の H だけが使える', size=12.5, color=ACC)
+        f.text(ox, 248, '→ 主に 3-メンテン' if ok == [2, 4] else '→ 2-メンテンだけ', size=13.5, weight='bold')
+    f.line(226, 10, 226, 252, w=0.8, color=GRID)
+    f.text(228, 270, 'iPr：イソプロピル基。環反転すると、アキシアルとエクアトリアルが入れ替わる', size=12, color=SOFT)
     return f
 
 

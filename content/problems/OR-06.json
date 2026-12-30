@@ -28,6 +28,13 @@
    "format": "lemma-input/1",
    "spec": "(1) 3\n(2) 記述：メタ\n(3) 記述：オルトとパラ"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-sigma-complex",
+    "caption": "攻撃の位置と σ 錯体の共鳴構造"
+   }
+  ],
   "technique_main": "or-intermediate",
   "technique_support": [],
   "methods": [],
@@ -136,6 +143,11 @@
    {
     "at": "s",
     "id": "or-fc-ans"
+   },
+   {
+    "at": "s",
+    "id": "or-fc-mech",
+    "caption": "アシル化の機構"
    }
   ],
   "atlas": [
@@ -290,6 +302,13 @@
    "format": "lemma-input/1",
    "spec": "(1) 1/2\n(2) 記述：オルト（隣の炭素）\n(3) 記述：C1 と C2 が等価なベンザインに NH2− がどちらにも等しく付加するから\n(4) 記述：m-トルイジンと p-トルイジンの混合物"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-benzyne",
+    "caption": "ベンザインを経る反応"
+   }
+  ],
   "methods": [],
   "tags": [
    "ベンザイン",

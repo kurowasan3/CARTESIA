@@ -247,6 +247,13 @@
    "format": "lemma-input/1",
    "spec": "(1) 7\n(2) 記述：フェニル基\n(3) 記述：ピナコロン（3,3-ジメチル-2-ブタノン）"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-pinacol",
+    "caption": "ピナコール転位の機構"
+   }
+  ],
   "technique_main": "or-intermediate",
   "technique_support": [],
   "methods": [],
