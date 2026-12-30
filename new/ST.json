@@ -70,7 +70,7 @@
   "minutes": 20,
   "q": "単原子理想気体のモルエントロピーは $S_m=R\\left[\\ln\\dfrac{V_m}{N_A\\Lambda^3}+\\dfrac52\\right]$（$\\Lambda=h/\\sqrt{2\\pi mk_BT}$ は熱的ド・ブロイ波長）で与えられる．Ar（原子の質量 $6.634\\times10^{-26}\\,\\mathrm{kg}$），$T=298.15\\,\\mathrm K$，$p=1.000\\times10^5\\,\\mathrm{Pa}$ とする．$h=6.626\\times10^{-34}$，$k_B=1.381\\times10^{-23}$，$N_A=6.022\\times10^{23}$，$R=8.314$（SI）．\n\\begin{enumerate}\n\\item $\\Lambda$（pm）を有効数字3桁で求めよ．\n\\item $S_m$（$\\mathrm{J\\,K^{-1}mol^{-1}}$）を有効数字4桁で求めよ．\n\\item 圧力を 10 倍にすると $S_m$ はいくら変わるか（$\\mathrm{J\\,K^{-1}mol^{-1}}$，有効数字3桁）．\n\\end{enumerate}",
   "answer": "(1) $16.0\\,\\mathrm{pm}$ \\quad (2) $154.8\\,\\mathrm{J\\,K^{-1}mol^{-1}}$ \\quad (3) $-19.1\\,\\mathrm{J\\,K^{-1}mol^{-1}}$",
-  "solution": "(1) $\\Lambda=\\dfrac{6.626\\times10^{-34}}{\\sqrt{2\\pi\\times6.634\\times10^{-26}\\times1.381\\times10^{-23}\\times298.15}}=1.60\\times10^{-11}\\,\\mathrm m=\\boldsymbol{16.0\\,\\mathrm{pm}}$．\n\n(2) $V_m=RT/p=0.02479\\,\\mathrm{m^3}$，$\\dfrac{V_m}{N_A\\Lambda^3}=1.007\\times10^7$，$\\ln=16.12$．$S_m=8.314\\times18.62=\\boldsymbol{154.8\\,\\mathrm{J\\,K^{-1}mol^{-1}}}$（熱測定の値 154.8 と一致）．\n\n(3) $V_m$ が $1/10$ になるので $\\Delta S=-R\\ln10=\\boldsymbol{-19.1\\,\\mathrm{J\\,K^{-1}mol^{-1}}}$．\n\n$V_m/(N_A\\Lambda^3)\\gg1$ は「1分子あたりの体積が量子力学的な波の広がりより十分大きい」ことを表し，古典統計が使える条件である．",
+  "solution": "(1) $\\Lambda=\\dfrac{6.626\\times10^{-34}}{\\sqrt{2\\pi\\times6.634\\times10^{-26}\\times1.381\\times10^{-23}\\times298.15}}=1.60\\times10^{-11}\\,\\mathrm m=\\boldsymbol{16.0\\,\\mathrm{pm}}$．\n\n(2) $V_m=RT/p=0.02479\\,\\mathrm{m^3}$，$\\dfrac{V_m}{N_A\\Lambda^3}=1.006\\times10^7$，$\\ln=16.12$．$S_m=8.314\\times18.62=\\boldsymbol{154.8\\,\\mathrm{J\\,K^{-1}mol^{-1}}}$（熱測定の値 154.8 と一致）．\n\n(3) $V_m$ が $1/10$ になるので $\\Delta S=-R\\ln10=\\boldsymbol{-19.1\\,\\mathrm{J\\,K^{-1}mol^{-1}}}$．\n\n$V_m/(N_A\\Lambda^3)\\gg1$ は「1分子あたりの体積が量子力学的な波の広がりより十分大きい」ことを表し，古典統計が使える条件である．",
   "idea": "並進のエントロピーは「1分子あたりの体積を $\\Lambda^3$ で測った数」の対数．",
   "tags": "サッカー＝テトロードの式,エントロピー,熱的ド・ブロイ波長,並進分配関数",
   "input": "(1) Λ [pm]：≈16.0\n(2) S [J/(K mol)]：≈154.8 (0.5%)\n(3) ΔS [J/(K mol)]：≈-19.1",
@@ -132,11 +132,11 @@
   "theme": "熱的ド・ブロイ波長と並進の分配関数／N₂",
   "minutes": 12,
   "q": "並進の分配関数は $q_{\\mathrm{trans}}=\\dfrac{V}{\\Lambda^3}$，$\\Lambda=\\dfrac{h}{\\sqrt{2\\pi mk_BT}}$ である．$\\mathrm{N_2}$（分子の質量 $4.652\\times10^{-26}\\,\\mathrm{kg}$），$T=298.15\\,\\mathrm K$，$h=6.626\\times10^{-34}$，$k_B=1.381\\times10^{-23}$（SI）とする．\n\\begin{enumerate}\n\\item $\\Lambda$（pm）を有効数字3桁で求めよ．\n\\item $V=1.00\\,\\mathrm L$ での $q_{\\mathrm{trans}}$ を有効数字3桁で求めよ．\n\\item 温度を2倍にすると $q_{\\mathrm{trans}}$ は何倍になるか．\n\\end{enumerate}",
-  "answer": "(1) $19.1\\,\\mathrm{pm}$ \\quad (2) $1.43\\times10^{29}$ \\quad (3) $2\\sqrt2$ 倍",
-  "solution": "(1) $\\Lambda=\\dfrac{6.626\\times10^{-34}}{\\sqrt{2\\pi\\times4.652\\times10^{-26}\\times1.381\\times10^{-23}\\times298.15}}=\\boldsymbol{19.1\\,\\mathrm{pm}}$．\n\n(2) $\\dfrac{1.00\\times10^{-3}}{(1.91\\times10^{-11})^3}=\\boldsymbol{1.43\\times10^{29}}$．分子の数（$2.5\\times10^{22}$ 個/L）よりはるかに多くの状態があり，1状態に2分子以上が入ることはまずない（古典統計の条件）．\n\n(3) $\\Lambda\\propto T^{-1/2}$ より $q\\propto T^{3/2}$：$\\boldsymbol{2\\sqrt2}$ 倍．",
+  "answer": "(1) $19.1\\,\\mathrm{pm}$ \\quad (2) $1.44\\times10^{29}$ \\quad (3) $2\\sqrt2$ 倍",
+  "solution": "(1) $\\Lambda=\\dfrac{6.626\\times10^{-34}}{\\sqrt{2\\pi\\times4.652\\times10^{-26}\\times1.381\\times10^{-23}\\times298.15}}=\\boldsymbol{19.1\\,\\mathrm{pm}}$．\n\n(2) $\\dfrac{1.00\\times10^{-3}}{(1.910\\times10^{-11})^3}=\\boldsymbol{1.44\\times10^{29}}$．分子の数（$2.5\\times10^{22}$ 個/L）よりはるかに多くの状態があり，1状態に2分子以上が入ることはまずない（古典統計の条件）．\n\n(3) $\\Lambda\\propto T^{-1/2}$ より $q\\propto T^{3/2}$：$\\boldsymbol{2\\sqrt2}$ 倍．",
   "idea": "並進の状態数は「体積を波長の3乗で割った数」．温度の3/2乗に比例する．",
   "tags": "並進の分配関数,熱的ド・ブロイ波長",
-  "input": "(1) Λ [pm]：≈19.1\n(2) q：≈1.43e29\n(3) 2sqrt(2)"
+  "input": "(1) Λ [pm]：≈19.1\n(2) q：≈1.44e29\n(3) 2sqrt(2)"
  },
  {
   "tid": "ST02-4",
@@ -148,7 +148,7 @@
   "minutes": 15,
   "q": "NO の電子基底状態は ${}^2\\Pi_{1/2}$（2重縮重）で，その $121\\,\\mathrm{cm^{-1}}$ 上に ${}^2\\Pi_{3/2}$（2重縮重）がある．他の電子状態は無視できる．$298\\,\\mathrm K$ で $k_BT/hc=207.1\\,\\mathrm{cm^{-1}}$．\n\\begin{enumerate}\n\\item 電子の分配関数 $q_{\\mathrm{el}}$ を有効数字3桁で求めよ．\n\\item ${}^2\\Pi_{3/2}$ の占有率を有効数字3桁で求めよ．\n\\item 温度を下げていくと $q_{\\mathrm{el}}$ はいくらに近づくか．\n\\end{enumerate}",
   "answer": "(1) $3.12$ \\quad (2) $0.358$ \\quad (3) $2$",
-  "solution": "(1) $q_{\\mathrm{el}}=2+2e^{-121/207.1}=2+1.116=\\boldsymbol{3.12}$．\n\n(2) $1.116/3.116=\\boldsymbol{0.358}$．\n\n(3) $\\boldsymbol2$（基底状態の縮重度）．低い励起電子状態をもつ分子は，この2準位のために熱容量に山（ショットキー型）を示し，NO の熱容量は約 $75\\,\\mathrm K$ 付近で異常を示す．多くの分子では電子励起は数万 $\\mathrm{cm^{-1}}$ 上なので $q_{\\mathrm{el}}=g_0$ とおける．",
+  "solution": "(1) $q_{\\mathrm{el}}=2+2e^{-121/207.1}=2+1.115=\\boldsymbol{3.12}$．\n\n(2) $1.115/3.115=\\boldsymbol{0.358}$．\n\n(3) $\\boldsymbol2$（基底状態の縮重度）．低い励起電子状態をもつ分子は，この2準位のために熱容量に山（ショットキー型）を示し，NO の熱容量は約 $75\\,\\mathrm K$ 付近で異常を示す．多くの分子では電子励起は数万 $\\mathrm{cm^{-1}}$ 上なので $q_{\\mathrm{el}}=g_0$ とおける．",
   "idea": "電子の分配関数はふつう基底状態の縮重度だが，低い励起状態があれば温度に依存する．",
   "tags": "電子の分配関数,スピン軌道分裂,縮重度",
   "input": "(1) q：≈3.12\n(2) ≈0.358\n(3) 2",
@@ -234,7 +234,7 @@
   "q": "$N$ 個の原子からなる固体を，同じ振動数 $\\nu$ をもつ $3N$ 個の独立な調和振動子とみなす（アインシュタイン模型）．$\\Theta_E=h\\nu/k_B$ とすると，モル熱容量は $C_V=3R\\dfrac{x^2e^x}{(e^x-1)^2}$（$x=\\Theta_E/T$）である．\n\\begin{enumerate}\n\\item 高温極限（$x\\to0$）の $C_V$ を $R$ で表せ．\n\\item $T=\\Theta_E$ のときの $C_V/3R$ を有効数字3桁で求めよ．\n\\item 低温（$x\\gg1$）での $C_V$ の主要項を $R,x$ で表せ．実際の固体の低温の熱容量（$T^3$ 則）と比べてどうか述べよ．\n\\end{enumerate}",
   "answer": "(1) $3R$ \\quad (2) $0.921$ \\quad (3) $3Rx^2e^{-x}$",
   "solution": "(1) $e^x\\approx1+x$ より $\\dfrac{x^2e^x}{(e^x-1)^2}\\to1$，$C_V\\to\\boldsymbol{3R}$（デュロン＝プティの法則，約 $25\\,\\mathrm{J\\,K^{-1}mol^{-1}}$）．\n\n(2) $\\dfrac{e}{(e-1)^2}=\\boldsymbol{0.921}$．\n\n(3) $C_V\\approx\\boldsymbol{3Rx^2e^{-x}}$：指数関数的に急速に 0 になる．実際の固体では低い振動数の音響フォノンが残り，$C_V\\propto T^3$（デバイ模型）とゆっくり減る．アインシュタイン模型は熱容量が低温で減ることを初めて量子論で説明したが，振動数の分布を無視したため低温の形は合わない．",
-  "idea": "各振動子の寄与は2準位以上の量子化の結果，$k_BT\\ll h\\nu$ で凍結する．",
+  "idea": "振動子の準位はとびとびなので，$k_BT\\ll h\\nu$ では励起できず，熱容量への寄与が凍結する．",
   "tags": "アインシュタイン模型,熱容量,デュロン＝プティの法則,固体",
   "input": "(1) 3R\n(2) ≈0.921\n(3) 3R x^2 e^(-x)"
  },

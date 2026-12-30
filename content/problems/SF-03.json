@@ -429,7 +429,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\ln\\dfrac{10^{13}\\times400}{10}=31.32$，$E_d=8.314\\times400\\times(31.32-3.64)=\\boldsymbol{99.7\\,\\mathrm{kJ/mol}}$．\n\n(2) \\textbf{変わらない}．1次の脱離速度 $\\nu\\theta e^{-E_d/RT}$ の最大条件 $\\dfrac{E_d\\beta}{RT_p^2}=\\nu e^{-E_d/RT_p}$ に $\\theta$ が含まれない．\n\n(3) \\textbf{低温側}．2次の速度は $\\theta^2$ に比例し，最大条件に初期被覆率 $\\theta_0$ が入る（$\\propto\\theta_0e^{-E_d/RT_p}$）．被覆率が大きいと出会いが多く，低い温度で速く脱離する．ピーク位置の被覆率依存から脱離の次数（分子状か解離か）がわかる．"
+    "tex": "(1) $\\ln\\dfrac{10^{13}\\times400}{10}=33.62$，$E_d=8.314\\times400\\times(33.62-3.64)=\\boldsymbol{99.7\\,\\mathrm{kJ/mol}}$．\n\n(2) \\textbf{変わらない}．1次の脱離速度 $\\nu\\theta e^{-E_d/RT}$ の最大条件 $\\dfrac{E_d\\beta}{RT_p^2}=\\nu e^{-E_d/RT_p}$ に $\\theta$ が含まれない．\n\n(3) \\textbf{低温側}．2次の速度は $\\theta^2$ に比例し，最大条件に初期被覆率 $\\theta_0$ が入る（$\\propto\\theta_0e^{-E_d/RT_p}$）．被覆率が大きいと出会いが多く，低い温度で速く脱離する．ピーク位置の被覆率依存から脱離の次数（分子状か解離か）がわかる．"
    }
   ],
   "idea": {
