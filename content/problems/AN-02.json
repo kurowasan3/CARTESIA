@@ -329,7 +329,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$K_{sp}=s\\left(\\dfrac{2sK_a}{K_a+[\\mathrm H^+]}\\right)^2$ より $s=s_0\\left(1+\\dfrac{[\\mathrm H^+]}{K_a}\\right)^{2/3}$，$s_0=(K_{sp}/4)^{1/3}$．\n\n(1) $s_0=(3.9\\times10^{-11}/4)^{1/3}=\\boldsymbol{2.1\\times10^{-4}\\,\\mathrm M}$．\n\n(2) $1+10^{-2}/6.8\\times10^{-4}=15.7$，$s=2.14\\times10^{-4}\\times15.7^{2/3}=\\boldsymbol{1.3\\times10^{-3}\\,\\mathrm M}$．\n\n(3) $(1+[\\mathrm H^+]/K_a)^{2/3}=2$ より $1+[\\mathrm H^+]/K_a=2^{3/2}=2.83$，$[\\mathrm H^+]=1.24\\times10^{-3}$，$\\mathrm{pH}=\\boldsymbol{2.91}$．\n\n陰イオンが弱酸の共役塩基である塩は酸に溶けやすくなる．歯のエナメル質（ヒドロキシアパタイト）が酸で溶け，フッ化物で溶けにくくなる（フルオロアパタイトになり，$\\mathrm{OH^-}$ がずっと弱い塩基の $\\mathrm F^-$ に置き換わる）のも同じ考え方である．"
+    "tex": "$K_{sp}=s\\left(\\dfrac{2sK_a}{K_a+[\\mathrm H^+]}\\right)^2$ より $s=s_0\\left(1+\\dfrac{[\\mathrm H^+]}{K_a}\\right)^{2/3}$，$s_0=(K_{sp}/4)^{1/3}$．\n\n(1) $s_0=(3.9\\times10^{-11}/4)^{1/3}=\\boldsymbol{2.1\\times10^{-4}\\,\\mathrm M}$．\n\n(2) $1+10^{-2}/6.8\\times10^{-4}=15.7$，$s=2.14\\times10^{-4}\\times15.7^{2/3}=\\boldsymbol{1.3\\times10^{-3}\\,\\mathrm M}$．\n\n(3) $(1+[\\mathrm H^+]/K_a)^{2/3}=2$ より $1+[\\mathrm H^+]/K_a=2^{3/2}=2.83$，$[\\mathrm H^+]=1.24\\times10^{-3}$，$\\mathrm{pH}=\\boldsymbol{2.91}$．\n\n陰イオンが弱酸の共役塩基である塩は酸に溶けやすくなる．歯のエナメル質（ヒドロキシアパタイト）が酸で溶け，フッ化物で溶けにくくなる（フルオロアパタイトになり，$\\mathrm{OH^-}$ がずっと弱い塩基の $\\mathrm F^-$ に置き換わる）のも同じ考え方である．フルオロアパタイトは溶解度積そのものも小さく，これも溶けにくい理由になる．"
    }
   ],
   "idea": {

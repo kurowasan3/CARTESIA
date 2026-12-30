@@ -90,7 +90,7 @@
 | 34 | [SP-03-005](corrections-review-diff.md#sp-03-005)<br>蛍光共鳴エネルギー移動（FRET）による距離測定 | FRET の距離の誤差「最大3割」→ **κ² が 4 なら3割ほど短く、0 に近いと長く見積もる** | (4 ÷ 2/3)^(1/6) = 1.35。長短の向きは合うか | 計算 |  |
 | 35 | [KI-01-009](corrections-review-diff.md#ki-01-009)【非】<br>$t_{3/4}/t_{1/2}$ の比で反応次数を見分ける | 1.5次の例「H₂＋Br₂ の臭素の次数」→ **アセトアルデヒドの熱分解** | 1.5次として教科書にあるか | [資料と一致](#s-ki-01-009) |  |
 | 36 | [AN-01-010](corrections-review-diff.md#an-01-010)【非】<br>金属イオンの加水分解と水溶液の酸性 | 鉄(III) の色を薄くする酸を「塩酸」→ **硝酸**（塩酸ではクロリド錯体の黄色が残る） | 左のとおりでよいか | [資料と一致](#s-an-01-010) |  |
-| 37 | [AN-02-007](corrections-review-diff.md#an-02-007)【非】<br>弱酸の塩の溶解度の pH 依存（CaF₂） | フッ化物で歯が溶けにくくなる理由を「HF の pKa が低い」→ **OH⁻ がずっと弱い塩基の F⁻ に置き換わる** | この説明で十分か | [資料と一致](#s-an-02-007) |  |
+| 37 | [AN-02-007](corrections-review-diff.md#an-02-007)【非】<br>弱酸の塩の溶解度の pH 依存（CaF₂） | フッ化物で歯が溶けにくくなる理由を「HF の pKa が低い」→ **OH⁻ がずっと弱い塩基の F⁻ に置き換わる**。溶解度積も小さいことを足した | この説明で十分か | [資料と一致](#s-an-02-007) |  |
 | 38 | [BC-01-014](corrections-review-diff.md#bc-01-014)【非】<br>トリプシン消化で生じるペプチドの数 | トリプシン断片の C 末端は「必ず K か R」→ **もとの C 末端を含む断片を除く** | 左のとおりでよいか | 計算 |  |
 | 39 | [BC-03-007](corrections-review-diff.md#bc-03-007)【非】<br>ATP 合成酵素の c リングと P/O 比 | P/O 比 2.5 は「2.31 を丸めた値」→ **ATP 1個に H⁺ 4個とした 10/4** | 2.5 の由来の説明として正しいか | [資料と一致](#s-bc-03-007) |  |
 | 40 | [OR-10-009](corrections-review-diff.md#or-10-009)【非】<br>質量スペクトル／マクラファティ転位で異性体を見分ける | マクラファティ転位で切れる結合を「β–γ」→ **α–β** | 左のとおりでよいか | [資料と一致](#s-or-10-009) |  |
@@ -110,7 +110,7 @@
 | 45 | [CO-02-003](corrections-review-diff.md#co-02-003)<br>吸収スペクトルから Δo／チタン(III) 錯体 | 500 nm の吸収を「緑〜黄緑」→「青緑〜緑」 | 色の呼び方 | [資料と一致](#s-co-02-003) |  |
 | 46 | [KI-04-005](corrections-review-diff.md#ki-04-005)<br>不均一触媒のラングミュア＝ヒンシェルウッド機構 | 設問と解説から、要らない条件 K_B p_B ≪ 1 を外した | 条件なしで θ_A = 1/2 になるか | 計算 |  |
 | 47 | [KI-05-001](corrections-review-diff.md#ki-05-001)<br>光化学の量子収率と光子のエネルギー | 量子収率が「1 を超えれば」→「1 を大きく超えれば」連鎖 | 表現はよいか | [資料と一致](#s-ki-05-001) |  |
-| 48 | [OR-01-003](corrections-review-diff.md#or-01-003)<br>共鳴と電荷の非局在化 | アミドの回転障壁 約70 → 約70〜90 kJ/mol | 値の幅 | [資料と一部](#s-or-01-003) |  |
+| 48 | [OR-01-003](corrections-review-diff.md#or-01-003)<br>共鳴と電荷の非局在化 | アミドの回転障壁 約70 → 約60〜90 kJ/mol | 値の幅 | [資料と一部](#s-or-01-003) |  |
 | 49 | [OR-04-004](corrections-review-diff.md#or-04-004)<br>加溶媒分解とグルンワルド＝ウィンスタイン式 | m = 1 の意味を「ほぼ完全に電荷が分離」→「tert-ブチルクロリドと同じくらい大きく分離」 | グルンワルド＝ウィンスタイン式の m の意味 | [資料と一部](#s-or-04-004) |  |
 | 50 | [OR-05-005](corrections-review-diff.md#or-05-005)<br>カルボカチオンの転位と生成物比 | 17 %・83 % を仮定の値と書いた | この比を載せた教科書があるか | [資料と一部](#s-or-05-005) |  |
 | 51 | [OR-06-006](corrections-review-diff.md#or-06-006)<br>フリーデル＝クラフツアシル化と還元 | 「アシリウムイオンがベンゼンを攻撃」→「ベンゼンの π 電子がアシリウムイオンを攻撃」 | 矢印の向き | [資料と一致](#s-or-06-006) |  |
@@ -118,7 +118,7 @@
 | 53 | [OR-07-008](corrections-review-diff.md#or-07-008)<br>フィッシャーエステル化と平衡 | 少量の硫酸は触媒で、平衡定数は変えないと書いた | 多量のときの説明もよいか | [資料と一致](#s-or-07-008) |  |
 | 54 | [PO-02-005](corrections-review-diff.md#po-02-005)<br>高分子鎖の広がり／自由回転鎖と特性比 | ペンタン効果を「ゴーシュの連続の禁止」→ 向きの違うゴーシュ g⁺g⁻ の連続が避けられる | 左のとおりでよいか | [資料と一致](#s-po-02-005) |  |
 | 55 | [SP-01-005](corrections-review-diff.md#sp-01-005)<br>核スピン統計／オルト水素とパラ水素 | CO₂ の線の間隔 4B を、純回転でなく振動回転スペクトルの話にした。途中の値 0.923 → 0.925 も直した | CO₂ は純回転の吸収を示さない、でよいか | 計算・[資料と一部](#s-sp-01-005) |  |
-| 56 | [OR-09-007](corrections-review-diff.md#or-09-007)【非】<br>炭素が1つ減る転位／ホフマン転位とクルチウス転位の生成物の分子式 | ホフマン・クルチウス転位は遊離のアシルニトレンを通らない、とした | 「通らないと考えられている」でよいか | [資料と一致](#s-or-09-007) |  |
+| 56 | [OR-09-007](corrections-review-diff.md#or-09-007)【非】<br>炭素が1つ減る転位／ホフマン転位とクルチウス転位の生成物の分子式 | ホフマン・クルチウス転位は遊離のアシルニトレンを通らない、とした。クルチウス転位は熱の場合とし、光では通る道もあると足した | 「通らないと考えられている」でよいか | [資料と一致](#s-or-09-007) |  |
 | 57 | [OR-10-011](corrections-review-diff.md#or-10-011)【非】<br>窒素則と不飽和度／分子イオンの質量から | 窒素則の説明に「N を含まない化合物では」を足した | 例外の書き方はよいか | [資料と一致](#s-or-10-011) |  |
 | 58 | [TH-03-006](corrections-review-diff.md#th-03-006)【非】<br>液体を満たした密閉容器を温めたときの圧力の上昇 | 水の α と κ_T の温度 25 ℃ → 20 ℃ | 20 ℃ の水で α = 2.1×10⁻⁴ K⁻¹ か | [資料と一致](#s-th-03-006) |  |
 | 59 | [QC-01-007](corrections-review-diff.md#qc-01-007)【非】<br>箱の中の粒子／部分区間の存在確率と古典極限 | 箱の中の粒子の節と山の説明を直した | n = 3 と偶数の n のグラフと合うか | 計算 |  |
@@ -159,7 +159,7 @@
 
 ## 資料との照合（33問、2026-12-30）
 
-AI の知識だけで直した33問を、ウェブの資料と照らした結果。**一致 29問、一部 4問、食い違い 0問。** 問題は変えていない。
+AI の知識だけで直した33問を、ウェブの資料と照らした結果。**一致 29問、一部 4問、食い違い 0問。** 照合のあと、OR-01-003・AN-02-007・OR-09-007 の解説だけを直した。問題文と答えは変えていない。
 
 - 一致：訂正した内容の要点が資料と合った
 - 一部：要点の一部は確かめたが、残りは書いた資料が見つからなかった
@@ -168,7 +168,7 @@ AI の知識だけで直した33問を、ウェブの資料と照らした結果
 
 | 問題 | 結果 | 資料から分かったこと | 読んだところ | 資料 |
 |---|---|---|---|---|
-| <a id="s-or-01-003"></a>OR-01-003 | **一部** | DMF は 88 kJ/mol（検索の要約）で上の端と合う。ただし N,N-ジアルキルイソニコチンアミドは 61〜68、別のアミドは 16.4 kcal/mol（約69 kJ/mol）で、下の端の 70 より低い例がある。ペプチド結合そのものの値は見つからなかった。**「約60〜90」とする余地がある** | 本文（DMF の値は検索の要約） | [UCL の NMR 資料](https://www.ucl.ac.uk/nmr/sites/nmr/files/L9_3_97_web.pdf)<br>[イソニコチンアミドの論文の要旨（AGRIS）](https://agris.fao.org/search/en/providers/122535/records/65df3d04b766d82b1800b5c8)<br>[Molecules 28, 8004 (2023)](https://www.mdpi.com/1420-3049/28/24/8004) |
+| <a id="s-or-01-003"></a>OR-01-003 | **一部** | DMF は 88 kJ/mol（検索の要約）で上の端と合う。ただし N,N-ジアルキルイソニコチンアミドは 61〜68、別のアミドは 16.4 kcal/mol（約69 kJ/mol）で、訂正したときの下の端 70 より低い例があったので、照合のあと「約60〜90」に広げた。ペプチド結合そのものの値は見つからなかった | 本文（DMF の値は検索の要約） | [UCL の NMR 資料](https://www.ucl.ac.uk/nmr/sites/nmr/files/L9_3_97_web.pdf)<br>[イソニコチンアミドの論文の要旨（AGRIS）](https://agris.fao.org/search/en/providers/122535/records/65df3d04b766d82b1800b5c8)<br>[Molecules 28, 8004 (2023)](https://www.mdpi.com/1420-3049/28/24/8004) |
 | <a id="s-or-04-004"></a>OR-04-004 | **一部** | m はイオン化力への感度で、塩化 tert-ブチルを基準の反応とする（その m が 1）。「遷移状態で同じくらい電荷が分離している」と直接書いた資料は見つからなかった | 本文 | [Wikipedia: Grunwald–Winstein equation](https://en.wikipedia.org/wiki/Grunwald%E2%80%93Winstein_equation) |
 | <a id="s-or-05-005"></a>OR-05-005 | **一部** | 17 %・83 % の比は見つからなかった。OpenStax は「同じ量の混合物」、LibreTexts は転位体が「やや多い」としている。仮定の値と断ったのは正しい。**比を実際に近い値に変えるかは、人が決める** | 本文（LibreTexts は検索の要約） | [OpenStax: Organic Chemistry 7.11](https://openstax.org/books/organic-chemistry/pages/7-11-evidence-for-the-mechanism-of-electrophilic-additions-carbocation-rearrangements)<br>[LibreTexts: Rearrangement of Carbocations](https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_%28Organic_Chemistry%29/Alkenes/Reactivity_of_Alkenes/Addition_Reactions_of_Alkenes/Rearrangement_of_Carbocations) |
 | <a id="s-sp-01-005"></a>SP-01-005 | **一部** | 1本おきに線が欠けることと、極性のない直線分子が純回転（マイクロ波）の吸収を示さないことは確かめた。「4B」と書いた資料は見つからず、2B の間隔から1本おきに欠けるので 4B、と数えた | 本文と計算（1932年の論文は検索の要約） | [Phys. Rev. 41, 291 (1932)](https://doi.org/10.1103/PhysRev.41.291)<br>[arXiv: 2512.13889](https://arxiv.org/pdf/2512.13889)<br>[Wikipedia: Rotational spectroscopy](https://en.wikipedia.org/wiki/Rotational_spectroscopy) |
@@ -183,7 +183,7 @@ AI の知識だけで直した33問を、ウェブの資料と照らした結果
 | <a id="s-qc-06-005"></a>QC-06-005 | 一致 | 交換は E_x[n_γ] = γE_x[n]。相関は γ > 1 で E_c[n_γ] > γE_c[n] という不等式になり、比例しない | 本文 | [arXiv: 2207.03855](https://arxiv.org/pdf/2207.03855) |
 | <a id="s-ki-01-009"></a>KI-01-009 | 一致 | アセトアルデヒドの熱分解の次数は実験で 3/2。ライス＝ヘルツフェルト機構（連鎖反応）で説明される | 本文 | [Wikipedia: Reaction mechanism](https://en.wikipedia.org/wiki/Reaction_mechanism) |
 | <a id="s-an-01-010"></a>AN-01-010 | 一致 | 硝酸鉄(III) に硝酸を加えると加水分解が戻り、アクア錯イオンの色が見える。硝酸塩の水溶液はほぼ無色、塩化物の水溶液は黄色 | 本文 | [LibreTexts: Acidity of the Hexaaqua Ions](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Coordination_Chemistry/Complex_Ion_Chemistry/Acidity_of_the_Hexaaqua_Ions)<br>[Wikipedia: Iron(III) chloride](https://en.wikipedia.org/wiki/Iron%28III%29_chloride) |
-| <a id="s-an-02-007"></a>AN-02-007 | 一致 | pH が下がると OH⁻ は F⁻ よりずっと速く減るので、フルオロアパタイトのほうが酸に強い。**補足**：溶解度積そのものが小さいことも理由に挙がる。解説は塩基の強さだけを書いている | 本文 | [PMC7339990](https://pmc.ncbi.nlm.nih.gov/articles/PMC7339990/) |
+| <a id="s-an-02-007"></a>AN-02-007 | 一致 | pH が下がると OH⁻ は F⁻ よりずっと速く減るので、フルオロアパタイトのほうが酸に強い。**補足**：溶解度積そのものが小さいことも理由に挙がる。照合のあと、解説にも足した | 本文 | [PMC7339990](https://pmc.ncbi.nlm.nih.gov/articles/PMC7339990/) |
 | <a id="s-bc-03-007"></a>BC-03-007 | 一致 | 2.5 は、2電子あたり H⁺ 10個、ATP 1個に H⁺ 4個とした値。c リングが8個の脊椎動物では 10/3.67 = 2.73 になる | 本文 | [Wikipedia: P/O ratio](https://en.wikipedia.org/wiki/P/O_ratio) |
 | <a id="s-or-10-009"></a>OR-10-009 | 一致 | γ 水素の移動とともに α–β 結合が切れる（「β 開裂」とも呼ぶ） | 検索の要約 | [JoVE: McLafferty rearrangement](https://app.jove.com/tr/v/13043)<br>[Wikipedia: McLafferty rearrangement](https://en.wikipedia.org/wiki/McLafferty_rearrangement) |
 | <a id="s-x-01-009"></a>X-01-009 | 一致 | メタンの寿命は約9.5年、消失は年 約520 Tg で、放出は問題の 500 Tg とほぼ同じ。前の「放出が約2倍」は誤りだった。速度定数の式 2.45×10⁻¹² exp(−1775/T) で計算すると、298 K で 6.3×10⁻¹⁵、272 K で 3.6×10⁻¹⁵（寿命 約8.8年）になる | 本文と計算 | [NOAA: CarbonTracker-CH4](https://gml.noaa.gov/ccgg/carbontracker-ch4/documentation_chem.html)<br>[arXiv: 1210.6885](https://arxiv.org/pdf/1210.6885) |
@@ -194,7 +194,7 @@ AI の知識だけで直した33問を、ウェブの資料と照らした結果
 | <a id="s-or-07-003"></a>OR-07-003 | 一致 | K はシクロヘキサン 42、トルエン 10、THF 7.2、CDCl₃ 5.7、DMSO 2。4.0 は非極性溶媒の値ではなく、中くらいの極性の溶媒の範囲に入る | 本文 | [Wikipedia: Acetylacetone](https://en.wikipedia.org/wiki/Acetylacetone) |
 | <a id="s-or-07-008"></a>OR-07-008 | 一致 | 水を除けば平衡が進む。方法の1つに「酸を多量に使う」が挙がっている。触媒が平衡定数を変えないことは一般の原理で、この資料には書かれていない | 本文 | [Wikipedia: Fischer–Speier esterification](https://en.wikipedia.org/wiki/Fischer%E2%80%93Speier_esterification) |
 | <a id="s-po-02-005"></a>PO-02-005 | 一致 | ペンタンの配座では g⁺g⁻ が特に不安定。ポリエチレンのような高分子でも起こる | 本文 | [Wikipedia: Pentane interference](https://en.wikipedia.org/wiki/Pentane_interference) |
-| <a id="s-or-09-007"></a>OR-09-007 | 一致 | どちらの転位も、脱離と移動が同時に起こるとされる。**補足**：光で起こすクルチウス転位はニトレンを通る。訂正文は熱の反応の話として読む必要がある | 本文 | [Master Organic Chemistry](https://www.masterorganicchemistry.com/2017/09/19/hofmann-and-curtius-rearrangement/)<br>[Wikipedia: Curtius rearrangement](https://en.wikipedia.org/wiki/Curtius_rearrangement) |
+| <a id="s-or-09-007"></a>OR-09-007 | 一致 | どちらの転位も、脱離と移動が同時に起こるとされる。**補足**：光で起こすクルチウス転位はニトレンを通る。照合のあと、解説でも熱と光を分けた | 本文 | [Master Organic Chemistry](https://www.masterorganicchemistry.com/2017/09/19/hofmann-and-curtius-rearrangement/)<br>[Wikipedia: Curtius rearrangement](https://en.wikipedia.org/wiki/Curtius_rearrangement) |
 | <a id="s-or-10-011"></a>OR-10-011 | 一致 | 質量の偶奇の関係は、共有結合が1本切れるごとに入れかわる。奇数の質量は N が奇数個のとき | 本文 | [Wikipedia: Nitrogen rule](https://en.wikipedia.org/wiki/Nitrogen_rule) |
 | <a id="s-th-03-006"></a>TH-03-006 | 一致 | 水の熱膨張率は 20 ℃ で 2.07×10⁻⁴、25 ℃ で 2.57×10⁻⁴ K⁻¹。問題の 2.1×10⁻⁴ は 20 ℃ の値。κ_T は体積弾性率 2.15×10⁹ Pa の逆数 4.65×10⁻¹⁰ と合う | 本文と計算（体積弾性率は検索の要約） | [Engineering ToolBox: Water density](https://www.engineeringtoolbox.com/water-density-specific-weight-d_595.html) |
 | <a id="s-qc-01-009"></a>QC-01-009 | 一致 | 熱中性子は 2.6〜0.9 Å（12〜100 meV）。代表の波長は資料により 1.8〜2 Å で、0.15 nm は平均の運動エネルギー 3/2 kT から計算した値（0.146 nm）。kT から計算すると 0.178 nm になる | 本文と計算 | [パウル・シェラー研究所](https://www.psi.ch/en/niag/neutron-physics)<br>[Wikipedia: Neutron temperature](https://en.wikipedia.org/wiki/Neutron_temperature) |
