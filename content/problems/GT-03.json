@@ -124,7 +124,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $A_1\\times\\Gamma_\\mu\\times\\Gamma_f=\\Gamma_\\mu\\times\\Gamma_f$ が $A_1$ を含むのは $\\Gamma_f=\\Gamma_\\mu$ のとき．$\\Gamma_\\mu$ は $A_1,B_1,B_2$ なので，$A_2$ 以外の $\\boldsymbol3$ つが許容．\n\n(2) $B_2$ と同じ対称性の成分 $\\boldsymbol y$（分子面に垂直な方向）．配向をそろえた試料（結晶・延伸フィルム）で偏光吸収を測ると，遷移の対称性が実験的に決まる．\n\n(3) $B_1\\times B_2=A_2$ で，$A_2$ と同じ対称性の双極子成分はないので\\textbf{禁制}．"
+    "tex": "(1) $A_1\\times\\Gamma_\\mu\\times\\Gamma_f=\\Gamma_\\mu\\times\\Gamma_f$ が $A_1$ を含むのは $\\Gamma_f=\\Gamma_\\mu$ のとき．$\\Gamma_\\mu$ は $A_1,B_1,B_2$ なので，$A_2$ 以外の $\\boldsymbol3$ つが許容．\n\n(2) $B_2$ と同じ対称性の成分 $\\boldsymbol y$（水のように分子を $xz$ 面内に置いたときは，分子面に垂直な方向）．配向をそろえた試料（結晶・延伸フィルム）で偏光吸収を測ると，遷移の対称性が実験的に決まる．\n\n(3) $B_1\\times B_2=A_2$ で，$A_2$ と同じ対称性の双極子成分はないので\\textbf{禁制}．"
    }
   ],
   "idea": {

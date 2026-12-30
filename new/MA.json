@@ -110,7 +110,7 @@
   "level": 1,
   "theme": "3×3 の行列式と固有値／アリル系",
   "minutes": 12,
-  "q": "アリル基（3つの炭素が一直線につながった $\\pi$ 系）の永年行列式は，$x=\\dfrac{\\alpha-E}{\\beta}$ として\n\\[\\begin{vmatrix}x&1&0\\\\ 1&x&1\\\\ 0&1&x\\end{vmatrix}=0\\]\nである（$\\beta<0$）．\n\\begin{enumerate}\n\\item 行列式を展開して $x$ についての方程式を作り，解 $x$ をすべて求めよ．\n\\item 最も低いエネルギー $E$ を $\\alpha,\\beta$ で表せ．\n\\item アリルアニオン（$\\pi$ 電子4個）の全 $\\pi$ 電子エネルギーを $\\alpha,\\beta$ で表せ．\n\\end{enumerate}",
+  "q": "アリル基（3つの炭素が枝分かれせずに並ぶ $\\pi$ 系）の永年行列式は，$x=\\dfrac{\\alpha-E}{\\beta}$ として\n\\[\\begin{vmatrix}x&1&0\\\\ 1&x&1\\\\ 0&1&x\\end{vmatrix}=0\\]\nである（$\\beta<0$）．\n\\begin{enumerate}\n\\item 行列式を展開して $x$ についての方程式を作り，解 $x$ をすべて求めよ．\n\\item 最も低いエネルギー $E$ を $\\alpha,\\beta$ で表せ．\n\\item アリルアニオン（$\\pi$ 電子4個）の全 $\\pi$ 電子エネルギーを $\\alpha,\\beta$ で表せ．\n\\end{enumerate}",
   "answer": "(1) $x=0,\\ \\pm\\sqrt2$ \\quad (2) $E=\\alpha+\\sqrt2\\beta$ \\quad (3) $4\\alpha+2\\sqrt2\\beta$",
   "solution": "(1) 第1行で展開して $x(x^2-1)-1\\cdot(x-0)=x^3-2x=0$．よって $\\boldsymbol{x=0,\\ \\pm\\sqrt2}$．\n\n(2) $E=\\alpha-x\\beta$．$\\beta<0$ なので $x=-\\sqrt2$ のとき最低で $\\boldsymbol{E=\\alpha+\\sqrt2\\beta}$．\n\n(3) 準位は $\\alpha+\\sqrt2\\beta$（2個），$\\alpha$（2個）を占めるので $2(\\alpha+\\sqrt2\\beta)+2\\alpha=\\boldsymbol{4\\alpha+2\\sqrt2\\beta}$．非結合性軌道 $E=\\alpha$ に入る電子はエネルギーを変えない．",
   "idea": "三重対角の行列式は余因子展開で多項式にする．$x=(\\alpha-E)/\\beta$ と置き換えると係数が整数になる．",

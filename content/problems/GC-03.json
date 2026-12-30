@@ -310,16 +310,16 @@
   "unit": "浸透圧のビリアル展開",
   "topic": "モル質量と第2ビリアル係数",
   "statement": {
-   "tex": "高分子の希薄溶液の浸透圧は $\\dfrac{\\Pi}{c}=RT\\left(\\dfrac1M+A_2c+\\cdots\\right)$（$c$ は質量濃度 g/L）と展開できる．$298\\,\\mathrm K$ で次の値を得た．$R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$ とする．\n\n\\begin{tabular}{c|cc}\n$c$ (g/L) & 2.0 & 4.0\\\\ \\hline\n$\\Pi/c$ (Pa L/g) & 41.6 & 45.2\n\\end{tabular}\n\n\\begin{enumerate}\n\\item モル質量 $M$（kg/mol）を有効数字3桁で求めよ．\n\\item 第2ビリアル係数 $A_2$（$\\mathrm{mol\\,L\\,g^{-2}}$）を有効数字2桁で求めよ．\n\\item $A_2>0$ は溶媒が「良溶媒」であることを意味する．$A_2=0$ となる温度・溶媒の条件を何というか答えよ．\n\\end{enumerate}"
+   "tex": "高分子の希薄溶液の浸透圧は $\\dfrac{\\Pi}{c}=RT\\left(\\dfrac1M+A_2c+\\cdots\\right)$（$c$ は質量濃度 g/L）と展開できる．$298\\,\\mathrm K$ で次の値を得た．$R=8.314\\,\\mathrm{J\\,K^{-1}mol^{-1}}$ とする．\n\n\\begin{tabular}{c|cc}\n$c$ (g/L) & 2.0 & 4.0\\\\ \\hline\n$\\Pi/c$ (Pa L/g) & 41.6 & 45.2\n\\end{tabular}\n\n\\begin{enumerate}\n\\item モル質量 $M$（kg/mol）を有効数字3桁で求めよ．\n\\item 第2ビリアル係数 $A_2$（$\\mathrm{mol\\,cm^3\\,g^{-2}}$）を有効数字2桁で求めよ．\n\\item $A_2>0$ は溶媒が「良溶媒」であることを意味する．$A_2=0$ となる温度・溶媒の条件を何というか答えよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $65.2\\,\\mathrm{kg/mol}$ \\quad (2) $7.3\\times10^{-4}$ \\quad (3) $\\Theta$ 条件"
+   "tex": "(1) $65.2\\,\\mathrm{kg/mol}$ \\quad (2) $7.3\\times10^{-4}\\,\\mathrm{mol\\,cm^3\\,g^{-2}}$ \\quad (3) $\\Theta$ 条件"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\Pi/c$ を $c$ に対してプロットすると直線で，傾き $=(45.2-41.6)/2.0=1.8\\,\\mathrm{Pa\\,L^2/g^2}$，切片 $=41.6-1.8\\times2.0=38.0\\,\\mathrm{Pa\\,L/g}$．\n\n(1) 切片 $=RT/M$．$\\mathrm{Pa\\,L/g}=\\mathrm{Pa\\,m^3/kg}$ なので $M=\\dfrac{8.314\\times298}{38.0}=\\boldsymbol{65.2\\,\\mathrm{kg/mol}}$．\n\n(2) 傾き $=RTA_2$ より $A_2=1.8/2477.6=\\boldsymbol{7.3\\times10^{-4}\\,\\mathrm{mol\\,L\\,g^{-2}}}$．\n\n(3) $\\boldsymbol{\\Theta}$（シータ）\\textbf{条件}．高分子と溶媒の引力・斥力がつりあい，鎖が理想鎖としてふるまう．$A_2$ は鎖どうしの排除体積を表し，フローリー＝ハギンズ理論では $A_2\\propto\\frac12-\\chi$ である．"
+    "tex": "$\\Pi/c$ を $c$ に対してプロットすると直線で，傾き $=(45.2-41.6)/2.0=1.8\\,\\mathrm{Pa\\,L^2/g^2}$，切片 $=41.6-1.8\\times2.0=38.0\\,\\mathrm{Pa\\,L/g}$．\n\n(1) 切片 $=RT/M$．$\\mathrm{Pa\\,L/g}=\\mathrm{Pa\\,m^3/kg}$ なので $M=\\dfrac{8.314\\times298}{38.0}=\\boldsymbol{65.2\\,\\mathrm{kg/mol}}$．\n\n(2) 傾き $=RTA_2$．$\\mathrm{Pa\\,L^2/g^2}=\\mathrm{Pa\\,m^6/kg^2}$ なので $A_2=\\dfrac{1.8}{8.314\\times298}=7.3\\times10^{-4}\\,\\mathrm{mol\\,m^3\\,kg^{-2}}$．$1\\,\\mathrm{m^3/kg^2}=1\\,\\mathrm{cm^3/g^2}$ より $\\boldsymbol{7.3\\times10^{-4}\\,\\mathrm{mol\\,cm^3\\,g^{-2}}}$（$\\mathrm{L}$ で表すと $7.3\\times10^{-7}\\,\\mathrm{mol\\,L\\,g^{-2}}$）．\n\n(3) $\\boldsymbol{\\Theta}$（シータ）\\textbf{条件}．高分子と溶媒の引力・斥力がつりあい，鎖が理想鎖としてふるまう．$A_2$ は鎖どうしの排除体積を表し，フローリー＝ハギンズ理論では $A_2\\propto\\frac12-\\chi$ である．"
    }
   ],
   "idea": {
