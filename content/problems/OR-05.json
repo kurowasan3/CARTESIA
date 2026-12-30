@@ -272,6 +272,13 @@
    "format": "lemma-input/1",
    "spec": "(1) 構造式 COCC(C)(C)O\n(2) 構造式 OCC(C)(C)OC\n(3) 構造式 COCC(C)O"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-epoxide-opening",
+    "caption": "塩基性と酸性で攻撃される炭素の違い"
+   }
+  ],
   "methods": [],
   "tags": [
    "エポキシド",
@@ -320,6 +327,13 @@
    "format": "lemma-input/1",
    "spec": "(1) 2\n(2) 4\n(3) 記述：エンド体（二次軌道相互作用で遷移状態が安定化）\n(4) 記述：エキソ体が熱力学的に安定で，高温では可逆になり平衡支配になるため"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-endo-exo",
+    "caption": "エンドとエキソの遷移状態と生成物（模式図）"
+   }
+  ],
   "atlas": [
    "rx.diels-alder"
   ],
@@ -375,6 +389,13 @@
    "format": "lemma-input/1",
    "spec": "(1) [%]：≈87\n(2) [%]：≈87\n(3) 記述：1,4-付加体が増える"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-hbr-diene",
+    "caption": "2つの付加体へのエネルギーの比較（模式図）"
+   }
+  ],
   "methods": [],
   "tags": [
    "速度支配",

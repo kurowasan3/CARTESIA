@@ -14,8 +14,8 @@ from collections import Counter
 from chemfig import ACC, INK
 
 VAL = {'C': 4, 'N': 3, 'O': 2, 'H': 1, 'Cl': 1, 'Br': 1, 'B': 3, 'Mg': 2}
-GROUP = {'Ph': {'C': 6, 'H': 5}, 'Ar': {'Ar': 1}}
-TOK = re.compile(r'(Ph|Ar|Cl|Br|Mg|Al|[CHNOB])(?:_(\d))?')
+GROUP = {'Ph': {'C': 6, 'H': 5}, 'Ar': {'Ar': 1}, 'R': {'C': 5, 'H': 11}}   # R は or-hofmann-curtius のペンチル基
+TOK = re.compile(r'(Ph|Ar|Cl|Br|Mg|Al|[CHNOBR])(?:_(\d))?')
 
 
 def formula(s):
@@ -69,9 +69,9 @@ def _clip(p, q, box):
     return p[0] + dx * t, p[1] + dy * t
 
 
-def sk(f, ox, oy, atoms, bonds, charge=None, rad=(), size=14, color=None, check=True):
-    """構造を1つ描く。charge={線だけの炭素: (±1, dx, dy)}，rad=ラジカルの原子，color={原子: 色}"""
-    charge, color = charge or {}, color or {}
+def sk(f, ox, oy, atoms, bonds, charge=None, rad=(), size=14, color=None, check=True, bcolor=None):
+    """構造を1つ描く。charge={線だけの炭素: (±1, dx, dy)}，rad=ラジカルの原子，color={原子: 色}，bcolor={(a, b): 結合の色}"""
+    charge, color, bcolor = charge or {}, color or {}, bcolor or {}
     A, box, count, q, order = {}, {}, Counter(), 0, Counter()
     for a, b, *o in bonds:
         k = o[0] if o and isinstance(o[0], int) else 0 if o and o[0] == 'p' else 1
@@ -119,7 +119,7 @@ def sk(f, ox, oy, atoms, bonds, charge=None, rad=(), size=14, color=None, check=
             f.line(*p2, *r2, w=1.7, dash='3 4', color=ACC)
         else:
             for d in {1: (0,), 2: (-2.3, 2.3), 3: (-4, 0, 4)}[o]:
-                f.line(p2[0] + nx * d, p2[1] + ny * d, r2[0] + nx * d, r2[1] + ny * d, w=1.7)
+                f.line(p2[0] + nx * d, p2[1] + ny * d, r2[0] + nx * d, r2[1] + ny * d, w=1.7 if (a, b) not in bcolor else 2.4, color=bcolor.get((a, b), INK))
     for k, (cq, dx, dy) in charge.items():
         f.text(A[k][0] + dx, A[k][1] + dy, '+' if cq > 0 else '−', size=15, weight='bold')
     for k in rad:

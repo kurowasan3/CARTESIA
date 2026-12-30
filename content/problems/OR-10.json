@@ -347,6 +347,13 @@
    "format": "lemma-input/1",
    "spec": "(1) m/z：58\n(2) m/z：{43, 85}\n(3) m/z：72"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-mclafferty",
+    "caption": "六員環を経る水素の移動と、残るイオン"
+   }
+  ],
   "methods": [],
   "tags": [
    "質量分析",

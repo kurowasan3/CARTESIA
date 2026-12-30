@@ -305,6 +305,13 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述：(E,Z)-2,6-オクタジエン\n(2) 記述：(E,E)-2,6-オクタジエン（主）\n(3) 記述：メソ体から (E,Z) 体が選択的に得られた（舟形なら (E,E)/(Z,Z) になる）"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-cope-chair",
+    "caption": "いす形の遷移状態と生成物の E/Z"
+   }
+  ],
   "technique_main": "or-stereo-track",
   "technique_support": [],
   "methods": [],

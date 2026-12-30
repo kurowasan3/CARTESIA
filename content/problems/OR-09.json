@@ -222,6 +222,13 @@
    "format": "lemma-input/1",
    "spec": "(1) 化学式 C5H13N\n(2) 化学式 C6H11NO\n(3) 化学式 C5H13N"
   },
+  "images": [
+   {
+    "at": "s",
+    "id": "or-hofmann-curtius",
+    "caption": "2つの転位とイソシアナートの加水分解"
+   }
+  ],
   "methods": [],
   "tags": [
    "転位反応",

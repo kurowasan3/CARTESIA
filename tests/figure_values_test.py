@@ -103,7 +103,8 @@ for k in range(6):
 
 # 2b. 反応機構の図：描くと，反応の前後の原子・電荷の数と原子価が確かめられる（合わなければ例外で止まる）
 MECH = ['or-hbr-markov', 'or-bromonium', 'or-methyl-shift', 'or-hydroboration', 'or-sigma-complex', 'or-fc-mech', 'or-benzyne', 'or-aldol-mech',
-        'or-ester-hydrolysis', 'or-grignard-ester', 'or-pinacol', 'or-e2-menthyl']
+        'or-ester-hydrolysis', 'or-grignard-ester', 'or-pinacol', 'or-e2-menthyl',
+        'or-epoxide-opening', 'or-hbr-diene', 'or-enol-chelate', 'or-hofmann-curtius', 'or-mclafferty', 'or-endo-exo', 'or-cope-chair']
 for name in MECH:
     try:
         now = F.FIGS[name]().svg(F.ALT[name])
@@ -121,6 +122,26 @@ ok(iso['trans'] == {('R', 'S'), ('S', 'R')} and spec('OR-05-002', 2)[0] == 1, f'
 ok(F.beta_axial(F.menthyl(True)) == [2, 4] and F.beta_axial(F.menthyl(False)) == [2], 'メンチルの反対向きのアキシアル H')
 flip = {'a': 'e', 'e': 'a'}   # 環反転した塩化メンチルを戻すと Cl・CH3・iPr がすべてエクアトリアル
 ok(all(v['a'] == 'H' for v in ({k: s[flip[k]] for k in s} for s in F.menthyl(False).values())), '塩化メンチルの安定な配座')
+
+out = {k: {key: (c['C'], c['H'], c['N'], c['O']) for key, c in v.items()} for k, v in F.ORG_OUT.items()}
+ok(out['or-epoxide-opening'] == {'塩基性': (5, 12, 0, 2), '酸性': (5, 12, 0, 2)}, 'エポキシドの開環の生成物の分子式')
+ok(out['or-enol-chelate']['ケト'] == out['or-enol-chelate']['エノール'] == (5, 8, 0, 2), 'ケト形とエノール形は異性体')
+for i, name in ((1, 'アミン'), (2, 'イソシアナート'), (3, 'アミン')):   # 図の分子式が答えの欄と合う
+    nc, nh, _nn, no = out['or-hofmann-curtius'][name]
+    want = f'C{nc}H{nh}N' + ('O' if no else '')
+    line = next(x for x in P['OR-09-007']['grading']['spec'].split('\n') if x.startswith(f'({i})'))
+    ok(want in line.replace('_', '').replace('{', '').replace('}', ''), f'OR-09-007 ({i})：図は {want}，答えは {line}')
+for i, mz in ((1, 58), (3, 72)):
+    nc, nh, _nn, no = out['or-mclafferty'][mz]
+    ok(12 * nc + nh + 16 * no == mz == spec('OR-10-009', i)[0], f'OR-10-009 ({i})：m/z {mz}')
+ok(all(f'${F.HBR_DIENE[k]:.1f}\\,' in P['OR-05-008']['statement']['tex'] for k in ('TS', 'P')), 'OR-05-008 の差が問題文と違う')
+ok(F.cope(F.COPE['メソ体']) == (('R', 'S'), ('E', 'Z')), f'コープ転位（メソ体） {F.cope(F.COPE["メソ体"])}')
+rs, ez = F.cope(F.COPE['ラセミ体'])
+ok(rs[0] == rs[1] and ez == ('E', 'E'), f'コープ転位（ラセミ体） {rs} {ez}')
+ok(set(F.cope({3: 'a', 4: 'a'})[1]) == {'Z'}, 'コープ転位：両方アキシアルなら (Z,Z)')
+for endo in (True, False):   # 無水物のカルボニル炭素に近いのは，エンドでは二重結合（C6），エキソでは CH2 の橋（C7）
+    a = F.norbornene(endo)
+    ok((math.dist(a['Q2'], a['C6']) < math.dist(a['Q2'], a['C7'])) == endo, f'エンド・エキソの向き（endo={endo}）')
 
 # 2c. 図鑑だけで使う図：曲線を描く関数が，その項目の式を満たす（微分は差分で求める）
 W, hh = F.WATER, 1e-3
