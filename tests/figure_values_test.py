@@ -143,6 +143,13 @@ for endo in (True, False):   # 無水物のカルボニル炭素に近いのは�
     a = F.norbornene(endo)
     ok((math.dist(a['Q2'], a['C6']) < math.dist(a['Q2'], a['C7'])) == endo, f'エンド・エキソの向き（endo={endo}）')
 
+# 2d. CO2 の相図：3本の曲線が三重点で出会い，蒸発曲線は臨界点で終わる。融解曲線はほぼ垂直
+near(F.co2_melt(216.6), 5.18, 1e-9, '融解曲線の始点')
+near(F.co2_vapor(216.6), 5.18, 1e-9, '蒸発曲線の始点')
+near(F.co2_vapor(304.1), 73.8, 1e-9, '蒸発曲線の終点')
+near(F.co2_vapor(273.15), 34.9, 0.35, '0 °C の蒸気圧（資料は 34.9 bar）')
+near(F.bisect(lambda t: F.co2_melt(t) - 90, 216.6, 230), 218.4, 0.05, '90 bar の融点')
+
 # 2c. 図鑑だけで使う図：曲線を描く関数が，その項目の式を満たす（微分は差分で求める）
 W, hh = F.WATER, 1e-3
 near(F.water_entropy(W['Tf']) - F.water_entropy(W['Tf'] - 1e-9), W['Hf'] / W['Tf'], 1e-3, '融解エントロピー')

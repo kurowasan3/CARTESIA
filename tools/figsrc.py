@@ -378,18 +378,33 @@ def _():
     return f
 
 
+CO2_TP, CO2_CP = (216.6, 5.18), (304.1, 73.8)   # 三重点・臨界点（K，bar）
+
+
+def co2_melt(T):
+    """CO2 の融解圧（bar）。Span と Wagner（1996）の式の係数"""
+    x = T / CO2_TP[0] - 1
+    return CO2_TP[1] * (1 + 1955.539 * x + 2055.4593 * x * x)
+
+
+def co2_vapor(T):
+    """CO2 の蒸気圧（bar）。三重点と臨界点を通るクラウジウス＝クラペイロンの式（230〜290 K で資料の値と 1 % 以内）"""
+    (t0, p0), (t1, p1) = CO2_TP, CO2_CP
+    return p0 * math.exp(math.log(p1 / p0) * (1 / t0 - 1 / T) / (1 / t0 - 1 / t1))
+
+
 @fig('th-co2-phase')
 def _():
     f = Fig(420, 300)
     T = f.axes(70, 20, 320, 220, (180, 320), (0, 90), xlabel='温度 T [K]', ylabel='圧力 p [bar]', xticks=[180, 200, 220, 240, 260, 280, 300, 320],
                yticks=[0, 20, 40, 60, 80], fmt='{:g}')
-    tp, cp = (216.6, 5.18), (304.1, 73.8)
+    tp, cp = CO2_TP, CO2_CP
     # 昇華曲線・融解曲線・蒸発曲線
     sub = [(180 + i * (tp[0] - 180) / 30, 1.013 * math.exp(-26126 / 8.314 * (1 / (180 + i * (tp[0] - 180) / 30) - 1 / 194.7))) for i in range(31)]
     f.poly([T(*p) for p in sub], w=2, color=INK)
-    f.poly([T(*tp), T(226, 90)], w=2)
-    vap = [(tp[0] + i * (cp[0] - tp[0]) / 40, tp[1] * math.exp(-16.4e3 / 8.314 * (1 / (tp[0] + i * (cp[0] - tp[0]) / 40) - 1 / tp[0]))) for i in range(41)]
-    f.poly([T(*p) for p in vap], w=2)
+    t90 = bisect(lambda t: co2_melt(t) - 90, tp[0], 230)
+    f.poly(curve(T, co2_melt, tp[0], t90, 20), w=2)   # ほぼ垂直。90 bar で 218.4 K
+    f.poly(curve(T, co2_vapor, *(p[0] for p in (tp, cp)), 40), w=2)
     f.dot(*T(*tp), r=4.5, color=ACC2)
     f.dot(*T(*cp), r=4.5, color=ACC2)
     f.line(*T(*tp), *T(258, 11), w=0.9, color=ACC2)

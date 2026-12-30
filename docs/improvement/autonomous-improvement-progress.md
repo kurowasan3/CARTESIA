@@ -585,3 +585,36 @@
 - 画面の目視：公開の3問を幅375pxで見た。解説にだけ出て、解く前には出ない。非表示の4問はアプリに出ないので、図だけを見た
 - テスト：`run`・`e2e` 256件・`e2e_ui`・`e2e_dist` 17件・`e2e_modes` がすべて合格
 - 図は AI が描いて AI が確かめたもの。人の確認はまだ
+
+## 第20回（2026-12-30）　以前からある図の定数の照合
+
+最近足した29枚を除く62枚のソースを調べ、実在の物質の値を使う16枚を、ウェブの資料の値と比べた。直したのは二酸化炭素の相図 `th-co2-phase` の1枚。問題文・答え・採点・選択肢は変えていない。
+
+| 図 | 図の値 | 資料の値 | 結果 | 資料 |
+|---|---|---|---|---|
+| `th-co2-phase` | 三重点 216.6 K・5.18 bar、臨界点 304.1 K・73.8 bar | 216.58 K・5.185 bar、304.18 K・73.8 bar | 一致 | [NIST: CO₂](https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&Units=SI&Mask=4) |
+| `th-co2-phase` | 融解曲線：90 bar で 226 K | 90 bar で 218.4 K（226 K なら約 465 bar） | **直した** | [CoolProp: CO₂（Span と Wagner の式の係数）](https://github.com/CoolProp/CoolProp/blob/master/dev/fluids/CarbonDioxide.json) |
+| `th-co2-phase` | 蒸発曲線：304.1 K で 71.2 bar | 73.7 bar | **直した**（臨界点を通る形に） | [CoolProp: CO₂（Span と Wagner の式の係数）](https://github.com/CoolProp/CoolProp/blob/master/dev/fluids/CarbonDioxide.json) |
+| `th-born-haber` | 昇華 107・½ 解離 122・イオン化 496・電子付加 −349・生成 −411 kJ/mol | 107.3〜107.5・121.3・5.139 eV（495.8）・3.613 eV（348.6）・−411.1 | 一致（½ 解離は 0.7 大きい） | [NIST: Na](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440235&Units=SI&Mask=1)・[Cl](https://webbook.nist.gov/cgi/cbook.cgi?ID=C22537151&Units=SI&Mask=1)・[Cl の電子親和力](https://webbook.nist.gov/cgi/cbook.cgi?ID=C22537151&Units=SI&Mask=20)・[NaCl](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7647145&Units=SI&Mask=2) |
+| `in-ellingham` | CO：ΔH −221・ΔS +179 | −221.0・+178.7（表の値から計算） | 一致 | [OpenStax: 熱力学データ](https://openstax.org/books/chemistry-2e/pages/g-standard-thermodynamic-properties-for-selected-substances) |
+| `in-ellingham` | FeO：ΔH −544・ΔS −140 | −544.0・−138.3（同じ） | ΔS は 1.2 % の差 | [OpenStax: 熱力学データ](https://openstax.org/books/chemistry-2e/pages/g-standard-thermodynamic-properties-for-selected-substances)・[NIST: FeO](https://webbook.nist.gov/cgi/cbook.cgi?ID=C1345251&Units=SI&Mask=2) |
+| `in-frost-mn` | −1.18・+1.23・+1.70 V | −1.185・1.224・1.70 V | 一致 | [Wikipedia: Standard electrode potential (data page)](https://en.wikipedia.org/wiki/Standard_electrode_potential_%28data_page%29) |
+| `ec-pourbaix-water` | O₂/H₂O 1.229 V | 1.229 V | 一致 | [Wikipedia: Standard electrode potential (data page)](https://en.wikipedia.org/wiki/Standard_electrode_potential_%28data_page%29) |
+| `an-phosphate-dist` | pKa 2.15・7.20・12.35 | 2.14・7.20・12.37 | 一致 | [Wikipedia: Phosphoric acid](https://en.wikipedia.org/wiki/Phosphoric_acid) |
+| `an-weak-acid-curve` | 酢酸 Ka 1.8×10⁻⁵（pKa 4.74） | pKa 4.756 | 一致 | [Wikipedia: Acetic acid](https://en.wikipedia.org/wiki/Acetic_acid) |
+| `an-weak-acid-curve` | メチルオレンジ 3.1〜4.4 | 3.1〜4.4 | 一致 | [Wikipedia: Methyl orange](https://en.wikipedia.org/wiki/Methyl_orange) |
+| `an-weak-acid-curve` | フェノールフタレイン 8.0〜9.8 | 8.3〜10.0 | **資料と違う**（下に説明） | [Wikipedia: Phenolphthalein](https://en.wikipedia.org/wiki/Phenolphthalein) |
+| `or-nmr-c4h8o2`・`or-nmr-ans` | 酢酸エチル 4.12・2.04・1.26 ppm、J = 7.1 Hz | 4.12・2.05・1.26、J = 7 Hz（CDCl₃） | 一致 | [UT Southwestern: 溶媒の化学シフトの表](https://www.utsouthwestern.edu/research/core-facilities/nmrcf/assets/common-lab-solvents-as-trace-impurities.pdf) |
+| `or-ir-c3h6o` | アセトン 1715・1420・1362・1222・1092・530 cm⁻¹ | 1715 付近・1418〜1435・1353〜1357・1214〜1218・1089（溶液）、530（気体） | 一致（1362 と 1222 は数 cm⁻¹ の差） | [NIST: アセトンの IR](https://webbook.nist.gov/cgi/cbook.cgi?ID=C67641&Units=SI&Mask=80) |
+| `sp-co-rot` | CO の B 1.93 cm⁻¹、kT/hc 207 cm⁻¹ | 1.9313、207.1（定数から計算） | 一致 | [NIST: CO](https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&Units=SI&Mask=1000) |
+| `sp-morse` | H₂ の 4401・121.3 cm⁻¹、0.741 Å | 4401.2・121.3、0.7414 Å | 一致 | [NIST: H₂](https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Units=SI&Mask=1000) |
+| `bc-hill` | P₅₀ 26 Torr・n 2.8 | 約 26.6 Torr。n は 2.7〜2.8（検索結果の要約で見た値） | 一致 | [Wikipedia: Oxygen–hemoglobin dissociation curve](https://en.wikipedia.org/wiki/Oxygen%E2%80%93hemoglobin_dissociation_curve) |
+| `co-d6-spin` | Δo の比（10400 と 33000 cm⁻¹） | 10400・32800 cm⁻¹ | 一致 | [LibreTexts: d 軌道の分裂](https://chem.libretexts.org/Courses/Saint_Marys_College_Notre_Dame_IN/CHEM_431%3A_Inorganic_Chemistry_%28Haas%29/CHEM_431_Readings/11%3A_Ligand_Field_Theory_%28LFT%29_and_Crystal_Field_Theory_%28CFT%29_of_Octahedral_Complexes/11.04%3A_The_Effect_of_the_Metal_Ion_on_d-Orbital_Splitting) |
+| `gt-h2o-symmetry`・`gt-h2o-modes` | H–O–H 104.5° | 104.45〜104.48° | 一致 | [Wikipedia: Properties of water](https://en.wikipedia.org/wiki/Properties_of_water) |
+
+- **二酸化炭素の相図**（TH-04-006・図鑑の相図）：融解曲線の傾きが、実際の約5分の1だった。向き（右上がり）は前から正しく、TH-04-006 の答えは三重点と昇華点だけで決まるので影響しない。三重点・臨界点・昇華曲線は変えていない。`tests/figure_values_test.py` に5件の検査を足した
+- **フェノールフタレイン**：8.0〜9.8 は AN-01-003 の問題文で与えた値で、図はそれに合わせてある。資料の 8.3〜10.0 でも当量点の pH 8.72 は範囲に入り、答えは変わらない。問題は変えない約束なので、そのままにした
+- **モースポテンシャル**：準位の間隔は資料の値で計算してある。曲線の幅だけは、H₂ の値（1.90 Å⁻¹）より約1割狭く描いてある（2.12 Å⁻¹）。軸に目盛りのない模式図なので、そのままにした
+- 残りの46枚は、問題で与えた仮の値、理論の式だけの図、構造式・装置・結晶の図で、資料と比べる測定値を使っていない。構造や機構の正しさは、今回は見ていない
+- 照合も AI によるもので、人の確認ではない
+- テスト：`run`・`e2e` 256件・`e2e_ui`・`e2e_dist` 17件・`e2e_modes` がすべて合格
